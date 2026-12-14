@@ -1,433 +1,390 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-theme="light">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light" />
-<meta name="description" content="RinggenGO – Patienten-App der Fachklinik Ringgenhof mit Aktuellem, Sportzeiten, Speiseplan KW 51 und persönlichem Therapieplan nach Anmeldung." />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="RinggenGO – Patienten-App der Fachklinik Ringgenhof: Aktuelles, Klinik, Chat, Mein Therapieplan, Meine Küche und Mein Freizeit. Zugang nur nach Anmeldung." />
 <link rel="icon" href="data:," />
-<title>RinggenGO – Vorschau für die Klinik</title>
+<title>RinggenGO – Fachklinik Ringgenhof</title>
 <style>
   :root{
-    --orange:#F07D1A;
-    --orange-dark:#C95F05;
-    --blue:#1F4E9C;
-    --blue-deep:#14335F;
-    --yellow:#FFC400;
-    --ink:#1B2735;
-    --muted:#5A6B7D;
-    --line:#E3EAF2;
-    --soft:#F4F8FC;
-    --soft-orange:#FFF3E8;
-    --white:#fff;
-    --radius:18px;
+    --orange:#F07D1A; --orange-dark:#C95F05; --blue:#1F4E9C; --blue-deep:#14335F;
+    --yellow:#FFC400; --green:#2E7D32; --red:#B3261E;
+    --outside:#DCE6F2; --bg:#F4F8FC; --surface:#FFFFFF; --surface-2:#EEF4FA;
+    --ink:#1B2735; --muted:#5A6B7D; --line:#DCE6F2; --heading:#14335F;
+    --soft-orange:#FFF3E8; --soft-blue:#E7EFF9; --soft-yellow:#FFF6D6; --crisis-bg:#FFFDF4;
+    --input-bg:#FFFFFF; --nav-bg:#FFFFFF; --shadow:0 4px 16px rgba(20,51,95,.07);
+    --radius:18px; --nav-h:72px;
+  }
+  html[data-theme="dark"]{
+    --outside:#0A1220; --bg:#0E1622; --surface:#182636; --surface-2:#1F3049;
+    --ink:#EDF3FA; --muted:#A9BACD; --line:#2A3D55; --heading:#DCEBF7;
+    --soft-orange:#3A2A1A; --soft-blue:#1E3555; --soft-yellow:#3A3418; --crisis-bg:#24220F;
+    --input-bg:#101D2E; --nav-bg:#13202F; --shadow:0 4px 16px rgba(0,0,0,.35);
+    --orange-dark:#FFA04D;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    margin:0;
+    margin:0;color:var(--ink);background:var(--outside);
     font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
-    color:var(--ink);
-    background:var(--white);
-    line-height:1.55;
-    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    line-height:1.5;-webkit-tap-highlight-color:transparent;
   }
-  button{font:inherit;min-height:40px;cursor:pointer}
+  button{font:inherit;cursor:pointer}
   a{color:var(--blue)}
-  .wrap{max-width:1120px;margin:0 auto;padding-left:20px;padding-right:20px}
+  html[data-theme="dark"] a{color:#8FB8EC}
+  [hidden]{display:none !important}
 
-  /* ---------- Kopf ---------- */
-  header.hero{
-    background:linear-gradient(135deg,var(--blue-deep) 0%,var(--blue) 58%,#2B63B8 100%);
-    color:#fff;position:relative;overflow:hidden;
+  /* ---------- App-Rahmen (Handy-Breite, zentriert) ---------- */
+  .app{
+    max-width:480px;margin:0 auto;min-height:100dvh;background:var(--bg);
+    box-shadow:0 0 44px rgba(20,51,95,.22);display:flex;flex-direction:column;position:relative;
   }
-  header.hero::before{
-    content:"";position:absolute;right:-130px;top:-130px;width:360px;height:360px;border-radius:50%;
-    background:radial-gradient(circle at 35% 35%,rgba(255,196,0,.55),rgba(255,196,0,0) 68%);
+  main{flex:1;padding:16px 16px calc(var(--nav-h) + 26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  main.no-nav{padding-bottom:26px}
+
+  /* ---------- Kopfzeile ---------- */
+  header.top{
+    position:sticky;top:0;z-index:30;background:var(--blue);color:#fff;
+    padding:12px 16px;display:flex;align-items:center;gap:11px;
+    box-shadow:0 4px 14px rgba(20,51,95,.25);
   }
-  header.hero::after{
-    content:"";position:absolute;left:-90px;bottom:-150px;width:300px;height:300px;border-radius:50%;
-    background:radial-gradient(circle at 50% 50%,rgba(240,125,26,.5),rgba(240,125,26,0) 68%);
-  }
-  .hero-grid{
-    position:relative;z-index:1;
-    display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;
-    padding-top:52px;padding-bottom:56px;
-  }
-  .brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
   .brand-mark{
-    width:46px;height:46px;border-radius:13px;background:var(--orange);
-    display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff;flex:none;
-    box-shadow:0 8px 18px rgba(0,0,0,.25);
+    width:42px;height:42px;border-radius:12px;background:var(--orange);flex:none;
+    display:grid;place-items:center;font-weight:800;font-size:21px;color:#fff;
   }
-  .brand span{font-weight:700;letter-spacing:.02em;font-size:17px}
-  .brand small{display:block;font-weight:500;opacity:.82;font-size:13px;letter-spacing:0}
-  h1{font-size:clamp(30px,5.2vw,48px);line-height:1.12;margin:0 0 16px;font-weight:800;letter-spacing:-.01em}
-  h1 .accent{color:var(--yellow)}
-  .hero p.lead{font-size:clamp(16px,2.4vw,19px);margin:0 0 24px;max-width:34em;color:#E8F0FA}
-  .hero-facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px;padding:0;list-style:none}
-  .hero-facts li{
-    background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.32);
-    padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;
+  .brand-text{flex:1;min-width:0;line-height:1.2}
+  .brand-text b{font-size:18px;letter-spacing:.01em}
+  .brand-text small{display:block;font-size:12px;opacity:.86}
+  .theme-btn{
+    flex:none;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;
+    border-radius:999px;padding:8px 13px;font-weight:700;font-size:13px;min-height:40px;
   }
-  .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;
-    padding:12px 20px;border-radius:999px;min-height:46px;font-size:15px;border:2px solid transparent;
-  }
-  .btn-orange{background:var(--orange);color:#fff}
-  .btn-orange:hover{background:var(--orange-dark)}
-  .btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
-  .btn-ghost:hover{background:rgba(255,255,255,.12)}
-  .btn-yellow{background:var(--yellow);color:#4A3500}
-  .btn-yellow:hover{background:#F5B800}
+  .theme-btn:hover{background:rgba(255,255,255,.22)}
 
-  /* Handy-Ansicht */
-  .phone{
-    background:#fff;color:var(--ink);border-radius:34px;padding:14px;
-    box-shadow:0 26px 54px rgba(0,0,0,.35);max-width:340px;margin:0 auto;width:100%;
-    transform:rotate(1.2deg);
+  /* ---------- Allgemeine Bausteine ---------- */
+  h2.view-title{font-size:25px;margin:2px 0 4px;color:var(--heading);line-height:1.2}
+  .view-sub{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;margin-bottom:14px;box-shadow:var(--shadow);
   }
-  .phone-screen{background:var(--soft);border-radius:24px;overflow:hidden;border:1px solid var(--line)}
-  .phone-top{background:var(--blue);color:#fff;padding:14px 16px 12px}
-  .phone-top b{font-size:16px}
-  .phone-top small{display:block;opacity:.85;font-size:12px}
-  .phone-body{padding:12px;display:grid;gap:10px}
-  .mini-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 13px}
-  .mini-card h4{margin:0 0 4px;font-size:14px}
-  .mini-card p{margin:0;font-size:13px;color:var(--muted)}
-  .ticker{
-    background:var(--yellow);color:#4A3500;border-radius:10px;overflow:hidden;
-    font-size:13px;font-weight:600;padding:8px 0;white-space:nowrap;
-  }
-  .ticker-track{display:inline-block;padding-left:100%;animation:ticker 18s linear infinite}
-  @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-100%)}}
-  @media (prefers-reduced-motion:reduce){
-    .ticker-track{animation:none;padding-left:12px;padding-right:12px;white-space:normal}
-    html{scroll-behavior:auto}
-  }
-  .weather-row{display:flex;align-items:center;gap:12px}
-  .weather-temp{font-size:28px;font-weight:800;color:var(--blue);line-height:1}
+  .card h3{margin:0 0 6px;font-size:17px;color:var(--heading)}
+  .card p{margin:0 0 10px;font-size:14.5px}
+  .card p:last-child{margin-bottom:0}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
   .pill{
     display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
     background:var(--soft-orange);color:var(--orange-dark);border-radius:999px;padding:3px 9px;
   }
-  .pill.blue{background:#E7EFF9;color:var(--blue)}
-  .join-btn{
-    margin-top:9px;background:var(--orange);color:#fff;border:0;border-radius:999px;
-    padding:8px 16px;font-weight:700;font-size:13px;min-height:38px;
+  .pill.blue{background:var(--soft-blue);color:var(--blue)}
+  html[data-theme="dark"] .pill.blue{color:#A9CCF5}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;
+    background:var(--orange);color:#fff;font-weight:800;font-size:15px;padding:12px 20px;min-height:48px;
+    text-decoration:none;
   }
-  .join-btn[aria-pressed="true"]{background:#2E7D32}
-  .join-note{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
-  .ried-img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:9px}
-  .phone-nav{display:flex;justify-content:space-around;border-top:1px solid var(--line);background:#fff;padding:9px 4px 11px}
-  .phone-nav span{font-size:10.5px;color:var(--muted);text-align:center;font-weight:600}
-  .phone-nav span.on{color:var(--orange-dark)}
-  .phone-nav i{display:block;font-style:normal;font-size:16px;line-height:1.25}
-
-  /* ---------- Abschnitte ---------- */
-  section{padding:52px 0}
-  section.soft{background:var(--soft)}
-  h2{font-size:clamp(24px,3.6vw,34px);margin:0 0 10px;line-height:1.2;color:var(--blue-deep)}
-  .section-lead{color:var(--muted);max-width:46em;margin:0 0 30px;font-size:16.5px}
-  .stand-note{
-    display:flex;gap:12px;align-items:flex-start;background:var(--soft-orange);
-    border:1px solid #F6D9BC;border-radius:var(--radius);padding:14px 16px;margin:0 0 30px;
-    font-size:14.5px;color:#6B4203;
+  .btn:hover{background:var(--orange-dark)}
+  html[data-theme="dark"] .btn:hover{background:#D96E0E}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .btn.block{width:100%}
+  .btn.secondary{background:var(--surface);border:1.5px solid var(--blue);color:var(--blue)}
+  html[data-theme="dark"] .btn.secondary{color:#A9CCF5;border-color:#4A76B8}
+  .btn.secondary:hover{background:var(--soft-blue)}
+  .btn.small-btn{padding:9px 16px;min-height:42px;font-size:14px}
+  .btn.ghost{background:var(--surface);border:1.5px solid var(--line);color:var(--heading)}
+  .btn.danger-ghost{background:var(--surface);border:1.5px solid #EBC5C2;color:var(--red)}
+  html[data-theme="dark"] .btn.danger-ghost{border-color:#6B2A26;color:#FF9D94}
+  .btn.danger-ghost.confirm{background:var(--red);color:#fff;border-color:var(--red)}
+  .back-btn{
+    border:0;background:none;color:var(--blue);font-weight:800;font-size:15px;padding:8px 2px;
+    min-height:42px;margin-bottom:4px;
   }
-  .stand-note b{color:var(--orange-dark)}
-  .stand-note .i{
-    flex:none;width:22px;height:22px;border-radius:50%;background:var(--orange);color:#fff;
+  html[data-theme="dark"] .back-btn{color:#A9CCF5}
+  .status{border-radius:12px;padding:12px 14px;font-size:14.5px;margin:14px 0 0;display:none}
+  .status.show{display:block}
+  .status.error{background:#FDECEA;border:1px solid #F3C2BE;color:#7A1A14}
+  .status.ok{background:#E6F4EA;border:1px solid #B9DCC2;color:#175C2B}
+  .status.info{background:var(--soft-yellow);border:1px solid #EFE3B8;color:#6B5200}
+  html[data-theme="dark"] .status.error{background:#3D1A17;border-color:#6B2A26;color:#FFC4BC}
+  html[data-theme="dark"] .status.ok{background:#17301F;border-color:#2E5C3B;color:#B9E4C4}
+  html[data-theme="dark"] .status.info{border-color:#5C5322;color:#F2DF9E}
+  .field{margin-bottom:13px}
+  .field label{display:block;font-weight:700;font-size:14px;margin-bottom:5px;color:var(--heading)}
+  .field input,.field select,.field textarea{
+    width:100%;min-width:0;border:1.5px solid var(--line);border-radius:12px;background:var(--input-bg);
+    padding:12px 13px;font:inherit;font-size:16px;color:var(--ink);min-height:48px;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:3px solid rgba(240,125,26,.35);border-color:var(--orange);
+  }
+  .field small{display:block;margin-top:4px;color:var(--muted);font-size:12.5px}
+  .note-box{
+    display:flex;gap:11px;align-items:flex-start;background:var(--soft-blue);
+    border:1px solid var(--line);border-radius:14px;padding:13px 14px;font-size:14px;margin-bottom:14px;
+  }
+  .note-box .i{
+    flex:none;width:23px;height:23px;border-radius:50%;background:var(--blue);color:#fff;
     font-weight:800;display:grid;place-items:center;font-size:13px;margin-top:1px;
   }
+  .note-box p{margin:0}
 
-  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-  .card{
-    min-width:0;
-    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-    padding:24px;box-shadow:0 4px 16px rgba(20,51,95,.05);display:flex;flex-direction:column;
+  /* ---------- Startansicht (ohne Anmeldung) ---------- */
+  .auth-hero{text-align:center;padding:20px 6px 6px}
+  .auth-logo{
+    width:74px;height:74px;border-radius:20px;background:var(--orange);color:#fff;margin:0 auto 14px;
+    display:grid;place-items:center;font-weight:800;font-size:38px;box-shadow:0 12px 26px rgba(240,125,26,.35);
   }
-  .card.wide{grid-column:1 / -1}
-  .card-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:10px}
-  .icon{width:48px;height:48px;border-radius:14px;flex:none;display:grid;place-items:center}
-  .icon svg{width:25px;height:25px}
-  .icon.orange{background:var(--soft-orange);color:var(--orange-dark)}
-  .icon.blue{background:#E7EFF9;color:var(--blue)}
-  .icon.yellow{background:#FFF6D6;color:#8A6400}
-  .card h3{margin:2px 0 0;font-size:19px;color:var(--blue-deep)}
-  .card .sub{margin:0;color:var(--muted);font-size:14px}
-  .card>p{margin:6px 0 16px;color:#3C4C5E;font-size:15px}
-  .demo{margin-top:auto;background:var(--soft);border:1px dashed #C4D4E6;border-radius:14px;padding:14px}
-  .demo-label{
-    display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
-    font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);
-    margin-bottom:10px;
+  .auth-hero h2{font-size:30px;margin:0 0 6px;color:var(--heading)}
+  .auth-hero p{margin:0 auto 18px;color:var(--muted);max-width:22em;font-size:15px}
+  .auth-tabs{display:flex;gap:8px;margin-bottom:16px}
+  .auth-tab{
+    flex:1;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:10px;
+    font-weight:800;font-size:15px;color:var(--muted);min-height:47px;
   }
-  .stack{display:grid;gap:9px}
+  .auth-tab[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
 
-  /* Chat-Beispiel */
-  .channels{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:11px}
-  .channel-btn{
-    border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;
-    font-size:13px;font-weight:600;color:var(--muted);min-height:38px;
-  }
-  .channel-btn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
-  .msg{display:flex;gap:9px;align-items:flex-start}
-  .avatar{
-    width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;
-    font-size:12px;font-weight:800;color:#fff;background:var(--blue);
-  }
-  .avatar.o{background:var(--orange)} .avatar.y{background:#C99700}
-  .bubble{background:#fff;border:1px solid var(--line);border-radius:4px 13px 13px 13px;padding:8px 11px;font-size:13.5px}
-  .bubble b{display:block;font-size:12px;color:var(--blue)}
-  .chat-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:11px;font-size:12.5px;color:var(--muted)}
-
-  /* Therapieplan-Schritte */
-  .steps{display:grid;gap:9px;margin:0;padding:0;list-style:none}
-  .steps li{
-    display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);
-    border-radius:12px;padding:11px 13px;font-size:14px;
-  }
-  .steps .n{
-    flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;
-    font-weight:800;font-size:13px;display:grid;place-items:center;margin-top:1px;
-  }
-  .steps b{display:block}
-  .steps small{color:var(--muted);font-size:12.5px}
-  .lock-note{margin:11px 0 0;font-size:12.5px;color:var(--muted)}
-
-  /* Küche / Speiseplan */
-  .day-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
-  .day-btn{
-    border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;
-    font-size:13px;font-weight:700;color:var(--muted);min-height:38px;
-  }
-  .day-btn small{font-weight:500}
-  .day-btn[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
-  .menu-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-  .menu-info{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px}
-  .menu-info h4{margin:0 0 5px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--blue)}
-  .menu-info p{margin:0 0 8px;font-size:13.5px}
-  .menu-info p:last-child{margin-bottom:0}
-  .menu-info .lbl{color:var(--muted);font-size:12px;display:block}
-  .choice-title{margin:0 0 8px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--blue)}
-  .meal-options{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-  .meal-btn{
-    text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;
-    padding:10px 12px;font-size:13.5px;font-weight:700;color:var(--ink);min-height:56px;
-  }
-  .meal-btn small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px;line-height:1.4}
-  .meal-btn[aria-pressed="true"]{border-color:var(--orange);background:var(--soft-orange);box-shadow:inset 0 0 0 1px var(--orange)}
-  .kitchen-result{margin:11px 0 0;font-size:13px;color:var(--muted)}
-  .kitchen-result b{color:var(--orange-dark)}
-  .hours{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px}
-  .hours h4{margin:0 0 7px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--blue)}
-  .hours ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;font-size:13.5px}
-  .hours li{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;min-width:0}
-  .hours li span{min-width:0}
-  .hours li span:last-child{font-weight:700;text-align:right}
-
-  /* Sportzeiten */
-  .sport-list{margin:0;padding:0;list-style:none;display:grid;gap:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  .sport-list li{
-    display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
-    padding:10px 13px;border-bottom:1px solid var(--line);font-size:13.5px;
-  }
-  .sport-list li:last-child{border-bottom:0}
-  .sport-list .day{font-weight:800;color:var(--blue);min-width:92px}
-  .sport-list .what{flex:1;min-width:170px}
-  .sport-list .time{font-weight:700;text-align:right}
-  .sport-list li.therapy{background:#FFF6D6}
-  .sport-list li.therapy .day{color:#8A6400}
-
-  /* Krisenbereich */
-  .crisis-row{
+  /* ---------- Krisen- / Klinik-Nummern ---------- */
+  .crisis-card{background:var(--crisis-bg);border-color:#EFE3B8}
+  html[data-theme="dark"] .crisis-card{border-color:#5C5322}
+  .num-row{
     display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
-    background:#fff;border:1px solid #EFE3B8;border-radius:12px;padding:11px 13px;
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:9px;
   }
-  .crisis-row b{font-size:14.5px;display:block}
-  .crisis-row small{color:var(--muted);font-size:12.5px}
-  .crisis-num{font-weight:800;color:var(--blue);font-size:16px;white-space:nowrap;text-decoration:none;padding:8px 4px}
+  .num-row:last-child{margin-bottom:0}
+  .num-row b{font-size:14.5px;display:block}
+  .num-row small{color:var(--muted);font-size:12.5px}
+  .num-link{font-weight:800;color:var(--blue);font-size:16.5px;white-space:nowrap;text-decoration:none;padding:8px 2px}
+  html[data-theme="dark"] .num-link{color:#A9CCF5}
 
-  /* ---------- Zugang & Datenschutz ---------- */
-  .access{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:26px}
-  .access-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-  .access-card .step{
-    width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;
-    background:var(--blue);color:#fff;margin-bottom:12px;font-size:15px;
+  /* ---------- Aktuelles ---------- */
+  .ticker{
+    background:var(--yellow);color:#4A3500;border-radius:12px;overflow:hidden;
+    font-size:14px;font-weight:700;padding:11px 0;white-space:nowrap;margin-bottom:14px;
   }
-  .access-card:nth-child(2) .step{background:var(--orange)}
-  .access-card:nth-child(3) .step{background:#C99700}
-  .access-card h3{margin:0 0 6px;font-size:17px;color:var(--blue-deep)}
-  .access-card p{margin:0;color:#3C4C5E;font-size:14.5px}
-  .privacy{background:var(--blue-deep);color:#E8F0FA;border-radius:var(--radius);padding:26px 28px}
-  .privacy h3{margin:0 0 14px;color:#fff;font-size:19px}
-  .privacy ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
-  .privacy li{display:flex;gap:10px;font-size:15px;align-items:flex-start}
-  .privacy li::before{
-    content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--yellow);
+  .ticker-track{display:inline-block;padding-left:100%;animation:ticker 15s linear infinite}
+  @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+  @media (prefers-reduced-motion:reduce){
+    .ticker-track{animation:none;padding-left:13px;padding-right:13px;white-space:normal}
+    html{scroll-behavior:auto}
+  }
+  .weather-row{display:flex;align-items:center;gap:14px}
+  .weather-temp{font-size:36px;font-weight:800;color:var(--blue);line-height:1}
+  html[data-theme="dark"] .weather-temp{color:#A9CCF5}
+  .ried-img{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:11px}
+  .join-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+  .participants{margin-top:11px;border-top:1px dashed var(--line);padding-top:10px}
+  .participants h4{margin:0 0 6px;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .participants ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:14px}
+  .participants li::before{content:"✓ ";color:var(--green);font-weight:800}
+  .participants .none{color:var(--muted);font-size:14px;margin:0}
+  .shortcut-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+  .shortcut{
+    border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:14px 6px 11px;
+    font-weight:800;font-size:13.5px;color:var(--heading);box-shadow:var(--shadow);min-height:78px;
+  }
+  .shortcut svg{display:block;margin:0 auto 6px;width:24px;height:24px;color:var(--orange-dark)}
+
+  /* ---------- Listen (Zeiten, Regeln) ---------- */
+  .rows{margin:0;padding:0;list-style:none}
+  .rows li{
+    display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;
+    padding:9px 2px;border-bottom:1px solid var(--line);font-size:14.5px;
+  }
+  .rows li:last-child{border-bottom:0}
+  .rows li span:last-child{font-weight:700;text-align:right}
+  .check-list{margin:0;padding:0;list-style:none;display:grid;gap:11px;font-size:15px}
+  .check-list li{display:flex;gap:11px;align-items:flex-start}
+  .check-list li::before{
+    content:"✓";flex:none;width:23px;height:23px;border-radius:50%;background:var(--yellow);
     color:#4A3500;font-weight:800;font-size:13px;display:grid;place-items:center;margin-top:1px;
   }
 
-  /* ---------- Mein Therapieplan (Login & Datenbank) ---------- */
-  .plan-shell{
-    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:0 10px 30px rgba(20,51,95,.08);padding:28px;
+  /* ---------- Chat ---------- */
+  .channel-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px}
+  .channel-btn{
+    border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;
+    font-size:13.5px;font-weight:700;color:var(--muted);min-height:40px;
   }
-  .plan-privacy{
-    display:flex;gap:12px;align-items:flex-start;background:#E7EFF9;border:1px solid #C9DAEF;
-    border-radius:14px;padding:14px 16px;margin:0 0 24px;font-size:15px;color:var(--blue-deep);
+  .channel-btn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .chat-messages{display:grid;gap:12px;margin-bottom:14px}
+  .msg{display:flex;gap:9px;align-items:flex-start}
+  .msg.own{flex-direction:row-reverse}
+  .avatar{
+    width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;
+    font-size:13px;font-weight:800;color:#fff;background:var(--blue);
   }
-  .plan-privacy .lock{
-    flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;
-    display:grid;place-items:center;margin-top:1px;
+  .avatar.o{background:var(--orange)} .avatar.y{background:#C99700}
+  .bubble{
+    background:var(--surface);border:1px solid var(--line);border-radius:4px 14px 14px 14px;
+    padding:9px 12px;font-size:14.5px;max-width:82%;overflow-wrap:anywhere;
   }
-  .plan-privacy .lock svg{width:14px;height:14px}
-  .plan-privacy p{margin:0}
-  .auth-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
-  .auth-intro h3{margin:0 0 10px;font-size:20px;color:var(--blue-deep)}
-  .auth-intro p{margin:0 0 14px;color:#3C4C5E;font-size:15px}
-  .auth-tabs{display:flex;gap:8px;margin-bottom:18px}
-  .auth-tab{
-    flex:1;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;
-    font-weight:700;font-size:15px;color:var(--muted);min-height:46px;
+  .msg.own .bubble{background:var(--soft-blue);border-radius:14px 4px 14px 14px}
+  .bubble b{display:block;font-size:12.5px;color:var(--blue)}
+  html[data-theme="dark"] .bubble b{color:#A9CCF5}
+  .bubble time{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
+  .chat-empty{color:var(--muted);font-size:14.5px;text-align:center;padding:18px 10px;margin:0}
+  .chat-form{display:flex;gap:8px;align-items:flex-end}
+  .chat-form .field{flex:1;margin:0;min-width:0}
+  .chat-form textarea{resize:none;min-height:50px;max-height:120px}
+  .chat-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px}
+  .chat-head h3{margin:0}
+
+  /* ---------- Mein RinggenGO: Kacheln ---------- */
+  .tile-grid{display:grid;gap:12px;margin-bottom:14px}
+  .tile{
+    display:flex;gap:14px;align-items:center;text-align:left;width:100%;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:17px;box-shadow:var(--shadow);color:var(--ink);min-height:84px;
   }
-  .auth-tab[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
-  .field{margin-bottom:14px}
-  .field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px;color:var(--blue-deep)}
-  .field input,.field select{
-    width:100%;min-width:0;border:1.5px solid #C4D4E6;border-radius:12px;background:#fff;
-    padding:12px 14px;font:inherit;font-size:16px;color:var(--ink);min-height:48px;
-  }
-  .field input:focus,.field select:focus{outline:3px solid rgba(240,125,26,.35);border-color:var(--orange)}
-  .field small{display:block;margin-top:5px;color:var(--muted);font-size:12.5px}
-  .btn-submit{
-    width:100%;border:0;border-radius:999px;background:var(--orange);color:#fff;font-weight:800;
-    font-size:16px;padding:13px 20px;min-height:50px;
-  }
-  .btn-submit:hover{background:var(--orange-dark)}
-  .btn-submit:disabled{background:#C9BBAE;cursor:wait}
-  .btn-secondary{
-    border:1.5px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;
-    font-weight:700;padding:10px 18px;min-height:46px;font-size:15px;
-  }
-  .btn-secondary:hover{background:#E7EFF9}
-  .btn-small{
-    border:1.5px solid var(--line);background:#fff;color:var(--blue);border-radius:999px;
-    font-weight:700;padding:7px 14px;min-height:40px;font-size:13.5px;
-  }
-  .btn-small.danger{color:#B3261E;border-color:#EBC5C2}
-  .btn-small.danger.confirm{background:#B3261E;color:#fff;border-color:#B3261E}
-  .plan-status{
-    border-radius:12px;padding:12px 15px;font-size:14.5px;margin:16px 0 0;display:none;
-  }
-  .plan-status.show{display:block}
-  .plan-status.error{background:#FDECEA;border:1px solid #F3C2BE;color:#7A1A14}
-  .plan-status.ok{background:#E6F4EA;border:1px solid #B9DCC2;color:#175C2B}
-  .plan-status.info{background:#FFF6D6;border:1px solid #EFE3B8;color:#6B5200}
-  .plan-head{
-    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
-    border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px;
-  }
-  .plan-head h3{margin:0;font-size:21px;color:var(--blue-deep)}
-  .plan-head p{margin:3px 0 0;color:var(--muted);font-size:14px}
-  .plan-block{margin-bottom:30px}
-  .plan-block:last-child{margin-bottom:0}
-  .plan-block>h4{margin:0 0 6px;font-size:17px;color:var(--blue-deep)}
-  .plan-block>.hint{margin:0 0 14px;color:var(--muted);font-size:14px;max-width:52em}
+  .tile .tile-icon{width:52px;height:52px;border-radius:15px;flex:none;display:grid;place-items:center}
+  .tile .tile-icon svg{width:27px;height:27px}
+  .tile-icon.orange{background:var(--soft-orange);color:var(--orange-dark)}
+  .tile-icon.blue{background:var(--soft-blue);color:var(--blue)}
+  html[data-theme="dark"] .tile-icon.blue{color:#A9CCF5}
+  .tile-icon.yellow{background:var(--soft-yellow);color:#8A6400}
+  html[data-theme="dark"] .tile-icon.yellow{color:#F2DF9E}
+  .tile b{font-size:17px;color:var(--heading);display:block}
+  .tile small{color:var(--muted);font-size:13.5px;display:block;margin-top:2px}
+  .tile .chev{margin-left:auto;color:var(--muted);font-size:22px;flex:none}
+
+  /* ---------- Therapieplan ---------- */
   .upload-box{
-    border:2px dashed #C4D4E6;border-radius:14px;background:var(--soft);padding:20px;text-align:center;
+    border:2px dashed var(--line);border-radius:14px;background:var(--surface-2);
+    padding:18px 14px;text-align:center;
   }
-  .upload-box p{margin:0 0 14px;color:#3C4C5E;font-size:14.5px}
+  .upload-box p{margin:0 0 13px;font-size:14.5px}
   .upload-label{
     display:inline-flex;align-items:center;gap:9px;background:var(--blue);color:#fff;font-weight:800;
-    border-radius:999px;padding:12px 22px;min-height:48px;cursor:pointer;font-size:15px;
+    border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer;font-size:15px;
   }
-  .upload-label:hover{background:var(--blue-deep)}
   .upload-label input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
-  .upload-preview{display:none;max-width:100%;max-height:340px;border-radius:12px;margin:16px auto 0;border:1px solid var(--line)}
+  .upload-preview{display:none;max-width:100%;max-height:320px;border-radius:12px;margin:15px auto 0;border:1px solid var(--line)}
   .upload-preview.show{display:block}
-  .progress-wrap{display:none;margin-top:16px;text-align:left}
+  .progress-wrap{display:none;margin-top:15px;text-align:left}
   .progress-wrap.show{display:block}
-  .progress-bar{height:12px;border-radius:999px;background:#DCE6F2;overflow:hidden}
+  .progress-bar{height:12px;border-radius:999px;background:var(--line);overflow:hidden}
   .progress-fill{height:100%;width:0;background:var(--orange);border-radius:999px;transition:width .25s ease}
   .progress-text{margin:7px 0 0;font-size:13.5px;color:var(--muted)}
-  .correction-list{display:grid;gap:10px;margin-bottom:14px}
+  .correction-list{display:grid;gap:10px;margin-bottom:13px}
   .correction-row{
-    display:grid;grid-template-columns:128px 104px 104px minmax(0,1fr) minmax(0,1fr) auto;gap:8px;
-    align-items:end;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end;
+    background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px;
   }
   .correction-row .field{margin-bottom:0}
-  .correction-row .field label{font-size:12px;margin-bottom:4px}
+  .correction-row .field.wide{grid-column:1 / -1}
+  .correction-row .field label{font-size:12px;margin-bottom:3px}
   .correction-row .field input,.correction-row .field select{padding:9px 10px;min-height:44px;font-size:15px}
-  .correction-row.needs-location{background:#FFF6D6;border-color:#E8CF6B}
-  .raw-text{margin-top:14px;font-size:13.5px;color:var(--muted)}
+  .correction-row.needs-location{background:var(--soft-yellow);border-color:#E8CF6B}
+  .raw-text{margin-top:13px;font-size:13.5px;color:var(--muted)}
   .raw-text pre{
-    white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid var(--line);
-    border-radius:12px;padding:12px;max-height:240px;overflow:auto;font-size:12.5px;color:#3C4C5E;
+    white-space:pre-wrap;word-break:break-word;background:var(--surface);border:1px solid var(--line);
+    border-radius:12px;padding:12px;max-height:220px;overflow:auto;font-size:12.5px;color:var(--ink);
   }
-  .plan-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-  .day-group{margin-bottom:20px}
+  .action-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+  .day-group{margin-bottom:18px}
   .day-group:last-child{margin-bottom:0}
-  .day-group h5{
-    margin:0 0 9px;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--blue);
-  }
+  .day-group h4{margin:0 0 8px;font-size:13.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--blue)}
+  html[data-theme="dark"] .day-group h4{color:#A9CCF5}
   .entry-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
   .entry{
-    display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#fff;
-    border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+    display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--surface);
+    border:1px solid var(--line);border-radius:12px;padding:12px 13px;
   }
-  .entry.needs-location{background:#FFF6D6;border-color:#E8CF6B}
-  .entry-time{font-weight:800;color:var(--blue-deep);white-space:nowrap;font-size:15px}
-  .entry-main{flex:1;min-width:170px}
+  .entry.needs-location{background:var(--soft-yellow);border-color:#E8CF6B}
+  .entry-time{font-weight:800;color:var(--heading);font-size:15px}
+  .entry-main{flex:1;min-width:150px}
   .entry-title{font-weight:700;font-size:15px}
   .entry-loc{color:var(--muted);font-size:13.5px}
   .check-badge{
     display:inline-block;background:var(--yellow);color:#4A3500;font-size:11.5px;font-weight:800;
-    border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:2px;white-space:nowrap;
+    border-radius:999px;padding:3px 10px;margin-left:7px;vertical-align:2px;white-space:nowrap;
   }
   .entry-btns{display:flex;gap:8px;flex-wrap:wrap}
-  .empty-plan{
-    background:var(--soft);border:1px dashed #C4D4E6;border-radius:14px;padding:20px;
-    color:#3C4C5E;font-size:15px;margin:0;
+  .empty-box{
+    background:var(--surface-2);border:1px dashed var(--line);border-radius:14px;padding:18px;
+    font-size:14.5px;margin:0;
   }
-  .manual-grid{
-    display:grid;grid-template-columns:150px 118px 118px minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end;
-  }
+  .manual-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px;align-items:end}
   .manual-grid .field{margin-bottom:0}
-  .manual-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-  .manual-actions .btn-submit{width:auto;padding-left:26px;padding-right:26px}
+  .manual-grid .field.wide{grid-column:1 / -1}
 
-  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
-  .footer-grid{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
-  footer a{font-weight:700;text-decoration:none;padding:8px 0;display:inline-block}
-  footer a:hover{text-decoration:underline}
+  /* ---------- Küche ---------- */
+  .day-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px}
+  .day-btn{
+    border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 13px;
+    font-size:13.5px;font-weight:800;color:var(--muted);min-height:41px;
+  }
+  .day-btn small{font-weight:500}
+  .day-btn[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+  .choice-title{margin:0 0 9px;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--blue)}
+  html[data-theme="dark"] .choice-title{color:#A9CCF5}
+  .meal-options{display:grid;gap:8px}
+  .meal-btn{
+    text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;
+    padding:11px 13px;font-size:14.5px;font-weight:800;color:var(--ink);min-height:54px;width:100%;
+  }
+  .meal-btn small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.4}
+  .meal-btn[aria-pressed="true"]{border-color:var(--orange);background:var(--soft-orange);box-shadow:inset 0 0 0 1px var(--orange)}
+  .menu-info{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-top:13px}
+  .menu-info h4{margin:0 0 7px;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--blue)}
+  html[data-theme="dark"] .menu-info h4{color:#A9CCF5}
+  .menu-info p{margin:0 0 8px;font-size:14px}
+  .menu-info p:last-child{margin-bottom:0}
+  .menu-info .lbl{color:var(--muted);font-size:12.5px;display:block}
+  .week-list{margin:0;padding:0;list-style:none}
+  .week-list li{
+    display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;
+    padding:9px 2px;border-bottom:1px solid var(--line);font-size:14.5px;
+  }
+  .week-list li:last-child{border-bottom:0}
+  .week-list .day{font-weight:800;color:var(--heading)}
+  .week-list .choice{font-weight:700;text-align:right}
+  .week-list .choice.none{color:var(--muted);font-weight:500}
 
-  @media (max-width:860px){
-    .hero-grid{grid-template-columns:1fr;padding-top:40px;padding-bottom:46px;gap:30px}
-    .phone{transform:none}
-    .cards{grid-template-columns:minmax(0,1fr)}
-    .access{grid-template-columns:1fr}
-    .privacy ul{grid-template-columns:1fr}
-    .menu-grid{grid-template-columns:1fr}
-    .auth-grid{grid-template-columns:minmax(0,1fr);gap:24px}
-    .correction-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-    .correction-row .field.wide{grid-column:1 / -1}
-    .manual-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-    .manual-grid .field.wide{grid-column:1 / -1}
-    section{padding:40px 0}
+  /* ---------- Sport / Freizeit ---------- */
+  .sport-card h3{margin-bottom:2px}
+  .sport-meta{color:var(--muted);font-size:14px;margin:0 0 11px}
+  .sport-selects{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+  .sport-selects .field{margin-bottom:0}
+  .sport-selects .field label{font-size:12.5px}
+  .sport-selects select{padding:10px;min-height:46px;font-size:15px}
+  .therapy-note{background:var(--soft-yellow);border-color:#EFE3B8}
+  html[data-theme="dark"] .therapy-note{border-color:#5C5322}
+
+  /* ---------- Tipps ---------- */
+  .tip-card{display:flex;gap:13px;align-items:flex-start}
+  .tip-icon{width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center}
+  .tip-icon svg{width:24px;height:24px}
+  .tip-icon.orange{background:var(--soft-orange);color:var(--orange-dark)}
+  .tip-icon.blue{background:var(--soft-blue);color:var(--blue)}
+  html[data-theme="dark"] .tip-icon.blue{color:#A9CCF5}
+  .tip-icon.yellow{background:var(--soft-yellow);color:#8A6400}
+  html[data-theme="dark"] .tip-icon.yellow{color:#F2DF9E}
+  .tip-card h3{margin-top:2px}
+
+  footer.app-foot{
+    text-align:center;color:var(--muted);font-size:12.5px;padding:6px 22px 4px;line-height:1.5;
   }
-  @media (max-width:560px){
-    .hours ul{grid-template-columns:1fr}
-    .sport-list .day{min-width:0}
+  footer.app-foot a{font-weight:700;text-decoration:none}
+
+  /* ---------- Untere Navigationsleiste ---------- */
+  nav.tabbar{
+    position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:40;
+    width:min(480px,100%);background:var(--nav-bg);border-top:1px solid var(--line);
+    display:flex;box-shadow:0 -4px 18px rgba(20,51,95,.10);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
-  @media (max-width:420px){
-    .meal-options{grid-template-columns:1fr}
-    .card{padding:20px}
-    .privacy{padding:22px 20px}
-    .plan-shell{padding:20px 16px}
-    .entry-time{white-space:normal}
+  .tab-btn{
+    flex:1;min-width:0;border:0;background:none;color:var(--muted);font-weight:700;
+    font-size:10.5px;line-height:1.15;padding:9px 1px 8px;min-height:var(--nav-h);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   }
+  .tab-btn svg{width:23px;height:23px;flex:none}
+  .tab-btn[aria-current="page"]{color:var(--orange-dark)}
+  .tab-btn[aria-current="page"] svg{color:var(--orange)}
 </style>
 </head>
 <body>
@@ -458,764 +415,529 @@
   </defs>
 </svg>
 
-<header class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">R</div>
-        <span>RinggenGO<small>Patienten-App · Fachklinik Ringgenhof</small></span>
-      </div>
-      <h1>RinggenGO – die Patienten-App der <span class="accent">Fachklinik Ringgenhof</span></h1>
-      <p class="lead">Eine geschlossene Web-App für ca. 100 Patienten: Tagesinfos, Chat, Therapieplan, Essenswahl und Freizeit an einem Ort – direkt im Browser, ohne Installation.</p>
-      <ul class="hero-facts">
-        <li>Geschlossene Web-App</li>
-        <li>Zugang nur mit Einladungscode</li>
-        <li>Keine Installation nötig</li>
-        <li>Daten in der EU</li>
-      </ul>
-      <div class="hero-cta">
-        <a class="btn btn-yellow" href="#therapieplan">Mein Therapieplan – anmelden</a>
-        <a class="btn btn-orange" href="#funktionen">Funktionen ansehen</a>
-        <a class="btn btn-ghost" href="#zugang">Zugang &amp; Datenschutz</a>
-      </div>
+<div class="app">
+  <header class="top">
+    <div class="brand-mark" aria-hidden="true">R</div>
+    <div class="brand-text">
+      <b>RinggenGO</b>
+      <small>Patienten-App · Fachklinik Ringgenhof</small>
     </div>
+    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Dunkle Ansicht einschalten">☾ Dunkel</button>
+  </header>
 
-    <div class="phone" aria-label="Ansicht der App auf einem Handy, Stand 14.12.2026">
-      <div class="phone-screen">
-        <div class="phone-top">
-          <b>Aktuelles</b>
-          <small>Stand: Montag, 14.12.2026</small>
+  <main id="main" class="no-nav">
+
+    <!-- ===== Startansicht: Anmeldung ===== -->
+    <section id="view-auth" aria-label="Anmeldung">
+      <div class="auth-hero">
+        <div class="auth-logo" aria-hidden="true">R</div>
+        <h2>RinggenGO</h2>
+        <p>Die Patienten-App der Fachklinik Ringgenhof – Aktuelles, Klinik, Chat, Therapieplan, Küche und Freizeit an einem Ort.</p>
+      </div>
+
+      <div class="card">
+        <div class="auth-tabs" role="group" aria-label="Anmelden oder registrieren">
+          <button type="button" class="auth-tab" id="tab-login" aria-pressed="true">Anmelden</button>
+          <button type="button" class="auth-tab" id="tab-register" aria-pressed="false">Registrieren</button>
         </div>
-        <div class="phone-body">
-          <div class="ticker" aria-label="Abwesenheiten heute">
-            <span class="ticker-track">Folgende Mitarbeitende sind heute nicht im Haus: Frau Weinel, Frau Aicher, Herr Andreev, Frau Melißnig, Herr Heller</span>
+
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="login-email">E-Mail</label>
+            <input id="login-email" name="email" type="email" autocomplete="email" placeholder="deine@email.de" required />
           </div>
-          <div class="mini-card weather-row">
-            <div class="weather-temp">4°</div>
-            <div>
-              <h4>Wetter in Wilhelmsdorf</h4>
-              <p>Leichter Regen, gefühlt 0 °C (Stand 14.12.)</p>
-            </div>
+          <div class="field">
+            <label for="login-password">Passwort</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required />
           </div>
-          <div class="mini-card">
-            <svg class="ried-img" role="img" aria-label="Illustration: Weg durch das Ried mit Schilf und Bäumen"><use href="#ried-scene"/></svg>
-            <span class="pill">Freizeit</span>
-            <h4 style="margin-top:6px">Ried-Wanderung</h4>
-            <p>Sonntag, 12:00 Uhr · Treffpunkt Haupteingang</p>
-            <button type="button" class="join-btn" data-join aria-pressed="false">Bin dabei</button>
-            <span class="join-note">Anmeldung in der App</span>
+          <button type="submit" class="btn block" id="login-submit">Anmelden</button>
+        </form>
+
+        <form id="register-form" novalidate hidden>
+          <div class="field">
+            <label for="register-name">Name</label>
+            <input id="register-name" name="name" type="text" autocomplete="name" placeholder="Vor- und Nachname" required />
+            <small>Dein Name erscheint im Chat und auf Teilnehmerlisten.</small>
           </div>
+          <div class="field">
+            <label for="register-email">E-Mail</label>
+            <input id="register-email" name="email" type="email" autocomplete="email" placeholder="deine@email.de" required />
+          </div>
+          <div class="field">
+            <label for="register-password">Passwort wählen</label>
+            <input id="register-password" name="password" type="password" autocomplete="new-password" required />
+            <small>Mindestens 6 Zeichen. Bitte ein eigenes Passwort wählen, das nur du kennst.</small>
+          </div>
+          <button type="submit" class="btn block" id="register-submit">Registrieren und anmelden</button>
+        </form>
+
+        <p class="status" id="auth-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="card crisis-card">
+        <h3>Wenn es dir schlecht geht – wichtige Nummern</h3>
+        <p class="small muted">Auch ohne Anmeldung erreichbar. Ein Tipp auf die Nummer genügt zum Anrufen.</p>
+        <div class="num-row">
+          <div><b>Fachklinik Ringgenhof – Medizinische Abteilung</b><small>Direkt in der Klinik</small></div>
+          <a class="num-link" href="tel:+497503920162">07503 920162</a>
         </div>
-        <div class="phone-nav" aria-hidden="true">
-          <span class="on"><i>⌂</i>Aktuelles</span>
-          <span><i>✚</i>Klinik</span>
-          <span><i>▭</i>Chat</span>
-          <span><i>▦</i>Mein RinggenGO</span>
-          <span><i>☰</i>Mehr</span>
+        <div class="num-row">
+          <div><b>Fachklinik Ringgenhof – Tages-/Nachtdienst</b><small>Rund um die Uhr erreichbar</small></div>
+          <a class="num-link" href="tel:+4915118236788">0151 18236788</a>
+        </div>
+        <div class="num-row">
+          <div><b>Telefonseelsorge</b><small>Kostenlos, rund um die Uhr, anonym</small></div>
+          <a class="num-link" href="tel:+498001110111">0800 111 0 111</a>
+        </div>
+        <div class="num-row">
+          <div><b>Notruf</b><small>Bei akuter Gefahr</small></div>
+          <a class="num-link" href="tel:112">112</a>
         </div>
       </div>
-    </div>
-  </div>
-</header>
+    </section>
 
-<main>
-  <section id="funktionen">
-    <div class="wrap">
-      <h2>Was RinggenGO kann</h2>
-      <p class="section-lead">Sieben Bereiche, die den Klinikalltag einfacher machen – für Patienten wie für das Team. Aktuelles, Klinik, Sportzeiten, Speiseplan und Krisennummern unten sind die echten Inhalte der App.</p>
+    <!-- ===== Aktuelles ===== -->
+    <section id="view-aktuelles" data-view="aktuelles" aria-label="Aktuelles" hidden>
+      <h2 class="view-title">Aktuelles</h2>
+      <p class="view-sub">Stand: Montag, 14.12.2026</p>
 
-      <p class="stand-note">
-        <span class="i" aria-hidden="true">i</span>
-        <span><b>RinggenGO, Stand 14.12.2026:</b> Abwesenheiten, Ried-Wanderung, Sportzeiten, Speiseplan KW 51 (14.–20.12.2026) und Krisennummern sind echt. Der Chat ist mit Beispielen gezeigt. Deinen Therapieplan kannst du weiter unten nach Anmeldung hochladen und sehen – ohne Anmeldung sind keine Termine sichtbar. Die Essenswahl geht in der App mit Einladungscode.</span>
-      </p>
+      <div class="ticker" aria-label="Abwesenheiten heute">
+        <span class="ticker-track">Folgende Mitarbeitende sind heute nicht im Haus: Frau Weinel, Frau Aicher, Herr Andreev, Frau Melißnig, Herr Heller</span>
+      </div>
 
-      <div class="cards">
+      <div class="card weather-row" id="weather-card" hidden>
+        <div class="weather-temp" id="weather-temp">–°</div>
+        <div>
+          <h3 style="margin-bottom:2px">Wetter in Wilhelmsdorf</h3>
+          <p class="muted small" id="weather-text" style="margin:0">Wird geladen …</p>
+        </div>
+      </div>
 
-        <!-- 1 Aktuelles -->
-        <article class="card">
-          <div class="card-head">
-            <div class="icon orange" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-7-4 16-6-5-3 3v-5z"/></svg>
-            </div>
-            <div>
-              <h3>Aktuelles</h3>
-              <p class="sub">Tagesinfos auf einen Blick</p>
-            </div>
+      <div class="card">
+        <svg class="ried-img" role="img" aria-label="Illustration: Weg durch das Ried mit Schilf und Bäumen"><use href="#ried-scene"/></svg>
+        <span class="pill">Freizeit</span>
+        <h3 style="margin-top:7px">Ried-Wanderung</h3>
+        <p>Sonntag, 12:00 Uhr · Treffpunkt Haupteingang</p>
+        <div class="join-row">
+          <button type="button" class="btn small-btn" data-signup-btn="ried-wanderung" aria-pressed="false">Bin dabei</button>
+          <span class="small muted" data-signup-note="ried-wanderung"></span>
+        </div>
+        <div class="participants" data-participants="ried-wanderung"></div>
+      </div>
+
+      <div class="shortcut-grid">
+        <button type="button" class="shortcut" data-goto="klinik">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h3a1 1 0 0 1 1 1v11M2 21h20M10 7v6M7 10h6"/></svg>
+          Klinik
+        </button>
+        <button type="button" class="shortcut" data-goto="chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></svg>
+          Chat
+        </button>
+        <button type="button" class="shortcut" data-goto="mein">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+          Mein RinggenGO
+        </button>
+      </div>
+
+      <div class="card">
+        <h3>Sport heute Abend</h3>
+        <p>Montag, 19:00–21:00 Uhr in der Sporthalle: Tischtennis, Badminton oder Spikeball. Anmeldung unter „Mein RinggenGO“ → „Mein Freizeit“.</p>
+        <button type="button" class="btn secondary small-btn" data-goto="mein" data-goto-sub="freizeit">Zu Mein Freizeit</button>
+      </div>
+    </section>
+
+    <!-- ===== Klinik ===== -->
+    <section id="view-klinik" data-view="klinik" aria-label="Klinik" hidden>
+      <h2 class="view-title">Klinik</h2>
+      <p class="view-sub">Nummern, Zeiten und Hausregeln der Fachklinik Ringgenhof an einem Ort.</p>
+
+      <div class="card">
+        <h3>Fachklinik Ringgenhof</h3>
+        <div class="num-row">
+          <div><b>Medizinische Abteilung</b><small>Direkt in der Klinik</small></div>
+          <a class="num-link" href="tel:+497503920162">07503 920162</a>
+        </div>
+        <div class="num-row">
+          <div><b>Tages-/Nachtdienst</b><small>Rund um die Uhr erreichbar</small></div>
+          <a class="num-link" href="tel:+4915118236788">0151 18236788</a>
+        </div>
+      </div>
+
+      <div class="card crisis-card">
+        <h3>Wenn es dir schlecht geht – wichtige Nummern</h3>
+        <div class="num-row">
+          <div><b>Telefonseelsorge</b><small>Kostenlos, rund um die Uhr, anonym</small></div>
+          <a class="num-link" href="tel:+498001110111">0800 111 0 111</a>
+        </div>
+        <div class="num-row">
+          <div><b>Notruf</b><small>Bei akuter Gefahr</small></div>
+          <a class="num-link" href="tel:112">112</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Öffnungszeiten Speisesaal</h3>
+        <ul class="rows">
+          <li><span>Mo–Fr Frühstück</span><span>7:00–7:45 Uhr</span></li>
+          <li><span>Mo–Fr Mittagessen</span><span>12:00–13:00 Uhr</span></li>
+          <li><span>Mo–Fr Abendessen</span><span>17:30–18:30 Uhr</span></li>
+          <li><span>Sa Brunch</span><span>9:30–11:30 Uhr</span></li>
+          <li><span>So verlängertes Frühstück mit Mittagessen</span><span>9:30–11:30 Uhr</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Sporthalle</h3>
+        <ul class="rows">
+          <li><span>Mo–Fr Therapiezeiten</span><span>08:00–12:30 · 13:30–18:00 Uhr</span></li>
+          <li><span>Abends Sport</span><span>19:00–21:00 Uhr</span></li>
+        </ul>
+        <p class="small" style="margin-top:10px">Alle Sportzeiten mit Anmeldung stehen unter „Mein RinggenGO“ → „Mein Freizeit“.</p>
+        <button type="button" class="btn secondary small-btn" data-goto="mein" data-goto-sub="freizeit">Sportzeiten ansehen</button>
+      </div>
+
+      <div class="card">
+        <h3>Hausregeln</h3>
+        <ul class="check-list">
+          <li>Im Chat respektvoll miteinander umgehen</li>
+          <li>Zugangsdaten nicht an andere weitergeben</li>
+          <li>Verstöße bitte dem Team melden</li>
+        </ul>
+        <p class="small" style="margin-top:12px"><button type="button" class="back-btn" data-goto="regeln" style="padding:4px 0;min-height:36px">Alle Regeln ansehen →</button></p>
+      </div>
+    </section>
+
+    <!-- ===== Chat ===== -->
+    <section id="view-chat" data-view="chat" aria-label="Chat" hidden>
+      <h2 class="view-title">Chat</h2>
+      <p class="view-sub">Vier Kanäle – du schreibst mit deinem Namen aus der Registrierung.</p>
+
+      <div class="note-box">
+        <span class="i" aria-hidden="true">§</span>
+        <p><b>Hausregeln im Chat:</b> respektvoll miteinander umgehen, keine Zugangsdaten oder privaten Daten anderer weitergeben. Verstöße bitte dem Team melden.</p>
+      </div>
+
+      <div class="channel-row" role="group" aria-label="Chat-Kanäle">
+        <button type="button" class="channel-btn" data-channel="allgemein" aria-pressed="true"># Allgemein</button>
+        <button type="button" class="channel-btn" data-channel="haeuser" aria-pressed="false"># Häuser</button>
+        <button type="button" class="channel-btn" data-channel="sport-freizeit" aria-pressed="false"># Sport &amp; Freizeit</button>
+        <button type="button" class="channel-btn" data-channel="fragen-hilfe" aria-pressed="false"># Fragen &amp; Hilfe</button>
+      </div>
+
+      <div class="card">
+        <div class="chat-head">
+          <h3 id="chat-channel-title"># Allgemein</h3>
+          <button type="button" class="btn ghost small-btn" id="chat-refresh">Aktualisieren</button>
+        </div>
+        <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+        <form class="chat-form" id="chat-form">
+          <div class="field">
+            <label for="chat-input" class="small" id="chat-as-label">Nachricht schreiben</label>
+            <textarea id="chat-input" rows="1" maxlength="500" placeholder="Nachricht schreiben …"></textarea>
           </div>
-          <p>Oben läuft die Abwesenheits-Info des Tages als Laufschrift – heute, am 14.12.2026, mit den Namen unten. Darunter stehen Wetter und Veranstaltungen, zum Beispiel die Ried-Wanderung am Sonntag mit „Bin dabei“-Anmeldung.</p>
-          <div class="demo">
-            <div class="demo-label"><span>Aktuelles · 14.12.2026</span><span class="pill blue">Echte Inhalte</span></div>
-            <div class="stack">
-              <div class="ticker"><span class="ticker-track">Folgende Mitarbeitende sind heute nicht im Haus: Frau Weinel, Frau Aicher, Herr Andreev, Frau Melißnig, Herr Heller</span></div>
-              <div class="mini-card weather-row">
-                <div class="weather-temp">4°</div>
-                <div><h4>Wilhelmsdorf</h4><p>Leichter Regen, gefühlt 0 °C (Stand 14.12.)</p></div>
-              </div>
-              <div class="mini-card">
-                <svg class="ried-img" role="img" aria-label="Illustration: Weg durch das Ried mit Schilf und Bäumen"><use href="#ried-scene"/></svg>
-                <h4>Ried-Wanderung · Sonntag 12:00 Uhr</h4>
-                <p>Treffpunkt Haupteingang</p>
-                <button type="button" class="join-btn" data-join aria-pressed="false">Bin dabei</button>
-                <span class="join-note">Anmeldung in der App – hier nur Anzeige</span>
-              </div>
-            </div>
-          </div>
-        </article>
+          <button type="submit" class="btn small-btn" id="chat-send" style="min-height:50px">Senden</button>
+        </form>
+        <p class="status" id="chat-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
 
-        <!-- 2 Klinik -->
-        <article class="card" id="klinik">
-          <div class="card-head">
-            <div class="icon blue" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h3a1 1 0 0 1 1 1v11M2 21h20M10 7v6M7 10h6"/></svg>
-            </div>
-            <div>
-              <h3>Klinik</h3>
-              <p class="sub">Nummern, Zeiten und Hausregeln an einem Ort</p>
-            </div>
-          </div>
-          <p>Alles Wichtige zur Fachklinik Ringgenhof auf einen Blick: Klinik-Nummern zum Antippen, Krisenbereich, Speisesaal-Zeiten, Sporthalle und Hausregeln.</p>
-          <div class="demo">
-            <div class="demo-label"><span>Fachklinik Ringgenhof</span><span class="pill blue">Echte Nummern</span></div>
-            <div class="stack">
-              <div class="crisis-row">
-                <div><b>Medizinische Abteilung</b><small>Direkt in der Klinik</small></div>
-                <a class="crisis-num" href="tel:+497503920162">07503 920162</a>
-              </div>
-              <div class="crisis-row">
-                <div><b>Tages-/Nachtdienst</b><small>Rund um die Uhr erreichbar</small></div>
-                <a class="crisis-num" href="tel:+4915118236788">0151 18236788</a>
-              </div>
-            </div>
+    <!-- ===== Mein RinggenGO ===== -->
+    <section id="view-mein" data-view="mein" aria-label="Mein RinggenGO" hidden>
 
-            <div class="demo-label" style="margin-top:16px"><span>Wenn es dir schlecht geht – wichtige Nummern</span></div>
-            <div class="stack">
-              <div class="crisis-row">
-                <div><b>Telefonseelsorge</b><small>Kostenlos, rund um die Uhr, anonym</small></div>
-                <a class="crisis-num" href="tel:+498001110111">0800 111 0 111</a>
-              </div>
-              <div class="crisis-row">
-                <div><b>Notruf</b><small>Bei akuter Gefahr</small></div>
-                <a class="crisis-num" href="tel:112">112</a>
-              </div>
-            </div>
+      <div id="mein-home">
+        <h2 class="view-title" id="mein-greeting">Mein RinggenGO</h2>
+        <p class="view-sub" id="mein-user-line">Dein Therapieplan, deine Küche, deine Freizeit.</p>
 
-            <div class="hours">
-              <h4>Öffnungszeiten Speisesaal</h4>
-              <ul>
-                <li><span>Mo–Fr Frühstück</span><span>7:00–7:45 Uhr</span></li>
-                <li><span>Mo–Fr Mittagessen</span><span>12:00–13:00 Uhr</span></li>
-                <li><span>Mo–Fr Abendessen</span><span>17:30–18:30 Uhr</span></li>
-                <li><span>Sa Brunch</span><span>9:30–11:30 Uhr</span></li>
-                <li><span>So verlängertes Frühstück mit Mittagessen</span><span>9:30–11:30 Uhr</span></li>
-              </ul>
-            </div>
-
-            <div class="hours">
-              <h4>Sporthalle</h4>
-              <ul>
-                <li><span>Mo–Fr Therapiezeiten</span><span>08:00–12:30 · 13:30–18:00 Uhr</span></li>
-                <li><span>Abends Sport</span><span>19:00–21:00 Uhr</span></li>
-              </ul>
-              <p style="margin:9px 0 0;font-size:13.5px">Alle Sportzeiten im Detail stehen unten bei <a href="#sport"><b>Mein Freizeit &amp; Sport</b></a>.</p>
-            </div>
-
-            <div class="hours">
-              <h4>Hausregeln</h4>
-              <ul style="grid-template-columns:1fr">
-                <li><span>Im Chat respektvoll miteinander umgehen</span></li>
-                <li><span>Einladungscode und Zugangsdaten nicht an andere weitergeben</span></li>
-                <li><span>Verstöße über „Nachricht melden“ an die Moderation melden</span></li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <!-- 3 Chat -->
-        <article class="card">
-          <div class="card-head">
-            <div class="icon blue" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></svg>
-            </div>
-            <div>
-              <h3>Chat in vier Kanälen</h3>
-              <p class="sub">Nur mit Anzeigename, ohne Konto</p>
-            </div>
-          </div>
-          <p>Patienten tauschen sich in vier Themen-Kanälen aus – nur mit einem selbst gewählten Anzeigenamen. Hausregeln sind direkt im Chat verlinkt, und jede Nachricht kann gemeldet werden.</p>
-          <div class="demo">
-            <div class="demo-label"><span>So sieht der Chat aus</span><span class="pill blue">Beispiel-Nachrichten</span></div>
-            <div class="channels" role="group" aria-label="Chat-Kanäle">
-              <button type="button" class="channel-btn" data-channel="allgemein" aria-pressed="true"># Allgemein</button>
-              <button type="button" class="channel-btn" data-channel="freizeit" aria-pressed="false"># Freizeit</button>
-              <button type="button" class="channel-btn" data-channel="sport" aria-pressed="false"># Sport</button>
-              <button type="button" class="channel-btn" data-channel="fragen" aria-pressed="false"># Fragen</button>
-            </div>
-            <div class="stack" id="chat-messages"></div>
-            <div class="chat-foot">
-              <span>§ Hausregeln</span>
-              <span>⚑ Nachricht melden</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- 3 Therapieplan -->
-        <article class="card">
-          <div class="card-head">
-            <div class="icon yellow" aria-hidden="true">
+        <div class="tile-grid">
+          <button type="button" class="tile" data-mein-open="plan">
+            <span class="tile-icon yellow" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-            </div>
-            <div>
-              <h3>Mein Therapieplan</h3>
-              <p class="sub">Papierplan fotografieren – Termine erscheinen in der App</p>
-            </div>
-          </div>
-          <p>Jeder Patient hat seinen eigenen Therapieplan. Hier auf der Seite kannst du dich anmelden, deinen Papierplan als Foto hochladen und deine Termine sehen – nur du, nach Anmeldung.</p>
-          <div class="demo">
-            <div class="demo-label"><span>So funktioniert es</span><span class="pill blue">Mit Anmeldung</span></div>
-            <ol class="steps">
-              <li><span class="n">1</span><div><b>Anmelden oder registrieren</b><small>Mit E-Mail und eigenem Passwort – unten im Bereich „Mein Therapieplan“.</small></div></li>
-              <li><span class="n">2</span><div><b>Plan fotografieren</b><small>Der ausgedruckte Therapieplan wird mit dem Handy abfotografiert und hochgeladen.</small></div></li>
-              <li><span class="n">3</span><div><b>Termine prüfen und speichern</b><small>Erkannte Uhrzeiten, Therapien und Orte in der Korrekturansicht prüfen – erst dann werden sie gespeichert.</small></div></li>
-            </ol>
-            <p class="lock-note">Ohne Anmeldung sind keine Termine sichtbar. <a href="#therapieplan"><b>Zum Login und Plan-Upload</b></a></p>
-          </div>
-        </article>
-
-        <!-- 6 Krisenbereich (vor Küche/Sport im Raster, damit die breiten Karten unten stehen) -->
-        <article class="card">
-          <div class="card-head">
-            <div class="icon yellow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.4 12 21 12 21z"/></svg>
-            </div>
-            <div>
-              <h3>Wenn es dir schlecht geht</h3>
-              <p class="sub">Wichtige Nummern – immer erreichbar</p>
-            </div>
-          </div>
-          <p>Der Krisenbereich ist auch ohne Einladungscode und ohne Anmeldung sichtbar. Ein Tipp auf die Nummer genügt zum Anrufen.</p>
-          <div class="demo" style="background:#FFFDF4;border-color:#EFE3B8">
-            <div class="demo-label"><span>Wichtige Nummern</span><span class="pill blue">Echte Nummern</span></div>
-            <div class="stack">
-              <div class="crisis-row">
-                <div><b>Fachklinik Ringgenhof – Medizinische Abteilung</b><small>Direkt in der Klinik</small></div>
-                <a class="crisis-num" href="tel:+497503920162">07503 920162</a>
-              </div>
-              <div class="crisis-row">
-                <div><b>Fachklinik Ringgenhof – Tages-/Nachtdienst</b><small>Rund um die Uhr erreichbar</small></div>
-                <a class="crisis-num" href="tel:+4915118236788">0151 18236788</a>
-              </div>
-              <div class="crisis-row">
-                <div><b>Telefonseelsorge</b><small>Kostenlos, rund um die Uhr, anonym</small></div>
-                <a class="crisis-num" href="tel:+498001110111">0800 111 0 111</a>
-              </div>
-              <div class="crisis-row">
-                <div><b>Notruf</b><small>Bei akuter Gefahr</small></div>
-                <a class="crisis-num" href="tel:112">112</a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- 4 Küche -->
-        <article class="card wide">
-          <div class="card-head">
-            <div class="icon orange" aria-hidden="true">
+            </span>
+            <span><b>Mein Therapieplan</b><small>Papierplan fotografieren, Termine sehen und pflegen</small></span>
+            <span class="chev" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="tile" data-mein-open="kueche">
+            <span class="tile-icon orange" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M6 3v18M20 3c-2 0-3 3-3 6 0 2 1 3 3 3v9"/></svg>
-            </div>
-            <div>
-              <h3>Meine Küche – Speiseplan KW 51</h3>
-              <p class="sub">14.–20.12.2026 · Mittagessen wählen, Küche plant mit echten Zahlen</p>
-            </div>
-          </div>
-          <p>Für jeden Tag wird das Mittagessen gewählt: Hauptgericht 1, „Bewusst gesund“, vegetarisch – oder „Ausgang“ (samstags und sonntags „Heimfahrt/Ausgang“), wenn man nicht im Haus isst. Suppe und Dessert stehen als Info dabei, das Abendessen ebenfalls. Die Küche erhält eine Sammel-Auswertung pro Tag mit den Gesamtzahlen. Tippen Sie auf einen Wochentag:</p>
-          <div class="demo">
-            <div class="demo-label"><span>Speiseplan KW 51 · 14.–20.12.2026</span><span class="pill blue">Echter Speiseplan</span></div>
-            <div class="day-tabs" role="group" aria-label="Wochentag wählen" id="day-tabs"></div>
-            <div id="menu-day"></div>
-            <p class="kitchen-result" id="kitchen-result">Die Auswahl hier ist nur Anzeige – die echte Essenswahl geht in der App mit Einladungscode und Anmeldung.</p>
-            <div class="hours">
-              <h4>Öffnungszeiten Speisesaal</h4>
-              <ul>
-                <li><span>Mo–Fr Frühstück</span><span>7:00–7:45 Uhr</span></li>
-                <li><span>Mo–Fr Mittagessen</span><span>12:00–13:00 Uhr</span></li>
-                <li><span>Mo–Fr Abendessen</span><span>17:30–18:30 Uhr</span></li>
-                <li><span>Sa Brunch</span><span>9:30–11:30 Uhr</span></li>
-                <li><span>So verlängertes Frühstück mit Mittagessen</span><span>9:30–11:30 Uhr</span></li>
-              </ul>
-            </div>
-          </div>
-        </article>
-
-        <!-- 5 Freizeit & Sport -->
-        <article class="card wide" id="sport">
-          <div class="card-head">
-            <div class="icon blue" aria-hidden="true">
+            </span>
+            <span><b>Meine Küche</b><small>Speiseplan KW 51, Mittagessen wählen, Meine Woche</small></span>
+            <span class="chev" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="tile" data-mein-open="freizeit">
+            <span class="tile-icon blue" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18M3.5 9h17M3.5 15h17"/></svg>
-            </div>
-            <div>
-              <h3>Mein Freizeit &amp; Sport</h3>
-              <p class="sub">Aktivitäten mit Foto und „Bin dabei“ · Sporthalle abends 19:00–21:00 Uhr</p>
-            </div>
-          </div>
-          <p>Wanderungen und andere Aktivitäten stehen in der App mit Foto, Uhrzeit und Treffpunkt – Anmeldung nur mit Namen, Teilnehmerliste inklusive. Die echten Sportzeiten der Sporthalle:</p>
-          <div class="demo">
-            <div class="demo-label"><span>Sporthalle · Wochenplan</span><span class="pill blue">Echte Zeiten</span></div>
-            <ul class="sport-list">
-              <li><span class="day">Mo / Mi / Fr</span><span class="what">Tischtennis / Badminton / Spikeball</span><span class="time">19:00–21:00 Uhr</span></li>
-              <li><span class="day">Dienstag</span><span class="what">Volleyball</span><span class="time">19:00–21:00 Uhr</span></li>
-              <li><span class="day">Donnerstag</span><span class="what">Volleyball mit V. Merwerth</span><span class="time">19:00–21:00 Uhr</span></li>
-              <li><span class="day">Samstag</span><span class="what">Tischtennis / Badminton / Spikeball</span><span class="time">09:00–12:30 · 13:30–18:00 · 19:00–21:00 Uhr</span></li>
-              <li><span class="day">Sonntag</span><span class="what">Tischtennis / Badminton / Spikeball</span><span class="time">09:00–12:30 · 13:30–18:00 Uhr</span></li>
-              <li><span class="day">Sonntag</span><span class="what">Volleyball</span><span class="time">19:00–21:00 Uhr</span></li>
-              <li class="therapy"><span class="day">Mo–Fr</span><span class="what">Therapiezeiten in der Sporthalle (Info)</span><span class="time">08:00–12:30 · 13:30–18:00 Uhr</span></li>
-            </ul>
-            <div class="mini-card" style="margin-top:12px">
-              <svg class="ried-img" role="img" aria-label="Illustration: Weg durch das Ried mit Schilf und Bäumen"><use href="#ried-scene"/></svg>
-              <h4>Ried-Wanderung · Sonntag 12:00 Uhr</h4>
-              <p>Treffpunkt Haupteingang · in der App mit Foto und Teilnehmerliste</p>
-              <button type="button" class="join-btn" data-join aria-pressed="false">Bin dabei</button>
-              <span class="join-note">Anmeldung in der App – hier nur Anzeige</span>
-            </div>
-          </div>
-        </article>
+            </span>
+            <span><b>Mein Freizeit</b><small>Sportzeiten, Ried-Wanderung, „Bin dabei“</small></span>
+            <span class="chev" aria-hidden="true">›</span>
+          </button>
+        </div>
 
+        <button type="button" class="btn secondary block" id="logout-btn">Abmelden</button>
       </div>
-    </div>
-  </section>
 
-  <section class="soft" id="therapieplan">
-    <div class="wrap">
-      <h2>Mein Therapieplan</h2>
-      <p class="section-lead">Melde dich an, lade ein Foto deines Papierplans hoch und sieh deine Termine nach Wochentagen sortiert – von jedem Gerät aus.</p>
+      <!-- Mein Therapieplan -->
+      <div id="mein-plan" hidden>
+        <button type="button" class="back-btn" data-mein-back>← Mein RinggenGO</button>
+        <h2 class="view-title">Mein Therapieplan</h2>
+        <p class="view-sub">Foto vom Papierplan hochladen, Termine prüfen und speichern – nur für dich sichtbar.</p>
 
-      <div class="plan-shell">
-        <div class="plan-privacy">
-          <span class="lock" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          </span>
+        <div class="note-box">
+          <span class="i" aria-hidden="true">i</span>
           <p><b>Datenschutz:</b> Dein Therapieplan ist nur nach Anmeldung sichtbar und nur für dich. Er wird in einer Datenbank in Frankfurt gespeichert.</p>
         </div>
 
-        <!-- Nicht angemeldet: Anmelden / Registrieren -->
-        <div id="plan-auth">
-          <div class="auth-grid">
-            <div class="auth-intro">
-              <h3>Dein Plan, nur für dich</h3>
-              <p>Zum ersten Mal hier? Registriere dich mit Name, E-Mail und einem eigenen Passwort – du bist danach sofort angemeldet. Später genügen E-Mail und Passwort.</p>
-              <ol class="steps">
-                <li><span class="n">1</span><div><b>Registrieren oder anmelden</b><small>Die Anmeldung bleibt auf diesem Gerät bestehen.</small></div></li>
-                <li><span class="n">2</span><div><b>Therapieplan hochladen</b><small>Foto vom Papierplan auswählen oder direkt aufnehmen.</small></div></li>
-                <li><span class="n">3</span><div><b>Termine prüfen und speichern</b><small>Bitte Zeiten und Orte prüfen – die Erkennung kann Fehler machen.</small></div></li>
-              </ol>
+        <div class="card">
+          <h3>Therapieplan hochladen</h3>
+          <p class="small muted">Fotografiere deinen ausgedruckten Therapieplan gerade von oben, bei gutem Licht, so dass Wochentage, Uhrzeiten und Orte gut lesbar sind. Das Foto wird in deinem privaten Bereich gespeichert, danach erkennt die Seite die Termine automatisch. Bitte Zeiten und Orte prüfen – die Erkennung kann Fehler machen.</p>
+          <div class="upload-box">
+            <p id="upload-file-name">Noch kein Foto ausgewählt.</p>
+            <label class="upload-label" for="plan-photo">
+              Foto auswählen oder aufnehmen
+              <input id="plan-photo" type="file" accept="image/*" />
+            </label>
+            <img class="upload-preview" id="upload-preview" alt="Dein hochgeladenes Foto vom Therapieplan" />
+            <div class="progress-wrap" id="ocr-progress">
+              <div class="progress-bar"><div class="progress-fill" id="ocr-progress-fill"></div></div>
+              <p class="progress-text" id="ocr-progress-text">Texterkennung läuft …</p>
             </div>
+          </div>
 
-            <div>
-              <div class="auth-tabs" role="group" aria-label="Anmelden oder registrieren">
-                <button type="button" class="auth-tab" id="tab-login" aria-pressed="true">Anmelden</button>
-                <button type="button" class="auth-tab" id="tab-register" aria-pressed="false">Registrieren</button>
-              </div>
-
-              <form id="login-form" novalidate>
-                <div class="field">
-                  <label for="login-email">E-Mail</label>
-                  <input id="login-email" name="email" type="email" autocomplete="email" placeholder="deine@email.de" required />
-                </div>
-                <div class="field">
-                  <label for="login-password">Passwort</label>
-                  <input id="login-password" name="password" type="password" autocomplete="current-password" required />
-                </div>
-                <button type="submit" class="btn-submit" id="login-submit">Anmelden</button>
-              </form>
-
-              <form id="register-form" novalidate hidden>
-                <div class="field">
-                  <label for="register-name">Name</label>
-                  <input id="register-name" name="name" type="text" autocomplete="name" placeholder="Vor- und Nachname" required />
-                </div>
-                <div class="field">
-                  <label for="register-email">E-Mail</label>
-                  <input id="register-email" name="email" type="email" autocomplete="email" placeholder="deine@email.de" required />
-                </div>
-                <div class="field">
-                  <label for="register-password">Passwort wählen</label>
-                  <input id="register-password" name="password" type="password" autocomplete="new-password" required />
-                  <small>Mindestens 6 Zeichen. Bitte ein eigenes Passwort wählen, das nur du kennst.</small>
-                </div>
-                <button type="submit" class="btn-submit" id="register-submit">Registrieren und anmelden</button>
-              </form>
+          <div id="correction-box" hidden>
+            <h3 style="margin-top:20px">Erkannte Termine prüfen</h3>
+            <p class="small muted">Bitte Zeiten und Orte prüfen – die Erkennung kann Fehler machen. Alle Felder kannst du ändern, falsche Zeilen löschen. Erst mit „Termine speichern“ kommen sie in deine Datenbank. Gelb heißt: Ort fehlt und ist zu prüfen.</p>
+            <div class="correction-list" id="correction-list"></div>
+            <div class="action-row">
+              <button type="button" class="btn secondary small-btn" id="correction-add">+ Zeile hinzufügen</button>
+              <button type="button" class="btn small-btn" id="correction-save">Termine speichern</button>
+              <button type="button" class="btn ghost small-btn" id="correction-discard">Verwerfen</button>
             </div>
+            <details class="raw-text" id="raw-text-box" hidden>
+              <summary>Erkannten Text anzeigen (zum Vergleichen)</summary>
+              <pre id="raw-text"></pre>
+            </details>
           </div>
         </div>
 
-        <!-- Angemeldet: Plan hochladen, Termine sehen und pflegen -->
-        <div id="plan-app" hidden>
-          <div class="plan-head">
-            <div>
-              <h3 id="plan-greeting">Hallo!</h3>
-              <p id="plan-user-line">Du bist angemeldet. Deine Termine sind nur für dich sichtbar.</p>
-            </div>
-            <button type="button" class="btn-secondary" id="logout-btn">Abmelden</button>
-          </div>
-
-          <div class="plan-block">
-            <h4>Therapieplan hochladen</h4>
-            <p class="hint">Fotografiere deinen ausgedruckten Therapieplan gerade von oben, bei gutem Licht, so dass Wochentage, Uhrzeiten und Orte gut lesbar sind. Das Foto wird in deinem privaten Bereich gespeichert, danach erkennt die Seite die Termine automatisch. Bitte Zeiten und Orte prüfen – die Erkennung kann Fehler machen.</p>
-            <div class="upload-box">
-              <p>Noch kein Foto ausgewählt.</p>
-              <label class="upload-label" for="plan-photo">
-                Foto auswählen oder aufnehmen
-                <input id="plan-photo" type="file" accept="image/*" />
-              </label>
-              <img class="upload-preview" id="upload-preview" alt="Dein hochgeladenes Foto vom Therapieplan" />
-              <div class="progress-wrap" id="ocr-progress">
-                <div class="progress-bar"><div class="progress-fill" id="ocr-progress-fill"></div></div>
-                <p class="progress-text" id="ocr-progress-text">Texterkennung läuft …</p>
-              </div>
-            </div>
-
-            <div id="correction-box" hidden>
-              <h4 style="margin:22px 0 6px;font-size:17px;color:var(--blue-deep)">Erkannte Termine prüfen</h4>
-              <p class="hint" style="margin:0 0 14px;color:var(--muted);font-size:14px">Bitte Zeiten und Orte prüfen – die Erkennung kann Fehler machen. Alle Felder kannst du ändern, falsche Zeilen löschen. Erst mit „Termine speichern“ kommen sie in deine Datenbank. Gelb heißt: Ort fehlt und ist zu prüfen.</p>
-              <div class="correction-list" id="correction-list"></div>
-              <div class="plan-actions">
-                <button type="button" class="btn-secondary" id="correction-add">+ Zeile hinzufügen</button>
-                <button type="button" class="btn-submit" id="correction-save" style="width:auto;padding-left:26px;padding-right:26px">Termine speichern</button>
-                <button type="button" class="btn-small" id="correction-discard">Verwerfen</button>
-              </div>
-              <details class="raw-text" id="raw-text-box" hidden>
-                <summary>Erkannten Text anzeigen (zum Vergleichen)</summary>
-                <pre id="raw-text"></pre>
-              </details>
-            </div>
-          </div>
-
-          <div class="plan-block">
-            <h4>Meine Termine</h4>
-            <p class="hint" id="entries-summary">Termine werden geladen …</p>
-            <div id="entries-box"></div>
-          </div>
-
-          <div class="plan-block">
-            <h4 id="manual-title">Termin manuell hinzufügen</h4>
-            <p class="hint">Fehlt ein Termin oder stimmt etwas nicht? Hier kannst du Termine von Hand eintragen und ändern.</p>
-            <form id="manual-form" novalidate>
-              <div class="manual-grid">
-                <div class="field">
-                  <label for="manual-weekday">Wochentag</label>
-                  <select id="manual-weekday" required>
-                    <option value="Montag">Montag</option>
-                    <option value="Dienstag">Dienstag</option>
-                    <option value="Mittwoch">Mittwoch</option>
-                    <option value="Donnerstag">Donnerstag</option>
-                    <option value="Freitag">Freitag</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="manual-start">Start</label>
-                  <input id="manual-start" type="time" required />
-                </div>
-                <div class="field">
-                  <label for="manual-end">Ende</label>
-                  <input id="manual-end" type="time" />
-                </div>
-                <div class="field wide">
-                  <label for="manual-title-input">Therapie / Titel</label>
-                  <input id="manual-title-input" type="text" placeholder="z. B. Einzelgespräch" required />
-                </div>
-                <div class="field wide">
-                  <label for="manual-location">Ort</label>
-                  <input id="manual-location" type="text" placeholder="z. B. Raum 12" />
-                </div>
-              </div>
-              <div class="manual-actions">
-                <button type="submit" class="btn-submit" id="manual-submit">Termin hinzufügen</button>
-                <button type="button" class="btn-secondary" id="manual-cancel" hidden>Bearbeiten abbrechen</button>
-              </div>
-            </form>
-          </div>
+        <div class="card">
+          <h3>Meine Termine</h3>
+          <p class="small muted" id="entries-summary">Termine werden geladen …</p>
+          <div id="entries-box"></div>
         </div>
 
-        <p class="plan-status" id="plan-status" role="status" aria-live="polite"></p>
+        <div class="card">
+          <h3 id="manual-title">Termin manuell hinzufügen</h3>
+          <p class="small muted">Fehlt ein Termin oder stimmt etwas nicht? Hier kannst du Termine von Hand eintragen und ändern.</p>
+          <form id="manual-form" novalidate>
+            <div class="manual-grid">
+              <div class="field">
+                <label for="manual-weekday">Wochentag</label>
+                <select id="manual-weekday" required>
+                  <option value="Montag">Montag</option>
+                  <option value="Dienstag">Dienstag</option>
+                  <option value="Mittwoch">Mittwoch</option>
+                  <option value="Donnerstag">Donnerstag</option>
+                  <option value="Freitag">Freitag</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="manual-start">Start</label>
+                <input id="manual-start" type="time" required />
+              </div>
+              <div class="field">
+                <label for="manual-end">Ende</label>
+                <input id="manual-end" type="time" />
+              </div>
+              <div class="field wide">
+                <label for="manual-title-input">Therapie / Titel</label>
+                <input id="manual-title-input" type="text" placeholder="z. B. Einzelgespräch" required />
+              </div>
+              <div class="field wide">
+                <label for="manual-location">Ort</label>
+                <input id="manual-location" type="text" placeholder="z. B. Raum 12" />
+              </div>
+            </div>
+            <div class="action-row">
+              <button type="submit" class="btn small-btn" id="manual-submit">Termin hinzufügen</button>
+              <button type="button" class="btn secondary small-btn" id="manual-cancel" hidden>Bearbeiten abbrechen</button>
+            </div>
+          </form>
+        </div>
+
+        <p class="status" id="plan-status" role="status" aria-live="polite"></p>
       </div>
-    </div>
-  </section>
 
-  <section class="soft" id="zugang">
-    <div class="wrap">
-      <h2>Zugang &amp; Datenschutz</h2>
-      <p class="section-lead">RinggenGO ist bewusst geschlossen: Nur wer einen Einladungscode der Klinik hat, kommt hinein. Persönliche Bereiche brauchen zusätzlich eine Anmeldung.</p>
+      <!-- Meine Küche -->
+      <div id="mein-kueche" hidden>
+        <button type="button" class="back-btn" data-mein-back>← Mein RinggenGO</button>
+        <h2 class="view-title">Meine Küche</h2>
+        <p class="view-sub">Speiseplan KW 51 · 14.–20.12.2026. Wähle dein Mittagessen pro Tag – die Küche erhält nur Gesamtzahlen pro Tag, keine Namenslisten.</p>
 
-      <div class="access">
-        <div class="access-card">
-          <div class="step" aria-hidden="true">1</div>
-          <h3>Ohne Code</h3>
-          <p>Nur die Startansicht und die Krisennummern sind sichtbar. Keine Inhalte, keine Namen, keine Termine.</p>
+        <div class="card">
+          <div class="day-tabs" role="group" aria-label="Wochentag wählen" id="day-tabs"></div>
+          <div id="menu-day"></div>
+          <p class="status" id="kitchen-status" role="status" aria-live="polite"></p>
         </div>
-        <div class="access-card">
-          <div class="step" aria-hidden="true">2</div>
-          <h3>Mit Einladungscode</h3>
-          <p>Aktuelles, Chat, Veranstaltungen und Gesundheitstipps sind ohne Konto nutzbar. Im Chat erscheint nur der selbst gewählte Anzeigename.</p>
+
+        <div class="card">
+          <h3>Meine Woche</h3>
+          <ul class="week-list" id="my-week"></ul>
         </div>
-        <div class="access-card">
-          <div class="step" aria-hidden="true">3</div>
-          <h3>Mit Anmeldung</h3>
-          <p>Den Therapieplan gibt es hier auf der Seite nur angemeldet, die Essenswahl in der App. Jeder Therapieplan ist nur für die eigene Person sichtbar.</p>
+
+        <div class="card">
+          <h3>Öffnungszeiten Speisesaal</h3>
+          <ul class="rows">
+            <li><span>Mo–Fr Frühstück</span><span>7:00–7:45 Uhr</span></li>
+            <li><span>Mo–Fr Mittagessen</span><span>12:00–13:00 Uhr</span></li>
+            <li><span>Mo–Fr Abendessen</span><span>17:30–18:30 Uhr</span></li>
+            <li><span>Sa Brunch</span><span>9:30–11:30 Uhr</span></li>
+            <li><span>So verlängertes Frühstück mit Mittagessen</span><span>9:30–11:30 Uhr</span></li>
+          </ul>
         </div>
       </div>
 
-      <div class="privacy">
-        <h3>Datenschutz in Kürze</h3>
-        <ul>
-          <li>Daten werden in der EU gespeichert, der Therapieplan in einer Datenbank in Frankfurt.</li>
-          <li>Jede Person sieht nur ihren eigenen Therapieplan – auch andere Angemeldete nicht.</li>
-          <li>Keine Werbung, kein Tracking für Werbezwecke.</li>
-          <li>Keine Weitergabe von Daten an Dritte.</li>
-          <li>Die Küche erhält nur Gesamtzahlen pro Tag, keine Namenslisten.</li>
-          <li>Einladungscodes vergibt allein die Klinik.</li>
-          <li>Start erst nach Zustimmung der Klinik.</li>
+      <!-- Mein Freizeit -->
+      <div id="mein-freizeit" hidden>
+        <button type="button" class="back-btn" data-mein-back>← Mein RinggenGO</button>
+        <h2 class="view-title">Mein Freizeit</h2>
+        <p class="view-sub">Sportzeiten und Aktivitäten – mit „Bin dabei“ anmelden, Teilnehmerliste inklusive. Die Abendzeiten stehen oben.</p>
+
+        <div class="card">
+          <svg class="ried-img" role="img" aria-label="Illustration: Weg durch das Ried mit Schilf und Bäumen"><use href="#ried-scene"/></svg>
+          <span class="pill">Freizeit</span>
+          <h3 style="margin-top:7px">Ried-Wanderung</h3>
+          <p>Sonntag, 12:00 Uhr · Treffpunkt Haupteingang</p>
+          <div class="join-row">
+            <button type="button" class="btn small-btn" data-signup-btn="ried-wanderung" aria-pressed="false">Bin dabei</button>
+            <span class="small muted" data-signup-note="ried-wanderung"></span>
+          </div>
+          <div class="participants" data-participants="ried-wanderung"></div>
+        </div>
+
+        <div id="sport-list"></div>
+
+        <div class="card therapy-note">
+          <h3>Therapiezeiten in der Sporthalle (Info)</h3>
+          <ul class="rows">
+            <li><span>Montag–Freitag</span><span>08:00–12:30 · 13:30–18:00 Uhr</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Tipps ===== -->
+    <section id="view-tipps" data-view="tipps" aria-label="Tipps" hidden>
+      <h2 class="view-title">Tipps</h2>
+      <p class="view-sub">Gesundheitstipps für den Klinikalltag. <span class="pill blue">Beispiele</span></p>
+
+      <div class="card tip-card">
+        <span class="tip-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></span>
+        <div>
+          <h3>Gut schlafen</h3>
+          <p class="small">Feste Schlafenszeiten helfen dem Körper. Handy eine halbe Stunde vor dem Schlafen weglegen und das Zimmer abdunkeln.</p>
+        </div>
+      </div>
+      <div class="card tip-card">
+        <span class="tip-icon orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4l3 5 4 1-3 3 1 6-5-3-5 3 1-6-3-3 4-1z"/></svg></span>
+        <div>
+          <h3>Bewegung an der frischen Luft</h3>
+          <p class="small">Ein Spaziergang im Ried oder Sport am Abend in der Sporthalle tut Körper und Kopf gut – die Zeiten stehen unter „Mein Freizeit“.</p>
+        </div>
+      </div>
+      <div class="card tip-card">
+        <span class="tip-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span>
+        <div>
+          <h3>Ausreichend trinken</h3>
+          <p class="small">Über den Tag verteilt Wasser trinken – am besten zu jeder Mahlzeit ein Glas und eine Flasche dabeihaben.</p>
+        </div>
+      </div>
+      <div class="card tip-card">
+        <span class="tip-icon yellow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+        <div>
+          <h3>Pausen und Tagesstruktur</h3>
+          <p class="small">Zwischen den Terminen kurze Pausen einplanen. Dein Therapieplan unter „Mein RinggenGO“ hilft, den Tag zu überblicken.</p>
+        </div>
+      </div>
+      <div class="card tip-card">
+        <span class="tip-icon orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.4 12 21 12 21z"/></svg></span>
+        <div>
+          <h3>Hilfe holen ist Stärke</h3>
+          <p class="small">Wenn es dir schlecht geht, sprich mit dem Team oder nutze die wichtigen Nummern unter „Klinik“ – rund um die Uhr erreichbar.</p>
+          <button type="button" class="btn secondary small-btn" data-goto="klinik">Zu den Nummern</button>
+        </div>
+      </div>
+      <p class="small muted">Diese Tipps sind Beispiele und ersetzen kein Gespräch mit dem Behandlungsteam.</p>
+    </section>
+
+    <!-- ===== Regeln ===== -->
+    <section id="view-regeln" data-view="regeln" aria-label="Regeln" hidden>
+      <h2 class="view-title">Regeln</h2>
+      <p class="view-sub">Hausregeln und Datenschutz in RinggenGO.</p>
+
+      <div class="card">
+        <h3>Hausregeln</h3>
+        <ul class="check-list">
+          <li>Im Chat respektvoll miteinander umgehen</li>
+          <li>Zugangsdaten nicht an andere weitergeben</li>
+          <li>Verstöße bitte dem Team melden</li>
         </ul>
       </div>
-    </div>
-  </section>
-</main>
 
-<footer>
-  <div class="wrap footer-grid">
-    <p style="margin:0">RinggenGO – Therapieplan nur nach <a href="#therapieplan">Anmeldung</a>, Essenswahl in der App mit Einladungscode.</p>
-    <p style="margin:0">Kontakt: <a href="mailto:ringgengo.data@gmail.com">ringgengo.data@gmail.com</a></p>
-  </div>
-</footer>
+      <div class="card">
+        <h3>Zugang</h3>
+        <ul class="check-list">
+          <li>RinggenGO ist nur für Patienten der Fachklinik Ringgenhof</li>
+          <li>Ohne Anmeldung sind nur die Startansicht und die Krisennummern sichtbar</li>
+          <li>Im Chat und auf Teilnehmerlisten erscheint dein Name aus der Registrierung</li>
+        </ul>
+      </div>
 
-<script>
-(function () {
-  "use strict";
+      <div class="card">
+        <h3>Datenschutz in Kürze</h3>
+        <ul class="check-list">
+          <li>Daten werden in der EU gespeichert, der Therapieplan in einer Datenbank in Frankfurt</li>
+          <li>Jede Person sieht nur ihren eigenen Therapieplan – auch andere Angemeldete nicht</li>
+          <li>Die Küche erhält nur Gesamtzahlen pro Tag, keine Namenslisten</li>
+          <li>Keine Werbung, kein Tracking für Werbezwecke, keine Weitergabe an Dritte</li>
+        </ul>
+      </div>
+    </section>
 
-  /* „Bin dabei“ auf der Vorschau: nur Anzeige, keine echte Anmeldung */
-  document.querySelectorAll("[data-join]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var joined = btn.getAttribute("aria-pressed") === "true";
-      btn.setAttribute("aria-pressed", joined ? "false" : "true");
-      btn.textContent = joined ? "Bin dabei" : "✓ Anmeldung in der App";
-    });
-  });
+    <footer class="app-foot">
+      RinggenGO – Zugang nur für Patienten der Fachklinik Ringgenhof.<br />
+      Kontakt: <a href="mailto:ringgengo.data@gmail.com">ringgengo.data@gmail.com</a>
+    </footer>
+  </main>
 
-  /* Chat-Beispiel: vier Kanäle mit erfundenen Nachrichten (keine Patientennamen) */
-  var chats = {
-    allgemein: [
-      { name: "Beispiel-Name A", initial: "A", cls: "", text: "Guten Morgen zusammen! Weiß jemand, wann heute die Gruppe startet?" },
-      { name: "Beispiel-Name B", initial: "B", cls: "o", text: "Steht in „Aktuelles“ – und im Therapieplan steht deine eigene Uhrzeit." }
-    ],
-    freizeit: [
-      { name: "Beispiel-Name C", initial: "C", cls: "y", text: "Wer kommt am Sonntag mit zur Ried-Wanderung? Treffpunkt 12:00 Uhr am Haupteingang." },
-      { name: "Beispiel-Name A", initial: "A", cls: "", text: "Ich bin dabei – habe mich gerade in der App eingetragen." }
-    ],
-    sport: [
-      { name: "Beispiel-Name B", initial: "B", cls: "o", text: "Heute Abend ist die Sporthalle von 19:00 bis 21:00 Uhr offen. Wer spielt mit?" },
-      { name: "Beispiel-Name D", initial: "D", cls: "", text: "Bin dabei! Tischtennis geht parallel auch." }
-    ],
-    fragen: [
-      { name: "Beispiel-Name D", initial: "D", cls: "", text: "Wo wähle ich mein Mittagessen für morgen aus?" },
-      { name: "Beispiel-Name C", initial: "C", cls: "y", text: "Unter „Mein RinggenGO“ → „Meine Küche“. Geht ganz schnell." }
-    ]
-  };
-  var chatBox = document.getElementById("chat-messages");
-  var channelButtons = document.querySelectorAll("[data-channel]");
+  <!-- Untere Navigationsleiste (erst nach Anmeldung sichtbar) -->
+  <nav class="tabbar" id="tabbar" aria-label="Hauptnavigation" hidden>
+    <button type="button" class="tab-btn" data-tab="aktuelles" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-7-4 16-6-5-3 3v-5z"/></svg>
+      Aktuelles
+    </button>
+    <button type="button" class="tab-btn" data-tab="klinik">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h3a1 1 0 0 1 1 1v11M2 21h20M10 7v6M7 10h6"/></svg>
+      Klinik
+    </button>
+    <button type="button" class="tab-btn" data-tab="chat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></svg>
+      Chat
+    </button>
+    <button type="button" class="tab-btn" data-tab="mein">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+      Mein RinggenGO
+    </button>
+    <button type="button" class="tab-btn" data-tab="tipps">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.4 12 21 12 21z"/></svg>
+      Tipps
+    </button>
+    <button type="button" class="tab-btn" data-tab="regeln">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      Regeln
+    </button>
+  </nav>
+</div>
 
-  function renderChat(key) {
-    chatBox.innerHTML = "";
-    (chats[key] || []).forEach(function (m) {
-      var row = document.createElement("div");
-      row.className = "msg";
-      var avatar = document.createElement("span");
-      avatar.className = "avatar" + (m.cls ? " " + m.cls : "");
-      avatar.setAttribute("aria-hidden", "true");
-      avatar.textContent = m.initial;
-      var bubble = document.createElement("div");
-      bubble.className = "bubble";
-      var who = document.createElement("b");
-      who.textContent = m.name;
-      bubble.appendChild(who);
-      bubble.appendChild(document.createTextNode(m.text));
-      row.appendChild(avatar);
-      row.appendChild(bubble);
-      chatBox.appendChild(row);
-    });
-  }
-  channelButtons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      channelButtons.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
-      btn.setAttribute("aria-pressed", "true");
-      renderChat(btn.getAttribute("data-channel"));
-    });
-  });
-  renderChat("allgemein");
-
-  /* Echter Speiseplan KW 51, 14.–20.12.2026 */
-  var menu = [
-    {
-      day: "Mo", date: "14.12.", away: "Ausgang",
-      soup: "Kräuterrahmsuppe",
-      main1: "Rinderroulade, Bratensauce, Spätzle, Blaukraut",
-      healthy: "Fleischküchle, Bratensauce, Dampfkartoffeln, Blaukraut",
-      veg: "Möhren-Polenta-Kuchen, Kohlrabi-Radieschensalat",
-      dessert: "Stracciatellajoghurt, frische Birne",
-      evening: "Eiersalat"
-    },
-    {
-      day: "Di", date: "15.12.", away: "Ausgang",
-      soup: "Rinderbouillon mit Grießklößchen",
-      main1: "Rostbratwurst (Schwein), Bratensauce, Dampfkartoffeln, Sauerkraut",
-      healthy: "Geflügelbratwurst, Bratensauce, Dampfkartoffeln, Sauerkraut",
-      veg: "Grünkohl-Bällchen, veg. Waldpilzsauce, Spätzle, Rote-Bete-Salat",
-      dessert: "Apfelquark",
-      evening: "Käseteller mit Tomaten"
-    },
-    {
-      day: "Mi", date: "16.12.", away: "Ausgang",
-      soup: "Kürbiscremesuppe",
-      main1: "Gemüseschnitzel, Remoulade, Kartoffelsalat, Erbsen-Maisgemüse",
-      healthy: "Gemüsepfanne mexikanisch, Ebly, Blattsalat Bio",
-      veg: "Apfelstrudel mit Vanillesauce",
-      dessert: "Erdbeerkompott",
-      evening: "Pizzaschnitte Champignon, Rohkostsalat"
-    },
-    {
-      day: "Do", date: "17.12.", away: "Ausgang",
-      soup: "Rinderbouillon mit Flädle",
-      main1: "Putenschnitzel paniert, Bratensauce, Spiralnudeln, Zitrone, Blattsalat Bio",
-      healthy: "Putensteak, Bratensauce, Spiralnudeln, Blattsalat Bio",
-      veg: "Kartoffel-Gemüsegratin, Kräutersoße, Blattsalat Bio",
-      dessert: "Frische Kiwi",
-      evening: "Schwarzwurst, Käsewurst, Senfgurken"
-    },
-    {
-      day: "Fr", date: "18.12.", away: "Ausgang",
-      soup: "Kartoffelsuppe",
-      main1: "Berner Rolle (Schwein), Bratensauce, Kräuterpüree, Blattsalat",
-      healthy: "Seelachsfilet, Dillsoße, Reis, Ratatouillegemüse",
-      veg: "Pancake, Vanillesauce, Fruchtkompott",
-      dessert: "Pfirsichjoghurt",
-      evening: "Thunfischsalat mit Oliven, Tomaten, Pepperoni"
-    },
-    {
-      day: "Sa", date: "19.12.", away: "Heimfahrt/Ausgang",
-      brunch: "Brunch 09:30–11:30 Uhr",
-      dessert: "Fruchtkompott",
-      evening: "Fleischkäse, Kartoffelsalat mit Gurke"
-    },
-    {
-      day: "So", date: "20.12.", away: "Heimfahrt/Ausgang",
-      main1: "Hirschgulasch mit Sauerkirschen, Serviettenknödel, Rosenkohlgemüse",
-      healthy: "Putenrollbraten, Tomaten-Basilikumsoße, Bandnudeln, grüner Salat Bio",
-      veg: "Tofu in Erdnusssoße, Reis, grüner Salat Bio",
-      dessert: "Grießpudding, Vanillepudding",
-      evening: "Pfefferschinken, Spargelschinken, Kichererbsensalat"
-    }
-  ];
-
-  var tabsBox = document.getElementById("day-tabs");
-  var menuBox = document.getElementById("menu-day");
-  var kitchenResult = document.getElementById("kitchen-result");
-  var defaultResult = kitchenResult.textContent;
-
-  function el(tag, cls, text) {
-    var node = document.createElement(tag);
-    if (cls) node.className = cls;
-    if (text) node.textContent = text;
-    return node;
-  }
-
-  function renderDay(index) {
-    var d = menu[index];
-    menuBox.innerHTML = "";
-    kitchenResult.textContent = defaultResult;
-
-    var grid = el("div", "menu-grid");
-
-    /* Linke Spalte: Mittagessen-Wahl (nur Anzeige) */
-    var choice = el("div");
-    var title = el("h4", "choice-title", "Mittagessen wählen (nur Anzeige)");
-    choice.appendChild(title);
-    var options = el("div", "meal-options");
-    options.setAttribute("role", "group");
-    options.setAttribute("aria-label", "Mittagessen am " + d.day + " " + d.date + " (nur Anzeige)");
-
-    var choices = [];
-    if (d.brunch) {
-      choices.push({ label: d.brunch, detail: "Verlängertes Frühstück statt Mittagessen-Wahl" });
-    } else {
-      choices.push({ label: "Hauptgericht 1", detail: d.main1 });
-      choices.push({ label: "Bewusst gesund", detail: d.healthy });
-      choices.push({ label: "Vegetarisch", detail: d.veg });
-    }
-    choices.push({ label: d.away, detail: "Ich esse nicht im Haus" });
-
-    choices.forEach(function (c) {
-      var btn = el("button", "meal-btn");
-      btn.type = "button";
-      btn.setAttribute("aria-pressed", "false");
-      btn.appendChild(document.createTextNode(c.label));
-      btn.appendChild(el("small", null, c.detail));
-      btn.addEventListener("click", function () {
-        options.querySelectorAll(".meal-btn").forEach(function (b) {
-          b.setAttribute("aria-pressed", "false");
-        });
-        btn.setAttribute("aria-pressed", "true");
-        kitchenResult.innerHTML = "";
-        kitchenResult.appendChild(el("b", null, "Gewählt (Anzeige): " + c.label + " am " + d.day + " " + d.date + "."));
-        kitchenResult.appendChild(document.createTextNode(
-          " In der App geht diese Wahl in die Sammel-Auswertung pro Tag für die Küche – nur als Gesamtzahl, ohne Namensliste."
-        ));
-      });
-      options.appendChild(btn);
-    });
-    choice.appendChild(options);
-    grid.appendChild(choice);
-
-    /* Rechte Spalte: Suppe, Dessert, Abendessen als Info */
-    var info = el("div", "menu-info");
-    info.appendChild(el("h4", null, d.day + " " + d.date + " · Info"));
-    if (d.soup) {
-      var p1 = el("p");
-      p1.appendChild(el("span", "lbl", "Suppe"));
-      p1.appendChild(document.createTextNode(d.soup));
-      info.appendChild(p1);
-    }
-    if (d.dessert) {
-      var p2 = el("p");
-      p2.appendChild(el("span", "lbl", "Dessert"));
-      p2.appendChild(document.createTextNode(d.dessert));
-      info.appendChild(p2);
-    }
-    var p3 = el("p");
-    p3.appendChild(el("span", "lbl", "Abendessen (nur Info, keine Auswahl)"));
-    p3.appendChild(document.createTextNode(d.evening));
-    info.appendChild(p3);
-    grid.appendChild(info);
-
-    menuBox.appendChild(grid);
-  }
-
-  menu.forEach(function (d, i) {
-    var btn = el("button", "day-btn");
-    btn.type = "button";
-    btn.setAttribute("aria-pressed", i === 0 ? "true" : "false");
-    btn.appendChild(document.createTextNode(d.day + " "));
-    btn.appendChild(el("small", null, d.date));
-    btn.addEventListener("click", function () {
-      tabsBox.querySelectorAll(".day-btn").forEach(function (b) {
-        b.setAttribute("aria-pressed", "false");
-      });
-      btn.setAttribute("aria-pressed", "true");
-      renderDay(i);
-    });
-    tabsBox.appendChild(btn);
-  });
-  renderDay(0);
-})();
-</script>
-
-<!-- Echter Login und Datenbank (Supabase, Frankfurt) + Texterkennung im Browser -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" integrity="sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F" crossorigin="anonymous"></script>
 <script>
@@ -1226,21 +948,46 @@
   var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ0eWdzZ3FzZmNwZGpqc2tobmFzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNTk1OTUsImV4cCI6MjExMjgzNTU5NX0.AW3WgLUh8H3Jw8PRu_3-7NriOoxCD5oPKUr-hoQ9PNQ";
   var WEEKDAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
   var WEEKDAYS_SHORT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+  var CHANNELS = {
+    "allgemein": "Allgemein",
+    "haeuser": "Häuser",
+    "sport-freizeit": "Sport & Freizeit",
+    "fragen-hilfe": "Fragen & Hilfe"
+  };
 
-  var statusBox = document.getElementById("plan-status");
-  var authBox = document.getElementById("plan-auth");
-  var appBox = document.getElementById("plan-app");
   var client = null;
   var currentUser = null;
+  var currentView = "aktuelles";
+  var currentChannel = "allgemein";
   var entriesLoadedFor = null;
   var editingId = null;
-  var weekdayFormat = null; /* erfolgreiches Speicherformat der Wochentag-Spalte */
+  var weekdayFormat = null;
+  var signupsByEvent = {};   /* event_key -> [{display_name, detail, user_id}] */
+  var signupsLoaded = false;
+  var kitchenChoices = {};    /* "2026-12-14" -> "Hauptgericht 1" */
+  var selectedMenuDay = 0;
 
-  function setStatus(message, type) {
-    statusBox.textContent = message || "";
-    statusBox.className = "plan-status" + (message ? " show " + (type || "info") : "");
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
   }
-
+  function displayNameOf(user) {
+    if (!user) return "";
+    var meta = user.user_metadata || {};
+    return meta.display_name || meta.full_name || meta.name || user.email || "";
+  }
+  function setStatusBox(box, message, type) {
+    if (!box) return;
+    box.textContent = message || "";
+    box.className = "status" + (message ? " show " + (type || "info") : "");
+  }
+  /* Therapieplan-Status; ohne Anmeldung landet die Meldung auf der Startansicht */
+  function setStatus(message, type) {
+    setStatusBox(document.getElementById("plan-status"), message, type);
+    if (!currentUser) setStatusBox(document.getElementById("auth-status"), message, type);
+  }
   function germanError(error) {
     var raw = (error && error.message) ? String(error.message) : "";
     var msg = raw.toLowerCase();
@@ -1266,15 +1013,574 @@
       return "Die Verbindung zur Datenbank hat nicht geklappt. Bitte prüfe deine Internetverbindung und versuche es noch einmal.";
     }
     if (msg.indexOf("row-level security") !== -1 || msg.indexOf("permission denied") !== -1) {
-      return "Das hat nicht geklappt: Du darfst nur deine eigenen Termine sehen und ändern. Bitte melde dich ab und wieder an.";
+      return "Das hat nicht geklappt: Du darfst nur deine eigenen Daten sehen und ändern. Bitte melde dich ab und wieder an.";
     }
     if (msg.indexOf("bucket") !== -1 || msg.indexOf("storage") !== -1) {
       return "Das Foto konnte nicht gespeichert werden. Die Texterkennung läuft trotzdem weiter.";
     }
     return "Das hat leider nicht geklappt. Bitte versuche es noch einmal. Wenn es wieder passiert, melde dich bei der Klinik.";
   }
+  function setBusy(button, busy, busyText, normalText) {
+    button.disabled = busy;
+    button.textContent = busy ? busyText : normalText;
+  }
 
-  /* „Hausgruppe“ und „Hausdienst“ brauchen keinen Ort und werden nicht gelb markiert */
+  /* ---------- Hell/Dunkel-Schalter ---------- */
+  var themeToggle = document.getElementById("theme-toggle");
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    var dark = theme === "dark";
+    themeToggle.textContent = dark ? "☀ Hell" : "☾ Dunkel";
+    themeToggle.setAttribute("aria-label", dark ? "Helle Ansicht einschalten" : "Dunkle Ansicht einschalten");
+  }
+  if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    applyTheme("dark");
+  }
+  themeToggle.addEventListener("click", function () {
+    var now = document.documentElement.getAttribute("data-theme");
+    applyTheme(now === "dark" ? "light" : "dark");
+  });
+
+  /* ---------- Ansichten (Tabs) ---------- */
+  function switchView(name) {
+    currentView = name;
+    document.querySelectorAll("[data-view]").forEach(function (section) {
+      section.hidden = section.getAttribute("data-view") !== name;
+    });
+    document.querySelectorAll("[data-tab]").forEach(function (btn) {
+      if (btn.getAttribute("data-tab") === name) btn.setAttribute("aria-current", "page");
+      else btn.removeAttribute("aria-current");
+    });
+    window.scrollTo(0, 0);
+    if (name === "chat" && currentUser) loadChat();
+  }
+  document.querySelectorAll("[data-tab]").forEach(function (btn) {
+    btn.addEventListener("click", function () { switchView(btn.getAttribute("data-tab")); });
+  });
+  document.querySelectorAll("[data-goto]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      switchView(btn.getAttribute("data-goto"));
+      var sub = btn.getAttribute("data-goto-sub");
+      if (sub) openMein(sub);
+    });
+  });
+
+  /* Mein RinggenGO: Kacheln und Unteransichten */
+  function openMein(sub) {
+    document.getElementById("mein-home").hidden = !!sub;
+    ["plan", "kueche", "freizeit"].forEach(function (key) {
+      document.getElementById("mein-" + key).hidden = key !== sub;
+    });
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll("[data-mein-open]").forEach(function (btn) {
+    btn.addEventListener("click", function () { openMein(btn.getAttribute("data-mein-open")); });
+  });
+  document.querySelectorAll("[data-mein-back]").forEach(function (btn) {
+    btn.addEventListener("click", function () { openMein(null); });
+  });
+
+  /* ---------- Wetter Wilhelmsdorf (live, Open-Meteo) ---------- */
+  function weatherText(code) {
+    if (code === 0) return "Klarer Himmel";
+    if (code === 1 || code === 2) return "Leicht bewölkt";
+    if (code === 3) return "Bewölkt";
+    if (code === 45 || code === 48) return "Nebel";
+    if (code >= 51 && code <= 57) return "Nieselregen";
+    if (code >= 61 && code <= 67) return "Regen";
+    if (code >= 71 && code <= 77) return "Schnee";
+    if (code >= 80 && code <= 82) return "Regenschauer";
+    if (code === 85 || code === 86) return "Schneeschauer";
+    if (code >= 95) return "Gewitter";
+    return "Wetter in Wilhelmsdorf";
+  }
+  function loadWeather() {
+    var card = document.getElementById("weather-card");
+    if (!window.fetch) return;
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=47.856&longitude=9.446" +
+      "&current=temperature_2m,apparent_temperature,weather_code&timezone=Europe%2FBerlin";
+    fetch(url).then(function (res) {
+      if (!res.ok) throw new Error("weather");
+      return res.json();
+    }).then(function (data) {
+      var cur = data && data.current;
+      if (!cur || typeof cur.temperature_2m !== "number") throw new Error("weather");
+      document.getElementById("weather-temp").textContent = Math.round(cur.temperature_2m) + "°";
+      var text = weatherText(cur.weather_code);
+      if (typeof cur.apparent_temperature === "number") {
+        text += ", gefühlt " + Math.round(cur.apparent_temperature) + " °C";
+      }
+      document.getElementById("weather-text").textContent = text + " · live";
+      card.hidden = false;
+    }).catch(function () {
+      card.hidden = true; /* bei Fehler einfach ausblenden */
+    });
+  }
+  loadWeather();
+
+  /* ---------- Anmeldungen (signups): Ried-Wanderung und Sport ---------- */
+  function mySignup(eventKey) {
+    if (!currentUser) return null;
+    var list = signupsByEvent[eventKey] || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].user_id === currentUser.id) return list[i];
+    }
+    return null;
+  }
+  function renderSignups() {
+    document.querySelectorAll("[data-participants]").forEach(function (box) {
+      var eventKey = box.getAttribute("data-participants");
+      var list = signupsByEvent[eventKey] || [];
+      box.innerHTML = "";
+      box.appendChild(el("h4", null, "Teilnehmer (" + list.length + ")"));
+      if (!list.length) {
+        box.appendChild(el("p", "none", signupsLoaded ? "Noch niemand eingetragen – sei die oder der Erste!" : "Teilnehmerliste wird geladen …"));
+        return;
+      }
+      var ul = el("ul");
+      list.forEach(function (s) {
+        var label = s.display_name || "Patient";
+        if (s.detail) label += " · " + s.detail;
+        if (currentUser && s.user_id === currentUser.id) label += " (du)";
+        ul.appendChild(el("li", null, label));
+      });
+      box.appendChild(ul);
+    });
+    document.querySelectorAll("[data-signup-btn]").forEach(function (btn) {
+      var eventKey = btn.getAttribute("data-signup-btn");
+      var mine = mySignup(eventKey);
+      btn.setAttribute("aria-pressed", mine ? "true" : "false");
+      btn.textContent = mine ? "✓ Angemeldet – abmelden" : "Bin dabei";
+      btn.classList.toggle("secondary", !!mine);
+    });
+    document.querySelectorAll("[data-signup-select]").forEach(function (sel) {
+      sel.disabled = !!mySignup(sel.getAttribute("data-signup-select"));
+    });
+  }
+  function loadSignups() {
+    if (!client || !currentUser) return;
+    client.from("signups").select("event_key,display_name,detail,user_id,created_at")
+      .order("created_at", { ascending: true })
+      .then(function (result) {
+        signupsLoaded = true;
+        if (result.error) { renderSignups(); return; }
+        signupsByEvent = {};
+        (result.data || []).forEach(function (row) {
+          if (!signupsByEvent[row.event_key]) signupsByEvent[row.event_key] = [];
+          signupsByEvent[row.event_key].push(row);
+        });
+        renderSignups();
+      }).catch(function () {
+        signupsLoaded = true;
+        renderSignups();
+      });
+  }
+  function signupNote(eventKey, message) {
+    document.querySelectorAll('[data-signup-note="' + eventKey + '"]').forEach(function (n) {
+      n.textContent = message || "";
+    });
+  }
+  function toggleSignup(eventKey, detail, btn) {
+    if (!client || !currentUser) return;
+    var mine = mySignup(eventKey);
+    btn.disabled = true;
+    signupNote(eventKey, mine ? "Abmeldung läuft …" : "Anmeldung läuft …");
+    var request;
+    if (mine) {
+      request = client.from("signups").delete()
+        .eq("user_id", currentUser.id).eq("event_key", eventKey);
+    } else {
+      request = client.from("signups").insert({
+        user_id: currentUser.id,
+        display_name: displayNameOf(currentUser),
+        event_key: eventKey,
+        detail: detail || null
+      });
+    }
+    request.then(function (result) {
+      btn.disabled = false;
+      if (result.error) {
+        signupNote(eventKey, "Hat nicht geklappt – bitte noch einmal versuchen.");
+        loadSignups();
+        return;
+      }
+      signupNote(eventKey, mine ? "Du bist abgemeldet." : "Du bist angemeldet ✓");
+      loadSignups();
+    }).catch(function () {
+      btn.disabled = false;
+      signupNote(eventKey, "Hat nicht geklappt – bitte noch einmal versuchen.");
+    });
+  }
+  function bindSignupButtons(scope) {
+    (scope || document).querySelectorAll("[data-signup-btn]").forEach(function (btn) {
+      if (btn.getAttribute("data-bound")) return;
+      btn.setAttribute("data-bound", "1");
+      btn.addEventListener("click", function () {
+        var eventKey = btn.getAttribute("data-signup-btn");
+        var detail = "";
+        var card = btn.closest(".card");
+        if (card) {
+          var parts = [];
+          card.querySelectorAll("[data-signup-detail]").forEach(function (sel) {
+            if (sel.value) parts.push(sel.value);
+          });
+          detail = parts.join(" · ");
+        }
+        toggleSignup(eventKey, detail, btn);
+      });
+    });
+  }
+
+  /* ---------- Sportzeiten (Abendzeiten oben) ---------- */
+  var SPORT = [
+    { key: "sport-mo-1900", day: "Montag", time: "19:00–21:00 Uhr", what: "Tischtennis / Badminton / Spikeball", sports: ["Tischtennis", "Badminton", "Spikeball"], starts: ["19:00", "19:30", "20:00"] },
+    { key: "sport-di-1900-volleyball", day: "Dienstag", time: "19:00–21:00 Uhr", what: "Volleyball", sports: ["Volleyball"], starts: ["19:00", "19:30", "20:00"] },
+    { key: "sport-mi-1900", day: "Mittwoch", time: "19:00–21:00 Uhr", what: "Tischtennis / Badminton / Spikeball", sports: ["Tischtennis", "Badminton", "Spikeball"], starts: ["19:00", "19:30", "20:00"] },
+    { key: "sport-do-1900-volleyball", day: "Donnerstag", time: "19:00–21:00 Uhr", what: "Volleyball mit V. Merwerth", sports: ["Volleyball"], starts: ["19:00", "19:30", "20:00"] },
+    { key: "sport-fr-1900", day: "Freitag", time: "19:00–21:00 Uhr", what: "Tischtennis / Badminton / Spikeball", sports: ["Tischtennis", "Badminton", "Spikeball"], starts: ["19:00", "19:30", "20:00"] },
+    { key: "sport-sa-0900", day: "Samstag", time: "09:00–12:30 Uhr", what: "Tischtennis / Badminton / Spikeball", sports: ["Tischtennis", "Badminton", "Spikeball"], starts: ["09:00", "10:00", "11:00"] },
+    { key: "sport-sa-1330", day: "Samstag", time: "13:30–18:00 Uhr", what: "Tischtennis / Badminton / Spikeball", sports: ["Tischtennis", "Badminton", "Spikeball"], starts: ["13:30", "15:00", "16:30"] },
+    { key: "sport-sa-1900", day: "Samstag", time: "19:00–21:00 Uhr", what: "Tischtennis / Badminton / Spikeball", sports: ["Tischtennis", "Badminton", "Spikeball"], starts: ["19:00", "19:30", "20:00"] },
+    { key: "sport-so-0900", day: "Sonntag", time: "09:00–12:30 Uhr", what: "Tischtennis / Badminton / Spikeball", sports: ["Tischtennis", "Badminton", "Spikeball"], starts: ["09:00", "10:00", "11:00"] },
+    { key: "sport-so-1330", day: "Sonntag", time: "13:30–18:00 Uhr", what: "Tischtennis / Badminton / Spikeball", sports: ["Tischtennis", "Badminton", "Spikeball"], starts: ["13:30", "15:00", "16:30"] },
+    { key: "sport-so-1900-volleyball", day: "Sonntag", time: "19:00–21:00 Uhr", what: "Volleyball", sports: ["Volleyball"], starts: ["19:00", "19:30", "20:00"] }
+  ];
+  function renderSport() {
+    var box = document.getElementById("sport-list");
+    box.innerHTML = "";
+    SPORT.forEach(function (s) {
+      var card = el("div", "card sport-card");
+      card.appendChild(el("h3", null, s.day + " · " + s.time));
+      card.appendChild(el("p", "sport-meta", s.what + " · Sporthalle"));
+
+      var selects = el("div", "sport-selects");
+      var sportField = el("div", "field");
+      var sportLabel = el("label", null, "Sportart");
+      var sportSel = document.createElement("select");
+      sportSel.setAttribute("data-signup-detail", "sport");
+      sportSel.setAttribute("data-signup-select", s.key);
+      sportSel.setAttribute("aria-label", "Sportart am " + s.day + " " + s.time);
+      s.sports.forEach(function (name) {
+        var opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        sportSel.appendChild(opt);
+      });
+      sportField.appendChild(sportLabel);
+      sportField.appendChild(sportSel);
+      selects.appendChild(sportField);
+
+      var timeField = el("div", "field");
+      var timeLabel = el("label", null, "Wunschzeit");
+      var timeSel = document.createElement("select");
+      timeSel.setAttribute("data-signup-detail", "time");
+      timeSel.setAttribute("data-signup-select", s.key);
+      timeSel.setAttribute("aria-label", "Wunschzeit am " + s.day + " " + s.time);
+      s.starts.forEach(function (t) {
+        var opt = document.createElement("option");
+        opt.value = "ab " + t + " Uhr";
+        opt.textContent = "ab " + t + " Uhr";
+        timeSel.appendChild(opt);
+      });
+      timeField.appendChild(timeLabel);
+      timeField.appendChild(timeSel);
+      selects.appendChild(timeField);
+      card.appendChild(selects);
+
+      var joinRow = el("div", "join-row");
+      var btn = el("button", "btn small-btn", "Bin dabei");
+      btn.type = "button";
+      btn.setAttribute("data-signup-btn", s.key);
+      btn.setAttribute("aria-pressed", "false");
+      joinRow.appendChild(btn);
+      var note = el("span", "small muted");
+      note.setAttribute("data-signup-note", s.key);
+      joinRow.appendChild(note);
+      card.appendChild(joinRow);
+
+      var participants = el("div", "participants");
+      participants.setAttribute("data-participants", s.key);
+      card.appendChild(participants);
+
+      box.appendChild(card);
+    });
+    bindSignupButtons(box);
+  }
+  renderSport();
+  bindSignupButtons(document);
+  renderSignups();
+
+  /* ---------- Chat ---------- */
+  function chatStatus(message, type) {
+    setStatusBox(document.getElementById("chat-status"), message, type);
+  }
+  function initialsOf(name) {
+    var parts = String(name || "?").trim().split(/\s+/);
+    var first = parts[0] ? parts[0].charAt(0) : "?";
+    var second = parts.length > 1 ? parts[parts.length - 1].charAt(0) : "";
+    return (first + second).toUpperCase();
+  }
+  function loadChat() {
+    if (!client || !currentUser) return;
+    var box = document.getElementById("chat-messages");
+    document.getElementById("chat-channel-title").textContent = "# " + CHANNELS[currentChannel];
+    client.from("chat_messages")
+      .select("channel,display_name,body,created_at,user_id")
+      .eq("channel", currentChannel)
+      .order("created_at", { ascending: true })
+      .limit(200)
+      .then(function (result) {
+        box.innerHTML = "";
+        if (result.error) {
+          box.appendChild(el("p", "chat-empty", "Der Chat konnte gerade nicht geladen werden. Bitte „Aktualisieren“ tippen oder später noch einmal versuchen."));
+          return;
+        }
+        var messages = result.data || [];
+        if (!messages.length) {
+          box.appendChild(el("p", "chat-empty", "Noch keine Nachrichten in diesem Kanal. Schreib die erste!"));
+          return;
+        }
+        messages.forEach(function (m) {
+          var own = currentUser && m.user_id === currentUser.id;
+          var row = el("div", "msg" + (own ? " own" : ""));
+          var avatar = el("span", "avatar" + (own ? " o" : ""), initialsOf(m.display_name));
+          avatar.setAttribute("aria-hidden", "true");
+          var bubble = el("div", "bubble");
+          bubble.appendChild(el("b", null, m.display_name || "Patient"));
+          bubble.appendChild(document.createTextNode(m.body || ""));
+          if (m.created_at) {
+            var d = new Date(m.created_at);
+            if (!isNaN(d.getTime())) {
+              var time = el("time", null, d.toLocaleString("de-DE", {
+                day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"
+              }) + " Uhr");
+              bubble.appendChild(time);
+            }
+          }
+          row.appendChild(avatar);
+          row.appendChild(bubble);
+          box.appendChild(row);
+        });
+        box.lastElementChild.scrollIntoView({ block: "nearest" });
+      }).catch(function () {
+        box.innerHTML = "";
+        box.appendChild(el("p", "chat-empty", "Der Chat konnte gerade nicht geladen werden. Bitte „Aktualisieren“ tippen oder später noch einmal versuchen."));
+      });
+  }
+  document.querySelectorAll("[data-channel]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll("[data-channel]").forEach(function (b) {
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.setAttribute("aria-pressed", "true");
+      currentChannel = btn.getAttribute("data-channel");
+      chatStatus("", "info");
+      loadChat();
+    });
+  });
+  document.getElementById("chat-refresh").addEventListener("click", loadChat);
+  document.getElementById("chat-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!client || !currentUser) return;
+    var input = document.getElementById("chat-input");
+    var body = input.value.trim();
+    if (!body) { chatStatus("Bitte zuerst eine Nachricht schreiben.", "info"); return; }
+    var button = document.getElementById("chat-send");
+    setBusy(button, true, "Senden …", "Senden");
+    chatStatus("", "info");
+    client.from("chat_messages").insert({
+      user_id: currentUser.id,
+      channel: currentChannel,
+      display_name: displayNameOf(currentUser),
+      body: body
+    }).then(function (result) {
+      setBusy(button, false, "", "Senden");
+      if (result.error) {
+        chatStatus("Die Nachricht konnte nicht gesendet werden. Bitte noch einmal versuchen.", "error");
+        return;
+      }
+      input.value = "";
+      loadChat();
+    }).catch(function () {
+      setBusy(button, false, "", "Senden");
+      chatStatus("Die Nachricht konnte nicht gesendet werden. Bitte noch einmal versuchen.", "error");
+    });
+  });
+
+  /* ---------- Meine Küche: Speiseplan KW 51, 14.–20.12.2026 ---------- */
+  var MENU = [
+    { day: "Mo", date: "14.12.", iso: "2026-12-14", away: "Ausgang",
+      soup: "Kräuterrahmsuppe",
+      main1: "Rinderroulade, Bratensauce, Spätzle, Blaukraut",
+      healthy: "Fleischküchle, Bratensauce, Dampfkartoffeln, Blaukraut",
+      veg: "Möhren-Polenta-Kuchen, Kohlrabi-Radieschensalat",
+      dessert: "Stracciatellajoghurt, frische Birne", evening: "Eiersalat" },
+    { day: "Di", date: "15.12.", iso: "2026-12-15", away: "Ausgang",
+      soup: "Rinderbouillon mit Grießklößchen",
+      main1: "Rostbratwurst (Schwein), Bratensauce, Dampfkartoffeln, Sauerkraut",
+      healthy: "Geflügelbratwurst, Bratensauce, Dampfkartoffeln, Sauerkraut",
+      veg: "Grünkohl-Bällchen, veg. Waldpilzsauce, Spätzle, Rote-Bete-Salat",
+      dessert: "Apfelquark", evening: "Käseteller mit Tomaten" },
+    { day: "Mi", date: "16.12.", iso: "2026-12-16", away: "Ausgang",
+      soup: "Kürbiscremesuppe",
+      main1: "Gemüseschnitzel, Remoulade, Kartoffelsalat, Erbsen-Maisgemüse",
+      healthy: "Gemüsepfanne mexikanisch, Ebly, Blattsalat Bio",
+      veg: "Apfelstrudel mit Vanillesauce",
+      dessert: "Erdbeerkompott", evening: "Pizzaschnitte Champignon, Rohkostsalat" },
+    { day: "Do", date: "17.12.", iso: "2026-12-17", away: "Ausgang",
+      soup: "Rinderbouillon mit Flädle",
+      main1: "Putenschnitzel paniert, Bratensauce, Spiralnudeln, Zitrone, Blattsalat Bio",
+      healthy: "Putensteak, Bratensauce, Spiralnudeln, Blattsalat Bio",
+      veg: "Kartoffel-Gemüsegratin, Kräutersoße, Blattsalat Bio",
+      dessert: "Frische Kiwi", evening: "Schwarzwurst, Käsewurst, Senfgurken" },
+    { day: "Fr", date: "18.12.", iso: "2026-12-18", away: "Ausgang",
+      soup: "Kartoffelsuppe",
+      main1: "Berner Rolle (Schwein), Bratensauce, Kräuterpüree, Blattsalat",
+      healthy: "Seelachsfilet, Dillsoße, Reis, Ratatouillegemüse",
+      veg: "Pancake, Vanillesauce, Fruchtkompott",
+      dessert: "Pfirsichjoghurt", evening: "Thunfischsalat mit Oliven, Tomaten, Pepperoni" },
+    { day: "Sa", date: "19.12.", iso: "2026-12-19", away: "Heimfahrt/Ausgang",
+      brunch: "Brunch 09:30–11:30 Uhr",
+      dessert: "Fruchtkompott", evening: "Fleischkäse, Kartoffelsalat mit Gurke" },
+    { day: "So", date: "20.12.", iso: "2026-12-20", away: "Heimfahrt/Ausgang",
+      main1: "Hirschgulasch mit Sauerkirschen, Serviettenknödel, Rosenkohlgemüse",
+      healthy: "Putenrollbraten, Tomaten-Basilikumsoße, Bandnudeln, grüner Salat Bio",
+      veg: "Tofu in Erdnusssoße, Reis, grüner Salat Bio",
+      dessert: "Grießpudding, Vanillepudding",
+      evening: "Pfefferschinken, Spargelschinken, Kichererbsensalat" }
+  ];
+  function kitchenStatus(message, type) {
+    setStatusBox(document.getElementById("kitchen-status"), message, type);
+  }
+  function choicesForDay(d) {
+    var choices = [];
+    if (d.brunch) {
+      choices.push({ value: "Brunch", label: d.brunch, detail: "Verlängertes Frühstück statt Mittagessen-Wahl" });
+    } else {
+      choices.push({ value: "Hauptgericht 1", label: "Hauptgericht 1", detail: d.main1 });
+      choices.push({ value: "Bewusst gesund", label: "Bewusst gesund", detail: d.healthy });
+      choices.push({ value: "Vegetarisch", label: "Vegetarisch", detail: d.veg });
+    }
+    choices.push({ value: d.away, label: d.away, detail: "Ich esse nicht im Haus" });
+    return choices;
+  }
+  function renderMyWeek() {
+    var list = document.getElementById("my-week");
+    list.innerHTML = "";
+    MENU.forEach(function (d) {
+      var li = el("li");
+      li.appendChild(el("span", "day", d.day + " " + d.date));
+      var choice = kitchenChoices[d.iso];
+      li.appendChild(el("span", "choice" + (choice ? "" : " none"), choice || "Noch nicht gewählt"));
+      list.appendChild(li);
+    });
+  }
+  function renderMenuDay(index) {
+    selectedMenuDay = index;
+    var d = MENU[index];
+    var box = document.getElementById("menu-day");
+    box.innerHTML = "";
+    box.appendChild(el("h4", "choice-title", "Mittagessen am " + d.day + " " + d.date + " wählen"));
+    var options = el("div", "meal-options");
+    options.setAttribute("role", "group");
+    options.setAttribute("aria-label", "Mittagessen am " + d.day + " " + d.date);
+    choicesForDay(d).forEach(function (c) {
+      var btn = el("button", "meal-btn");
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", kitchenChoices[d.iso] === c.value ? "true" : "false");
+      btn.appendChild(document.createTextNode(c.label));
+      btn.appendChild(el("small", null, c.detail));
+      btn.addEventListener("click", function () { saveKitchenChoice(d, c.value, btn); });
+      options.appendChild(btn);
+    });
+    box.appendChild(options);
+
+    var info = el("div", "menu-info");
+    info.appendChild(el("h4", null, d.day + " " + d.date + " · Info"));
+    if (d.soup) {
+      var p1 = el("p");
+      p1.appendChild(el("span", "lbl", "Suppe"));
+      p1.appendChild(document.createTextNode(d.soup));
+      info.appendChild(p1);
+    }
+    if (d.dessert) {
+      var p2 = el("p");
+      p2.appendChild(el("span", "lbl", "Dessert"));
+      p2.appendChild(document.createTextNode(d.dessert));
+      info.appendChild(p2);
+    }
+    var p3 = el("p");
+    p3.appendChild(el("span", "lbl", "Abendessen (nur Info, keine Auswahl)"));
+    p3.appendChild(document.createTextNode(d.evening));
+    info.appendChild(p3);
+    box.appendChild(info);
+  }
+  function renderKitchen() {
+    var tabsBox = document.getElementById("day-tabs");
+    tabsBox.innerHTML = "";
+    MENU.forEach(function (d, i) {
+      var btn = el("button", "day-btn");
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", i === selectedMenuDay ? "true" : "false");
+      btn.appendChild(document.createTextNode(d.day + " "));
+      btn.appendChild(el("small", null, d.date));
+      btn.addEventListener("click", function () {
+        tabsBox.querySelectorAll(".day-btn").forEach(function (b) {
+          b.setAttribute("aria-pressed", "false");
+        });
+        btn.setAttribute("aria-pressed", "true");
+        kitchenStatus("", "info");
+        renderMenuDay(i);
+      });
+      tabsBox.appendChild(btn);
+    });
+    renderMenuDay(selectedMenuDay);
+    renderMyWeek();
+  }
+  function loadKitchenChoices() {
+    if (!client || !currentUser) return;
+    client.from("kitchen_choices").select("choice_date,choice")
+      .eq("user_id", currentUser.id)
+      .then(function (result) {
+        if (result.error) return;
+        kitchenChoices = {};
+        (result.data || []).forEach(function (row) {
+          kitchenChoices[String(row.choice_date).slice(0, 10)] = row.choice;
+        });
+        renderKitchen();
+      }).catch(function () { /* Anzeige bleibt, Auswahl geht beim Tippen erneut */ });
+  }
+  function saveKitchenChoice(day, value, btn) {
+    if (!client || !currentUser) return;
+    btn.disabled = true;
+    kitchenStatus("Auswahl wird gespeichert …", "info");
+    client.from("kitchen_choices").select("id")
+      .eq("user_id", currentUser.id).eq("choice_date", day.iso)
+      .then(function (result) {
+        if (result.error) throw result.error;
+        var existing = result.data && result.data[0];
+        if (existing) {
+          return client.from("kitchen_choices").update({ choice: value }).eq("id", existing.id);
+        }
+        return client.from("kitchen_choices").insert({
+          user_id: currentUser.id,
+          choice_date: day.iso,
+          choice: value
+        });
+      }).then(function (result) {
+        btn.disabled = false;
+        if (result && result.error) throw result.error;
+        kitchenChoices[day.iso] = value;
+        renderKitchen();
+        kitchenStatus("Gespeichert: " + value + " am " + day.day + " " + day.date + ". Du kannst die Wahl jederzeit ändern.", "ok");
+      }).catch(function () {
+        btn.disabled = false;
+        kitchenStatus("Die Auswahl konnte nicht gespeichert werden. Bitte noch einmal versuchen.", "error");
+      });
+  }
+  renderKitchen();
+
+  /* ---------- Mein Therapieplan ---------- */
   var NO_LOCATION_TITLES = ["Hausgruppe", "Hausdienst"];
   function needsLocation(title, location) {
     if (location && String(location).trim()) return false;
@@ -1284,7 +1590,6 @@
     }
     return true;
   }
-
   function suggestedLocation(title, location) {
     if (location && String(location).trim()) return String(location).trim();
     var t = String(title || "").toLowerCase();
@@ -1293,7 +1598,6 @@
     }
     return "";
   }
-
   function normalizeWeekday(value) {
     if (value === null || value === undefined || value === "") return "";
     if (typeof value === "number" || /^\d+$/.test(String(value).trim())) {
@@ -1308,7 +1612,6 @@
     }
     return String(value).trim();
   }
-
   function weekdayValue(name, format) {
     var i = WEEKDAYS.indexOf(name);
     if (format === "lower") return name.toLowerCase();
@@ -1317,7 +1620,6 @@
     if (format === "int0") return i;
     return name;
   }
-
   function isWeekdayFormatError(error) {
     if (!error) return false;
     var code = String(error.code || "");
@@ -1326,13 +1628,11 @@
       msg.indexOf("weekday") !== -1 || msg.indexOf("invalid input syntax") !== -1 ||
       msg.indexOf("check constraint") !== -1;
   }
-
   function formatOrder() {
     var all = ["text", "lower", "short", "int1", "int0"];
     if (!weekdayFormat) return all;
     return [weekdayFormat].concat(all.filter(function (f) { return f !== weekdayFormat; }));
   }
-
   function toRow(entry, format) {
     return {
       user_id: currentUser.id,
@@ -1343,8 +1643,6 @@
       location: entry.location || null
     };
   }
-
-  /* Speichert Termine; probiert bei Bedarf andere Wochentag-Formate der Datenbank */
   function insertEntries(entries) {
     var formats = formatOrder();
     var attempt = function (index) {
@@ -1358,7 +1656,6 @@
     };
     return attempt(0);
   }
-
   function updateEntry(id, entry) {
     var formats = formatOrder();
     var attempt = function (index) {
@@ -1372,132 +1669,10 @@
     };
     return attempt(0);
   }
-
-  /* ---------- Anmelden / Registrieren ---------- */
-  var tabLogin = document.getElementById("tab-login");
-  var tabRegister = document.getElementById("tab-register");
-  var loginForm = document.getElementById("login-form");
-  var registerForm = document.getElementById("register-form");
-
-  function showAuthTab(which) {
-    var login = which === "login";
-    tabLogin.setAttribute("aria-pressed", login ? "true" : "false");
-    tabRegister.setAttribute("aria-pressed", login ? "false" : "true");
-    loginForm.hidden = !login;
-    registerForm.hidden = login;
-  }
-  tabLogin.addEventListener("click", function () { showAuthTab("login"); });
-  tabRegister.addEventListener("click", function () { showAuthTab("register"); });
-
-  function setBusy(button, busy, busyText, normalText) {
-    button.disabled = busy;
-    button.textContent = busy ? busyText : normalText;
-  }
-
-  loginForm.addEventListener("submit", function (event) {
-    event.preventDefault();
-    if (!client) { setStatus("Die Verbindung zur Datenbank konnte nicht aufgebaut werden. Bitte lade die Seite neu.", "error"); return; }
-    var email = document.getElementById("login-email").value.trim();
-    var password = document.getElementById("login-password").value;
-    if (!email || !password) { setStatus("Bitte E-Mail und Passwort eingeben.", "error"); return; }
-    var button = document.getElementById("login-submit");
-    setBusy(button, true, "Anmelden läuft …", "Anmelden");
-    setStatus("", "info");
-    client.auth.signInWithPassword({ email: email, password: password }).then(function (result) {
-      setBusy(button, false, "", "Anmelden");
-      if (result.error) { setStatus(germanError(result.error), "error"); return; }
-      document.getElementById("login-password").value = "";
-      setStatus("Willkommen zurück! Deine Termine werden geladen.", "ok");
-    }).catch(function (error) {
-      setBusy(button, false, "", "Anmelden");
-      setStatus(germanError(error), "error");
-    });
-  });
-
-  registerForm.addEventListener("submit", function (event) {
-    event.preventDefault();
-    if (!client) { setStatus("Die Verbindung zur Datenbank konnte nicht aufgebaut werden. Bitte lade die Seite neu.", "error"); return; }
-    var name = document.getElementById("register-name").value.trim();
-    var email = document.getElementById("register-email").value.trim();
-    var password = document.getElementById("register-password").value;
-    if (!name) { setStatus("Bitte deinen Namen eingeben.", "error"); return; }
-    if (!email) { setStatus("Bitte deine E-Mail eingeben.", "error"); return; }
-    if (!password || password.length < 6) { setStatus("Bitte ein Passwort mit mindestens 6 Zeichen wählen.", "error"); return; }
-    var button = document.getElementById("register-submit");
-    setBusy(button, true, "Registrierung läuft …", "Registrieren und anmelden");
-    setStatus("", "info");
-    client.auth.signUp({
-      email: email,
-      password: password,
-      options: { data: { display_name: name } }
-    }).then(function (result) {
-      setBusy(button, false, "", "Registrieren und anmelden");
-      if (result.error) { setStatus(germanError(result.error), "error"); return; }
-      var user = result.data && result.data.user;
-      if (user && user.identities && user.identities.length === 0) {
-        setStatus("Diese E-Mail ist schon registriert. Bitte melde dich mit deinem Passwort an.", "error");
-        document.getElementById("login-email").value = email;
-        showAuthTab("login");
-        return;
-      }
-      document.getElementById("register-password").value = "";
-      if (result.data && result.data.session) {
-        setStatus("Registrierung fertig – du bist angemeldet. Jetzt kannst du deinen Therapieplan hochladen.", "ok");
-      } else {
-        document.getElementById("login-email").value = email;
-        showAuthTab("login");
-        setStatus("Registrierung erhalten. Bitte melde dich jetzt mit E-Mail und Passwort an.", "info");
-      }
-    }).catch(function (error) {
-      setBusy(button, false, "", "Registrieren und anmelden");
-      setStatus(germanError(error), "error");
-    });
-  });
-
-  document.getElementById("logout-btn").addEventListener("click", function () {
-    if (!client) return;
-    client.auth.signOut().then(function (result) {
-      if (result && result.error) { setStatus(germanError(result.error), "error"); return; }
-      setStatus("Du bist abgemeldet. Deine Termine sind jetzt nicht mehr sichtbar.", "ok");
-    }).catch(function (error) { setStatus(germanError(error), "error"); });
-  });
-
-  function displayName(user) {
-    var meta = user.user_metadata || {};
-    return meta.display_name || meta.full_name || meta.name || user.email || "";
-  }
-
-  function showLoggedOut() {
-    currentUser = null;
-    entriesLoadedFor = null;
-    editingId = null;
-    authBox.hidden = false;
-    appBox.hidden = true;
-    document.getElementById("entries-box").innerHTML = "";
-    document.getElementById("correction-box").hidden = true;
-    document.getElementById("correction-list").innerHTML = "";
-    resetUpload();
-    resetManualForm();
-  }
-
-  function showLoggedIn(user) {
-    var sameUser = currentUser && currentUser.id === user.id;
-    currentUser = user;
-    authBox.hidden = true;
-    appBox.hidden = false;
-    var name = displayName(user);
-    document.getElementById("plan-greeting").textContent = name ? "Hallo, " + name + "!" : "Hallo!";
-    document.getElementById("plan-user-line").textContent =
-      "Angemeldet als " + (user.email || name) + ". Deine Termine sind nur für dich sichtbar.";
-    if (!sameUser || entriesLoadedFor !== user.id) loadEntries();
-  }
-
-  /* ---------- Termine laden und anzeigen ---------- */
   function timeText(value) {
     if (!value) return "";
     return String(value).slice(0, 5);
   }
-
   function loadEntries() {
     if (!client || !currentUser) return;
     var summary = document.getElementById("entries-summary");
@@ -1511,18 +1686,15 @@
         }
         entriesLoadedFor = currentUser.id;
         renderEntries(result.data || []);
-      })
-      .catch(function (error) {
+      }).catch(function (error) {
         summary.textContent = "Deine Termine konnten nicht geladen werden.";
         setStatus(germanError(error), "error");
       });
   }
-
   function renderEntries(entries) {
     var box = document.getElementById("entries-box");
     var summary = document.getElementById("entries-summary");
     box.innerHTML = "";
-
     var normalized = entries.map(function (e) {
       return {
         id: e.id,
@@ -1538,92 +1710,56 @@
       if (da !== db) return (da === -1 ? 99 : da) - (db === -1 ? 99 : db);
       return a.start_time < b.start_time ? -1 : (a.start_time > b.start_time ? 1 : 0);
     });
-
     if (!normalized.length) {
       summary.textContent = "Noch keine Termine gespeichert.";
-      var empty = document.createElement("p");
-      empty.className = "empty-plan";
-      empty.textContent = "Dein Therapieplan ist noch leer. Lade oben ein Foto deines Papierplans hoch – oder trage den ersten Termin unten von Hand ein.";
-      box.appendChild(empty);
+      box.appendChild(el("p", "empty-box",
+        "Dein Therapieplan ist noch leer. Lade oben ein Foto deines Papierplans hoch – oder trage den ersten Termin unten von Hand ein."));
       return;
     }
-
     var missing = normalized.filter(function (e) { return needsLocation(e.title, e.location); }).length;
     summary.textContent = normalized.length + (normalized.length === 1 ? " Termin" : " Termine") + " gespeichert." +
       (missing ? " " + missing + (missing === 1 ? " Ort ist" : " Orte sind") + " noch zu prüfen (gelb markiert)." : "");
-
     WEEKDAYS.forEach(function (day) {
       var dayEntries = normalized.filter(function (e) { return e.weekday === day; });
       if (!dayEntries.length) return;
-      var group = document.createElement("div");
-      group.className = "day-group";
-      var heading = document.createElement("h5");
-      heading.textContent = day;
-      group.appendChild(heading);
-      var list = document.createElement("ul");
-      list.className = "entry-list";
+      var group = el("div", "day-group");
+      group.appendChild(el("h4", null, day));
+      var list = el("ul", "entry-list");
       dayEntries.forEach(function (entry) { list.appendChild(entryRow(entry)); });
       group.appendChild(list);
       box.appendChild(group);
     });
-
     var other = normalized.filter(function (e) { return WEEKDAYS.indexOf(e.weekday) === -1; });
     if (other.length) {
-      var group2 = document.createElement("div");
-      group2.className = "day-group";
-      var heading2 = document.createElement("h5");
-      heading2.textContent = "Wochentag zu prüfen";
-      group2.appendChild(heading2);
-      var list2 = document.createElement("ul");
-      list2.className = "entry-list";
+      var group2 = el("div", "day-group");
+      group2.appendChild(el("h4", null, "Wochentag zu prüfen"));
+      var list2 = el("ul", "entry-list");
       other.forEach(function (entry) { list2.appendChild(entryRow(entry)); });
       group2.appendChild(list2);
       box.appendChild(group2);
     }
   }
-
   function entryRow(entry) {
-    var li = document.createElement("li");
+    var li = el("li", "entry" + (needsLocation(entry.title, entry.location) ? " needs-location" : ""));
     var missing = needsLocation(entry.title, entry.location);
-    li.className = "entry" + (missing ? " needs-location" : "");
-
-    var time = document.createElement("span");
-    time.className = "entry-time";
-    time.textContent = entry.start_time + (entry.end_time ? "–" + entry.end_time : "") + " Uhr";
-    li.appendChild(time);
-
-    var main = document.createElement("div");
-    main.className = "entry-main";
-    var title = document.createElement("div");
-    title.className = "entry-title";
-    title.textContent = entry.title || "(ohne Titel)";
-    if (missing) {
-      var badge = document.createElement("span");
-      badge.className = "check-badge";
-      badge.textContent = "Ort zu prüfen";
-      title.appendChild(badge);
-    }
+    li.appendChild(el("span", "entry-time",
+      entry.start_time + (entry.end_time ? "–" + entry.end_time : "") + " Uhr"));
+    var main = el("div", "entry-main");
+    var title = el("div", "entry-title", entry.title || "(ohne Titel)");
+    if (missing) title.appendChild(el("span", "check-badge", "Ort zu prüfen"));
     main.appendChild(title);
-    var loc = document.createElement("div");
-    loc.className = "entry-loc";
-    loc.textContent = entry.location ? "Ort: " + entry.location :
-      (missing ? "Ort fehlt – bitte mit „Bearbeiten“ ergänzen." : "Kein Ort nötig.");
-    main.appendChild(loc);
+    main.appendChild(el("div", "entry-loc", entry.location ? "Ort: " + entry.location :
+      (missing ? "Ort fehlt – bitte mit „Bearbeiten“ ergänzen." : "Kein Ort nötig.")));
     li.appendChild(main);
 
-    var btns = document.createElement("div");
-    btns.className = "entry-btns";
-    var editBtn = document.createElement("button");
+    var btns = el("div", "entry-btns");
+    var editBtn = el("button", "btn ghost small-btn", "Bearbeiten");
     editBtn.type = "button";
-    editBtn.className = "btn-small";
-    editBtn.textContent = "Bearbeiten";
     editBtn.addEventListener("click", function () { startEdit(entry); });
     btns.appendChild(editBtn);
 
-    var deleteBtn = document.createElement("button");
+    var deleteBtn = el("button", "btn danger-ghost small-btn", "Löschen");
     deleteBtn.type = "button";
-    deleteBtn.className = "btn-small danger";
-    deleteBtn.textContent = "Löschen";
     deleteBtn.addEventListener("click", function () {
       if (deleteBtn.getAttribute("data-confirm") !== "1") {
         deleteBtn.setAttribute("data-confirm", "1");
@@ -1659,16 +1795,14 @@
     return li;
   }
 
-  /* ---------- Termin manuell hinzufügen / bearbeiten ---------- */
+  /* Termin manuell hinzufügen / bearbeiten */
   var manualForm = document.getElementById("manual-form");
   var manualTitleInput = document.getElementById("manual-title-input");
   var manualLocation = document.getElementById("manual-location");
-
   manualTitleInput.addEventListener("change", function () {
     var suggestion = suggestedLocation(manualTitleInput.value, manualLocation.value);
     if (suggestion && !manualLocation.value.trim()) manualLocation.value = suggestion;
   });
-
   function resetManualForm() {
     editingId = null;
     manualForm.reset();
@@ -1676,7 +1810,6 @@
     document.getElementById("manual-submit").textContent = "Termin hinzufügen";
     document.getElementById("manual-cancel").hidden = true;
   }
-
   function startEdit(entry) {
     editingId = entry.id;
     document.getElementById("manual-weekday").value =
@@ -1691,12 +1824,10 @@
     document.getElementById("manual-title").scrollIntoView({ behavior: "smooth", block: "center" });
     manualTitleInput.focus();
   }
-
   document.getElementById("manual-cancel").addEventListener("click", function () {
     resetManualForm();
     setStatus("Bearbeiten abgebrochen. Es wurde nichts geändert.", "info");
   });
-
   manualForm.addEventListener("submit", function (event) {
     event.preventDefault();
     if (!client || !currentUser) { setStatus("Bitte zuerst anmelden.", "error"); return; }
@@ -1731,12 +1862,11 @@
     });
   });
 
-  /* ---------- Foto hochladen und Termine erkennen ---------- */
+  /* Foto hochladen und Termine erkennen */
   var photoInput = document.getElementById("plan-photo");
   var preview = document.getElementById("upload-preview");
   var previewUrl = null;
   var uploadWarning = "";
-
   function resetUpload() {
     photoInput.value = "";
     preview.classList.remove("show");
@@ -1744,18 +1874,15 @@
     if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
     document.getElementById("ocr-progress").classList.remove("show");
     document.getElementById("ocr-progress-fill").style.width = "0";
-    var label = document.querySelector(".upload-box p");
-    if (label) label.textContent = "Noch kein Foto ausgewählt.";
+    document.getElementById("upload-file-name").textContent = "Noch kein Foto ausgewählt.";
     uploadWarning = "";
   }
-
   function setProgress(percent, text) {
     var wrap = document.getElementById("ocr-progress");
     wrap.classList.add("show");
     document.getElementById("ocr-progress-fill").style.width = Math.max(0, Math.min(100, percent)) + "%";
     document.getElementById("ocr-progress-text").textContent = text;
   }
-
   photoInput.addEventListener("change", function () {
     var file = photoInput.files && photoInput.files[0];
     if (!file) return;
@@ -1769,11 +1896,10 @@
     previewUrl = URL.createObjectURL(file);
     preview.src = previewUrl;
     preview.classList.add("show");
-    document.querySelector(".upload-box p").textContent = "Ausgewähltes Foto: " + file.name;
+    document.getElementById("upload-file-name").textContent = "Ausgewähltes Foto: " + file.name;
     document.getElementById("correction-box").hidden = true;
     setProgress(3, "Foto wird in deinem privaten Bereich gespeichert …");
     setStatus("", "info");
-
     var path = currentUser.id + "/therapieplan.jpg";
     client.storage.from("therapy-plans").upload(path, file, {
       upsert: true,
@@ -1789,7 +1915,6 @@
       runOcr(file);
     });
   });
-
   function runOcr(file) {
     if (!window.Tesseract || !window.Tesseract.recognize) {
       setProgress(0, "Texterkennung konnte nicht geladen werden.");
@@ -1824,14 +1949,11 @@
       setStatus("Die Texterkennung hat nicht geklappt. Bitte ein schärferes, gerades Foto versuchen oder die Termine unten von Hand eintragen.", "error");
     });
   }
-
-  /* Erkennt Zeilen mit HH:MM–HH:MM, Ort in Klammern, Wochentag aus Überschriften.
-     Was unsicher ist, bleibt leer und wird in der Korrekturansicht ergänzt. */
+  /* Erkennt Zeilen mit HH:MM–HH:MM, Ort in Klammern, Wochentag aus Überschriften */
   function parsePlanText(text) {
     var entries = [];
     var currentDay = "";
     var lines = String(text || "").split(/\r?\n/);
-
     function findWeekdays(line) {
       var lower = " " + line.toLowerCase().replace(/[^a-zäöüß]+/g, " ") + " ";
       var found = [];
@@ -1841,7 +1963,6 @@
       if (lower.indexOf(" sonnabend ") !== -1 && found.indexOf("Samstag") === -1) found.push("Samstag");
       return found;
     }
-
     function cleanTitle(raw) {
       var title = String(raw || "");
       WEEKDAYS.concat(["Sonnabend"]).forEach(function (day) {
@@ -1853,14 +1974,11 @@
       title = title.replace(/\s{2,}/g, " ").trim();
       return title;
     }
-
     function extractLocation(raw) {
       var matches = String(raw || "").match(/\(([^)]+)\)/g);
       if (!matches || !matches.length) return "";
-      var last = matches[matches.length - 1].replace(/^\(|\)$/g, "").trim();
-      return last;
+      return matches[matches.length - 1].replace(/^\(|\)$/g, "").trim();
     }
-
     lines.forEach(function (rawLine) {
       var line = String(rawLine || "").trim();
       if (!line) return;
@@ -1879,9 +1997,7 @@
           end: (eh < 10 ? "0" : "") + eh + ":" + m[4]
         });
       }
-
       if (!matches.length) {
-        /* Überschrift: Wochentag am Zeilenanfang oder kurze Zeile, nur ein Wochentag */
         if (daysInLine.length === 1) {
           var stripped = line.replace(/^[\s\-–—:;|•·]+/, "");
           var startsWithDay = stripped.toLowerCase().indexOf(daysInLine[0].toLowerCase()) === 0 ||
@@ -1890,12 +2006,10 @@
         }
         return;
       }
-
       if (daysInLine.length === 1) {
         var before = line.slice(0, matches[0].index).toLowerCase();
         if (before.indexOf(daysInLine[0].toLowerCase()) !== -1) currentDay = daysInLine[0];
       }
-
       matches.forEach(function (match, i) {
         var segment;
         if (matches.length === 1) {
@@ -1918,25 +2032,17 @@
         });
       });
     });
-
     return entries;
   }
-
-  /* ---------- Korrekturansicht ---------- */
+  /* Korrekturansicht */
   function correctionRow(entry) {
-    var row = document.createElement("div");
-    row.className = "correction-row";
-
+    var row = el("div", "correction-row");
     function field(labelText, input, wide) {
-      var wrap = document.createElement("div");
-      wrap.className = "field" + (wide ? " wide" : "");
-      var label = document.createElement("label");
-      label.textContent = labelText;
-      wrap.appendChild(label);
+      var wrap = el("div", "field" + (wide ? " wide" : ""));
+      wrap.appendChild(el("label", null, labelText));
       wrap.appendChild(input);
       return wrap;
     }
-
     var daySelect = document.createElement("select");
     daySelect.setAttribute("aria-label", "Wochentag");
     var placeholder = document.createElement("option");
@@ -1952,43 +2058,34 @@
     daySelect.value = entry.weekday || "";
     daySelect.className = "corr-weekday";
     row.appendChild(field("Wochentag", daySelect, false));
-
     var start = document.createElement("input");
     start.type = "time";
     start.value = entry.start_time || "";
     start.className = "corr-start";
     row.appendChild(field("Start", start, false));
-
     var end = document.createElement("input");
     end.type = "time";
     end.value = entry.end_time || "";
     end.className = "corr-end";
     row.appendChild(field("Ende", end, false));
-
     var title = document.createElement("input");
     title.type = "text";
     title.value = entry.title || "";
     title.placeholder = "Therapie / Titel";
     title.className = "corr-title";
     row.appendChild(field("Therapie / Titel", title, true));
-
     var location = document.createElement("input");
     location.type = "text";
     location.value = entry.location || "";
     location.placeholder = "Ort";
     location.className = "corr-location";
     row.appendChild(field("Ort", location, true));
-
-    var deleteBtn = document.createElement("button");
+    var deleteBtn = el("button", "btn danger-ghost small-btn", "Zeile löschen");
     deleteBtn.type = "button";
-    deleteBtn.className = "btn-small danger";
-    deleteBtn.textContent = "Zeile löschen";
     deleteBtn.addEventListener("click", function () { row.remove(); });
     row.appendChild(deleteBtn);
-
     function refreshHighlight() {
-      var missing = needsLocation(title.value, location.value);
-      row.classList.toggle("needs-location", missing);
+      row.classList.toggle("needs-location", needsLocation(title.value, location.value));
     }
     title.addEventListener("change", function () {
       var suggestion = suggestedLocation(title.value, location.value);
@@ -1999,7 +2096,6 @@
     refreshHighlight();
     return row;
   }
-
   function showCorrection(entries, rawText) {
     var box = document.getElementById("correction-box");
     var list = document.getElementById("correction-list");
@@ -2018,19 +2114,15 @@
     box.hidden = false;
     box.scrollIntoView({ behavior: "smooth", block: "start" });
   }
-
   document.getElementById("correction-add").addEventListener("click", function () {
     document.getElementById("correction-list").appendChild(
-      correctionRow({ weekday: "", start_time: "", end_time: "", title: "", location: "" })
-    );
+      correctionRow({ weekday: "", start_time: "", end_time: "", title: "", location: "" }));
   });
-
   document.getElementById("correction-discard").addEventListener("click", function () {
     document.getElementById("correction-box").hidden = true;
     document.getElementById("correction-list").innerHTML = "";
     setStatus("Erkannte Termine verworfen. Es wurde nichts gespeichert.", "info");
   });
-
   document.getElementById("correction-save").addEventListener("click", function () {
     if (!client || !currentUser) { setStatus("Bitte zuerst anmelden.", "error"); return; }
     var rows = document.querySelectorAll("#correction-list .correction-row");
@@ -2045,15 +2137,9 @@
         location: ""
       };
       entry.location = suggestedLocation(entry.title, row.querySelector(".corr-location").value);
-      if (!entry.weekday && !entry.start_time && !entry.title) return; /* leere Zeile überspringen */
-      if (!entry.weekday || !entry.start_time || !entry.title) {
-        problems.push(index + 1);
-        return;
-      }
-      if (entry.end_time && entry.end_time <= entry.start_time) {
-        problems.push(index + 1);
-        return;
-      }
+      if (!entry.weekday && !entry.start_time && !entry.title) return;
+      if (!entry.weekday || !entry.start_time || !entry.title) { problems.push(index + 1); return; }
+      if (entry.end_time && entry.end_time <= entry.start_time) { problems.push(index + 1); return; }
       entries.push(entry);
     });
     if (problems.length) {
@@ -2080,6 +2166,132 @@
     });
   });
 
+  /* ---------- Anmeldung ---------- */
+  var tabLogin = document.getElementById("tab-login");
+  var tabRegister = document.getElementById("tab-register");
+  var loginForm = document.getElementById("login-form");
+  var registerForm = document.getElementById("register-form");
+  function showAuthTab(which) {
+    var login = which === "login";
+    tabLogin.setAttribute("aria-pressed", login ? "true" : "false");
+    tabRegister.setAttribute("aria-pressed", login ? "false" : "true");
+    loginForm.hidden = !login;
+    registerForm.hidden = login;
+  }
+  tabLogin.addEventListener("click", function () { showAuthTab("login"); });
+  tabRegister.addEventListener("click", function () { showAuthTab("register"); });
+  function authStatus(message, type) {
+    setStatusBox(document.getElementById("auth-status"), message, type);
+  }
+
+  loginForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!client) { authStatus("Die Verbindung zur Datenbank konnte nicht aufgebaut werden. Bitte lade die Seite neu.", "error"); return; }
+    var email = document.getElementById("login-email").value.trim();
+    var password = document.getElementById("login-password").value;
+    if (!email || !password) { authStatus("Bitte E-Mail und Passwort eingeben.", "error"); return; }
+    var button = document.getElementById("login-submit");
+    setBusy(button, true, "Anmelden läuft …", "Anmelden");
+    authStatus("", "info");
+    client.auth.signInWithPassword({ email: email, password: password }).then(function (result) {
+      setBusy(button, false, "", "Anmelden");
+      if (result.error) { authStatus(germanError(result.error), "error"); return; }
+      document.getElementById("login-password").value = "";
+    }).catch(function (error) {
+      setBusy(button, false, "", "Anmelden");
+      authStatus(germanError(error), "error");
+    });
+  });
+
+  registerForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!client) { authStatus("Die Verbindung zur Datenbank konnte nicht aufgebaut werden. Bitte lade die Seite neu.", "error"); return; }
+    var name = document.getElementById("register-name").value.trim();
+    var email = document.getElementById("register-email").value.trim();
+    var password = document.getElementById("register-password").value;
+    if (!name) { authStatus("Bitte deinen Namen eingeben.", "error"); return; }
+    if (!email) { authStatus("Bitte deine E-Mail eingeben.", "error"); return; }
+    if (!password || password.length < 6) { authStatus("Bitte ein Passwort mit mindestens 6 Zeichen wählen.", "error"); return; }
+    var button = document.getElementById("register-submit");
+    setBusy(button, true, "Registrierung läuft …", "Registrieren und anmelden");
+    authStatus("", "info");
+    client.auth.signUp({
+      email: email,
+      password: password,
+      options: { data: { display_name: name } }
+    }).then(function (result) {
+      setBusy(button, false, "", "Registrieren und anmelden");
+      if (result.error) { authStatus(germanError(result.error), "error"); return; }
+      var user = result.data && result.data.user;
+      if (user && user.identities && user.identities.length === 0) {
+        authStatus("Diese E-Mail ist schon registriert. Bitte melde dich mit deinem Passwort an.", "error");
+        document.getElementById("login-email").value = email;
+        showAuthTab("login");
+        return;
+      }
+      document.getElementById("register-password").value = "";
+      if (!(result.data && result.data.session)) {
+        document.getElementById("login-email").value = email;
+        showAuthTab("login");
+        authStatus("Registrierung erhalten. Bitte melde dich jetzt mit E-Mail und Passwort an.", "info");
+      }
+    }).catch(function (error) {
+      setBusy(button, false, "", "Registrieren und anmelden");
+      authStatus(germanError(error), "error");
+    });
+  });
+
+  document.getElementById("logout-btn").addEventListener("click", function () {
+    if (!client) return;
+    client.auth.signOut().then(function (result) {
+      if (result && result.error) { authStatus(germanError(result.error), "error"); return; }
+      authStatus("Du bist abgemeldet. Deine Daten sind jetzt nicht mehr sichtbar.", "ok");
+    }).catch(function (error) { authStatus(germanError(error), "error"); });
+  });
+
+  function showLoggedOut() {
+    var wasLoggedIn = !!currentUser;
+    currentUser = null;
+    entriesLoadedFor = null;
+    editingId = null;
+    signupsByEvent = {};
+    signupsLoaded = false;
+    kitchenChoices = {};
+    document.getElementById("view-auth").hidden = false;
+    document.getElementById("tabbar").hidden = true;
+    document.getElementById("main").classList.add("no-nav");
+    document.querySelectorAll("[data-view]").forEach(function (section) { section.hidden = true; });
+    document.getElementById("entries-box").innerHTML = "";
+    document.getElementById("correction-box").hidden = true;
+    document.getElementById("correction-list").innerHTML = "";
+    document.getElementById("chat-messages").innerHTML = "";
+    resetUpload();
+    resetManualForm();
+    renderSignups();
+    renderKitchen();
+    if (wasLoggedIn) window.scrollTo(0, 0);
+  }
+  function showLoggedIn(user) {
+    var sameUser = currentUser && currentUser.id === user.id;
+    currentUser = user;
+    document.getElementById("view-auth").hidden = true;
+    document.getElementById("tabbar").hidden = false;
+    document.getElementById("main").classList.remove("no-nav");
+    var name = displayNameOf(user);
+    document.getElementById("mein-greeting").textContent = name ? "Hallo, " + name + "!" : "Mein RinggenGO";
+    document.getElementById("mein-user-line").textContent =
+      "Angemeldet als " + (user.email || name) + ". Dein Therapieplan, deine Küche, deine Freizeit.";
+    document.getElementById("chat-as-label").textContent =
+      "Nachricht schreiben" + (name ? " als " + name : "");
+    if (!sameUser) {
+      openMein(null);
+      switchView("aktuelles");
+      loadSignups();
+      loadKitchenChoices();
+      if (entriesLoadedFor !== user.id) loadEntries();
+    }
+  }
+
   /* ---------- Start: Sitzung wiederherstellen ---------- */
   if (window.supabase && window.supabase.createClient) {
     client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
@@ -2097,11 +2309,11 @@
       }
     }).catch(function () {
       showLoggedOut();
-      setStatus("Die Verbindung zur Datenbank hat nicht geklappt. Anmelden geht, sobald die Internetverbindung wieder da ist.", "info");
+      authStatus("Die Verbindung zur Datenbank hat nicht geklappt. Anmelden geht, sobald die Internetverbindung wieder da ist.", "info");
     });
   } else {
     showLoggedOut();
-    setStatus("Die Anmeldung konnte nicht geladen werden. Bitte Internetverbindung prüfen und die Seite neu laden.", "error");
+    authStatus("Die Anmeldung konnte nicht geladen werden. Bitte Internetverbindung prüfen und die Seite neu laden.", "error");
   }
 })();
 </script>
