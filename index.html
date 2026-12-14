@@ -616,10 +616,10 @@
     <!-- ===== Aktuelles ===== -->
     <section id="view-aktuelles" data-view="aktuelles" aria-label="Aktuelles" hidden>
       <h2 class="view-title">Aktuelles</h2>
-      <p class="view-sub">Stand: Montag, 14.12.2026</p>
+      <p class="view-sub" id="aktuelles-stand"></p>
 
-      <div class="ticker" aria-label="Abwesenheiten heute">
-        <span class="ticker-track">Folgende Mitarbeitende sind heute nicht im Haus: Frau Weinel, Frau Aicher, Herr Andreev, Frau Melißnig, Herr Heller</span>
+      <div class="ticker" id="absence-ticker" aria-label="Abwesenheiten heute" hidden>
+        <span class="ticker-track" id="absence-ticker-track"></span>
       </div>
 
       <div class="card weather-row" id="weather-card" hidden>
@@ -1212,6 +1212,58 @@
       applyTheme(now === "dark" ? "light" : "dark");
     });
   });
+
+  /* ---------- Abwesenheits-Banner (datumsgebunden, Europe/Berlin) ----------
+     Die Namen gelten nur für ihren eigenen Tag. Ohne Eintrag für heute
+     bleibt das Banner leer bzw. wird gar nicht gezeigt. Neue Namen
+     einfach als neue Zeile mit Datum eintragen, z. B.:
+       "2026-12-16": ["Frau Beispiel", "Herr Beispiel"]
+     Für Dienstag, 15.12.2026 ist niemand abwesend – bewusst kein Eintrag. */
+  var ABSENCES_BY_DATE = {
+    "2026-12-14": ["Frau Weinel", "Frau Aicher", "Herr Andreev", "Frau Melißnig", "Herr Heller"]
+  };
+  function berlinToday() {
+    try {
+      var parts = {};
+      new Intl.DateTimeFormat("de-DE", {
+        timeZone: "Europe/Berlin",
+        weekday: "long", day: "2-digit", month: "2-digit", year: "numeric"
+      }).formatToParts(new Date()).forEach(function (part) {
+        parts[part.type] = part.value;
+      });
+      return {
+        key: parts.year + "-" + parts.month + "-" + parts.day,
+        label: parts.weekday + ", " + parts.day + "." + parts.month + "." + parts.year
+      };
+    } catch (e) {
+      var now = new Date();
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      return {
+        key: now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()),
+        label: WEEKDAYS[(now.getDay() + 6) % 7] + ", " + pad(now.getDate()) + "." +
+               pad(now.getMonth() + 1) + "." + now.getFullYear()
+      };
+    }
+  }
+  function renderAbsenceBanner() {
+    var today = berlinToday();
+    var stand = document.getElementById("aktuelles-stand");
+    if (stand) stand.textContent = "Stand: " + today.label;
+    var ticker = document.getElementById("absence-ticker");
+    var track = document.getElementById("absence-ticker-track");
+    if (!ticker || !track) return;
+    var names = ABSENCES_BY_DATE[today.key];
+    if (names && names.length) {
+      track.textContent = "Folgende Mitarbeitende sind heute nicht im Haus: " + names.join(", ");
+      ticker.hidden = false;
+    } else {
+      track.textContent = "";
+      ticker.hidden = true;
+    }
+  }
+  renderAbsenceBanner();
+  /* Falls die App über Mitternacht offen bleibt: Datum und Banner laufend prüfen */
+  setInterval(renderAbsenceBanner, 60000);
 
   /* ---------- Untere Navigationsleiste ---------- */
   var bottomNav = document.getElementById("bottom-nav");
