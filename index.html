@@ -223,8 +223,9 @@
   .hours{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px}
   .hours h4{margin:0 0 7px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--blue)}
   .hours ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;font-size:13.5px}
-  .hours li{display:flex;justify-content:space-between;gap:12px}
-  .hours li span:last-child{font-weight:700;white-space:nowrap}
+  .hours li{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;min-width:0}
+  .hours li span{min-width:0}
+  .hours li span:last-child{font-weight:700;text-align:right}
 
   /* Sportzeiten */
   .sport-list{margin:0;padding:0;list-style:none;display:grid;gap:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -507,6 +508,7 @@
         </div>
         <div class="phone-nav" aria-hidden="true">
           <span class="on"><i>⌂</i>Aktuelles</span>
+          <span><i>✚</i>Klinik</span>
           <span><i>▭</i>Chat</span>
           <span><i>▦</i>Mein RinggenGO</span>
           <span><i>☰</i>Mehr</span>
@@ -520,7 +522,7 @@
   <section id="funktionen">
     <div class="wrap">
       <h2>Was RinggenGO kann</h2>
-      <p class="section-lead">Sechs Bereiche, die den Klinikalltag einfacher machen – für Patienten wie für das Team. Aktuelles, Sportzeiten, Speiseplan und Krisennummern unten sind die echten Inhalte der App.</p>
+      <p class="section-lead">Sieben Bereiche, die den Klinikalltag einfacher machen – für Patienten wie für das Team. Aktuelles, Klinik, Sportzeiten, Speiseplan und Krisennummern unten sind die echten Inhalte der App.</p>
 
       <p class="stand-note">
         <span class="i" aria-hidden="true">i</span>
@@ -560,7 +562,75 @@
           </div>
         </article>
 
-        <!-- 2 Chat -->
+        <!-- 2 Klinik -->
+        <article class="card" id="klinik">
+          <div class="card-head">
+            <div class="icon blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h3a1 1 0 0 1 1 1v11M2 21h20M10 7v6M7 10h6"/></svg>
+            </div>
+            <div>
+              <h3>Klinik</h3>
+              <p class="sub">Nummern, Zeiten und Hausregeln an einem Ort</p>
+            </div>
+          </div>
+          <p>Alles Wichtige zur Fachklinik Ringgenhof auf einen Blick: Klinik-Nummern zum Antippen, Krisenbereich, Speisesaal-Zeiten, Sporthalle und Hausregeln.</p>
+          <div class="demo">
+            <div class="demo-label"><span>Fachklinik Ringgenhof</span><span class="pill blue">Echte Nummern</span></div>
+            <div class="stack">
+              <div class="crisis-row">
+                <div><b>Medizinische Abteilung</b><small>Direkt in der Klinik</small></div>
+                <a class="crisis-num" href="tel:+497503920162">07503 920162</a>
+              </div>
+              <div class="crisis-row">
+                <div><b>Tages-/Nachtdienst</b><small>Rund um die Uhr erreichbar</small></div>
+                <a class="crisis-num" href="tel:+4915118236788">0151 18236788</a>
+              </div>
+            </div>
+
+            <div class="demo-label" style="margin-top:16px"><span>Wenn es dir schlecht geht – wichtige Nummern</span></div>
+            <div class="stack">
+              <div class="crisis-row">
+                <div><b>Telefonseelsorge</b><small>Kostenlos, rund um die Uhr, anonym</small></div>
+                <a class="crisis-num" href="tel:+498001110111">0800 111 0 111</a>
+              </div>
+              <div class="crisis-row">
+                <div><b>Notruf</b><small>Bei akuter Gefahr</small></div>
+                <a class="crisis-num" href="tel:112">112</a>
+              </div>
+            </div>
+
+            <div class="hours">
+              <h4>Öffnungszeiten Speisesaal</h4>
+              <ul>
+                <li><span>Mo–Fr Frühstück</span><span>7:00–7:45 Uhr</span></li>
+                <li><span>Mo–Fr Mittagessen</span><span>12:00–13:00 Uhr</span></li>
+                <li><span>Mo–Fr Abendessen</span><span>17:30–18:30 Uhr</span></li>
+                <li><span>Sa Brunch</span><span>9:30–11:30 Uhr</span></li>
+                <li><span>So verlängertes Frühstück mit Mittagessen</span><span>9:30–11:30 Uhr</span></li>
+              </ul>
+            </div>
+
+            <div class="hours">
+              <h4>Sporthalle</h4>
+              <ul>
+                <li><span>Mo–Fr Therapiezeiten</span><span>08:00–12:30 · 13:30–18:00 Uhr</span></li>
+                <li><span>Abends Sport</span><span>19:00–21:00 Uhr</span></li>
+              </ul>
+              <p style="margin:9px 0 0;font-size:13.5px">Alle Sportzeiten im Detail stehen unten bei <a href="#sport"><b>Mein Freizeit &amp; Sport</b></a>.</p>
+            </div>
+
+            <div class="hours">
+              <h4>Hausregeln</h4>
+              <ul style="grid-template-columns:1fr">
+                <li><span>Im Chat respektvoll miteinander umgehen</span></li>
+                <li><span>Einladungscode und Zugangsdaten nicht an andere weitergeben</span></li>
+                <li><span>Verstöße über „Nachricht melden“ an die Moderation melden</span></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 Chat -->
         <article class="card">
           <div class="card-head">
             <div class="icon blue" aria-hidden="true">
@@ -677,7 +747,7 @@
         </article>
 
         <!-- 5 Freizeit & Sport -->
-        <article class="card wide">
+        <article class="card wide" id="sport">
           <div class="card-head">
             <div class="icon blue" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18M3.5 9h17M3.5 15h17"/></svg>
