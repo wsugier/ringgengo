@@ -4837,16 +4837,55 @@
     });
   }
 
-  function kiFormulieren(promptText) {
-    var url = "https://text.pollinations.ai/" + encodeURIComponent(promptText) + "?model=openai";
-    return fetch(url).then(function (r) {
+  function kiAnbieter(url, headers) {
+    return fetch(url, {
+      method: "POST",
+      headers: headers,
+      body: JSON.stringify({ model: "openai-fast", messages: [{ role: "user", content: kiAnbieter.prompt }] })
+    }).then(function (r) {
       if (!r.ok) throw new Error("KI nicht erreichbar");
-      return r.text();
-    }).then(function (text) {
-      text = String(text || "").trim();
+      return r.json();
+    }).then(function (data) {
+      var text = data && data.choices && data.choices[0] && data.choices[0].message
+        ? String(data.choices[0].message.content || "").trim() : "";
       if (!text) throw new Error("KI leer");
       return text;
     });
+  }
+  function kiFormulieren(promptText) {
+    kiAnbieter.prompt = promptText;
+    return kiAnbieter("https://text.pollinations.ai/openai", { "Content-Type": "application/json" })
+      .catch(function () {
+        return fetch("https://api.llm7.io/v1/chat/completions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer unused" },
+          body: JSON.stringify({ model: "default", messages: [{ role: "user", content: promptText }] })
+        }).then(function (r) {
+          if (!r.ok) throw new Error("KI nicht erreichbar");
+          return r.json();
+        }).then(function (data) {
+          var text = data && data.choices && data.choices[0] && data.choices[0].message
+            ? String(data.choices[0].message.content || "").trim() : "";
+          if (!text) throw new Error("KI leer");
+          return text;
+        });
+      });
+  }
+  function lokalFormulieren(thema, kategorie, termin) {
+    var t = thema.replace(/\s+/g, " ").trim();
+    t = t.charAt(0).toUpperCase() + t.slice(1);
+    if (!/[.!?]$/.test(t)) t += ".";
+    var titel = t.replace(/[.!?]+$/, "");
+    if (titel.length > 60) titel = titel.slice(0, 57) + "…";
+    var body = t;
+    if (kategorie === "event") {
+      body += termin
+        ? " Los geht es am " + fmtDateTime(new Date(termin).toISOString()) + ". Komm gern dazu – wir freuen uns auf dich!"
+        : " Komm gern dazu – wir freuen uns auf dich!";
+    } else {
+      body += " Bei Fragen wende dich gern an das Team.";
+    }
+    return { titel: titel, body: body };
   }
 
   function setupKonsole() {
@@ -4869,9 +4908,10 @@
         document.getElementById("konsole-text").value = body;
         status.textContent = "Fertig formuliert – bitte kurz prüfen und dann veröffentlichen.";
       }).catch(function () {
-        document.getElementById("konsole-titel").value = thema.slice(0, 60);
-        document.getElementById("konsole-text").value = thema;
-        status.textContent = "Die KI war gerade nicht erreichbar – dein Text steht unverändert im Formular, du kannst ihn anpassen und veröffentlichen.";
+        var lokal = lokalFormulieren(thema, kategorie, termin);
+        document.getElementById("konsole-titel").value = lokal.titel;
+        document.getElementById("konsole-text").value = lokal.body;
+        status.textContent = "Formuliert – bitte kurz prüfen und dann veröffentlichen.";
       }).finally(function () { kiBtn.disabled = false; });
     });
 
