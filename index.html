@@ -112,7 +112,29 @@
   .theme-switch button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
 
   /* ---------- Allgemeine Bausteine ---------- */
-  h2.view-title{font-size:33px;line-height:1.2;margin:0 0 4px;font-weight:700}
+  /* Ansicht-Überschriften kleiner, als einzeilige Laufschrift (rechts → links).
+     Der Text steht mehrfach im Track, damit die Schrift ohne Lücke durchläuft;
+     nur die erste Kopie wird vorgelesen, die übrigen sind aria-hidden. */
+  h2.view-title{
+    font-size:20px;line-height:1.3;margin:0 0 10px;font-weight:700;
+    overflow:hidden;white-space:nowrap;
+    background:var(--surface);border:1px solid var(--border);border-radius:999px;
+    padding:8px 0;box-shadow:var(--shadow-sm);
+  }
+  .view-title-track{display:inline-flex;width:max-content;animation:view-title-ticker 14s linear infinite}
+  .view-title-copy{white-space:nowrap;padding:0 1.6rem}
+  .view-title-copy::after{content:"•";color:var(--accent-bright);margin-left:3.2rem}
+  h2.view-title:hover .view-title-track{animation-play-state:paused}
+  @keyframes view-title-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .title-row>h2.view-title,.card-head>h2.view-title{flex:1;min-width:0}
+  .card-head>h2.view-title{margin-bottom:8px}
+  @media (prefers-reduced-motion:reduce){
+    h2.view-title{white-space:normal}
+    .view-title-track{animation:none;width:auto}
+    .view-title-copy{white-space:normal}
+    .view-title-copy::after{content:none}
+    .view-title-copy[aria-hidden="true"]{display:none}
+  }
   .view-sub{margin:0 0 16px;color:var(--dim);font-size:17px}
   .card{
     background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
@@ -1152,7 +1174,7 @@
 
     <!-- ===== Aktuelles ===== -->
     <section id="view-aktuelles" data-view="aktuelles" aria-label="Aktuelles" hidden>
-      <h2 class="view-title">Aktuelles</h2>
+      <h2 class="view-title"><span class="view-title-track"><span class="view-title-copy">Aktuelles</span><span class="view-title-copy" aria-hidden="true">Aktuelles</span><span class="view-title-copy" aria-hidden="true">Aktuelles</span><span class="view-title-copy" aria-hidden="true">Aktuelles</span><span class="view-title-copy" aria-hidden="true">Aktuelles</span><span class="view-title-copy" aria-hidden="true">Aktuelles</span></span></h2>
       <p class="view-sub" id="aktuelles-stand"></p>
 
       <p class="ticker" id="absence-ticker" role="status" hidden>
@@ -1314,7 +1336,7 @@
 
     <!-- ===== Klinik ===== -->
     <section id="view-klinik" data-view="klinik" aria-label="Klinik" hidden>
-      <h2 class="view-title">Klinik</h2>
+      <h2 class="view-title"><span class="view-title-track"><span class="view-title-copy">Klinik</span><span class="view-title-copy" aria-hidden="true">Klinik</span><span class="view-title-copy" aria-hidden="true">Klinik</span><span class="view-title-copy" aria-hidden="true">Klinik</span><span class="view-title-copy" aria-hidden="true">Klinik</span><span class="view-title-copy" aria-hidden="true">Klinik</span></span></h2>
       <p class="view-sub">Fachklinik Ringgenhof – Lageplan, Ansprechpartner, Öffnungszeiten und wichtige Nummern.</p>
 
       <div class="clinic-tabs" role="tablist" aria-label="Bereiche der Klinik">
@@ -1507,7 +1529,7 @@
     <!-- ===== Chat ===== -->
     <section id="view-chat" data-view="chat" aria-label="Chat" hidden>
       <div class="title-row">
-        <h2 class="view-title">Chat in RinggenGO!</h2>
+        <h2 class="view-title"><span class="view-title-track"><span class="view-title-copy">Chat in RinggenGO!</span><span class="view-title-copy" aria-hidden="true">Chat in RinggenGO!</span><span class="view-title-copy" aria-hidden="true">Chat in RinggenGO!</span><span class="view-title-copy" aria-hidden="true">Chat in RinggenGO!</span><span class="view-title-copy" aria-hidden="true">Chat in RinggenGO!</span><span class="view-title-copy" aria-hidden="true">Chat in RinggenGO!</span></span></h2>
         <button type="button" class="info-btn" id="chat-info-btn" aria-expanded="false" aria-controls="chat-info-panel" aria-label="Informationen zum Chat anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
       </div>
       <div class="info-panel title-info-panel" id="chat-info-panel" hidden>
@@ -1551,7 +1573,7 @@
 
       <div id="mein-home">
         <div class="title-row">
-          <h2 class="view-title" id="mein-greeting">Mein RinggenGO!</h2>
+          <h2 class="view-title" id="mein-greeting"><span class="view-title-track"><span class="view-title-copy">Mein RinggenGO!</span><span class="view-title-copy" aria-hidden="true">Mein RinggenGO!</span><span class="view-title-copy" aria-hidden="true">Mein RinggenGO!</span><span class="view-title-copy" aria-hidden="true">Mein RinggenGO!</span><span class="view-title-copy" aria-hidden="true">Mein RinggenGO!</span><span class="view-title-copy" aria-hidden="true">Mein RinggenGO!</span></span></h2>
           <button type="button" class="info-btn" id="mein-home-info-btn" aria-expanded="false" aria-controls="mein-home-info-panel" aria-label="Informationen zu Mein RinggenGO! anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
         </div>
         <div class="info-panel title-info-panel" id="mein-home-info-panel" hidden>
@@ -1637,7 +1659,7 @@
       <div id="mein-plan" hidden>
         <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
         <div class="title-row">
-          <h2 class="view-title">Mein Therapieplan</h2>
+          <h2 class="view-title"><span class="view-title-track"><span class="view-title-copy">Mein Therapieplan</span><span class="view-title-copy" aria-hidden="true">Mein Therapieplan</span><span class="view-title-copy" aria-hidden="true">Mein Therapieplan</span><span class="view-title-copy" aria-hidden="true">Mein Therapieplan</span><span class="view-title-copy" aria-hidden="true">Mein Therapieplan</span><span class="view-title-copy" aria-hidden="true">Mein Therapieplan</span></span></h2>
           <button type="button" class="info-btn" id="plan-info-btn" aria-expanded="false" aria-controls="plan-info-panel" aria-label="Informationen zu Mein Therapieplan anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
         </div>
         <div class="info-panel title-info-panel" id="plan-info-panel" hidden>
@@ -1750,7 +1772,7 @@
       <div id="mein-kueche" hidden>
         <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
         <div class="card-head" style="align-items:flex-start">
-          <h2 class="view-title">Meine Küche</h2>
+          <h2 class="view-title"><span class="view-title-track"><span class="view-title-copy">Meine Küche</span><span class="view-title-copy" aria-hidden="true">Meine Küche</span><span class="view-title-copy" aria-hidden="true">Meine Küche</span><span class="view-title-copy" aria-hidden="true">Meine Küche</span><span class="view-title-copy" aria-hidden="true">Meine Küche</span><span class="view-title-copy" aria-hidden="true">Meine Küche</span></span></h2>
           <button type="button" class="info-btn" id="kitchen-info-btn" aria-expanded="false" aria-controls="kitchen-info-panel" aria-label="Informationen zu Meine Küche anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
         </div>
         <div class="info-panel" id="kitchen-info-panel" hidden style="margin-bottom:16px">
@@ -1800,7 +1822,7 @@
       <div id="mein-freizeit" hidden>
         <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
         <div class="title-row">
-          <h2 class="view-title">Mein Freizeit</h2>
+          <h2 class="view-title"><span class="view-title-track"><span class="view-title-copy">Mein Freizeit</span><span class="view-title-copy" aria-hidden="true">Mein Freizeit</span><span class="view-title-copy" aria-hidden="true">Mein Freizeit</span><span class="view-title-copy" aria-hidden="true">Mein Freizeit</span><span class="view-title-copy" aria-hidden="true">Mein Freizeit</span><span class="view-title-copy" aria-hidden="true">Mein Freizeit</span></span></h2>
           <button type="button" class="info-btn" id="freizeit-info-btn" aria-expanded="false" aria-controls="freizeit-info-panel" aria-label="Informationen zu Mein Freizeit anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
         </div>
         <div class="info-panel title-info-panel" id="freizeit-info-panel" hidden>
@@ -1842,7 +1864,7 @@
 
     <!-- ===== Tipps ===== -->
     <section id="view-tipps" data-view="tipps" aria-label="Tipps" hidden>
-      <h2 class="view-title">Gesundheitstipps</h2>
+      <h2 class="view-title"><span class="view-title-track"><span class="view-title-copy">Gesundheitstipps</span><span class="view-title-copy" aria-hidden="true">Gesundheitstipps</span><span class="view-title-copy" aria-hidden="true">Gesundheitstipps</span><span class="view-title-copy" aria-hidden="true">Gesundheitstipps</span><span class="view-title-copy" aria-hidden="true">Gesundheitstipps</span><span class="view-title-copy" aria-hidden="true">Gesundheitstipps</span></span></h2>
       <p class="view-sub">Allgemeine Informationen rund um Gesundheit und Sucht – keine medizinische Beratung im Einzelfall.</p>
 
       <aside class="card crisis-card" aria-label="Hilfe in Krisen">
@@ -1891,7 +1913,7 @@
 
     <!-- ===== Regeln ===== -->
     <section id="view-regeln" data-view="regeln" aria-label="Regeln" hidden>
-      <h2 class="view-title">Hausregeln</h2>
+      <h2 class="view-title"><span class="view-title-track"><span class="view-title-copy">Hausregeln</span><span class="view-title-copy" aria-hidden="true">Hausregeln</span><span class="view-title-copy" aria-hidden="true">Hausregeln</span><span class="view-title-copy" aria-hidden="true">Hausregeln</span><span class="view-title-copy" aria-hidden="true">Hausregeln</span><span class="view-title-copy" aria-hidden="true">Hausregeln</span></span></h2>
       <p class="view-sub">Diese Regeln gelten in RinggenGO! – besonders im Chat.</p>
 
       <div class="card">
@@ -5109,7 +5131,8 @@
     bottomNav.hidden = false;
     document.querySelector(".app").classList.add("has-nav");
     var name = displayNameOf(user);
-    document.getElementById("mein-greeting").textContent = "Mein RinggenGO!";
+    var greetingCopies = document.querySelectorAll("#mein-greeting .view-title-copy");
+    for (var gi = 0; gi < greetingCopies.length; gi++) greetingCopies[gi].textContent = "Mein RinggenGO!";
     document.getElementById("mein-user-line").textContent =
       "Angemeldet als " + (name || user.email || "");
     var tileBadge = document.getElementById("tile-plan-badge");
