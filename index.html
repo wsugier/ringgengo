@@ -466,6 +466,106 @@
     .dining-group span{font-size:15px}
   }
 
+  /* Patientenband-Plakat: moderner Rock-and-Roll-Look (dunkel, Orange/Gold,
+     Gitarrenhals-Motiv), gestaltete Karte wie das Speisesaal-Plakat */
+  .band-poster{
+    position:relative;overflow:hidden;padding:26px 18px 22px;text-align:center;
+    border:1px solid #8a5a1d;border-radius:20px;color:#f7efdb;
+    background:
+      radial-gradient(90% 42% at 50% -6%,rgba(240,125,26,.38),transparent 62%),
+      radial-gradient(70% 34% at 88% 108%,rgba(255,196,0,.20),transparent 65%),
+      radial-gradient(60% 30% at 6% 96%,rgba(240,125,26,.16),transparent 65%),
+      linear-gradient(168deg,#241407 0%,#17110b 46%,#0d0b09 100%);
+    box-shadow:0 12px 30px rgba(23,17,11,.45);
+  }
+  .band-poster::before{
+    content:"";position:absolute;inset:6px;border:1px solid rgba(255,196,0,.38);
+    border-radius:14px;pointer-events:none;z-index:2;
+  }
+  /* Gitarrenhals diagonal im Hintergrund */
+  .band-neck{
+    position:absolute;top:-70px;right:-46px;height:135%;width:auto;
+    transform:rotate(17deg);opacity:.55;pointer-events:none;
+  }
+  .band-inner{position:relative;z-index:1;min-width:0}
+  .band-eyebrow{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    margin:0 0 10px;color:#ffc400;font-size:13px;font-weight:800;
+    letter-spacing:.28em;text-transform:uppercase;
+  }
+  .band-eyebrow svg{width:18px;height:18px;flex:none}
+  .card.band-poster h3{
+    margin:0;color:#fff8ec;line-height:.98;text-transform:uppercase;
+    font-family:Impact,Haettenschweiler,"Arial Narrow Bold","Franklin Gothic Medium",sans-serif;
+    font-size:clamp(36px,11.5vw,54px);letter-spacing:.015em;font-weight:400;
+    text-shadow:3px 3px 0 rgba(240,125,26,.85),6px 6px 0 rgba(0,0,0,.45);
+  }
+  .card.band-poster h3 .band-name{
+    display:block;color:#ffc400;
+    background:linear-gradient(180deg,#ffe27a 8%,#ffc400 52%,#f07d1a 96%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:none;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.5));
+  }
+  .band-slogan{
+    display:inline-block;margin:16px 0 4px;padding:7px 20px 9px;
+    background:linear-gradient(92deg,#f07d1a,#ffc400 58%,#f07d1a);
+    color:#2a1503;border-radius:6px;transform:rotate(-2deg);
+    font-family:Impact,Haettenschweiler,"Arial Narrow Bold","Franklin Gothic Medium",sans-serif;
+    font-size:clamp(23px,7vw,31px);letter-spacing:.03em;line-height:1.1;
+    box-shadow:0 6px 16px rgba(0,0,0,.45);
+  }
+  .band-wanted{
+    display:flex;align-items:center;gap:12px;margin:22px 0 13px;
+    color:#ffc400;font-size:15px;font-weight:800;letter-spacing:.42em;text-transform:uppercase;
+  }
+  .band-wanted::before,.band-wanted::after{
+    content:"";flex:1;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,transparent,rgba(255,196,0,.75));
+  }
+  .band-wanted::after{background:linear-gradient(90deg,rgba(255,196,0,.75),transparent)}
+  .band-wanted span{margin-right:-.42em}
+  .band-roles{
+    margin:0;padding:0;list-style:none;
+    display:flex;flex-wrap:wrap;justify-content:center;gap:9px;
+  }
+  .band-roles li{
+    padding:8px 17px;border:1.5px solid rgba(255,196,0,.65);border-radius:999px;
+    background:rgba(0,0,0,.42);color:#fff3d6;
+    font-size:15.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+  }
+  .band-roles li:nth-child(odd){transform:rotate(-1.6deg)}
+  .band-roles li:nth-child(even){transform:rotate(1.6deg);border-color:rgba(240,125,26,.8)}
+  .band-text{margin:20px auto 0;max-width:26em;font-size:17px;line-height:1.55;color:#f3ead9}
+  .band-text strong{color:#ffc400}
+  .band-when{
+    margin:18px auto 0;max-width:340px;padding:13px 14px 12px;
+    border:1.5px dashed rgba(255,196,0,.7);border-radius:14px;
+    background:rgba(240,125,26,.13);
+  }
+  .band-when .band-day{
+    display:block;color:#ffc400;font-size:13px;font-weight:800;
+    letter-spacing:.3em;text-transform:uppercase;margin-bottom:3px;
+  }
+  .band-when .band-time{
+    display:block;color:#ffffff;line-height:1.05;
+    font-family:Impact,Haettenschweiler,"Arial Narrow Bold","Franklin Gothic Medium",sans-serif;
+    font-size:clamp(30px,9vw,40px);letter-spacing:.03em;
+    font-variant-numeric:tabular-nums;
+  }
+  .band-when .band-place{display:block;margin-top:5px;color:#f3ead9;font-size:15.5px;font-weight:600}
+  .band-contact{
+    margin:20px 0 0;padding-top:15px;border-top:1px solid rgba(255,196,0,.3);
+    color:#e8dcc2;font-size:15px;line-height:1.5;
+  }
+  .band-contact b{color:#ffffff}
+  @media (max-width:380px){
+    .band-poster{padding:22px 13px 19px}
+    .band-eyebrow{font-size:11.5px;letter-spacing:.22em;gap:7px}
+    .band-roles li{font-size:14.5px;padding:7px 14px}
+    .band-text{font-size:16px}
+  }
+
   .participants-box{background:var(--surface-alt);border-radius:12px;padding:14px 15px;margin-top:16px}
   .participants-box h4{margin:0;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   .participants-box h4 svg{width:19px;height:19px}
@@ -1559,6 +1659,53 @@
             <button type="button" class="btn" data-signup-btn="ried-wanderung" aria-pressed="false">Bin dabei</button>
             <span class="small muted" data-signup-note="ried-wanderung" role="status"></span>
           </div>
+        </div>
+      </article>
+
+      <article class="card band-poster" aria-label="Patientenband Ringgenhof – Rock'n Roll ohne Stoff">
+        <svg class="band-neck" viewBox="0 0 120 640" fill="none" aria-hidden="true">
+          <path d="M38 96 46 18a8 8 0 0 1 8-7h12a8 8 0 0 1 8 7l8 78z" fill="#120a04" stroke="rgba(240,125,26,.55)" stroke-width="2"/>
+          <g fill="#ffc400" opacity="0.8">
+            <circle cx="34" cy="34" r="4"/><circle cx="86" cy="34" r="4"/>
+            <circle cx="36" cy="58" r="4"/><circle cx="84" cy="58" r="4"/>
+            <circle cx="38" cy="82" r="4"/><circle cx="82" cy="82" r="4"/>
+          </g>
+          <rect x="38" y="96" width="44" height="544" fill="#160c04" stroke="rgba(240,125,26,.55)" stroke-width="2"/>
+          <g stroke="rgba(255,196,0,.5)" stroke-width="2.4">
+            <path d="M38 142h44M38 188h44M38 234h44M38 280h44M38 326h44M38 372h44M38 418h44M38 464h44M38 510h44M38 556h44M38 602h44"/>
+          </g>
+          <g fill="#ffc400" opacity="0.75">
+            <circle cx="60" cy="211" r="4.5"/><circle cx="60" cy="303" r="4.5"/>
+            <circle cx="60" cy="395" r="4.5"/><circle cx="52" cy="487" r="4.5"/><circle cx="68" cy="487" r="4.5"/>
+          </g>
+          <g stroke="rgba(255,243,214,.65)" stroke-width="1.3">
+            <path d="M44 96v544M50.5 96v544M57 96v544M63 96v544M69.5 96v544M76 96v544"/>
+          </g>
+        </svg>
+        <div class="band-inner">
+          <p class="band-eyebrow">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5A3.5 3.5 0 1 1 5.5 15c.54 0 1.05.13 1.5.35V4.6c0-.45.3-.85.74-.97l10-2.5A1 1 0 0 1 19 2.1v12.4a3.5 3.5 0 1 1-2-3.16V5.32L9 7.32z"/></svg>
+            <span>Jeden Mittwoch · Musikraum</span>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18.5A3.5 3.5 0 1 1 5.5 15c.54 0 1.05.13 1.5.35V4.6c0-.45.3-.85.74-.97l10-2.5A1 1 0 0 1 19 2.1v12.4a3.5 3.5 0 1 1-2-3.16V5.32L9 7.32z"/></svg>
+          </p>
+          <h3>Patientenband<span class="band-name">Ringgenhof</span></h3>
+          <p class="band-slogan">Rock&rsquo;n Roll ohne Stoff</p>
+          <p class="band-wanted"><span>wanted</span></p>
+          <ul class="band-roles" aria-label="Gesuchte Musikerinnen und Musiker">
+            <li>Drums</li>
+            <li>Guitars</li>
+            <li>Bass</li>
+            <li>Rhythm</li>
+            <li>Keyboards</li>
+            <li>Vocals</li>
+          </ul>
+          <p class="band-text">Die Band spielt <strong>jeden Mittwoch um 18:30 Uhr</strong> (bis 20:00 Uhr) im Musikraum mit Herrn Maier und sucht <strong>neue Gesichter</strong> – Treffpunkt für Interessierte. Einfach vorbeikommen und mitspielen!</p>
+          <p class="band-when">
+            <span class="band-day">Jeden Mittwoch</span>
+            <span class="band-time">18:30 – 20:00 Uhr</span>
+            <span class="band-place">im Musikraum · mit Herrn Maier</span>
+          </p>
+          <p class="band-contact">Kontakt: <b>Dieter Maier</b>, Therapeut / Musiker</p>
         </div>
       </article>
 
