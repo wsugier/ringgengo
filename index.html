@@ -1872,7 +1872,7 @@
               <button type="button" class="info-btn" id="tile-kueche-info-btn" aria-expanded="false" aria-controls="tile-kueche-info-panel" aria-label="Informationen zu Meine Küche anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
             </div>
             <div class="info-panel" id="tile-kueche-info-panel" hidden>
-            <p>Speiseplan der Woche: Was es zum Mittag- und Abendessen gibt, welche Gerichte zur Auswahl stehen und die Öffnungszeiten des Speisesaals.</p>
+            <p>Speiseplan der Woche: Was es zum Mittag- und Abendessen gibt und die Öffnungszeiten des Speisesaals.</p>
             <button type="button" class="close-info" id="tile-kueche-info-close">× Schließen</button>
           </div>
           </div>
@@ -2021,7 +2021,7 @@
           <button type="button" class="info-btn" id="kitchen-info-btn" aria-expanded="false" aria-controls="kitchen-info-panel" aria-label="Informationen zu Meine Küche anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
         </div>
         <div class="info-panel" id="kitchen-info-panel" hidden style="margin-bottom:16px">
-          <p>Hier siehst du den Speiseplan der Woche: die Gerichte zum Mittagessen, das Abendessen und die Öffnungszeiten des Speisesaals. Eine Essenswahl ist zurzeit nicht möglich.</p>
+          <p>Hier siehst du den Speiseplan der Woche: die Gerichte zum Mittagessen, das Abendessen und die Öffnungszeiten des Speisesaals.</p>
           <button type="button" class="close-info" id="kitchen-info-close">× Schließen</button>
         </div>
         <p class="view-sub">Speiseplan KW 51 · 14.–20.12.2026</p>
@@ -4167,9 +4167,7 @@
       dessert: "Grießpudding, Vanillepudding",
       evening: "Pfefferschinken, Spargelschinken, Kichererbsensalat" }
   ];
-  /* Nur Information: Der Speiseplan wird angezeigt, eine Essenswahl
-     ist zurzeit nicht möglich (die Funktion kommt später zurück).
-     Es werden keine kitchen_choices gelesen oder geschrieben. */
+  /* Nur Information: Der Speiseplan wird angezeigt. */
   function menuRow(label, text) {
     var p = el("p");
     p.appendChild(el("span", "lbl", label));
