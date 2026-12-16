@@ -231,6 +231,20 @@
     font-weight:600;font-size:17px;color:var(--dim);min-height:48px;
   }
   .auth-tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  /* „Passwort vergessen?“ und Formulare zum Zurücksetzen */
+  .forgot-link{
+    display:block;margin:6px auto 0;border:0;background:none;color:var(--accent);
+    font-weight:600;font-size:16px;padding:10px 14px;min-height:44px;text-decoration:underline;
+  }
+  .auth-form-title{
+    font-family:"Iowan Old Style",Palatino,Georgia,serif;color:var(--heading);
+    font-size:23px;line-height:1.25;margin:0 0 6px;
+  }
+  .auth-form-text{margin:0 0 16px;color:var(--dim)}
+  .auth-back-link{
+    display:block;margin:6px auto 0;border:0;background:none;color:var(--accent);
+    font-weight:600;font-size:16px;padding:10px 14px;min-height:44px;
+  }
 
   /* ---------- Krisen- / Klinik-Nummern (wie CrisisBox in der App) ----------
      Aufklappbar und kompakt: zugeklappt nur die Titelzeile mit Herz-Symbol
@@ -1048,35 +1062,13 @@
     font-weight:700;color:var(--dim);min-height:56px;text-align:center;line-height:1.25;
   }
   .day-btn small{display:block;font-size:13px;font-weight:600;opacity:.85}
-  .day-btn .day-check{display:block;font-size:13px;line-height:1.2}
   .day-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
   .menu-day-title{font-family:"Iowan Old Style",Palatino,Georgia,serif;color:var(--heading);font-size:26px;margin:0 0 12px}
-  .choice-title{margin:0 0 10px;font-size:20px;font-family:"Iowan Old Style",Palatino,Georgia,serif;color:var(--heading)}
-  .meal-options{display:grid;gap:10px}
-  .meal-btn{
-    text-align:left;border:1px solid var(--border);background:var(--surface);border-radius:12px;
-    padding:13px 15px;font-weight:700;color:var(--text);min-height:58px;width:100%;
-    transition:border-color .15s ease,background-color .15s ease;
-  }
-  .meal-btn small{display:block;font-weight:400;color:var(--dim);font-size:15px;margin-top:2px;line-height:1.45}
-  .meal-btn[aria-pressed="true"]{border:2px solid var(--accent);background:var(--soft-orange)}
-  .meal-btn .meal-check{color:var(--accent);font-weight:800}
   .menu-info{background:var(--surface-alt);border-radius:12px;padding:14px 15px;margin-top:16px}
   .menu-info h4{margin:0 0 8px;font-size:16px;color:var(--heading)}
   .menu-info p{margin:0 0 9px}
   .menu-info p:last-child{margin-bottom:0}
   .menu-info .lbl{color:var(--dim);font-size:14px;display:block;font-weight:600}
-  .week-progress{height:10px;border-radius:999px;background:var(--surface-alt);overflow:hidden;margin:12px 0}
-  .week-progress-fill{height:100%;background:var(--accent-bright);border-radius:999px;transition:width .3s ease}
-  .week-list{margin:0;padding:0;list-style:none}
-  .week-list li{
-    display:flex;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;align-items:baseline;
-    padding:8px 4px;border-radius:10px;
-  }
-  .week-list li.is-selected{background:var(--surface-alt)}
-  .week-list .day{font-weight:700;white-space:nowrap}
-  .week-list .choice{font-weight:600;text-align:right;color:var(--heading)}
-  .week-list .choice.none{color:var(--dim);font-weight:400}
 
   /* ---------- Sport / Freizeit (kompakte Wochenliste) ---------- */
   .sport-section-title{font-size:26px;margin:4px 0 6px}
@@ -1303,14 +1295,14 @@
         </div>
         <div class="info-panel" id="welcome-info-panel" hidden>
           <p>Aktuelles und Events lesen, im Chat austauschen, Gesundheitstipps finden – und unter „Mein RinggenGO!“ Therapieplan, Küche und Freizeit nutzen.</p>
-          <p>Mit dem Einladungscode ist RinggenGO! nur für Patienten der Fachklinik Ringgenhof offen. Unter „Mein RinggenGO!“ findest du Therapieplan, Küche und Freizeit – Therapieplan und Essenswahl verlangen eine Anmeldung.</p>
+          <p>Mit dem Einladungscode ist RinggenGO! nur für Patienten der Fachklinik Ringgenhof offen. Unter „Mein RinggenGO!“ findest du Therapieplan, Küche und Freizeit – der Therapieplan verlangt eine Anmeldung.</p>
           <button type="button" class="close-info" id="welcome-info-close">× Schließen</button>
         </div>
         <p><strong>Zugang nur mit Einladungscode der Klinik.</strong></p>
       </div>
 
       <div class="card">
-        <div class="auth-tabs" role="group" aria-label="Anmelden oder registrieren">
+        <div class="auth-tabs" id="auth-tabs" role="group" aria-label="Anmelden oder registrieren">
           <button type="button" class="auth-tab" id="tab-login" aria-pressed="true">Anmelden</button>
           <button type="button" class="auth-tab" id="tab-register" aria-pressed="false">Registrieren</button>
         </div>
@@ -1325,6 +1317,34 @@
             <input id="login-password" name="password" type="password" autocomplete="current-password" required />
           </div>
           <button type="submit" class="btn block" id="login-submit">Anmelden</button>
+          <button type="button" class="forgot-link" id="forgot-link">Passwort vergessen?</button>
+        </form>
+
+        <form id="forgot-form" novalidate hidden>
+          <h3 class="auth-form-title">Passwort vergessen?</h3>
+          <p class="auth-form-text">Gib deine E-Mail-Adresse ein. Du bekommst eine E-Mail mit einem Link – darüber kannst du ein neues Passwort wählen.</p>
+          <div class="field">
+            <label for="forgot-email">E-Mail</label>
+            <input id="forgot-email" name="email" type="email" autocomplete="email" placeholder="deine@email.de" required />
+          </div>
+          <button type="submit" class="btn block" id="forgot-submit">Neues Passwort anfordern</button>
+          <button type="button" class="auth-back-link" id="forgot-back">Zurück zur Anmeldung</button>
+        </form>
+
+        <form id="reset-form" novalidate hidden>
+          <h3 class="auth-form-title">Neues Passwort wählen</h3>
+          <p class="auth-form-text">Du hast den Link aus der E-Mail geöffnet. Wähle jetzt ein neues Passwort für dein Konto.</p>
+          <div class="field">
+            <label for="reset-password">Neues Passwort</label>
+            <input id="reset-password" name="password" type="password" autocomplete="new-password" required />
+            <small>Mindestens 6 Zeichen. Bitte ein eigenes Passwort wählen, das nur du kennst.</small>
+          </div>
+          <div class="field">
+            <label for="reset-password-repeat">Neues Passwort wiederholen</label>
+            <input id="reset-password-repeat" name="password_repeat" type="password" autocomplete="new-password" required />
+          </div>
+          <button type="submit" class="btn block" id="reset-submit">Neues Passwort speichern</button>
+          <button type="button" class="btn block" id="reset-continue" hidden>Weiter zu RinggenGO!</button>
         </form>
 
         <form id="register-form" novalidate hidden>
@@ -1799,7 +1819,7 @@
         </div>
         <div class="info-panel title-info-panel" id="mein-home-info-panel" hidden>
             <p>Dein persönlicher Bereich: deine Anmeldungen, Therapieplan, Küche und Freizeit an einem Ort. Unter „Meine Anmeldungen“ stehen nur Termine, für die du dich selbst angemeldet hast – sie bleiben bis zum Termin sichtbar und verschwinden danach automatisch.</p>
-            <p><strong>Gut zu wissen:</strong> Du bist angemeldet – Aktuelles, Klinik, Chat, Tipps und Regeln sind für dich offen. Therapieplan und Essenswahl gehören zu deinem persönlichen Bereich und sind nur für dich sichtbar.</p>
+            <p><strong>Gut zu wissen:</strong> Du bist angemeldet – Aktuelles, Klinik, Chat, Tipps und Regeln sind für dich offen. Dein Therapieplan gehört zu deinem persönlichen Bereich und ist nur für dich sichtbar.</p>
             <button type="button" class="close-info" id="mein-home-info-close">× Schließen</button>
           </div>
         <div class="account-strip">
@@ -1845,14 +1865,14 @@
                 <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V2M7 2v20M20 15V2a5 5 0 0 0-3 5v6a2 2 0 0 0 2 2h1Zm0 0v7"/></svg></span>
                 <span class="tile-open-text">
                   <b>Meine Küche</b>
-                  <span class="tile-badge">Mittagessen für die Woche wählen</span>
+                  <span class="tile-badge">Speiseplan der Woche ansehen</span>
                 </span>
                 <span class="chev" aria-hidden="true">›</span>
               </button>
               <button type="button" class="info-btn" id="tile-kueche-info-btn" aria-expanded="false" aria-controls="tile-kueche-info-panel" aria-label="Informationen zu Meine Küche anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
             </div>
             <div class="info-panel" id="tile-kueche-info-panel" hidden>
-            <p>Speiseplan der Woche: Mittagessen wählen, Abendessen und Öffnungszeiten ansehen, „Ausgang“ für Tage eintragen, an denen du nicht da bist.</p>
+            <p>Speiseplan der Woche: Was es zum Mittag- und Abendessen gibt, welche Gerichte zur Auswahl stehen und die Öffnungszeiten des Speisesaals.</p>
             <button type="button" class="close-info" id="tile-kueche-info-close">× Schließen</button>
           </div>
           </div>
@@ -2001,10 +2021,10 @@
           <button type="button" class="info-btn" id="kitchen-info-btn" aria-expanded="false" aria-controls="kitchen-info-panel" aria-label="Informationen zu Meine Küche anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
         </div>
         <div class="info-panel" id="kitchen-info-panel" hidden style="margin-bottom:16px">
-          <p>Mittagessen bitte wählen, Abendessen ist nur zur Info. „Ausgang“ (Sa/So „Heimfahrt/Ausgang“) für Tage, an denen du nicht da bist. Die Küche erhält nur Gesamtzahlen pro Tag, keine Namenslisten.</p>
+          <p>Hier siehst du den Speiseplan der Woche: die Gerichte zum Mittagessen, das Abendessen und die Öffnungszeiten des Speisesaals. Eine Essenswahl ist zurzeit nicht möglich.</p>
           <button type="button" class="close-info" id="kitchen-info-close">× Schließen</button>
         </div>
-        <p class="view-sub">Speiseplan KW 51 · 14.–20.12.2026. Wähle dein Mittagessen pro Tag.</p>
+        <p class="view-sub">Speiseplan KW 51 · 14.–20.12.2026</p>
 
         <details class="card hours-card hours-details">
           <summary>
@@ -2032,24 +2052,10 @@
           </div>
         </details>
 
-        <details class="card hours-details">
-          <summary>
-            <h3>Meine Woche</h3>
-            <span class="hours-toggle"><span class="when-closed">Anzeigen</span><span class="when-open">Ausblenden</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
-          </summary>
-          <div class="hours-details-body">
-            <div class="week-progress" role="progressbar" aria-label="Gewählte Mittagessen in dieser Woche" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="week-progress">
-              <div class="week-progress-fill" id="week-progress-fill" style="width:0%"></div>
-            </div>
-            <p class="small muted" id="week-progress-text" style="margin-bottom:8px"></p>
-            <ul class="week-list" id="my-week"></ul>
-          </div>
-        </details>
 
         <div class="card">
           <div class="day-tabs" role="group" aria-label="Wochentag für den Speiseplan wählen" id="day-tabs"></div>
           <div id="menu-day"></div>
-          <p class="status" id="kitchen-status" role="status" aria-live="polite"></p>
         </div>
       </div>
 
@@ -2202,7 +2208,7 @@
 
       <div class="card privacy-card" aria-label="Datenschutz">
         <h3>Datenschutz</h3>
-        <p>Hier steht in klarer Sprache, welche Daten in RinggenGO! entstehen, wofür sie gebraucht werden und welche Rechte du hast. Kurz gesagt: Deine Daten werden nur intern für den Klinikalltag verwendet – für Chat, Anmeldungen, Essenswahl und deinen eigenen Therapieplan. Es gibt keine Werbung, keinen Verkauf von Daten und keine Weitergabe an Dritte zu Werbe- oder sonstigen fremden Zwecken.</p>
+        <p>Hier steht in klarer Sprache, welche Daten in RinggenGO! entstehen, wofür sie gebraucht werden und welche Rechte du hast. Kurz gesagt: Deine Daten werden nur intern für den Klinikalltag verwendet – für Chat, Anmeldungen und deinen eigenen Therapieplan. Es gibt keine Werbung, keinen Verkauf von Daten und keine Weitergabe an Dritte zu Werbe- oder sonstigen fremden Zwecken.</p>
 
         <h4>1. Wer ist verantwortlich?</h4>
         <p>Verantwortlicher für RinggenGO! ist <strong>W. Sugier</strong> – selbst Patient und Betreiber dieser Seite. Bei Fragen zum Datenschutz oder zu deinen Daten erreichst du ihn per E-Mail unter <a href="mailto:ringgengo.app@gmail.com">ringgengo.app@gmail.com</a>.</p>
@@ -2213,7 +2219,6 @@
           <li>damit du dich anmelden und die geschlossenen Bereiche nutzen kannst,</li>
           <li>für den Chat mit anderen Patienten,</li>
           <li>für Anmeldungen, zum Beispiel zu Sport, Veranstaltungen oder der Ried-Wanderung,</li>
-          <li>für deine Essenswahl in „Meine Küche“ (die Küche erhält nur Gesamtzahlen pro Tag, keine Namenslisten),</li>
           <li>für deinen eigenen Therapieplan unter „Mein RinggenGO!“.</li>
         </ul>
         <p>Für andere Zwecke werden deine Daten nicht verwendet.</p>
@@ -2224,7 +2229,6 @@
           <li><strong>Bei der Registrierung:</strong> dein Name beziehungsweise Anzeigename, deine E-Mail-Adresse und dein Passwort (siehe Punkt 5).</li>
           <li><strong>Im Chat:</strong> deine Nachrichten zusammen mit deinem Anzeigenamen und der Uhrzeit.</li>
           <li><strong>Bei Anmeldungen:</strong> zu welchen Terminen oder Veranstaltungen du dich angemeldet hast.</li>
-          <li><strong>Bei der Essenswahl:</strong> welche Gerichte du für welche Tage gewählt hast.</li>
           <li><strong>Beim Therapieplan:</strong> die Termine, die du selbst eingetragen oder nach dem Prüfen übernommen hast.</li>
         </ul>
         <p>Bitte schreibe in den Chat keine besonders privaten Angaben über dich oder andere – was dort steht, können andere angemeldete Patienten lesen.</p>
@@ -2239,7 +2243,7 @@
         <h4>6. Dienstleister: Supabase und GitHub Pages</h4>
         <p>Damit die Seite technisch läuft, werden zwei Dienstleister eingesetzt:</p>
         <ul>
-          <li><strong>Supabase</strong> (Server in Frankfurt, EU) für dein Konto und die gespeicherten Daten wie Chat-Nachrichten, Anmeldungen, Essenswahlen und Therapieplan.</li>
+          <li><strong>Supabase</strong> (Server in Frankfurt, EU) für dein Konto und die gespeicherten Daten wie Chat-Nachrichten, Anmeldungen und Therapieplan.</li>
           <li><strong>GitHub Pages</strong> für die Bereitstellung der Webseite selbst.</li>
         </ul>
         <p>Diese Dienstleister verarbeiten Daten nur, damit RinggenGO! funktioniert. Eine Weitergabe an sonstige Dritte findet nicht statt.</p>
@@ -2331,7 +2335,6 @@
   var signupsByEvent = {};   /* event_key -> [{display_name, detail, user_id}] */
   var signupsLoaded = false;
   var signupsLoadError = "";
-  var kitchenChoices = {};    /* "2026-12-14" -> "Hauptgericht 1" */
   var selectedMenuDay = 0;
 
   function el(tag, cls, text) {
@@ -2372,6 +2375,14 @@
     }
     if (msg.indexOf("invalid email") !== -1 || msg.indexOf("unable to validate email") !== -1 || msg.indexOf("email address") !== -1) {
       return "Diese E-Mail-Adresse sieht nicht gültig aus. Bitte prüfe sie und versuche es noch einmal.";
+    }
+    if (msg.indexOf("same password") !== -1 || msg.indexOf("should be different") !== -1) {
+      return "Das neue Passwort muss sich vom alten Passwort unterscheiden. Bitte wähle ein anderes Passwort.";
+    }
+    if (msg.indexOf("auth session missing") !== -1 || msg.indexOf("session missing") !== -1 ||
+        msg.indexOf("otp_expired") !== -1 || msg.indexOf("token has expired") !== -1 ||
+        msg.indexOf("invalid token") !== -1) {
+      return "Dieser Link ist abgelaufen oder wurde schon benutzt. Bitte fordere über „Passwort vergessen?“ eine neue E-Mail an.";
     }
     if (msg.indexOf("email not confirmed") !== -1) {
       return "Deine E-Mail ist noch nicht bestätigt. Bitte melde dich kurz bei der Klinik oder versuche es später noch einmal.";
@@ -4116,84 +4127,54 @@
 
   /* ---------- Meine Küche: Speiseplan KW 51, 14.–20.12.2026 ---------- */
   var MENU = [
-    { day: "Mo", date: "14.12.", iso: "2026-12-14", away: "Ausgang",
+    { day: "Mo", date: "14.12.", iso: "2026-12-14",
       soup: "Kräuterrahmsuppe",
       main1: "Rinderroulade, Bratensauce, Spätzle, Blaukraut",
       healthy: "Fleischküchle, Bratensauce, Dampfkartoffeln, Blaukraut",
       veg: "Möhren-Polenta-Kuchen, Kohlrabi-Radieschensalat",
       dessert: "Stracciatellajoghurt, frische Birne", evening: "Eiersalat" },
-    { day: "Di", date: "15.12.", iso: "2026-12-15", away: "Ausgang",
+    { day: "Di", date: "15.12.", iso: "2026-12-15",
       soup: "Rinderbouillon mit Grießklößchen",
       main1: "Rostbratwurst (Schwein), Bratensauce, Dampfkartoffeln, Sauerkraut",
       healthy: "Geflügelbratwurst, Bratensauce, Dampfkartoffeln, Sauerkraut",
       veg: "Grünkohl-Bällchen, veg. Waldpilzsauce, Spätzle, Rote-Bete-Salat",
       dessert: "Apfelquark", evening: "Käseteller mit Tomaten" },
-    { day: "Mi", date: "16.12.", iso: "2026-12-16", away: "Ausgang",
+    { day: "Mi", date: "16.12.", iso: "2026-12-16",
       soup: "Kürbiscremesuppe",
       main1: "Gemüseschnitzel, Remoulade, Kartoffelsalat, Erbsen-Maisgemüse",
       healthy: "Gemüsepfanne mexikanisch, Ebly, Blattsalat Bio",
       veg: "Apfelstrudel mit Vanillesauce",
       dessert: "Erdbeerkompott", evening: "Pizzaschnitte Champignon, Rohkostsalat" },
-    { day: "Do", date: "17.12.", iso: "2026-12-17", away: "Ausgang",
+    { day: "Do", date: "17.12.", iso: "2026-12-17",
       soup: "Rinderbouillon mit Flädle",
       main1: "Putenschnitzel paniert, Bratensauce, Spiralnudeln, Zitrone, Blattsalat Bio",
       healthy: "Putensteak, Bratensauce, Spiralnudeln, Blattsalat Bio",
       veg: "Kartoffel-Gemüsegratin, Kräutersoße, Blattsalat Bio",
       dessert: "Frische Kiwi", evening: "Schwarzwurst, Käsewurst, Senfgurken" },
-    { day: "Fr", date: "18.12.", iso: "2026-12-18", away: "Ausgang",
+    { day: "Fr", date: "18.12.", iso: "2026-12-18",
       soup: "Kartoffelsuppe",
       main1: "Berner Rolle (Schwein), Bratensauce, Kräuterpüree, Blattsalat",
       healthy: "Seelachsfilet, Dillsoße, Reis, Ratatouillegemüse",
       veg: "Pancake, Vanillesauce, Fruchtkompott",
       dessert: "Pfirsichjoghurt", evening: "Thunfischsalat mit Oliven, Tomaten, Pepperoni" },
-    { day: "Sa", date: "19.12.", iso: "2026-12-19", away: "Heimfahrt/Ausgang",
+    { day: "Sa", date: "19.12.", iso: "2026-12-19",
       brunch: "Brunch 09:30–11:30 Uhr",
       dessert: "Fruchtkompott", evening: "Fleischkäse, Kartoffelsalat mit Gurke" },
-    { day: "So", date: "20.12.", iso: "2026-12-20", away: "Heimfahrt/Ausgang",
+    { day: "So", date: "20.12.", iso: "2026-12-20",
       main1: "Hirschgulasch mit Sauerkirschen, Serviettenknödel, Rosenkohlgemüse",
       healthy: "Putenrollbraten, Tomaten-Basilikumsoße, Bandnudeln, grüner Salat Bio",
       veg: "Tofu in Erdnusssoße, Reis, grüner Salat Bio",
       dessert: "Grießpudding, Vanillepudding",
       evening: "Pfefferschinken, Spargelschinken, Kichererbsensalat" }
   ];
-  function kitchenStatus(message, type) {
-    setStatusBox(document.getElementById("kitchen-status"), message, type);
-  }
-  function choicesForDay(d) {
-    var choices = [];
-    if (d.brunch) {
-      choices.push({ value: "Brunch", label: d.brunch, detail: "Verlängertes Frühstück statt Mittagessen-Wahl" });
-    } else {
-      choices.push({ value: "Hauptgericht 1", label: "Hauptgericht 1", detail: d.main1 });
-      choices.push({ value: "Bewusst gesund", label: "Bewusst gesund", detail: d.healthy });
-      choices.push({ value: "Vegetarisch", label: "Vegetarisch", detail: d.veg });
-    }
-    choices.push({ value: d.away, label: d.away, detail: "Ich esse nicht im Haus" });
-    return choices;
-  }
-  function renderMyWeek() {
-    var list = document.getElementById("my-week");
-    list.innerHTML = "";
-    var chosen = 0;
-    MENU.forEach(function (d, i) {
-      var li = el("li", i === selectedMenuDay ? "is-selected" : "");
-      li.appendChild(el("span", "day", d.day + " " + d.date));
-      var choice = kitchenChoices[d.iso];
-      if (choice) chosen++;
-      li.appendChild(el("span", "choice" + (choice ? "" : " none"),
-        choice ? "Mittagessen: " + choice : "Noch nicht gewählt"));
-      list.appendChild(li);
-    });
-    var bar = document.getElementById("week-progress");
-    var fill = document.getElementById("week-progress-fill");
-    var text = document.getElementById("week-progress-text");
-    if (bar && fill && text) {
-      bar.setAttribute("aria-valuenow", String(chosen));
-      fill.style.width = Math.round(chosen / MENU.length * 100) + "%";
-      text.textContent = chosen === MENU.length
-        ? "Alle 7 Tage gewählt – deine Woche ist komplett. Du kannst jede Wahl jederzeit ändern."
-        : chosen + " von " + MENU.length + " Tagen gewählt.";
-    }
+  /* Nur Information: Der Speiseplan wird angezeigt, eine Essenswahl
+     ist zurzeit nicht möglich (die Funktion kommt später zurück).
+     Es werden keine kitchen_choices gelesen oder geschrieben. */
+  function menuRow(label, text) {
+    var p = el("p");
+    p.appendChild(el("span", "lbl", label));
+    p.appendChild(document.createTextNode(text));
+    return p;
   }
   function renderMenuDay(index) {
     selectedMenuDay = index;
@@ -4202,41 +4183,15 @@
     box.innerHTML = "";
     var dayNames = { Mo: "Montag", Di: "Dienstag", Mi: "Mittwoch", Do: "Donnerstag", Fr: "Freitag", Sa: "Samstag", So: "Sonntag" };
     box.appendChild(el("h4", "menu-day-title", dayNames[d.day] + ", " + d.date));
-    box.appendChild(el("p", "choice-title", d.brunch ? "Brunch – bitte wählen" : "Mittagessen – bitte wählen"));
-    var options = el("div", "meal-options");
-    options.setAttribute("role", "group");
-    options.setAttribute("aria-label", "Mittagessen am " + d.day + " " + d.date);
-    choicesForDay(d).forEach(function (c) {
-      var btn = el("button", "meal-btn");
-      btn.type = "button";
-      var selected = kitchenChoices[d.iso] === c.value;
-      btn.setAttribute("aria-pressed", selected ? "true" : "false");
-      if (selected) btn.appendChild(el("span", "meal-check", "✓ "));
-      btn.appendChild(document.createTextNode(c.label));
-      btn.appendChild(el("small", null, c.detail));
-      btn.addEventListener("click", function () { saveKitchenChoice(d, c.value, btn); });
-      options.appendChild(btn);
-    });
-    box.appendChild(options);
-
     var info = el("div", "menu-info");
-    info.appendChild(el("h4", null, d.day + " " + d.date + " · Info"));
-    if (d.soup) {
-      var p1 = el("p");
-      p1.appendChild(el("span", "lbl", "Suppe"));
-      p1.appendChild(document.createTextNode(d.soup));
-      info.appendChild(p1);
-    }
-    if (d.dessert) {
-      var p2 = el("p");
-      p2.appendChild(el("span", "lbl", "Dessert"));
-      p2.appendChild(document.createTextNode(d.dessert));
-      info.appendChild(p2);
-    }
-    var p3 = el("p");
-    p3.appendChild(el("span", "lbl", "Abendessen (nur Info, keine Auswahl)"));
-    p3.appendChild(document.createTextNode(d.evening));
-    info.appendChild(p3);
+    info.appendChild(el("h4", null, d.brunch ? "Brunch" : "Mittagessen"));
+    if (d.brunch) info.appendChild(menuRow("Verlängertes Frühstück", d.brunch.replace(/^Brunch\s*/, "")));
+    if (d.soup) info.appendChild(menuRow("Suppe", d.soup));
+    if (d.main1) info.appendChild(menuRow("Hauptgericht 1", d.main1));
+    if (d.healthy) info.appendChild(menuRow("Bewusst gesund", d.healthy));
+    if (d.veg) info.appendChild(menuRow("Vegetarisch", d.veg));
+    if (d.dessert) info.appendChild(menuRow("Dessert", d.dessert));
+    info.appendChild(menuRow("Abendessen", d.evening));
     box.appendChild(info);
   }
   function renderKitchen() {
@@ -4248,60 +4203,17 @@
       btn.setAttribute("aria-pressed", i === selectedMenuDay ? "true" : "false");
       btn.appendChild(document.createTextNode(d.day));
       btn.appendChild(el("small", null, d.date));
-      btn.appendChild(el("span", "day-check", kitchenChoices[d.iso] ? "✓" : " "));
-      btn.setAttribute("aria-label", d.day + " " + d.date +
-        (kitchenChoices[d.iso] ? ", Mittagessen gewählt: " + kitchenChoices[d.iso] : ", noch nicht gewählt"));
+      btn.setAttribute("aria-label", d.day + " " + d.date);
       btn.addEventListener("click", function () {
         tabsBox.querySelectorAll(".day-btn").forEach(function (b) {
           b.setAttribute("aria-pressed", "false");
         });
         btn.setAttribute("aria-pressed", "true");
-        kitchenStatus("", "info");
         renderMenuDay(i);
       });
       tabsBox.appendChild(btn);
     });
     renderMenuDay(selectedMenuDay);
-    renderMyWeek();
-  }
-  function loadKitchenChoices() {
-    if (!client || !currentUser) return;
-    client.from("kitchen_choices").select("choice_date,choice")
-      .eq("user_id", currentUser.id)
-      .then(function (result) {
-        if (result.error) {
-          kitchenStatus("Deine Essenswahl konnte nicht geladen werden. (Grund: " + errorDetail(result.error) + ")", "error");
-          return;
-        }
-        kitchenChoices = {};
-        (result.data || []).forEach(function (row) {
-          kitchenChoices[String(row.choice_date).slice(0, 10)] = row.choice;
-        });
-        renderKitchen();
-      }).catch(function (error) {
-        kitchenStatus("Deine Essenswahl konnte nicht geladen werden. (Grund: " + errorDetail(error) + ")", "error");
-      });
-  }
-  function saveKitchenChoice(day, value, btn) {
-    if (!client || !currentUser) return;
-    btn.disabled = true;
-    kitchenStatus("Auswahl wird gespeichert …", "info");
-    client.from("kitchen_choices").upsert({
-        user_id: currentUser.id,
-        choice_date: day.iso,
-        choice: value
-      }, { onConflict: "user_id,choice_date" }).select()
-      .then(function (result) {
-        btn.disabled = false;
-        if (result && result.error) throw result.error;
-        kitchenChoices[day.iso] = value;
-        renderKitchen();
-        kitchenStatus("Gespeichert ✓ " + value + " am " + day.day + " " + day.date + ". Du kannst die Wahl jederzeit ändern.", "ok");
-        loadKitchenChoices();
-      }).catch(function (error) {
-        btn.disabled = false;
-        kitchenStatus(saveErrorMessage("Die Essenswahl", error), "error");
-      });
   }
   renderKitchen();
 
@@ -5347,17 +5259,63 @@
   /* ---------- Anmeldung ---------- */
   var tabLogin = document.getElementById("tab-login");
   var tabRegister = document.getElementById("tab-register");
+  var authTabs = document.getElementById("auth-tabs");
   var loginForm = document.getElementById("login-form");
   var registerForm = document.getElementById("register-form");
+  var forgotForm = document.getElementById("forgot-form");
+  var resetForm = document.getElementById("reset-form");
+  /* Passwort zurücksetzen über Supabase Auth: Statt eines temporären
+     Passworts kommt eine E-Mail mit einem einmaligen Link; darüber wählt
+     die Person ein neues Passwort. Die E-Mail verschickt Supabase –
+     Absender ist standardmäßig Supabase (noreply@mail.app.supabase.io).
+     Damit sie von ringgengo.app@gmail.com kommt, müsste im Supabase-
+     Dashboard unter Authentication → Emails ein eigener SMTP-Zugang
+     (Custom SMTP) für dieses Postfach eingetragen werden; aus dieser
+     Seite heraus lässt sich der Absender nicht ändern. */
+  var PASSWORD_RESET_REDIRECT = "https://wsugier.github.io/ringgengo/";
+  /* Recovery-Link aus der E-Mail erkennen, bevor Supabase den Hash aus
+     der Adresse entfernt: type=recovery bzw. ein Fehler (Link abgelaufen). */
+  var recoveryMode = /(?:^|[#&])type=recovery(?:&|$)/.test(window.location.hash || "");
+  var recoveryLinkError = /(?:^|[#&])error(?:_code)?=/.test(window.location.hash || "") &&
+    (window.location.hash || "").indexOf("otp") !== -1;
   function showAuthTab(which) {
     var login = which === "login";
     tabLogin.setAttribute("aria-pressed", login ? "true" : "false");
     tabRegister.setAttribute("aria-pressed", login ? "false" : "true");
+    authTabs.hidden = false;
     loginForm.hidden = !login;
     registerForm.hidden = login;
+    forgotForm.hidden = true;
+    resetForm.hidden = true;
+  }
+  function showForgotForm() {
+    authTabs.hidden = true;
+    loginForm.hidden = true;
+    registerForm.hidden = true;
+    resetForm.hidden = true;
+    forgotForm.hidden = false;
+    var loginEmail = document.getElementById("login-email").value.trim();
+    if (loginEmail) document.getElementById("forgot-email").value = loginEmail;
+    document.getElementById("forgot-email").focus();
+  }
+  function showResetForm() {
+    document.getElementById("view-auth").hidden = false;
+    authTabs.hidden = true;
+    loginForm.hidden = true;
+    registerForm.hidden = true;
+    forgotForm.hidden = true;
+    resetForm.hidden = false;
   }
   tabLogin.addEventListener("click", function () { showAuthTab("login"); });
   tabRegister.addEventListener("click", function () { showAuthTab("register"); });
+  document.getElementById("forgot-link").addEventListener("click", function () {
+    authStatus("", "info");
+    showForgotForm();
+  });
+  document.getElementById("forgot-back").addEventListener("click", function () {
+    authStatus("", "info");
+    showAuthTab("login");
+  });
   function authStatus(message, type) {
     setStatusBox(document.getElementById("auth-status"), message, type);
   }
@@ -5436,6 +5394,68 @@
     });
   });
 
+  forgotForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!client) { authStatus("Die Verbindung zur Datenbank konnte nicht aufgebaut werden. Bitte lade die Seite neu.", "error"); return; }
+    var email = document.getElementById("forgot-email").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      authStatus("Bitte gib eine gültige E-Mail-Adresse ein.", "error");
+      return;
+    }
+    var button = document.getElementById("forgot-submit");
+    setBusy(button, true, "E-Mail wird geschickt …", "Neues Passwort anfordern");
+    authStatus("", "info");
+    client.auth.resetPasswordForEmail(email, { redirectTo: PASSWORD_RESET_REDIRECT }).then(function (result) {
+      setBusy(button, false, "", "Neues Passwort anfordern");
+      if (result.error) { authStatus(germanError(result.error), "error"); return; }
+      /* Neutrale Meldung: Es wird nicht verraten, ob das Konto existiert. */
+      authStatus("Wenn ein Konto mit dieser E-Mail existiert, kommt gleich eine E-Mail mit einem Link, um ein neues Passwort zu wählen. Bitte auch im Spam-Ordner schauen.", "ok");
+    }).catch(function (error) {
+      setBusy(button, false, "", "Neues Passwort anfordern");
+      authStatus(germanError(error), "error");
+    });
+  });
+
+  resetForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!client) { authStatus("Die Verbindung zur Datenbank konnte nicht aufgebaut werden. Bitte lade die Seite neu.", "error"); return; }
+    var password = document.getElementById("reset-password").value;
+    var repeat = document.getElementById("reset-password-repeat").value;
+    if (!password || password.length < 6) {
+      authStatus("Bitte ein Passwort mit mindestens 6 Zeichen wählen.", "error");
+      return;
+    }
+    if (password !== repeat) {
+      authStatus("Die beiden Passwörter stimmen nicht überein. Bitte prüfe deine Eingaben.", "error");
+      return;
+    }
+    var button = document.getElementById("reset-submit");
+    setBusy(button, true, "Passwort wird gespeichert …", "Neues Passwort speichern");
+    authStatus("", "info");
+    client.auth.updateUser({ password: password }).then(function (result) {
+      setBusy(button, false, "", "Neues Passwort speichern");
+      if (result.error) { authStatus(germanError(result.error), "error"); return; }
+      document.getElementById("reset-password").value = "";
+      document.getElementById("reset-password-repeat").value = "";
+      button.hidden = true;
+      document.getElementById("reset-continue").hidden = false;
+      authStatus("Dein neues Passwort ist gespeichert. Ab jetzt meldest du dich mit dem neuen Passwort an.", "ok");
+    }).catch(function (error) {
+      setBusy(button, false, "", "Neues Passwort speichern");
+      authStatus(germanError(error), "error");
+    });
+  });
+  document.getElementById("reset-continue").addEventListener("click", function () {
+    recoveryMode = false;
+    authStatus("", "info");
+    if (!client) { showAuthTab("login"); return; }
+    client.auth.getSession().then(function (result) {
+      var user = result && result.data && result.data.session && result.data.session.user;
+      if (user) showLoggedIn(user);
+      else { showAuthTab("login"); }
+    }).catch(function () { showAuthTab("login"); });
+  });
+
   function doLogout() {
     if (!client) return;
     client.auth.signOut().then(function (result) {
@@ -5446,6 +5466,8 @@
   document.getElementById("logout-btn").addEventListener("click", doLogout);
 
   function showLoggedOut() {
+    recoveryMode = false;
+    showAuthTab("login");
     var wasLoggedIn = !!currentUser;
     currentUser = null;
     entriesLoadedFor = null;
@@ -5455,7 +5477,6 @@
     signupsLoadError = "";
     currentEntryIds = [];
     doneIds = {};
-    kitchenChoices = {};
     document.getElementById("view-auth").hidden = false;
     bottomNav.hidden = true;
     document.querySelector(".app").classList.remove("has-nav");
@@ -5489,7 +5510,6 @@
       openMein(null);
       switchView("chat");
       loadSignups();
-      loadKitchenChoices();
       if (entriesLoadedFor !== user.id) loadEntries();
     }
   }
@@ -5500,13 +5520,27 @@
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
     });
     client.auth.onAuthStateChange(function (event, session) {
+      /* Recovery-Link: erst neues Passwort wählen lassen, nicht direkt
+         in die App springen, obwohl Supabase schon eine Sitzung anlegt. */
+      if (event === "PASSWORD_RECOVERY") {
+        recoveryMode = true;
+        showResetForm();
+        return;
+      }
+      if (recoveryMode && event !== "SIGNED_OUT") { showResetForm(); return; }
       if (session && session.user) showLoggedIn(session.user);
-      else if (event === "SIGNED_OUT" || event === "INITIAL_SESSION") showLoggedOut();
+      else if (event === "SIGNED_OUT" || (event === "INITIAL_SESSION" && !recoveryLinkError)) showLoggedOut();
     });
+    if (recoveryMode) showResetForm();
+    else if (recoveryLinkError) {
+      showForgotForm();
+      authStatus("Dieser Link ist abgelaufen oder wurde schon benutzt. Bitte fordere hier eine neue E-Mail an.", "error");
+    }
     client.auth.getSession().then(function (result) {
+      if (recoveryMode) { showResetForm(); return; }
       if (result && result.data && result.data.session && result.data.session.user) {
         showLoggedIn(result.data.session.user);
-      } else {
+      } else if (!recoveryLinkError) {
         showLoggedOut();
       }
     }).catch(function () {
