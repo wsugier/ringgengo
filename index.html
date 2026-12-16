@@ -2257,21 +2257,21 @@
       info: "Wohnhaus. Bezugstherapie und Arbeitstherapie im Erdgeschoss.", },
     { nr: "7", name: "Haus Schwaben", category: "haeuser", x: 640, y: 222, w: 60, h: 44,
       info: "Wohnhaus. Bezugstherapeuten der Fachabteilungen Alkohol/Spielsucht und Drogen im Erdgeschoss.", },
-    { nr: "8", name: "Haus Breisgau", category: "haeuser", x: 246, y: 552, w: 62, h: 36,
+    { nr: "8", name: "Haus Breisgau", category: "haeuser", x: 118, y: 518, w: 62, h: 36,
       info: "Wohnhaus am südlichen Rand des Geländes, nahe der Riedhauser Straße." },
     { nr: "9", name: "Haus Schwarzwald", category: "wohntherapie", x: 188, y: 472, w: 50, h: 62,
       info: "Wohn- und Therapiehaus. Bezugstherapie im Erdgeschoss, dazu Ernährungsberatung und Kochschulung.", },
-    { nr: "10", name: "Zentrale", category: "versorgung", x: 398, y: 438, w: 98, h: 80,
+    { nr: "10", name: "Zentrale", category: "versorgung", x: 354, y: 438, w: 98, h: 80,
       info: "Das Herz der Klinik: Speisesaal und Turnhalle, Verwaltung, Hauswirtschaft und Ausgabeküche.", },
     { nr: "11", name: "Haus Hegau / Linzgau", category: "haeuser", x: 716, y: 202, w: 44, h: 44,
       info: "Wohnhaus am östlichen Rand des Geländes." },
-    { nr: "12", name: "Gemeinschaftshaus Riedweiler", category: "versorgung", x: 606, y: 132, w: 82, h: 54, rotate: -3,
+    { nr: "12", name: "Gemeinschaftshaus Riedweiler – Haus Mainau", mapLabel: "Haus Mainau", category: "versorgung", x: 606, y: 132, w: 82, h: 54, rotate: -3,
       info: "Gemeinschaftshaus beim Hofgut Riedweiler. Arbeitstherapie in Riedweiler.", },
     { nr: "13", name: "Grüne Werkstatt", category: "therapie", x: 352, y: 118, w: 112, h: 54, rotate: -4,
       info: "Arbeitstherapie in der Grünen Werkstatt.", },
     { nr: "14", name: "Schreinerei und Hausmeisterei", category: "therapie", x: 306, y: 338, w: 124, h: 64,
       info: "Schreinerei der Arbeitstherapie und Hausmeisterei.", },
-    { nr: "15", name: "Haus Bodensee", category: "haeuser", x: 252, y: 428, w: 70, h: 46,
+    { nr: "15", name: "Haus Bodensee", category: "haeuser", x: 168, y: 416, w: 70, h: 46,
       info: "Wohnhaus. Arztsekretariat und Bezugstherapie im Obergeschoss.", },
     { nr: "16", name: "Werkstatt Landwirtschaft und Schlosserei", category: "therapie", x: 724, y: 108, w: 40, h: 82, rotate: 3,
       info: "Werkstatt für Landwirtschaft und Schlosserei beim Hofgut Riedweiler." },
@@ -2281,7 +2281,7 @@
       info: "Maschinenhalle der Landwirtschaft beim Hofgut Riedweiler." },
     { nr: "19", name: "Hühnerstall", category: "therapie", x: 512, y: 58, w: 46, h: 66, rotate: -7,
       info: "Hühnerstall der Landwirtschaft." },
-    { nr: "105", name: "Kirche am Weg", category: "versorgung", x: 420, y: 532, w: 52, h: 36,
+    { nr: "105", name: "Kirche am Weg", category: "versorgung", x: 330, y: 532, w: 52, h: 36,
       info: "Die Kirche am Weg, direkt südlich der Zentrale an der Riedhauser Straße." }
   ];
 
@@ -2458,19 +2458,34 @@
       rect.setAttribute("stroke", isSelected ? "var(--accent)" : "var(--map-building-stroke)");
       rect.setAttribute("stroke-width", isSelected ? "4" : "2.5");
       g.appendChild(rect);
+      /* Mit Kartenbeschriftung (z. B. „Haus Mainau“ bei Nr. 12) rückt die
+         Nummernplakette etwas nach oben, die Beschriftung steht darunter. */
+      var badgeCy = b.mapLabel ? cy - 10 : cy;
       var badge = document.createElementNS(NS, "circle");
-      badge.setAttribute("cx", cx); badge.setAttribute("cy", cy);
+      badge.setAttribute("cx", cx); badge.setAttribute("cy", badgeCy);
       badge.setAttribute("r", b.nr.length > 2 ? "17" : "15");
       badge.setAttribute("fill", isSelected ? "#ffffff" : "var(--heading)");
       g.appendChild(badge);
       var text = document.createElementNS(NS, "text");
-      text.setAttribute("x", cx); text.setAttribute("y", cy + 6);
+      text.setAttribute("x", cx); text.setAttribute("y", badgeCy + 6);
       text.setAttribute("text-anchor", "middle");
       text.setAttribute("font-size", b.nr.length > 2 ? "15" : "17");
       text.setAttribute("font-weight", "800");
       text.setAttribute("fill", isSelected ? "var(--accent)" : "#ffffff");
       text.textContent = b.nr;
       g.appendChild(text);
+      if (b.mapLabel) {
+        var label = document.createElementNS(NS, "text");
+        label.setAttribute("x", cx); label.setAttribute("y", cy + 23);
+        label.setAttribute("text-anchor", "middle");
+        label.setAttribute("font-size", "13");
+        label.setAttribute("font-weight", "700");
+        label.setAttribute("textLength", Math.min(b.w - 8, 76));
+        label.setAttribute("lengthAdjust", "spacingAndGlyphs");
+        label.setAttribute("fill", isSelected ? "var(--on-accent-bright)" : "var(--map-label)");
+        label.textContent = b.mapLabel;
+        g.appendChild(label);
+      }
       g.addEventListener("click", function () { selectBuilding(b.nr); });
       g.addEventListener("keydown", function (event) {
         if (event.key === "Enter" || event.key === " ") {
