@@ -326,7 +326,7 @@
     --map-land:#eef4e4; --map-meadow:#dcebd0; --map-water:#7fb6dd;
     --map-path:#f3e5c8; --map-road:#c9d2de; --map-tree:#8fbf7f;
     --map-court:#5f9e6e; --map-parking:#d9dee6; --map-label:#33506e; --map-building-stroke:#33506e;
-    --map-building-haeuser:#dbe7f5; --map-building-therapie:#fbe3c2;
+    --map-building-haeuser:#dbe7f5; --map-building-wohntherapie:#cfe8d8; --map-building-therapie:#fbe3c2;
     --map-building-versorgung:#fff3b8;
   }
   html[data-theme="dark"]{
@@ -334,7 +334,7 @@
     --map-land:#1c2b22; --map-meadow:#24382a; --map-water:#2e6ea6;
     --map-path:#4a4232; --map-road:#3c4c61; --map-tree:#3f7a4a;
     --map-court:#2f6b42; --map-parking:#39434f; --map-label:#c4d6ea; --map-building-stroke:#9dbfef;
-    --map-building-haeuser:#2c4a73; --map-building-therapie:#6e4a1e;
+    --map-building-haeuser:#2c4a73; --map-building-wohntherapie:#2a5a4a; --map-building-therapie:#6e4a1e;
     --map-building-versorgung:#6b5d1a;
   }
   .clinic-block{margin-top:38px}
@@ -1167,6 +1167,7 @@
 
         <ul class="clinic-legend" aria-label="Legende der Kartenfarben">
           <li><span class="swatch" style="background:var(--map-building-haeuser)" aria-hidden="true"></span> Wohnhaus</li>
+          <li><span class="swatch" style="background:var(--map-building-wohntherapie)" aria-hidden="true"></span> Wohn- und Therapiehaus</li>
           <li><span class="swatch" style="background:var(--map-building-therapie)" aria-hidden="true"></span> Therapie &amp; Arbeit</li>
           <li><span class="swatch" style="background:var(--map-building-versorgung)" aria-hidden="true"></span> Versorgung &amp; Gemeinschaft</li>
           <li><span class="swatch" style="background:var(--map-parking)" aria-hidden="true"></span> Parkplatz</li>
@@ -1890,6 +1891,7 @@
   /* 1. Klinikkarte (Gebäude wie auf dem Lageplan, viewBox 780 × 620) */
   var BUILDING_CATEGORY = {
     haeuser: "Wohnhaus",
+    wohntherapie: "Wohn- und Therapiehaus",
     therapie: "Therapie & Arbeit",
     versorgung: "Versorgung & Gemeinschaft"
   };
@@ -1900,18 +1902,18 @@
       info: "Wohnhaus. Leitung der Fachabteilung Alkohol und Spielsucht im Obergeschoss.", },
     { nr: "3", name: "Haus Pfalz", category: "haeuser", x: 612, y: 476, w: 54, h: 50,
       info: "Wohnhaus. Sporttherapie im Erdgeschoss.", },
-    { nr: "4", name: "Haus Saar / Saarland", category: "haeuser", x: 670, y: 392, w: 78, h: 62,
-      info: "Wohnhaus. Fachabteilung Drogen: Leitung im Obergeschoss, Bezugstherapeuten im Erdgeschoss.", },
-    { nr: "5", name: "Haus Allgäu", category: "haeuser", x: 232, y: 352, w: 64, h: 60,
-      info: "Wohnhaus und Therapiezentrum: Medizinische Abteilung, Arbeits- und Ergotherapie, Sport- und Physiotherapie, Kunsttherapie und Sozialberatung.", },
+    { nr: "4", name: "Haus Saar / Saarland", category: "wohntherapie", x: 670, y: 392, w: 78, h: 62,
+      info: "Wohn- und Therapiehaus. Fachabteilung Drogen: Leitung im Obergeschoss, Bezugstherapeuten im Erdgeschoss.", },
+    { nr: "5", name: "Haus Allgäu", category: "wohntherapie", x: 232, y: 352, w: 64, h: 60,
+      info: "Wohn- und Therapiehaus: Medizinische Abteilung, Arbeits- und Ergotherapie, Sport- und Physiotherapie, Kunsttherapie und Sozialberatung.", },
     { nr: "6", name: "Haus Franken", category: "haeuser", x: 566, y: 232, w: 60, h: 44,
       info: "Wohnhaus. Bezugstherapie und Arbeitstherapie im Erdgeschoss.", },
     { nr: "7", name: "Haus Schwaben", category: "haeuser", x: 640, y: 222, w: 60, h: 44,
       info: "Wohnhaus. Bezugstherapeuten der Fachabteilungen Alkohol/Spielsucht und Drogen im Erdgeschoss.", },
     { nr: "8", name: "Haus Breisgau", category: "haeuser", x: 246, y: 552, w: 62, h: 36,
       info: "Wohnhaus am südlichen Rand des Geländes, nahe der Riedhauser Straße." },
-    { nr: "9", name: "Haus Schwarzwald", category: "haeuser", x: 188, y: 472, w: 50, h: 62,
-      info: "Wohnhaus. Bezugstherapie im Erdgeschoss, dazu Ernährungsberatung und Kochschulung.", },
+    { nr: "9", name: "Haus Schwarzwald", category: "wohntherapie", x: 188, y: 472, w: 50, h: 62,
+      info: "Wohn- und Therapiehaus. Bezugstherapie im Erdgeschoss, dazu Ernährungsberatung und Kochschulung.", },
     { nr: "10", name: "Zentrale", category: "versorgung", x: 398, y: 438, w: 98, h: 80,
       info: "Das Herz der Klinik: Speisesaal und Turnhalle, Verwaltung, Hauswirtschaft und Ausgabeküche.", },
     { nr: "11", name: "Haus Hegau / Linzgau", category: "haeuser", x: 716, y: 202, w: 44, h: 44,
@@ -1961,8 +1963,8 @@
       ["Oberärztin", [["Senada Schmidt", "Allgäu (EG)"]]],
       ["Bezugstherapeuten", [
         ["Kirstin Döhmann", "Allgäu (UG)"], ["Petra Paarmann", "Allgäu (EG)"],
-        ["Ines Aicher", "Saar (EG)"], ["Annika Klein", "Schwaben (EG)"],
-        ["Reinhilde Kirchmaier", "Zentrale (EG)"], ["Alexandra Beck-Seyffer", "Saar (EG)"],
+        ["Ines Aicher", "Saar (EG)"], ["Reinhilde Kirchmaier", "Saar (EG)"],
+        ["Alexandra Beck-Seyffer", "Saar (EG)"],
         ["Maria Ribeiro", "Saar (EG)"]
       ]]
     ] },
@@ -2052,9 +2054,17 @@
   function visibleBuildings() {
     var q = clinicState.mapQuery.trim();
     return BUILDINGS.filter(function (b) {
-      if (clinicState.mapFilter !== "alle" && b.category !== clinicState.mapFilter) return false;
+      /* Wohn- und Therapiehäuser zählen zu „Häuser“ und zu „Therapie & Arbeit“. */
+      if (clinicState.mapFilter === "haeuser" &&
+          b.category !== "haeuser" && b.category !== "wohntherapie") return false;
+      if (clinicState.mapFilter === "therapie" &&
+          b.category !== "therapie" && b.category !== "wohntherapie") return false;
+      if (clinicState.mapFilter !== "alle" && clinicState.mapFilter !== "haeuser" &&
+          clinicState.mapFilter !== "therapie" && b.category !== clinicState.mapFilter) return false;
       if (!q) return true;
-      return clinicIncludes(b.nr + " " + b.name + " " + BUILDING_CATEGORY[b.category], q);
+      var categoryWords = BUILDING_CATEGORY[b.category] +
+        (b.category === "wohntherapie" ? " Wohnhaus Therapiehaus" : "");
+      return clinicIncludes(b.nr + " " + b.name + " " + categoryWords, q);
     });
   }
 
