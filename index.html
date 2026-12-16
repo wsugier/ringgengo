@@ -1604,6 +1604,11 @@
             <input id="register-password" name="password" type="password" autocomplete="new-password" required />
             <small>Mindestens 6 Zeichen. Bitte ein eigenes Passwort wählen, das nur du kennst.</small>
           </div>
+          <div class="field">
+            <label for="register-password-repeat">Passwort wiederholen</label>
+            <input id="register-password-repeat" name="password-repeat" type="password" autocomplete="new-password" required />
+            <small>Bitte dasselbe Passwort noch einmal eingeben.</small>
+          </div>
           <button type="submit" class="btn block" id="register-submit">Registrieren und anmelden</button>
         </form>
 
@@ -6764,6 +6769,8 @@
     if (!isAdminCode && !briefkastennummer) { authStatus("Bitte deine Briefkastennummer eingeben – sie ist ein Pflichtfeld.", "error"); document.getElementById("register-briefkastennummer").focus(); return; }
     if (!email) { authStatus("Bitte deine E-Mail eingeben.", "error"); return; }
     if (!password || password.length < 6) { authStatus("Bitte ein Passwort mit mindestens 6 Zeichen wählen.", "error"); return; }
+    var passwordRepeat = document.getElementById("register-password-repeat").value;
+    if (passwordRepeat !== password) { authStatus("Die beiden Passwörter stimmen nicht überein. Bitte prüfe deine Eingabe.", "error"); document.getElementById("register-password-repeat").focus(); return; }
     var button = document.getElementById("register-submit");
     setBusy(button, true, "Registrierung läuft …", "Registrieren und anmelden");
     authStatus("", "info");
@@ -6790,6 +6797,7 @@
         return;
       }
       document.getElementById("register-password").value = "";
+      document.getElementById("register-password-repeat").value = "";
       if (!(result.data && result.data.session)) {
         document.getElementById("login-email").value = email;
         showAuthTab("login");
