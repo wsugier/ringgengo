@@ -747,13 +747,12 @@
   .sport-title-row{margin:4px 0 12px}
 
   /* ---------- Chat (Blasen wie in der App) ---------- */
-  .channel-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+  .channel-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
   .channel-btn{
-    border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:9px 17px;
-    font-weight:600;color:var(--dim);min-height:46px;
+    border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:7px 13px;
+    font-size:15px;font-weight:600;color:var(--dim);min-height:40px;
   }
   .channel-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-  .channel-hint{color:var(--dim);font-size:15px;margin:0 0 16px}
   .chat-messages{display:grid;gap:12px;margin-bottom:16px}
   .msg{display:flex;justify-content:flex-start}
   .msg.own{justify-content:flex-end}
@@ -1586,8 +1585,6 @@
         <button type="button" class="channel-btn" data-channel="sport-freizeit" aria-pressed="false">Sport &amp; Freizeit</button>
         <button type="button" class="channel-btn" data-channel="fragen-hilfe" aria-pressed="false">Fragen &amp; Hilfe</button>
       </div>
-      <p class="channel-hint" id="chat-channel-hint">Austausch für alle Patienten</p>
-
       <div class="chat-head">
         <h3 class="font-display" id="chat-channel-title" style="font-size:21px">Allgemein</h3>
         <button type="button" class="btn ghost small-btn" id="chat-refresh">Aktualisieren</button>
@@ -2009,7 +2006,7 @@
 
   <!-- Untere Navigationsleiste (erst nach Anmeldung sichtbar) -->
   <nav class="bottom-nav" id="bottom-nav" aria-label="Hauptbereiche von RinggenGO!" hidden>
-    <button type="button" class="tab-btn" data-tab="aktuelles" aria-current="page">
+    <button type="button" class="tab-btn" data-tab="aktuelles">
       <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg></span>
       <span class="tab-label">Aktuelles</span>
     </button>
@@ -2017,7 +2014,7 @@
       <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h3a1 1 0 0 1 1 1v11M2 21h20M10 7v6M7 10h6"/></svg></span>
       <span class="tab-label">Klinik</span>
     </button>
-    <button type="button" class="tab-btn" data-tab="chat">
+    <button type="button" class="tab-btn" data-tab="chat" aria-current="page">
       <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
       <span class="tab-label">Chat</span>
     </button>
@@ -2052,16 +2049,10 @@
     "sport-freizeit": "Sport & Freizeit",
     "fragen-hilfe": "Fragen & Hilfe"
   };
-  var CHANNEL_HINTS = {
-    "allgemein": "Austausch für alle Patienten",
-    "haeuser": "Infos rund um die Wohnhäuser",
-    "sport-freizeit": "Verabredungen und Aktivitäten",
-    "fragen-hilfe": "Fragen an Team und Mitpatienten"
-  };
 
   var client = null;
   var currentUser = null;
-  var currentView = "aktuelles";
+  var currentView = "chat";
   var currentChannel = "allgemein";
   var entriesLoadedFor = null;
   var editingId = null;
@@ -2327,7 +2318,7 @@
     { id: "medizin", title: "Medizinische Abteilung", area: "medizin", groups: [
       ["Chefarzt", [["Holger Claus"]]],
       ["Oberärztin", [["Senada Schmidt"]]],
-      ["Ärzte", [["Dr. Pren Barlecaj"], ["Rodica Csapo"], ["Christian Barlecaj"], ["Zineb Daha"]]],
+      ["Ärzte", [["Dr. Pren Barlecaj", "Medizinische Abteilung"], ["Rodica Csapo"], ["Christian Barlecaj", "Medizinische Abteilung"], ["Zineb Daha"]]],
       ["Arzthelferinnen", [["Martina Matras", "Allgäu (EG)"], ["Angelika Bach", "Allgäu (EG)"]]],
       ["Arztsekretariat", [
         ["Petra Rauser", "Bodensee (OG)"], ["Barbara Uebele", "Bodensee (OG)"],
@@ -3679,11 +3670,6 @@
     if (!client || !currentUser) return;
     var box = document.getElementById("chat-messages");
     document.getElementById("chat-channel-title").textContent = CHANNELS[currentChannel];
-    var hint = document.getElementById("chat-channel-hint");
-    if (hint) {
-      var name = displayNameOf(currentUser);
-      hint.textContent = CHANNEL_HINTS[currentChannel] + (name ? " · Du schreibst als " + name + "." : "");
-    }
     document.getElementById("chat-input").placeholder =
       "Nachricht an „" + CHANNELS[currentChannel] + "“ schreiben …";
     if (!box.children.length) {
@@ -5204,7 +5190,7 @@
       "Nachricht schreiben" + (name ? " als " + name : "");
     if (!sameUser) {
       openMein(null);
-      switchView("aktuelles");
+      switchView("chat");
       loadSignups();
       loadKitchenChoices();
       if (entriesLoadedFor !== user.id) loadEntries();
