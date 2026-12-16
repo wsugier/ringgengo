@@ -1486,7 +1486,12 @@
           <div class="field">
             <label for="register-name">Name</label>
             <input id="register-name" name="name" type="text" autocomplete="name" placeholder="Vor- und Nachname" required />
-            <small>Dein Name erscheint im Chat und auf Teilnehmerlisten.</small>
+            <small>Bitte mit Nachnamen eingeben. Dein Name erscheint im Chat und auf Teilnehmerlisten.</small>
+          </div>
+          <div class="field">
+            <label for="register-briefkastennummer">Briefkastennummer</label>
+            <input id="register-briefkastennummer" name="briefkastennummer" type="text" autocomplete="off" spellcheck="false" placeholder="z. B. 42" required />
+            <small>Pflichtfeld: Anhand von Nachnamen und Briefkastennummer wird dein Zugang bei Entlassung schnell widerrufen und deine Daten werden gelöscht.</small>
           </div>
           <div class="field">
             <label for="register-email">E-Mail</label>
@@ -2410,14 +2415,15 @@
           <li>damit du dich anmelden und die geschlossenen Bereiche nutzen kannst,</li>
           <li>für den Chat mit anderen Patienten,</li>
           <li>für Anmeldungen, zum Beispiel zu Sport, Veranstaltungen oder der Ried-Wanderung,</li>
-          <li>für deinen eigenen Therapieplan unter „Mein RinggenGO!“.</li>
+          <li>für deinen eigenen Therapieplan unter „Mein RinggenGO!“,</li>
+          <li>für die Zuordnung deines Kontos über Nachnamen und Briefkastennummer, damit dein Zugang bei Entlassung schnell widerrufen und deine Daten gelöscht werden können.</li>
         </ul>
         <p>Für andere Zwecke werden deine Daten nicht verwendet.</p>
 
         <h4>3. Welche Daten entstehen?</h4>
         <p>Bei der Registrierung und bei der Nutzung entstehen nur die Daten, die für diese Funktionen nötig sind:</p>
         <ul>
-          <li><strong>Bei der Registrierung:</strong> dein Name beziehungsweise Anzeigename, deine E-Mail-Adresse und dein Passwort (siehe Punkt 5).</li>
+          <li><strong>Bei der Registrierung:</strong> dein Name beziehungsweise Anzeigename, deine Briefkastennummer (Pflichtfeld), deine E-Mail-Adresse und dein Passwort (siehe Punkt 5). Name, Briefkastennummer und E-Mail-Adresse werden bei einer Neuanmeldung an den Betreiber übermittelt, damit dein Konto zugeordnet werden kann.</li>
           <li><strong>Im Chat:</strong> deine Nachrichten zusammen mit deinem Anzeigenamen und der Uhrzeit.</li>
           <li><strong>Bei Anmeldungen:</strong> zu welchen Terminen oder Veranstaltungen du dich angemeldet hast.</li>
           <li><strong>Beim Therapieplan:</strong> die Termine, die du selbst eingetragen oder nach dem Prüfen übernommen hast.</li>
@@ -2441,7 +2447,7 @@
         <p>Wenn du unter „Tipps“ einen externen Link öffnest (zum Beispiel YouTube, Spotify oder eine Informationsseite), verlässt du RinggenGO!. Für diese Seiten gelten die Datenschutzregeln des jeweiligen Anbieters.</p>
 
         <h4>7. Speicherdauer und Löschung</h4>
-        <p>Deine Daten werden nur so lange gespeichert, wie du RinggenGO! nutzt und sie für die oben genannten Zwecke gebraucht werden. <strong>Die Login-Daten der Patienten – also das Konto mit E-Mail-Adresse und Passwort – werden am Entlassungstag gelöscht.</strong> Auf deinen Wunsch werden dein Konto und deine Daten auch schon vorher gelöscht. Schreibe dazu einfach eine E-Mail an <a href="mailto:ringgengo.app@gmail.com">ringgengo.app@gmail.com</a>. Einzelne Inhalte, zum Beispiel eigene Chat-Nachrichten oder Anmeldungen, kannst du – wo die Funktion vorhanden ist – auch selbst wieder entfernen beziehungsweise abmelden.</p>
+        <p>Deine Daten werden nur so lange gespeichert, wie du RinggenGO! nutzt und sie für die oben genannten Zwecke gebraucht werden. <strong>Die Login-Daten der Patienten – also das Konto mit E-Mail-Adresse und Passwort – werden am Entlassungstag gelöscht.</strong> Anhand von Nachnamen und Briefkastennummer wird das Konto dabei schnell zugeordnet, der Zugang widerrufen und die Daten werden gelöscht. Auf deinen Wunsch werden dein Konto und deine Daten auch schon vorher gelöscht. Schreibe dazu einfach eine E-Mail an <a href="mailto:ringgengo.app@gmail.com">ringgengo.app@gmail.com</a>. Einzelne Inhalte, zum Beispiel eigene Chat-Nachrichten oder Anmeldungen, kannst du – wo die Funktion vorhanden ist – auch selbst wieder entfernen beziehungsweise abmelden.</p>
 
         <h4>8. Deine Rechte</h4>
         <p>Du hast jederzeit das Recht auf:</p>
@@ -5587,19 +5593,25 @@
     if (!client) { authStatus("Die Verbindung zur Datenbank konnte nicht aufgebaut werden. Bitte lade die Seite neu.", "error"); return; }
     var inviteCode = document.getElementById("register-invite-code").value.trim().toUpperCase();
     var name = document.getElementById("register-name").value.trim();
+    var briefkastennummer = document.getElementById("register-briefkastennummer").value.trim();
     var email = document.getElementById("register-email").value.trim();
     var password = document.getElementById("register-password").value;
     if (!inviteCode) { authStatus("Bitte deinen Einladungscode eingeben. Den Code bekommst du von der Klinik.", "error"); return; }
-    if (!name) { authStatus("Bitte deinen Namen eingeben.", "error"); return; }
+    if (!name) { authStatus("Bitte deinen Vor- und Nachnamen eingeben.", "error"); return; }
+    if (!briefkastennummer) { authStatus("Bitte deine Briefkastennummer eingeben – sie ist ein Pflichtfeld.", "error"); document.getElementById("register-briefkastennummer").focus(); return; }
     if (!email) { authStatus("Bitte deine E-Mail eingeben.", "error"); return; }
     if (!password || password.length < 6) { authStatus("Bitte ein Passwort mit mindestens 6 Zeichen wählen.", "error"); return; }
     var button = document.getElementById("register-submit");
     setBusy(button, true, "Registrierung läuft …", "Registrieren und anmelden");
     authStatus("", "info");
+    /* briefkastennummer geht in den Metadaten mit, damit sie bei der
+       Neuanmeldung mitgeteilt wird und das Konto bei Entlassung anhand
+       von Nachnamen und Briefkastennummer schnell zugeordnet, der
+       Zugang widerrufen und die Daten gelöscht werden können. */
     client.auth.signUp({
       email: email,
       password: password,
-      options: { data: { display_name: name, invite_code: inviteCode } }
+      options: { data: { display_name: name, invite_code: inviteCode, briefkastennummer: briefkastennummer } }
     }).then(function (result) {
       setBusy(button, false, "", "Registrieren und anmelden");
       if (result.error) { authStatus(germanRegisterError(result.error), "error"); return; }
