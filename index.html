@@ -668,16 +668,16 @@
     --map-building-versorgung:#6b5d1a;
   }
   .clinic-block{margin-top:6px}
-  /* Unter-Navigation der Klinik: vier große Reiter, nur ein Bereich sichtbar */
-  .clinic-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 20px}
+  /* Unter-Navigation der Klinik: vier kompakte Reiter, nur ein Bereich sichtbar */
+  .clinic-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:2px 0 16px}
   .clinic-tab{
-    display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;
-    border:1px solid var(--border);border-radius:14px;background:var(--surface);
-    color:var(--dim);font-weight:600;font-size:16px;line-height:1.2;
-    padding:12px 14px;min-height:76px;box-shadow:var(--shadow-sm);
+    display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;
+    border:1px solid var(--border);border-radius:12px;background:var(--surface);
+    color:var(--dim);font-weight:600;font-size:15px;line-height:1.2;
+    padding:9px 12px;min-height:60px;box-shadow:var(--shadow-sm);
     transition:background-color .15s ease,border-color .15s ease,color .15s ease;
   }
-  .clinic-tab svg{width:23px;height:23px;color:var(--accent);flex:none}
+  .clinic-tab svg{width:19px;height:19px;color:var(--accent);flex:none}
   .clinic-tab:hover{border-color:var(--accent)}
   .clinic-tab[aria-selected="true"]{
     background:var(--accent);border-color:var(--accent);color:var(--on-accent);
@@ -710,7 +710,8 @@
     background:none;color:var(--dim);display:grid;place-items:center;padding:0;
   }
   .clinic-search-clear svg{width:20px;height:20px}
-  .clinic-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .clinic-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .clinic-chips .filter-btn{padding:7px 15px;min-height:42px;font-size:15px;line-height:1.25}
   .clinic-map-wrap{
     position:relative;overflow:hidden;border:1px solid var(--border);
     border-radius:var(--radius);box-shadow:var(--shadow-sm);background:var(--map-land);
