@@ -19,7 +19,7 @@
     --text:#1b2a3d; --dim:#4b5f75; --border:#d8e0ec;
     --accent:#b45309; --accent-bright:#f07d1a;
     --on-accent:#ffffff; --on-accent-bright:#221503;
-    --heading:#1f4e9c; --highlight:#ffc400;
+    --heading:#1f4e9c; --highlight:#ffc400; --info:#1f4e9c;
     --warn-bg:#fdf0d5; --warn-text:#7c4a03; --warn-border:#e5c26b;
     --danger:#b5442a; --green:#2e7d32;
     --radius:16px;
@@ -39,7 +39,7 @@
     --text:#eef3fa; --dim:#a9bccd; --border:#2e4258;
     --accent:#e07b12; --accent-bright:#f07d1a;
     --on-accent:#221503; --on-accent-bright:#221503;
-    --heading:#9dbfef; --highlight:#ffc400;
+    --heading:#9dbfef; --highlight:#ffc400; --info:#9dbfef;
     --warn-bg:#3a2d10; --warn-text:#f5d78a; --warn-border:#8a6d2a;
     --danger:#f0977c; --green:#7fc98a;
     --shadow-sm:0 1px 3px rgba(0,0,0,.35);
@@ -190,14 +190,14 @@
     border-radius:12px;padding:14px 15px;font-size:16px;margin-bottom:16px;
   }
   .note-box .i{
-    flex:none;width:24px;height:24px;border-radius:50%;background:var(--heading);color:#fff;
+    flex:none;width:24px;height:24px;border-radius:50%;background:var(--info);color:#fff;
     font-weight:800;display:grid;place-items:center;font-size:14px;margin-top:1px;
   }
   html[data-theme="dark"] .note-box .i{color:#101a29}
   .note-box p{margin:0}
   .info-btn{
     display:inline-grid;place-items:center;width:44px;height:44px;min-height:44px;flex:none;
-    border:0;border-radius:50%;background:none;color:var(--accent);padding:0;
+    border:0;border-radius:50%;background:none;color:var(--info);padding:0;
   }
   .info-btn:hover{background:var(--surface-alt)}
   .info-btn svg{width:21px;height:21px}
@@ -218,9 +218,13 @@
   .auth-hero{text-align:center;padding:14px 4px 4px}
   .auth-logo{width:104px;height:104px;margin:0 auto 14px;filter:drop-shadow(0 6px 14px rgba(27,42,61,.22))}
   .auth-logo svg{width:104px;height:104px;display:block}
-  .auth-hero h2{font-size:38px;font-style:italic;margin:0 0 8px}
+  .auth-title-row{position:relative;display:inline-flex;align-items:center;margin:0 0 8px}
+  .auth-hero h2{font-size:38px;font-style:italic;margin:0}
   .auth-hero h2 .go{color:var(--accent)}
+  .auth-info-btn{position:absolute;left:calc(100% + 2px);top:50%;transform:translateY(-50%)}
   .auth-hero p{margin:0 auto 20px;color:var(--dim);max-width:24em}
+  .auth-hero .info-panel{text-align:left;max-width:24em;margin:2px auto 14px}
+  .auth-hero .info-panel p{margin:0 0 8px;color:var(--text);max-width:none}
   .auth-tabs{display:flex;gap:8px;margin-bottom:18px}
   .auth-tab{
     flex:1;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:11px;
@@ -1128,8 +1132,15 @@
     <section id="view-auth" aria-label="Anmeldung">
       <div class="auth-hero">
         <div class="auth-logo" aria-hidden="true"><svg><use href="#ringgengo-logo"/></svg></div>
-        <h2>Ringgen<span class="go">GO!</span></h2>
-        <p>Die App für Patienten unserer Klinik: Aktuelles und Events lesen, im Chat austauschen, Gesundheitstipps finden – und unter „Mein RinggenGO!“ Therapieplan, Küche und Freizeit nutzen.<br /><strong>Zugang nur mit Einladungscode der Klinik.</strong></p>
+        <div class="auth-title-row">
+          <h2>Ringgen<span class="go">GO!</span></h2>
+          <button type="button" class="info-btn auth-info-btn" id="welcome-info-btn" aria-expanded="false" aria-controls="welcome-info-panel" aria-label="Informationen zu RinggenGO! anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
+        </div>
+        <div class="info-panel" id="welcome-info-panel" hidden>
+          <p>Aktuelles und Events lesen, im Chat austauschen, Gesundheitstipps finden – und unter „Mein RinggenGO!“ Therapieplan, Küche und Freizeit nutzen.</p>
+          <button type="button" class="close-info" id="welcome-info-close">× Schließen</button>
+        </div>
+        <p><strong>Zugang nur mit Einladungscode der Klinik.</strong></p>
       </div>
 
       <div class="card">
@@ -2164,7 +2175,8 @@
   themeDarkBtn.addEventListener("click", function () { applyTheme("dark"); });
 
   /* ---------- „i“-Erklärungen aufklappen (wie in der App) ---------- */
-  [["upload-info-btn", "upload-info-panel", "upload-info-close", "Therapieplan-Upload"],
+  [["welcome-info-btn", "welcome-info-panel", "welcome-info-close", "RinggenGO!"],
+   ["upload-info-btn", "upload-info-panel", "upload-info-close", "Therapieplan-Upload"],
    ["kitchen-info-btn", "kitchen-info-panel", "kitchen-info-close", "Meine Küche"],
    ["mein-home-info-btn", "mein-home-info-panel", "mein-home-info-close", "Mein RinggenGO!"],
    ["tile-plan-info-btn", "tile-plan-info-panel", "tile-plan-info-close", "Mein Therapieplan"],
