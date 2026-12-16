@@ -74,12 +74,11 @@
   .app.has-nav main{padding-bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   /* Feiner Übergang beim Ansichtenwechsel */
   main > section:not([hidden]),#mein-home:not([hidden]),#mein-plan:not([hidden]),
-  #mein-kueche:not([hidden]),#mein-freizeit:not([hidden]),#mein-nachrichten:not([hidden]),
-  #mein-nachricht-senden:not([hidden]){animation:view-in .22s ease both}
+  #mein-kueche:not([hidden]),#mein-freizeit:not([hidden]),#mein-postfach:not([hidden]){animation:view-in .22s ease both}
   @keyframes view-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    main > section,#mein-home,#mein-plan,#mein-kueche,#mein-freizeit,#mein-nachrichten,#mein-nachricht-senden{animation:none}
+    main > section,#mein-home,#mein-plan,#mein-kueche,#mein-freizeit,#mein-postfach{animation:none}
     body{transition:none}
   }
 
@@ -1371,7 +1370,7 @@
   .tab-btn[aria-current="page"]{color:var(--heading);font-weight:700}
   .tab-btn[aria-current="page"] .tab-icon{background:var(--accent);color:var(--on-accent)}
   .tab-btn .tab-label{display:flex;flex-direction:column;align-items:center;min-height:26px}
-  /* Rote Zahl am „Mein RinggenGO!“-Icon: ungelesene Admin-Nachrichten */
+  /* Rote Zahl am „Mein RinggenGO!“-Icon: ungelesene Postfach-Nachrichten */
   .tab-btn .tab-icon{position:relative}
   .tab-badge{
     position:absolute;top:-7px;right:-9px;min-width:21px;height:21px;padding:0 5px;
@@ -1383,7 +1382,7 @@
     background:var(--surface-alt);border-radius:12px;padding:12px 14px;
     font-size:16px;font-weight:600;color:var(--heading);margin-bottom:14px;
   }
-  /* Nachrichten vom Klinik-Team (Admin-Nachrichten an Patienten) */
+  /* Postfach: Eingang, Gesendet, Neue Nachricht (Patienten und Admins) */
   .nachrichten-neu{
     display:flex;align-items:center;gap:9px;background:#fdecea;border:1px solid #f0c4bf;
     color:#7a1a14;border-radius:12px;padding:12px 15px;font-weight:700;margin-bottom:16px;
@@ -1408,6 +1407,40 @@
     padding:20px 16px;text-align:center;color:var(--dim);margin-bottom:20px;
   }
   .nachrichten-empty b{display:block;color:var(--text);font-size:18px;margin-bottom:4px}
+  .admin-message.unread{border:2px solid #c62828;background:#fdf3f2}
+  html[data-theme="dark"] .admin-message.unread{background:#2c1714}
+  /* Reiter im Postfach und Empfänger-Auswahl */
+  .postfach-tabs{display:flex;gap:8px;margin-bottom:16px}
+  .postfach-tab{
+    flex:1 1 0;border:1px solid var(--border);background:var(--surface);border-radius:999px;
+    padding:11px 6px;font-weight:600;font-size:16px;color:var(--dim);min-height:48px;
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;
+  }
+  .postfach-tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .postfach-tab-count{
+    background:#c62828;color:#fff;border-radius:999px;min-width:22px;height:22px;
+    padding:0 6px;font-size:13px;font-weight:800;line-height:22px;text-align:center;
+  }
+  .postfach-empfaenger-tabs{display:flex;gap:8px;margin-bottom:16px}
+  .postfach-empfaenger-tab{
+    flex:1 1 0;border:1px solid var(--border);background:var(--surface);border-radius:999px;
+    padding:11px 6px;font-weight:600;font-size:16px;color:var(--dim);min-height:48px;
+  }
+  .postfach-empfaenger-tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  /* Suchvorschläge für Mitarbeiter */
+  .postfach-vorschlaege{
+    border:1px solid var(--border);border-radius:12px;background:var(--surface);
+    overflow:hidden;margin:-6px 0 14px;box-shadow:var(--shadow-sm);
+  }
+  .postfach-vorschlag{
+    display:block;width:100%;text-align:left;border:0;background:none;color:var(--text);
+    padding:11px 14px;min-height:48px;font:inherit;
+  }
+  .postfach-vorschlag + .postfach-vorschlag{border-top:1px solid var(--border)}
+  .postfach-vorschlag:hover,.postfach-vorschlag:focus-visible{background:var(--surface-alt)}
+  .postfach-vorschlag b{display:block;color:var(--heading);line-height:1.3}
+  .postfach-vorschlag small{display:block;color:var(--dim);font-size:14px;line-height:1.35}
+  .postfach-vorschlag-empty{padding:12px 14px;color:var(--dim);margin:0}
   .tab-btn .tab-label .nowrap{white-space:nowrap;font-size:10px;letter-spacing:-.02em}
 </style>
 </head>
@@ -2077,38 +2110,21 @@
         </section>
 
         <div class="tile-grid">
-          <div class="tile" id="tile-nachrichten">
+          <div class="tile" id="tile-postfach">
             <div class="tile-row">
-              <button type="button" class="tile-open" data-mein-open="nachrichten" aria-label="Nachrichten öffnen">
+              <button type="button" class="tile-open" data-mein-open="postfach" aria-label="Postfach öffnen">
                 <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
                 <span class="tile-open-text">
-                  <b>Nachrichten</b>
-                  <span class="tile-badge" id="tile-nachrichten-badge">Nachrichten ansehen</span>
+                  <b>Postfach</b>
+                  <span class="tile-badge" id="tile-postfach-badge">Nachrichten ansehen und schreiben</span>
                 </span>
                 <span class="chev" aria-hidden="true">›</span>
               </button>
-              <button type="button" class="info-btn" id="tile-nachrichten-info-btn" aria-expanded="false" aria-controls="tile-nachrichten-info-panel" aria-label="Informationen zu Nachrichten anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
+              <button type="button" class="info-btn" id="tile-postfach-info-btn" aria-expanded="false" aria-controls="tile-postfach-info-panel" aria-label="Informationen zu Postfach anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
             </div>
-            <div class="info-panel" id="tile-nachrichten-info-panel" hidden>
-            <p>Nachrichten vom Klinik-Team an dich persönlich. Nur du siehst sie – andere Patienten können sie nicht lesen.</p>
-            <button type="button" class="close-info" id="tile-nachrichten-info-close">× Schließen</button>
-          </div>
-          </div>
-          <div class="tile" id="tile-nachricht-senden" hidden>
-            <div class="tile-row">
-              <button type="button" class="tile-open" data-mein-open="nachricht-senden" aria-label="Nachricht senden öffnen">
-                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></span>
-                <span class="tile-open-text">
-                  <b>Nachricht senden</b>
-                  <span class="tile-badge">An einen Patienten schreiben</span>
-                </span>
-                <span class="chev" aria-hidden="true">›</span>
-              </button>
-              <button type="button" class="info-btn" id="tile-nachricht-senden-info-btn" aria-expanded="false" aria-controls="tile-nachricht-senden-info-panel" aria-label="Informationen zu Nachricht senden anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
-            </div>
-            <div class="info-panel" id="tile-nachricht-senden-info-panel" hidden>
-            <p>Nachricht an einen Patienten senden: Nachname und Briefkastennummer des Patienten eingeben, Nachricht schreiben und absenden. Nur der Patient sieht die Nachricht.</p>
-            <button type="button" class="close-info" id="tile-nachricht-senden-info-close">× Schließen</button>
+            <div class="info-panel" id="tile-postfach-info-panel" hidden>
+            <p>Dein Postfach: Nachrichten empfangen und schreiben – an einen Patienten (Nachname und Briefkastennummer) oder an einen Mitarbeiter (Name suchen und auswählen). Nur Absender und Empfänger sehen eine Nachricht.</p>
+            <button type="button" class="close-info" id="tile-postfach-info-close">× Schließen</button>
           </div>
           </div>
           <div class="tile">
@@ -2165,39 +2181,66 @@
         </div>
       </div>
 
-      <!-- Nachrichten (Patient): Nachrichten vom Klinik-Team -->
-      <div id="mein-nachrichten" hidden>
+      <!-- Postfach (Patienten und Admins): Eingang, Gesendet, Neue Nachricht -->
+      <div id="mein-postfach" hidden>
         <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
-        <h2 class="view-title"><span class="view-title-track"><span class="view-title-copy">Nachrichten</span><span class="view-title-copy" aria-hidden="true">Nachrichten</span><span class="view-title-copy" aria-hidden="true">Nachrichten</span><span class="view-title-copy" aria-hidden="true">Nachrichten</span><span class="view-title-copy" aria-hidden="true">Nachrichten</span><span class="view-title-copy" aria-hidden="true">Nachrichten</span></span></h2>
-        <p class="nachrichten-neu" id="nachrichten-neu" role="status" hidden><span class="dot" aria-hidden="true"></span><span id="nachrichten-neu-text"></span></p>
-        <div id="nachrichten-box" aria-live="polite">
-          <p class="nachrichten-empty">Deine Nachrichten werden geladen …</p>
+        <h2 class="view-title"><span class="view-title-track"><span class="view-title-copy">Postfach</span><span class="view-title-copy" aria-hidden="true">Postfach</span><span class="view-title-copy" aria-hidden="true">Postfach</span><span class="view-title-copy" aria-hidden="true">Postfach</span><span class="view-title-copy" aria-hidden="true">Postfach</span><span class="view-title-copy" aria-hidden="true">Postfach</span></span></h2>
+        <p class="nachrichten-neu" id="postfach-neu-banner" role="status" hidden><span class="dot" aria-hidden="true"></span><span id="postfach-neu-banner-text"></span></p>
+        <div class="postfach-tabs" role="group" aria-label="Postfach-Bereiche">
+          <button type="button" class="postfach-tab" data-postfach-tab="eingang" aria-pressed="true">Eingang<span class="postfach-tab-count" id="postfach-eingang-count" hidden>0</span></button>
+          <button type="button" class="postfach-tab" data-postfach-tab="gesendet" aria-pressed="false">Gesendet</button>
+          <button type="button" class="postfach-tab" data-postfach-tab="neu" aria-pressed="false">Neue Nachricht</button>
         </div>
-        <p class="status" id="nachrichten-status" role="status" aria-live="polite"></p>
-      </div>
 
-      <!-- Nachricht senden (nur Admins) -->
-      <div id="mein-nachricht-senden" hidden>
-        <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
-        <h2 class="view-title"><span class="view-title-track"><span class="view-title-copy">Nachricht senden</span><span class="view-title-copy" aria-hidden="true">Nachricht senden</span><span class="view-title-copy" aria-hidden="true">Nachricht senden</span><span class="view-title-copy" aria-hidden="true">Nachricht senden</span><span class="view-title-copy" aria-hidden="true">Nachricht senden</span><span class="view-title-copy" aria-hidden="true">Nachricht senden</span></span></h2>
-        <div class="card">
-          <form id="admin-message-form" novalidate>
-            <div class="field">
-              <label for="admin-message-nachname">Nachname des Patienten</label>
-              <input id="admin-message-nachname" name="nachname" type="text" autocomplete="off" placeholder="z. B. Mustermann" required />
-            </div>
-            <div class="field">
-              <label for="admin-message-briefkasten">Briefkastennummer</label>
-              <input id="admin-message-briefkasten" name="briefkastennummer" type="text" autocomplete="off" spellcheck="false" placeholder="z. B. 42" required />
-            </div>
-            <div class="field">
-              <label for="admin-message-body">Nachricht schreiben</label>
-              <textarea id="admin-message-body" name="nachricht" rows="5" placeholder="Nachricht schreiben" required></textarea>
-            </div>
-            <button type="submit" class="btn block" id="admin-message-submit">Nachricht senden</button>
-          </form>
-          <p class="status" id="admin-message-status" role="status" aria-live="polite"></p>
+        <div id="postfach-eingang">
+          <div id="postfach-eingang-box" aria-live="polite">
+            <p class="nachrichten-empty">Deine Nachrichten werden geladen …</p>
+          </div>
         </div>
+
+        <div id="postfach-gesendet" hidden>
+          <div id="postfach-gesendet-box" aria-live="polite">
+            <p class="nachrichten-empty">Deine gesendeten Nachrichten werden geladen …</p>
+          </div>
+        </div>
+
+        <div id="postfach-neu" hidden>
+          <div class="card">
+            <form id="postfach-form" novalidate>
+              <div class="postfach-empfaenger-tabs" role="group" aria-label="Empfänger auswählen">
+                <button type="button" class="postfach-empfaenger-tab" data-postfach-empfaenger="patient" aria-pressed="true">An Patient</button>
+                <button type="button" class="postfach-empfaenger-tab" data-postfach-empfaenger="mitarbeiter" aria-pressed="false">An Mitarbeiter (Admin)</button>
+              </div>
+              <div id="postfach-patient-fields">
+                <div class="field">
+                  <label for="postfach-nachname">Nachname des Patienten</label>
+                  <input id="postfach-nachname" name="nachname" type="text" autocomplete="off" placeholder="z. B. Mustermann" aria-autocomplete="list" aria-expanded="false" aria-controls="postfach-patient-vorschlaege" required />
+                  <small id="postfach-patient-hint" hidden>Tippe einen Namen ein und wähle den Patienten aus der Liste – Nachname und Briefkastennummer werden automatisch ausgefüllt.</small>
+                </div>
+                <div class="field">
+                  <label for="postfach-briefkasten">Briefkastennummer</label>
+                  <input id="postfach-briefkasten" name="briefkastennummer" type="text" autocomplete="off" spellcheck="false" placeholder="z. B. 42" aria-autocomplete="list" aria-expanded="false" aria-controls="postfach-patient-vorschlaege" required />
+                </div>
+                <div class="postfach-vorschlaege" id="postfach-patient-vorschlaege" role="listbox" aria-label="Patienten-Vorschläge" hidden></div>
+              </div>
+              <div id="postfach-mitarbeiter-fields" hidden>
+                <div class="field">
+                  <label for="postfach-mitarbeiter">Name des Mitarbeiters</label>
+                  <input id="postfach-mitarbeiter" name="mitarbeiter" type="text" autocomplete="off" spellcheck="false" placeholder="Name eingeben und auswählen" aria-autocomplete="list" aria-expanded="false" aria-controls="postfach-vorschlaege" />
+                  <small>Tippe einen Namen ein und wähle den Mitarbeiter aus der Liste. Eine Briefkastennummer ist nicht nötig.</small>
+                </div>
+                <div class="postfach-vorschlaege" id="postfach-vorschlaege" role="listbox" aria-label="Mitarbeiter-Vorschläge" hidden></div>
+              </div>
+              <div class="field">
+                <label for="postfach-body">Nachricht schreiben</label>
+                <textarea id="postfach-body" name="nachricht" rows="5" placeholder="Nachricht schreiben" required></textarea>
+              </div>
+              <button type="submit" class="btn block" id="postfach-submit">Nachricht senden</button>
+            </form>
+            <p class="status" id="postfach-send-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+        <p class="status" id="postfach-status" role="status" aria-live="polite"></p>
       </div>
 
       <!-- Mein Therapieplan -->
@@ -2512,7 +2555,7 @@
 
       <div class="card privacy-card" aria-label="Datenschutz">
         <h3>Datenschutz</h3>
-        <p>Hier steht in klarer Sprache, welche Daten in RinggenGO! entstehen, wofür sie gebraucht werden und welche Rechte du hast. Kurz gesagt: Deine Daten werden nur intern für den Klinikalltag verwendet – für Chat, Anmeldungen und deinen eigenen Therapieplan. Es gibt keine Werbung, keinen Verkauf von Daten und keine Weitergabe an Dritte zu Werbe- oder sonstigen fremden Zwecken.</p>
+        <p>Hier steht in klarer Sprache, welche Daten in RinggenGO! entstehen, wofür sie gebraucht werden und welche Rechte du hast. Kurz gesagt: Deine Daten werden nur intern für den Klinikalltag verwendet – für Chat, Postfach, Anmeldungen und deinen eigenen Therapieplan. Es gibt keine Werbung, keinen Verkauf von Daten und keine Weitergabe an Dritte zu Werbe- oder sonstigen fremden Zwecken.</p>
 
         <h4>1. Wer ist verantwortlich?</h4>
         <p>Verantwortlicher für RinggenGO! ist <strong>W. Sugier</strong> – selbst Patient und Betreiber dieser Seite. Bei Fragen zum Datenschutz oder zu deinen Daten erreichst du ihn per E-Mail unter <a href="mailto:ringgengo.app@gmail.com">ringgengo.app@gmail.com</a>.</p>
@@ -2524,7 +2567,7 @@
           <li>für den Chat mit anderen Patienten,</li>
           <li>für Anmeldungen, zum Beispiel zu Sport, Veranstaltungen oder der Ried-Wanderung,</li>
           <li>für deinen eigenen Therapieplan unter „Mein RinggenGO!“,</li>
-          <li>für Nachrichten des Klinik-Teams an dich unter „Mein RinggenGO!“ (Admin-Nachrichten): Die Zuordnung läuft über deinen Nachnamen und deine Briefkastennummer, und nur du als Empfänger siehst diese Nachrichten,</li>
+          <li>für Nachrichten in deinem Postfach unter „Mein RinggenGO!“, die du mit Patienten und Mitarbeitern austauschst: Patienten werden über Nachnamen und Briefkastennummer zugeordnet, Mitarbeiter über ihren Nachnamen, und nur Absender und Empfänger sehen diese Nachrichten,</li>
           <li>für die Zuordnung deines Kontos über Nachnamen und Briefkastennummer, damit dein Zugang bei Entlassung schnell widerrufen und deine Daten gelöscht werden können.</li>
         </ul>
         <p>Für andere Zwecke werden deine Daten nicht verwendet.</p>
@@ -2536,7 +2579,7 @@
           <li><strong>Im Chat:</strong> deine Nachrichten zusammen mit deinem Anzeigenamen und der Uhrzeit.</li>
           <li><strong>Bei Anmeldungen:</strong> zu welchen Terminen oder Veranstaltungen du dich angemeldet hast.</li>
           <li><strong>Beim Therapieplan:</strong> die Termine, die du selbst eingetragen oder nach dem Prüfen übernommen hast.</li>
-          <li><strong>Bei Admin-Nachrichten:</strong> Nachrichten des Klinik-Teams an dich mit Absendername, Zeitpunkt und Text. Sie werden dir über Nachnamen und Briefkastennummer zugeordnet, nur du als Empfänger siehst sie, und es wird gespeichert, ob du sie schon gelesen hast (damit die Zahl der neuen Nachrichten verschwindet).</li>
+          <li><strong>Im Postfach:</strong> Nachrichten zwischen dir und Patienten beziehungsweise Mitarbeitern mit Absender- und Empfängername, Zeitpunkt und Text. Patienten werden über Nachnamen und Briefkastennummer zugeordnet, Mitarbeiter über ihren Nachnamen. Nur Absender und Empfänger sehen eine Nachricht, und es wird gespeichert, ob du sie schon gelesen hast (damit die Zahl der neuen Nachrichten verschwindet). Admins sehen bei der Empfänger-Suche im Postfach die Namen und Briefkastennummern der Patienten, damit sie die richtige Person auswählen können.</li>
         </ul>
         <p>Bitte schreibe in den Chat keine besonders privaten Angaben über dich oder andere – was dort steht, können andere angemeldete Patienten lesen.</p>
 
@@ -2550,7 +2593,7 @@
         <h4>6. Dienstleister: Supabase und GitHub Pages</h4>
         <p>Damit die Seite technisch läuft, werden zwei Dienstleister eingesetzt:</p>
         <ul>
-          <li><strong>Supabase</strong> (Server in Frankfurt, EU) für dein Konto und die gespeicherten Daten wie Chat-Nachrichten, Admin-Nachrichten, Anmeldungen und Therapieplan.</li>
+          <li><strong>Supabase</strong> (Server in Frankfurt, EU) für dein Konto und die gespeicherten Daten wie Chat-Nachrichten, Postfach-Nachrichten, Anmeldungen und Therapieplan.</li>
           <li><strong>GitHub Pages</strong> für die Bereitstellung der Webseite selbst.</li>
         </ul>
         <p>Diese Dienstleister verarbeiten Daten nur, damit RinggenGO! funktioniert. Eine Weitergabe an sonstige Dritte findet nicht statt.</p>
@@ -2644,9 +2687,15 @@
   var signupsLoadError = "";
   var selectedMenuDay = 0;
   var currentRole = "patient"; /* aus user_metadata.role: "patient" oder "admin" */
-  var adminMessages = [];      /* eigene Nachrichten aus admin_messages (Patient) */
-  var adminMessagesFor = null; /* Nutzer-ID, für die adminMessages geladen wurden */
-  var unreadAdminMessages = 0;
+  var postfachEingang = [];    /* empfangene Nachrichten aus admin_messages */
+  var postfachGesendet = [];   /* eigene gesendete Nachrichten aus admin_messages */
+  var postfachFor = null;      /* Nutzer-ID, für die das Postfach geladen wurde */
+  var unreadPostfach = 0;
+  var postfachTab = "eingang"; /* "eingang", "gesendet" oder "neu" */
+  var postfachEmpfaenger = "patient"; /* "patient" oder "mitarbeiter" */
+  var selectedMitarbeiter = null; /* aus den Vorschlägen gewählter Mitarbeiter */
+  var patientenListe = null;   /* Patienten für die Admin-Suche (list_patients_for_admin) */
+  var patientenListeFor = null; /* Nutzer-ID, für die die Liste geladen wurde */
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -2776,8 +2825,7 @@
    ["tile-plan-info-btn", "tile-plan-info-panel", "tile-plan-info-close", "Mein Therapieplan"],
    ["tile-kueche-info-btn", "tile-kueche-info-panel", "tile-kueche-info-close", "Meine Küche"],
    ["tile-freizeit-info-btn", "tile-freizeit-info-panel", "tile-freizeit-info-close", "Mein Freizeit"],
-   ["tile-nachrichten-info-btn", "tile-nachrichten-info-panel", "tile-nachrichten-info-close", "Nachrichten"],
-   ["tile-nachricht-senden-info-btn", "tile-nachricht-senden-info-panel", "tile-nachricht-senden-info-close", "Nachricht senden"],
+   ["tile-postfach-info-btn", "tile-postfach-info-panel", "tile-postfach-info-close", "Postfach"],
    ["plan-info-btn", "plan-info-panel", "plan-info-close", "Mein Therapieplan"],
    ["freizeit-info-btn", "freizeit-info-panel", "freizeit-info-close", "Mein Freizeit"],
    ["sport-info-btn", "sport-info-panel", "sport-info-close", "Sport in der Sporthalle"],
@@ -3663,42 +3711,51 @@
   setInterval(renderAbsenceBanner, 60000);
 
 
-  /* ---------- Admin-Nachrichten ----------
-     Rolle aus den Nutzer-Metadaten (user_metadata.role, vom Server aus dem
-     Einladungscode gesetzt): Admins senden über die RPC send_admin_message
-     an einen Patienten (Nachname + Briefkastennummer), Patienten sehen ihre
-     Nachrichten aus der Tabelle admin_messages. Nur der Empfänger sieht sie. */
+  /* ---------- Postfach ----------
+     Beide Kontoarten (Patient und Admin) haben ein Postfach mit Eingang,
+     Gesendet und Neue Nachricht. Die Nachrichten stehen in der Tabelle
+     admin_messages: empfangene über recipient_id, gesendete über
+     sender_id, jeweils die eigene Nutzer-ID. Gesendet wird über die
+     RPC send_message: an einen Patienten mit Nachname +
+     Briefkastennummer, an einen Mitarbeiter (Admin) nur mit dem
+     Nachnamen (Briefkastennummer leer). Nur Absender und Empfänger
+     sehen eine Nachricht. */
   function roleOf(user) {
     var meta = (user && user.user_metadata) || {};
     return meta.role === "admin" ? "admin" : "patient";
   }
   function isAdmin() { return currentRole === "admin"; }
-  function applyRoleTiles() {
-    document.getElementById("tile-nachrichten").hidden = isAdmin();
-    document.getElementById("tile-nachricht-senden").hidden = !isAdmin();
-  }
   function newMessagesText(count) {
     return count === 1 ? "1 Neue Nachricht" : count + " Neue Nachrichten";
   }
   function updateUnreadBadge() {
     var badge = document.getElementById("mein-tab-badge");
-    var show = !isAdmin() && unreadAdminMessages > 0;
+    var show = unreadPostfach > 0;
     badge.hidden = !show;
-    badge.textContent = unreadAdminMessages > 99 ? "99+" : String(unreadAdminMessages);
+    badge.textContent = unreadPostfach > 99 ? "99+" : String(unreadPostfach);
     var tab = document.getElementById("tab-mein");
     if (show) {
-      tab.setAttribute("aria-label", "Mein RinggenGO!, " + newMessagesText(unreadAdminMessages));
+      tab.setAttribute("aria-label", "Mein RinggenGO!, " + newMessagesText(unreadPostfach));
     } else {
       tab.removeAttribute("aria-label");
     }
-    var tileBadge = document.getElementById("tile-nachrichten-badge");
+    var tileBadge = document.getElementById("tile-postfach-badge");
     if (tileBadge) {
-      tileBadge.textContent = show ? newMessagesText(unreadAdminMessages) : "Nachrichten ansehen";
+      tileBadge.textContent = show ? newMessagesText(unreadPostfach)
+        : "Nachrichten ansehen und schreiben";
+    }
+    var count = document.getElementById("postfach-eingang-count");
+    if (count) {
+      count.hidden = !show;
+      count.textContent = unreadPostfach > 99 ? "99+" : String(unreadPostfach);
     }
   }
   function messageSender(row) {
     return row.sender_name || row.sender_display_name || row.from_name ||
-      row.absender_name || row.admin_name || row.sender || "Klinik-Team";
+      row.absender_name || row.admin_name || row.sender || "Absender";
+  }
+  function messageRecipient(row) {
+    return row.recipient_name || "";
   }
   function messageBody(row) {
     return row.body || row.message || row.text || row.content || "";
@@ -3708,21 +3765,36 @@
     var date = raw ? new Date(raw) : null;
     return date && !isNaN(date.getTime()) ? date : null;
   }
-  function renderAdminMessages() {
-    var box = document.getElementById("nachrichten-box");
+  function sortMessages(rows) {
+    return (rows || []).slice().sort(function (a, b) {
+      var da = messageDate(a), db = messageDate(b);
+      return (db ? db.getTime() : 0) - (da ? da.getTime() : 0);
+    });
+  }
+  function renderMessageList(box, rows, kind) {
     box.innerHTML = "";
-    if (!adminMessages.length) {
+    if (!rows.length) {
       var empty = el("div", "nachrichten-empty");
-      empty.appendChild(el("b", "", "Noch keine Nachrichten"));
-      empty.appendChild(el("span", "", "Nachrichten vom Klinik-Team erscheinen hier."));
+      if (kind === "eingang") {
+        empty.appendChild(el("b", "", "Noch keine Nachrichten"));
+        empty.appendChild(el("span", "", "Empfangene Nachrichten erscheinen hier."));
+      } else {
+        empty.appendChild(el("b", "", "Noch keine gesendeten Nachrichten"));
+        empty.appendChild(el("span", "", "Nachrichten, die du geschrieben hast, erscheinen hier."));
+      }
       box.appendChild(empty);
       return;
     }
     var list = el("div", "admin-message-list");
-    adminMessages.forEach(function (row) {
-      var item = el("article", "admin-message");
+    rows.forEach(function (row) {
+      var unread = kind === "eingang" && (row._wasUnread || !row.read_at);
+      var item = el("article", "admin-message" + (unread ? " unread" : ""));
       var head = el("div", "admin-message-head");
-      head.appendChild(el("b", "", messageSender(row)));
+      if (kind === "eingang") {
+        head.appendChild(el("b", "", messageSender(row)));
+      } else if (messageRecipient(row)) {
+        head.appendChild(el("b", "", "An " + messageRecipient(row)));
+      }
       var date = messageDate(row);
       if (date) {
         var time = el("time", "", date.toLocaleString("de-DE", {
@@ -3732,7 +3804,7 @@
         time.setAttribute("datetime", date.toISOString());
         head.appendChild(time);
       }
-      if (row._wasUnread || !row.read_at) {
+      if (unread) {
         head.appendChild(el("span", "admin-message-new", "Neu"));
       }
       item.appendChild(head);
@@ -3741,47 +3813,70 @@
     });
     box.appendChild(list);
   }
-  function resetAdminMessages() {
-    adminMessages = [];
-    adminMessagesFor = null;
-    unreadAdminMessages = 0;
-    document.getElementById("nachrichten-neu").hidden = true;
-    setStatusBox(document.getElementById("nachrichten-status"), "");
-    setStatusBox(document.getElementById("admin-message-status"), "");
-    renderAdminMessages();
+  function renderPostfach() {
+    renderMessageList(document.getElementById("postfach-eingang-box"), postfachEingang, "eingang");
+    renderMessageList(document.getElementById("postfach-gesendet-box"), postfachGesendet, "gesendet");
+  }
+  function hideVorschlaege() {
+    document.getElementById("postfach-vorschlaege").hidden = true;
+    document.getElementById("postfach-patient-vorschlaege").hidden = true;
+    ["postfach-mitarbeiter", "postfach-nachname", "postfach-briefkasten"].forEach(function (id) {
+      document.getElementById(id).setAttribute("aria-expanded", "false");
+    });
+  }
+  function resetPostfach() {
+    postfachEingang = [];
+    postfachGesendet = [];
+    postfachFor = null;
+    unreadPostfach = 0;
+    selectedMitarbeiter = null;
+    patientenListe = null;
+    patientenListeFor = null;
+    document.getElementById("postfach-neu-banner").hidden = true;
+    document.getElementById("postfach-patient-hint").hidden = true;
+    setStatusBox(document.getElementById("postfach-status"), "");
+    setStatusBox(document.getElementById("postfach-send-status"), "");
+    ["postfach-nachname", "postfach-briefkasten", "postfach-mitarbeiter", "postfach-body"]
+      .forEach(function (id) { document.getElementById(id).value = ""; });
+    switchPostfachTab("eingang", true);
+    setPostfachEmpfaenger("patient", false);
+    renderPostfach();
     updateUnreadBadge();
   }
-  /* Nachrichten laden; mit markRead=true (Nachrichten-Bereich geöffnet)
-     werden ungelesene als gelesen markiert (read_at setzen) und die rote
-     Zahl verschwindet. Der Hinweis „1 Neue Nachricht“ bleibt für diese
-     Ansicht stehen, damit klar ist, was neu war. */
-  function loadAdminMessages(markRead) {
-    if (!client || !currentUser || isAdmin()) return;
+  /* Postfach laden: empfangene Nachrichten (recipient_id = eigene ID)
+     und gesendete (sender_id = eigene ID). Mit markRead=true (Eingang
+     geöffnet) werden ungelesene als gelesen markiert (read_at setzen)
+     und die rote Zahl verschwindet. Der Hinweis „1 Neue Nachricht“
+     bleibt für diese Ansicht stehen, damit klar ist, was neu war. */
+  function loadPostfach(markRead) {
+    if (!client || !currentUser) return;
     var userId = currentUser.id;
-    client.from("admin_messages").select("*").limit(100).then(function (result) {
+    var eingangQuery = client.from("admin_messages").select("*")
+      .eq("recipient_id", userId).limit(100);
+    var gesendetQuery = client.from("admin_messages").select("*")
+      .eq("sender_id", userId).limit(100);
+    Promise.all([eingangQuery, gesendetQuery]).then(function (results) {
       if (!currentUser || currentUser.id !== userId) return;
-      if (result.error) {
-        setStatusBox(document.getElementById("nachrichten-status"),
-          "Deine Nachrichten konnten nicht geladen werden. Bitte prüfe deine Internetverbindung und öffne „Mein RinggenGO!“ noch einmal.", "error");
-        return;
+      var eingangResult = results[0];
+      var gesendetResult = results[1];
+      if (eingangResult.error || gesendetResult.error) {
+        setStatusBox(document.getElementById("postfach-status"),
+          "Dein Postfach konnte nicht geladen werden. Bitte prüfe deine Internetverbindung und öffne „Mein RinggenGO!“ noch einmal.", "error");
+      } else {
+        setStatusBox(document.getElementById("postfach-status"), "");
       }
-      setStatusBox(document.getElementById("nachrichten-status"), "");
-      var rows = (result.data || []).slice();
-      rows.sort(function (a, b) {
-        var da = messageDate(a), db = messageDate(b);
-        return (db ? db.getTime() : 0) - (da ? da.getTime() : 0);
-      });
-      adminMessages = rows;
-      adminMessagesFor = userId;
-      var unread = rows.filter(function (row) { return !row.read_at; });
-      unreadAdminMessages = unread.length;
-      var banner = document.getElementById("nachrichten-neu");
+      if (!eingangResult.error) postfachEingang = sortMessages(eingangResult.data);
+      if (!gesendetResult.error) postfachGesendet = sortMessages(gesendetResult.data);
+      postfachFor = userId;
+      var unread = postfachEingang.filter(function (row) { return !row.read_at; });
+      unreadPostfach = unread.length;
+      var banner = document.getElementById("postfach-neu-banner");
       if (markRead && unread.length) {
-        document.getElementById("nachrichten-neu-text").textContent =
+        document.getElementById("postfach-neu-banner-text").textContent =
           newMessagesText(unread.length);
         banner.hidden = false;
         unread.forEach(function (row) { row._wasUnread = true; });
-        renderAdminMessages();
+        renderPostfach();
         updateUnreadBadge();
         var ids = unread.map(function (row) { return row.id; })
           .filter(function (id) { return id !== null && id !== undefined; });
@@ -3792,88 +3887,373 @@
           if (!currentUser || currentUser.id !== userId) return;
           if (updateResult.error || (ids.length &&
               (!updateResult.data || updateResult.data.length < ids.length))) {
-            setStatusBox(document.getElementById("nachrichten-status"),
-              "Die Nachrichten konnten nicht als gelesen markiert werden. Bitte öffne den Bereich später noch einmal.", "error");
+            setStatusBox(document.getElementById("postfach-status"),
+              "Die Nachrichten konnten nicht als gelesen markiert werden. Bitte öffne den Eingang später noch einmal.", "error");
             return;
           }
           unread.forEach(function (row) { row.read_at = new Date().toISOString(); });
-          unreadAdminMessages = 0;
+          unreadPostfach = 0;
           updateUnreadBadge();
         }).catch(function () {
           if (!currentUser || currentUser.id !== userId) return;
-          setStatusBox(document.getElementById("nachrichten-status"),
-            "Die Nachrichten konnten nicht als gelesen markiert werden. Bitte öffne den Bereich später noch einmal.", "error");
+          setStatusBox(document.getElementById("postfach-status"),
+            "Die Nachrichten konnten nicht als gelesen markiert werden. Bitte öffne den Eingang später noch einmal.", "error");
         });
       } else {
-        banner.hidden = true;
-        renderAdminMessages();
+        if (markRead) banner.hidden = true;
+        renderPostfach();
         updateUnreadBadge();
       }
     }).catch(function () {
       if (!currentUser || currentUser.id !== userId) return;
-      setStatusBox(document.getElementById("nachrichten-status"),
-        "Deine Nachrichten konnten nicht geladen werden. Bitte prüfe deine Internetverbindung und öffne „Mein RinggenGO!“ noch einmal.", "error");
+      renderPostfach();
+      setStatusBox(document.getElementById("postfach-status"),
+        "Dein Postfach konnte nicht geladen werden. Bitte prüfe deine Internetverbindung und öffne „Mein RinggenGO!“ noch einmal.", "error");
     });
   }
-  /* Regelmäßig neue Nachrichten prüfen, solange ein Patient angemeldet ist */
+  /* Regelmäßig neue Nachrichten prüfen, solange jemand angemeldet ist */
   setInterval(function () {
-    if (!currentUser || isAdmin()) return;
-    var nachrichtenOpen = currentView === "mein" &&
-      !document.getElementById("mein-nachrichten").hidden;
-    loadAdminMessages(nachrichtenOpen);
+    if (!currentUser) return;
+    var eingangOpen = currentView === "mein" &&
+      !document.getElementById("mein-postfach").hidden && postfachTab === "eingang";
+    loadPostfach(eingangOpen);
   }, 60000);
 
-  /* Nachricht senden (nur Admins): Zuordnung über Nachname +
-     Briefkastennummer des Patienten, Rückmeldung genau wie vorgegeben. */
-  function adminMessageSent(data) {
-    if (data === true) return true;
-    if (typeof data === "string") {
-      var value = data.trim().toLowerCase();
-      return value === "ok" || value === "true" || value === "sent" ||
-        value === "gesendet" || value === "nachricht gesendet" ||
-        value === "nachricht gesendet." ||
-        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(value);
-    }
-    if (Array.isArray(data)) return data.length > 0 && adminMessageSent(data[0]);
-    if (data && typeof data === "object") {
-      if (data.ok === true || data.success === true || data.sent === true) return true;
-      if (data.id) return true;
-      if (typeof data.status === "string") return adminMessageSent(data.status);
-    }
-    return false;
+  /* Reiter im Postfach: Eingang, Gesendet, Neue Nachricht */
+  function switchPostfachTab(tab, skipLoad) {
+    postfachTab = tab;
+    document.querySelectorAll("[data-postfach-tab]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed",
+        btn.getAttribute("data-postfach-tab") === tab ? "true" : "false");
+    });
+    document.getElementById("postfach-eingang").hidden = tab !== "eingang";
+    document.getElementById("postfach-gesendet").hidden = tab !== "gesendet";
+    document.getElementById("postfach-neu").hidden = tab !== "neu";
+    if (tab !== "eingang") document.getElementById("postfach-neu-banner").hidden = true;
+    hideVorschlaege();
+    if (skipLoad) return;
+    if (tab === "eingang") loadPostfach(true);
+    else if (tab === "gesendet") loadPostfach(false);
+    else ensurePatientenListe();
   }
-  document.getElementById("admin-message-form").addEventListener("submit", function (event) {
+  document.querySelectorAll("[data-postfach-tab]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      switchPostfachTab(btn.getAttribute("data-postfach-tab"), false);
+    });
+  });
+
+  /* Empfänger-Auswahl bei „Neue Nachricht“ */
+  function setPostfachEmpfaenger(kind, focus) {
+    postfachEmpfaenger = kind;
+    document.querySelectorAll("[data-postfach-empfaenger]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed",
+        btn.getAttribute("data-postfach-empfaenger") === kind ? "true" : "false");
+    });
+    document.getElementById("postfach-patient-fields").hidden = kind !== "patient";
+    document.getElementById("postfach-mitarbeiter-fields").hidden = kind !== "mitarbeiter";
+    hideVorschlaege();
+    setStatusBox(document.getElementById("postfach-send-status"), "");
+    if (kind === "patient") ensurePatientenListe();
+    if (focus) {
+      document.getElementById(kind === "patient"
+        ? "postfach-nachname" : "postfach-mitarbeiter").focus();
+    }
+  }
+  document.querySelectorAll("[data-postfach-empfaenger]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setPostfachEmpfaenger(btn.getAttribute("data-postfach-empfaenger"), true);
+    });
+  });
+
+  /* Suchvorschläge für Mitarbeiter: Therapeuten und Mitarbeiter aus
+     „Klinik“ (Abteilungen & Ansprechpartner, DEPARTMENTS). Nach der
+     Auswahl wird der Nachname verwendet; eine Briefkastennummer ist
+     bei Mitarbeitern nicht nötig. */
+  function cleanStaffName(name) {
+    return String(name || "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+  }
+  function nachnameOf(fullName) {
+    var parts = cleanStaffName(fullName).split(/\s+/).filter(Boolean);
+    return parts.length ? parts[parts.length - 1] : "";
+  }
+  function mitarbeiterVorschlaege(query) {
+    var hits = [];
+    var seen = {};
+    DEPARTMENTS.forEach(function (dept) {
+      dept.groups.forEach(function (group) {
+        group[1].forEach(function (person) {
+          var name = cleanStaffName(person[0]);
+          if (!name) return;
+          var key = clinicNormalize(name + "|" + dept.title, true);
+          if (seen[key]) return;
+          if (!clinicIncludes(name + " " + dept.title, query)) return;
+          seen[key] = true;
+          hits.push({ name: name, nachname: nachnameOf(name), department: dept.title });
+        });
+      });
+    });
+    var q = clinicNormalize(query, true);
+    function rank(hit) {
+      var nachname = clinicNormalize(hit.nachname, true);
+      if (nachname.indexOf(q) === 0) return 0;
+      if (nachname.indexOf(q) !== -1) return 1;
+      if (clinicNormalize(hit.name, true).indexOf(q) === 0) return 2;
+      return 3;
+    }
+    hits.sort(function (a, b) {
+      if (rank(a) !== rank(b)) return rank(a) - rank(b);
+      return a.name.localeCompare(b.name, "de");
+    });
+    return hits.slice(0, 8);
+  }
+  function renderMitarbeiterVorschlaege() {
+    var input = document.getElementById("postfach-mitarbeiter");
+    var box = document.getElementById("postfach-vorschlaege");
+    var query = input.value.trim();
+    box.innerHTML = "";
+    if (!query) {
+      box.hidden = true;
+      input.setAttribute("aria-expanded", "false");
+      return;
+    }
+    var hits = mitarbeiterVorschlaege(query);
+    if (!hits.length) {
+      box.appendChild(el("p", "postfach-vorschlag-empty",
+        "Kein Mitarbeiter mit diesem Namen gefunden."));
+    } else {
+      hits.forEach(function (hit) {
+        var btn = el("button", "postfach-vorschlag");
+        btn.type = "button";
+        btn.setAttribute("role", "option");
+        btn.appendChild(el("b", "", hit.name));
+        btn.appendChild(el("small", "", hit.department));
+        btn.addEventListener("click", function () {
+          selectedMitarbeiter = hit;
+          input.value = hit.name;
+          box.hidden = true;
+          input.setAttribute("aria-expanded", "false");
+          document.getElementById("postfach-body").focus();
+        });
+        box.appendChild(btn);
+      });
+    }
+    box.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+  }
+  var mitarbeiterInput = document.getElementById("postfach-mitarbeiter");
+  mitarbeiterInput.addEventListener("input", function () {
+    selectedMitarbeiter = null;
+    renderMitarbeiterVorschlaege();
+  });
+  mitarbeiterInput.addEventListener("focus", function () {
+    if (mitarbeiterInput.value.trim() && !selectedMitarbeiter) {
+      renderMitarbeiterVorschlaege();
+    }
+  });
+  mitarbeiterInput.addEventListener("blur", function () {
+    setTimeout(function () {
+      document.getElementById("postfach-vorschlaege").hidden = true;
+      mitarbeiterInput.setAttribute("aria-expanded", "false");
+    }, 200);
+  });
+  mitarbeiterInput.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") hideVorschlaege();
+  });
+
+  /* Suchvorschläge für Patienten (nur für Admins): Die RPC
+     list_patients_for_admin liefert display_name und
+     briefkastennummer. Bei Patienten schlägt der Aufruf fehl – dann
+     gibt es keine Vorschläge und die manuelle Eingabe bleibt. Die
+     Auswahl füllt Nachname und Briefkastennummer automatisch aus. */
+  function ensurePatientenListe() {
+    if (!client || !currentUser) return;
+    if (patientenListeFor === currentUser.id) return;
+    var userId = currentUser.id;
+    patientenListeFor = userId;
+    client.rpc("list_patients_for_admin", {}).then(function (result) {
+      if (!currentUser || currentUser.id !== userId) return;
+      if (result.error || !Array.isArray(result.data)) {
+        patientenListe = [];
+        return;
+      }
+      patientenListe = result.data.map(function (row) {
+        if (!row || typeof row !== "object") return null;
+        var name = row.display_name || row.name || row.full_name || "";
+        var briefkasten = row.briefkastennummer;
+        if (briefkasten === null || briefkasten === undefined) {
+          briefkasten = row.briefkasten;
+        }
+        if (!name) return null;
+        return {
+          name: String(name),
+          briefkasten: (briefkasten === null || briefkasten === undefined)
+            ? "" : String(briefkasten)
+        };
+      }).filter(Boolean);
+      document.getElementById("postfach-patient-hint").hidden = !patientenListe.length;
+      var nachnameInput = document.getElementById("postfach-nachname");
+      if (document.activeElement === nachnameInput && nachnameInput.value.trim()) {
+        renderPatientenVorschlaege(nachnameInput.value.trim());
+      }
+    }).catch(function () {
+      if (currentUser && currentUser.id === userId) patientenListe = [];
+    });
+  }
+  function renderPatientenVorschlaege(query) {
+    var box = document.getElementById("postfach-patient-vorschlaege");
+    box.innerHTML = "";
+    if (!query || !patientenListe || !patientenListe.length) {
+      box.hidden = true;
+      document.getElementById("postfach-nachname").setAttribute("aria-expanded", "false");
+      document.getElementById("postfach-briefkasten").setAttribute("aria-expanded", "false");
+      return;
+    }
+    var q = clinicNormalize(query, true);
+    var hits = patientenListe.filter(function (patient) {
+      return clinicIncludes(patient.name + " " + patient.briefkasten, query);
+    }).sort(function (a, b) {
+      function rank(patient) {
+        var nachname = clinicNormalize(nachnameOf(patient.name), true);
+        if (nachname.indexOf(q) === 0) return 0;
+        if (nachname.indexOf(q) !== -1) return 1;
+        if (clinicNormalize(patient.name, true).indexOf(q) === 0) return 2;
+        return 3;
+      }
+      if (rank(a) !== rank(b)) return rank(a) - rank(b);
+      return a.name.localeCompare(b.name, "de");
+    }).slice(0, 8);
+    if (!hits.length) {
+      box.appendChild(el("p", "postfach-vorschlag-empty",
+        "Kein Patient mit diesem Namen gefunden."));
+    } else {
+      hits.forEach(function (patient) {
+        var btn = el("button", "postfach-vorschlag");
+        btn.type = "button";
+        btn.setAttribute("role", "option");
+        btn.appendChild(el("b", "", patient.name));
+        if (patient.briefkasten) {
+          btn.appendChild(el("small", "", "Briefkastennummer " + patient.briefkasten));
+        }
+        btn.addEventListener("click", function () {
+          document.getElementById("postfach-nachname").value = nachnameOf(patient.name);
+          document.getElementById("postfach-briefkasten").value = patient.briefkasten;
+          hideVorschlaege();
+          document.getElementById("postfach-body").focus();
+        });
+        box.appendChild(btn);
+      });
+    }
+    box.hidden = false;
+    document.getElementById("postfach-nachname").setAttribute("aria-expanded", "true");
+    document.getElementById("postfach-briefkasten").setAttribute("aria-expanded", "true");
+  }
+  ["postfach-nachname", "postfach-briefkasten"].forEach(function (id) {
+    var input = document.getElementById(id);
+    input.addEventListener("input", function () {
+      ensurePatientenListe();
+      renderPatientenVorschlaege(input.value.trim());
+    });
+    input.addEventListener("focus", function () {
+      ensurePatientenListe();
+      if (input.value.trim()) renderPatientenVorschlaege(input.value.trim());
+    });
+    input.addEventListener("blur", function () {
+      setTimeout(function () {
+        var active = document.activeElement;
+        if (active && (active.id === "postfach-nachname" ||
+            active.id === "postfach-briefkasten")) return;
+        hideVorschlaege();
+      }, 200);
+    });
+    input.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") hideVorschlaege();
+    });
+  });
+
+  /* Neue Nachricht senden über die RPC send_message. Die Rückmeldung
+     der RPC wird angezeigt („Nachricht gesendet an …“, „Daten stimmen
+     nicht überein.“ usw.); nach erfolgreichem Senden werden Eingang
+     und Gesendet neu geladen. */
+  function parseSendResult(data) {
+    if (data === true) return { ok: true, text: "Nachricht gesendet." };
+    if (typeof data === "string") {
+      var text = data.trim();
+      if (!text) return { ok: false, text: "Daten stimmen nicht überein." };
+      var lower = text.toLowerCase();
+      if (lower === "ok" || lower === "true" || lower === "sent" ||
+          /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(lower)) {
+        return { ok: true, text: "Nachricht gesendet." };
+      }
+      if (lower.indexOf("gesendet") !== -1) return { ok: true, text: text };
+      return { ok: false, text: text };
+    }
+    if (Array.isArray(data)) {
+      return data.length ? parseSendResult(data[0])
+        : { ok: false, text: "Daten stimmen nicht überein." };
+    }
+    if (data && typeof data === "object") {
+      var message = data.message || data.text || data.status || data.result;
+      if (typeof message === "string" && message.trim()) {
+        var parsed = parseSendResult(message);
+        if (data.ok === false || data.success === false) parsed.ok = false;
+        if (data.ok === true || data.success === true || data.sent === true) parsed.ok = true;
+        return parsed;
+      }
+      if (data.ok === true || data.success === true || data.sent === true || data.id) {
+        return { ok: true, text: "Nachricht gesendet." };
+      }
+      return { ok: false, text: "Daten stimmen nicht überein." };
+    }
+    return { ok: false, text: "Daten stimmen nicht überein." };
+  }
+  document.getElementById("postfach-form").addEventListener("submit", function (event) {
     event.preventDefault();
-    var statusBox = document.getElementById("admin-message-status");
+    var statusBox = document.getElementById("postfach-send-status");
     if (!client || !currentUser) {
       setStatusBox(statusBox, "Die Verbindung zur Datenbank konnte nicht aufgebaut werden. Bitte lade die Seite neu.", "error");
       return;
     }
-    var nachnameInput = document.getElementById("admin-message-nachname");
-    var briefkastenInput = document.getElementById("admin-message-briefkasten");
-    var bodyInput = document.getElementById("admin-message-body");
-    var nachname = nachnameInput.value.trim();
-    var briefkasten = briefkastenInput.value.trim();
+    var bodyInput = document.getElementById("postfach-body");
     var body = bodyInput.value.trim();
-    if (!nachname) {
-      setStatusBox(statusBox, "Bitte den Nachnamen des Patienten eingeben.", "error");
-      nachnameInput.focus();
-      return;
-    }
-    if (!briefkasten) {
-      setStatusBox(statusBox, "Bitte die Briefkastennummer des Patienten eingeben.", "error");
-      briefkastenInput.focus();
-      return;
+    var nachname = "";
+    var briefkasten = "";
+    if (postfachEmpfaenger === "patient") {
+      var nachnameInput = document.getElementById("postfach-nachname");
+      var briefkastenInput = document.getElementById("postfach-briefkasten");
+      nachname = nachnameInput.value.trim();
+      briefkasten = briefkastenInput.value.trim();
+      if (!nachname) {
+        setStatusBox(statusBox, "Bitte den Nachnamen des Patienten eingeben.", "error");
+        nachnameInput.focus();
+        return;
+      }
+      if (!briefkasten) {
+        setStatusBox(statusBox, "Bitte die Briefkastennummer des Patienten eingeben.", "error");
+        briefkastenInput.focus();
+        return;
+      }
+    } else {
+      var nameInput = document.getElementById("postfach-mitarbeiter");
+      var mitarbeiterName = nameInput.value.trim();
+      if (!mitarbeiterName) {
+        setStatusBox(statusBox, "Bitte den Namen des Mitarbeiters eingeben und aus der Liste auswählen.", "error");
+        nameInput.focus();
+        return;
+      }
+      nachname = selectedMitarbeiter ? selectedMitarbeiter.nachname
+        : nachnameOf(mitarbeiterName);
+      briefkasten = "";
     }
     if (!body) {
       setStatusBox(statusBox, "Bitte eine Nachricht schreiben.", "error");
       bodyInput.focus();
       return;
     }
-    var button = document.getElementById("admin-message-submit");
+    var button = document.getElementById("postfach-submit");
     setBusy(button, true, "Nachricht wird gesendet …", "Nachricht senden");
     setStatusBox(statusBox, "");
-    client.rpc("send_admin_message", {
+    hideVorschlaege();
+    client.rpc("send_message", {
       p_nachname: nachname,
       p_briefkasten: briefkasten,
       p_body: body
@@ -3881,20 +4261,21 @@
       setBusy(button, false, "", "Nachricht senden");
       if (result.error) {
         var msg = String(result.error.message || "").toLowerCase();
-        if (msg.indexOf("stimmen nicht") !== -1 || msg.indexOf("mismatch") !== -1 ||
-            msg.indexOf("not found") !== -1 || msg.indexOf("kein patient") !== -1 ||
-            msg.indexOf("patient nicht") !== -1) {
+        if (msg.indexOf("stimmen nicht") !== -1 || msg.indexOf("not found") !== -1 ||
+            msg.indexOf("nicht gefunden") !== -1 || msg.indexOf("kein patient") !== -1 ||
+            msg.indexOf("patient nicht") !== -1 || msg.indexOf("kein mitarbeiter") !== -1 ||
+            msg.indexOf("mitarbeiter nicht") !== -1 || msg.indexOf("kein admin") !== -1) {
           setStatusBox(statusBox, "Daten stimmen nicht überein.", "error");
         } else {
           setStatusBox(statusBox, "Die Nachricht konnte nicht gesendet werden. Bitte prüfe deine Internetverbindung und versuche es noch einmal.", "error");
         }
         return;
       }
-      if (adminMessageSent(result.data)) {
+      var parsed = parseSendResult(result.data);
+      setStatusBox(statusBox, parsed.text, parsed.ok ? "ok" : "error");
+      if (parsed.ok) {
         bodyInput.value = "";
-        setStatusBox(statusBox, "Nachricht gesendet.", "ok");
-      } else {
-        setStatusBox(statusBox, "Daten stimmen nicht überein.", "error");
+        loadPostfach(false);
       }
     }).catch(function () {
       setBusy(button, false, "", "Nachricht senden");
@@ -3937,14 +4318,14 @@
   function openMein(sub) {
     if (!sub) setStatusBox(document.getElementById("my-signups-status"), "");
     document.getElementById("mein-home").hidden = !!sub;
-    ["plan", "kueche", "freizeit", "nachrichten", "nachricht-senden"].forEach(function (key) {
+    ["plan", "kueche", "freizeit", "postfach"].forEach(function (key) {
       document.getElementById("mein-" + key).hidden = key !== sub;
     });
     window.scrollTo(0, 0);
-    /* Beim Öffnen von „Mein RinggenGO!“ Nachrichten neu laden (rote Zahl
-       aktualisieren); im Nachrichten-Bereich gleich als gelesen markieren. */
-    if (sub === "nachrichten") loadAdminMessages(true);
-    else if (!sub) loadAdminMessages(false);
+    /* Beim Öffnen von „Mein RinggenGO!“ Postfach neu laden (rote Zahl
+       aktualisieren); im Eingang gleich als gelesen markieren. */
+    if (sub === "postfach") loadPostfach(postfachTab === "eingang");
+    else if (!sub) loadPostfach(false);
   }
   document.querySelectorAll("[data-mein-open]").forEach(function (btn) {
     btn.addEventListener("click", function () { openMein(btn.getAttribute("data-mein-open")); });
@@ -6099,8 +6480,7 @@
     var wasLoggedIn = !!currentUser;
     currentUser = null;
     currentRole = "patient";
-    resetAdminMessages();
-    applyRoleTiles();
+    resetPostfach();
     entriesLoadedFor = null;
     editingId = null;
     signupsByEvent = {};
@@ -6126,8 +6506,7 @@
     var sameUser = currentUser && currentUser.id === user.id;
     currentUser = user;
     currentRole = roleOf(user);
-    if (adminMessagesFor && adminMessagesFor !== user.id) resetAdminMessages();
-    applyRoleTiles();
+    if (postfachFor && postfachFor !== user.id) resetPostfach();
     document.getElementById("view-auth").hidden = true;
     bottomNav.hidden = false;
     document.querySelector(".app").classList.add("has-nav");
@@ -6141,21 +6520,19 @@
     document.getElementById("chat-as-label").textContent =
       "Nachricht schreiben" + (name ? " als " + name : "");
     if (!sameUser) {
+      /* Admins schreiben meist an Patienten, Patienten an Mitarbeiter */
+      setPostfachEmpfaenger(isAdmin() ? "patient" : "mitarbeiter", false);
       openMein(null);
       switchView("chat");
       loadSignups();
       if (entriesLoadedFor !== user.id) loadEntries();
     }
-    /* Patienten: Nachrichten laden, damit die rote Zahl am
-       „Mein RinggenGO!“-Icon stimmt. Admins bekommen keine Zahl. */
-    if (isAdmin()) {
-      unreadAdminMessages = 0;
-      updateUnreadBadge();
-    } else {
-      var nachrichtenOpen = currentView === "mein" &&
-        !document.getElementById("mein-nachrichten").hidden;
-      loadAdminMessages(nachrichtenOpen);
-    }
+    /* Postfach laden, damit die rote Zahl am „Mein RinggenGO!“-Icon
+       stimmt – für Patienten und Admins. Im offenen Eingang werden
+       Nachrichten gleich als gelesen markiert. */
+    var eingangOpen = currentView === "mein" &&
+      !document.getElementById("mein-postfach").hidden && postfachTab === "eingang";
+    loadPostfach(eingangOpen);
   }
 
   /* ---------- Start: Sitzung wiederherstellen ---------- */
