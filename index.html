@@ -237,7 +237,7 @@
     color:var(--heading);font-size:19px;font-weight:600;
     padding:16px 0;overflow:hidden;white-space:nowrap;margin-bottom:20px;box-shadow:var(--shadow-sm);
   }
-  .ticker-track{display:inline-flex;width:max-content;animation:ticker 22s linear infinite}
+  .ticker-track{display:inline-flex;width:max-content;animation:ticker 7s linear infinite}
   .ticker-copy{white-space:nowrap;padding-right:4rem}
   .ticker:hover .ticker-track{animation-play-state:paused}
   @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -2616,14 +2616,14 @@
     if (!ticker || !track) return;
     var names = ABSENCES_BY_DATE[today.key];
     if (names && names.length) {
-      var text = "Folgende Mitarbeitende sind heute nicht im Haus: " + names.join(", ");
+      var text = "Heute nicht im Haus: " + names.join(", ");
       track.innerHTML = "";
       var copy1 = el("span", "ticker-copy", text);
       var copy2 = el("span", "ticker-copy", text);
       copy2.setAttribute("aria-hidden", "true");
       track.appendChild(copy1);
       track.appendChild(copy2);
-      track.style.animationDuration = Math.max(11, text.length * 0.3) + "s";
+      track.style.animationDuration = Math.max(6, text.length * 0.16) + "s";
       ticker.hidden = false;
     } else {
       track.innerHTML = "";
