@@ -412,6 +412,26 @@
   .rows li{display:flex;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;padding:7px 0}
   .rows li span:last-child{font-weight:700;text-align:right}
   .hours-card{border:2px solid var(--accent-bright)}
+  /* Öffnungszeiten in „Meine Küche“: kompakt, erst nach Antippen sichtbar */
+  .hours-details{padding:4px 18px;margin-bottom:16px}
+  .hours-details summary{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    min-height:52px;cursor:pointer;list-style:none;padding:4px 0;
+  }
+  .hours-details summary::-webkit-details-marker{display:none}
+  .hours-details summary:focus-visible{outline:3px solid rgba(240,125,26,.45);outline-offset:2px;border-radius:8px}
+  .hours-details summary h3{margin:0}
+  .hours-toggle{
+    display:inline-flex;align-items:center;gap:5px;flex:none;
+    color:var(--accent);font-weight:700;font-size:15px;white-space:nowrap;
+  }
+  .hours-toggle svg{width:20px;height:20px;transition:transform .18s ease}
+  .hours-details[open] .hours-toggle svg{transform:rotate(180deg)}
+  .hours-details .when-open{display:none}
+  .hours-details[open] .when-open{display:inline}
+  .hours-details[open] .when-closed{display:none}
+  .hours-details-body{border-top:1px dashed var(--border);padding-bottom:12px}
+  @media (prefers-reduced-motion:reduce){.hours-toggle svg{transition:none}}
   .hours-group{margin-top:14px}
   .hours-group:first-of-type{margin-top:10px}
   .hours-group h4{margin:0 0 4px;color:var(--heading);font-size:17px}
@@ -1781,26 +1801,31 @@
         </div>
         <p class="view-sub">Speiseplan KW 51 · 14.–20.12.2026. Wähle dein Mittagessen pro Tag.</p>
 
-        <section class="card hours-card" aria-label="Öffnungszeiten Speisesaal">
-          <h3>Öffnungszeiten Speisesaal</h3>
-          <div class="hours-group">
-            <h4>Montag–Freitag</h4>
-            <ul class="rows">
-              <li><span>Frühstück</span><span>7:00–7:45 Uhr</span></li>
-              <li><span>Mittagessen</span><span>12:00–13:00 Uhr</span></li>
-              <li><span>Abendessen</span><span>17:30–18:30 Uhr</span></li>
-            </ul>
+        <details class="card hours-card hours-details">
+          <summary>
+            <h3>Öffnungszeiten Speisesaal</h3>
+            <span class="hours-toggle"><span class="when-closed">Anzeigen</span><span class="when-open">Ausblenden</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+          </summary>
+          <div class="hours-details-body">
+            <div class="hours-group">
+              <h4>Montag–Freitag</h4>
+              <ul class="rows">
+                <li><span>Frühstück</span><span>7:00–7:45 Uhr</span></li>
+                <li><span>Mittagessen</span><span>12:00–12:45 Uhr</span></li>
+                <li><span>Abendessen</span><span>17:30–18:30 Uhr</span></li>
+              </ul>
+            </div>
+            <div class="hours-group">
+              <h4>Samstag</h4>
+              <ul class="rows"><li><span>Brunch</span><span>9:30–11:30 Uhr</span></li></ul>
+            </div>
+            <div class="hours-group">
+              <h4>Sonntag</h4>
+              <p style="margin:0">Verlängertes Frühstück mit Mittagessen</p>
+              <p style="margin:2px 0 0"><strong>9:30–11:30 Uhr</strong></p>
+            </div>
           </div>
-          <div class="hours-group">
-            <h4>Samstag</h4>
-            <ul class="rows"><li><span>Brunch</span><span>9:30–11:30 Uhr</span></li></ul>
-          </div>
-          <div class="hours-group">
-            <h4>Sonntag</h4>
-            <p style="margin:0">Verlängertes Frühstück mit Mittagessen</p>
-            <p style="margin:2px 0 0"><strong>9:30–11:30 Uhr</strong></p>
-          </div>
-        </section>
+        </details>
 
         <div class="card">
           <h3>Meine Woche</h3>
@@ -2663,7 +2688,7 @@
   }
   var SPEISESAAL_WEEKDAY = [
     clinicRange("7:00", "7:45", "Frühstück"),
-    clinicRange("12:00", "13:00", "Mittagessen"),
+    clinicRange("12:00", "12:45", "Mittagessen"),
     clinicRange("17:30", "18:30", "Abendessen")
   ];
   var OPENING_HOURS = [
