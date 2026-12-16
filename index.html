@@ -293,6 +293,83 @@
   }
   .post-dates li{display:flex;flex-wrap:wrap;gap:2px 10px}
   .post-dates b{color:var(--heading);white-space:nowrap}
+  /* Feiertags-Plakat: Öffnungszeiten Speisesaal (dunkles Blau + Gold, Essensmotiv) */
+  .dining-poster{
+    position:relative;overflow:hidden;padding:26px 20px 22px;
+    border:1px solid #c9a24b;border-radius:20px;color:#f7efdb;
+    background:
+      radial-gradient(1.6px 1.6px at 10% 6%,rgba(255,224,160,.95) 50%,transparent 52%),
+      radial-gradient(1.3px 1.3px at 24% 13%,rgba(255,224,160,.7) 50%,transparent 52%),
+      radial-gradient(1.8px 1.8px at 88% 8%,rgba(255,224,160,.9) 50%,transparent 52%),
+      radial-gradient(1.3px 1.3px at 76% 17%,rgba(255,224,160,.65) 50%,transparent 52%),
+      radial-gradient(1.4px 1.4px at 5% 30%,rgba(255,224,160,.55) 50%,transparent 52%),
+      radial-gradient(1.4px 1.4px at 95% 34%,rgba(255,224,160,.55) 50%,transparent 52%),
+      radial-gradient(120% 70% at 50% 0%,rgba(240,205,114,.16),transparent 60%),
+      linear-gradient(165deg,#0a1c3d 0%,#12294f 55%,#0d2142 100%);
+    box-shadow:0 12px 30px rgba(10,28,61,.38);
+  }
+  .dining-poster::before{
+    content:"";position:absolute;inset:8px;border:1px solid rgba(232,196,104,.45);
+    border-radius:14px;pointer-events:none;
+  }
+  .dining-inner{position:relative;z-index:1}
+  .dining-cloche{display:block;width:156px;max-width:60%;height:auto;margin:0 auto 4px}
+  .card.dining-poster h3{
+    text-align:center;color:#f3d489;font-size:27px;line-height:1.22;margin:0 0 6px;
+  }
+  .dining-sub{text-align:center;color:#cdd9ee;font-size:15px;margin:0 0 8px}
+  .dining-table{width:100%;border-collapse:collapse}
+  .dining-table th{
+    color:#e8c468;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    text-align:left;padding:8px 6px;border-bottom:1.5px solid rgba(232,196,104,.65);
+  }
+  .dining-table th:last-child{text-align:right}
+  .dining-table td{
+    padding:10px 6px;border-bottom:1px solid rgba(232,196,104,.18);vertical-align:middle;
+  }
+  .dining-table td:last-child{text-align:right}
+  .dining-group td{border-bottom:0;padding:18px 6px 2px}
+  .dining-group span{
+    display:flex;align-items:center;gap:12px;
+    font-family:"Iowan Old Style",Palatino,Georgia,serif;font-style:italic;
+    font-size:18px;color:#f3d489;white-space:nowrap;
+  }
+  .dining-group span::after{
+    content:"";flex:1;height:1px;
+    background:linear-gradient(90deg,rgba(232,196,104,.7),rgba(232,196,104,0));
+  }
+  .dining-day b{display:block;font-size:15.5px;line-height:1.25;color:#fdf6e3}
+  .dining-day span{display:block;font-size:13.5px;color:#e8c468;margin-top:1px}
+  .dining-meal{display:block;font-size:13.5px;line-height:1.3;color:#b9c8e2}
+  .dining-time{
+    display:block;font-size:15.5px;font-weight:700;color:#ffffff;
+    font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em;
+  }
+  .dining-brunch{
+    display:inline-block;background:#e8c468;color:#2a1d02;border-radius:999px;
+    font-size:13px;font-weight:800;padding:1px 10px;margin-bottom:2px;
+  }
+  .dining-highlight td{background:rgba(255,196,0,.14);border-bottom-color:rgba(255,196,0,.35)}
+  .dining-highlight td:first-child{border-radius:10px 0 0 10px}
+  .dining-highlight td:last-child{border-radius:0 10px 10px 0}
+  .dining-highlight .dining-time{color:#ffd968}
+  .dining-note{
+    display:flex;gap:11px;align-items:flex-start;margin-top:18px;
+    background:linear-gradient(180deg,#f4d67e,#eec95f);color:#2a1d02;
+    border-radius:12px;padding:13px 15px;font-size:16px;line-height:1.4;
+  }
+  .dining-note svg{width:22px;height:22px;flex:none;margin-top:1px}
+  .dining-note p{margin:0}
+  .dining-foot{text-align:center;color:#aebfda;font-size:14.5px;margin:16px 0 0}
+  @media (max-width:380px){
+    .dining-poster{padding:24px 15px 20px}
+    .card.dining-poster h3{font-size:24px}
+    .dining-table td,.dining-table th{padding-left:4px;padding-right:4px}
+    .dining-day b{font-size:14.5px}
+    .dining-time{font-size:14px}
+    .dining-meal{font-size:12.5px}
+  }
+
   .participants-box{background:var(--surface-alt);border-radius:12px;padding:14px 15px;margin-top:16px}
   .participants-box h4{margin:0;font-size:17px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   .participants-box h4 svg{width:19px;height:19px}
@@ -1074,6 +1151,86 @@
             <div class="weather-cell"><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v6M8.5 5.5 12 9l3.5-3.5M5 21a7 7 0 0 1 14 0M2 21h20"/></svg> Sonnenuntergang</dt><dd data-weather-sunset>–</dd></div>
           </dl>
           <div class="weather-days" data-weather-days aria-label="Wetter der nächsten vier Tage"></div>
+        </div>
+      </article>
+
+      <article class="card dining-poster" aria-label="Öffnungszeiten Speisesaal über die Feiertage">
+        <div class="dining-inner">
+          <svg class="dining-cloche" viewBox="0 0 160 94" fill="none" aria-hidden="true">
+            <g stroke="#e8c468" stroke-width="2.4" stroke-linecap="round" opacity="0.85">
+              <path d="M62 24c-4-5 4-7 0-12"/>
+              <path d="M80 22c-4-5 4-7 0-12"/>
+              <path d="M98 24c-4-5 4-7 0-12"/>
+            </g>
+            <g fill="#f3d489">
+              <path d="M22 18l1.8 4.7L28.5 24.5l-4.7 1.8L22 31l-1.8-4.7L15.5 24.5l4.7-1.8z"/>
+              <path d="M138 12l1.5 3.9 3.9 1.5-3.9 1.5L138 23l-1.5-4.1-3.9-1.5 3.9-1.5z"/>
+              <circle cx="148" cy="42" r="2"/>
+              <circle cx="12" cy="50" r="2"/>
+            </g>
+            <circle cx="80" cy="33" r="4.5" fill="#e8c468"/>
+            <path d="M32 74a48 40 0 0 1 96 0z" fill="rgba(232,196,104,.14)" stroke="#e8c468" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M47 66a36 29 0 0 1 18-21" stroke="#fdf6e3" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>
+            <path d="M16 80h128" stroke="#e8c468" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M46 88h68" stroke="#e8c468" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+          <h3>Öffnungszeiten Speisesaal über die Feiertage</h3>
+          <p class="dining-sub">24. Dezember 2026 – 3. Januar 2027 · alle Zeiten in Uhr</p>
+          <table class="dining-table">
+            <colgroup><col style="width:31%" /><col style="width:37%" /><col style="width:32%" /></colgroup>
+            <thead>
+              <tr><th scope="col">Tag</th><th scope="col">Tagsüber</th><th scope="col">Abendessen</th></tr>
+            </thead>
+            <tbody>
+              <tr class="dining-group"><td colspan="3"><span>Weihnachten</span></td></tr>
+              <tr>
+                <td class="dining-day"><b>Heiligabend</b><span>Do, 24.12.2026</span></td>
+                <td><span class="dining-meal">Frühstück mit Mittagessen</span><span class="dining-time">09:30–11:30</span></td>
+                <td><span class="dining-time">17:30–18:30</span></td>
+              </tr>
+              <tr>
+                <td class="dining-day"><b>1. Weihnachtstag</b><span>Fr, 25.12.2026</span></td>
+                <td><span class="dining-meal">Frühstück mit Mittagessen</span><span class="dining-time">09:30–11:30</span></td>
+                <td><span class="dining-time">17:30–18:30</span></td>
+              </tr>
+              <tr>
+                <td class="dining-day"><b>2. Weihnachtstag</b><span>Sa, 26.12.2026</span></td>
+                <td><span class="dining-brunch">Brunch</span><span class="dining-time">09:30–11:30</span></td>
+                <td><span class="dining-time">17:30–18:30</span></td>
+              </tr>
+              <tr class="dining-highlight">
+                <td class="dining-day"><b>Sonntag</b><span>27.12.2026</span></td>
+                <td><span class="dining-meal">Frühstück mit Mittagessen</span><span class="dining-time">09:30–11:30</span></td>
+                <td><span class="dining-time">17:30–19:00</span></td>
+              </tr>
+              <tr class="dining-group"><td colspan="3"><span>Jahreswechsel</span></td></tr>
+              <tr>
+                <td class="dining-day"><b>Silvester</b><span>Do, 31.12.2026</span></td>
+                <td><span class="dining-meal">Frühstück mit Mittagessen</span><span class="dining-time">09:30–11:30</span></td>
+                <td><span class="dining-time">17:30–18:30</span></td>
+              </tr>
+              <tr>
+                <td class="dining-day"><b>Neujahr</b><span>Fr, 01.01.2027</span></td>
+                <td><span class="dining-meal">Frühstück mit Mittagessen</span><span class="dining-time">09:30–11:30</span></td>
+                <td><span class="dining-time">17:30–18:30</span></td>
+              </tr>
+              <tr>
+                <td class="dining-day"><b>Samstag</b><span>02.01.2027</span></td>
+                <td><span class="dining-brunch">Brunch</span><span class="dining-time">09:30–11:30</span></td>
+                <td><span class="dining-time">17:30–18:30</span></td>
+              </tr>
+              <tr>
+                <td class="dining-day"><b>Sonntag</b><span>03.01.2027</span></td>
+                <td><span class="dining-meal">Frühstück mit Mittagessen</span><span class="dining-time">09:30–11:30</span></td>
+                <td><span class="dining-time">17:30–18:30</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="dining-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <p><strong>Achtung:</strong> Sonntag, 27.12., ausnahmsweise bis <strong>19:00 Uhr</strong> geöffnet.</p>
+          </div>
+          <p class="dining-foot">Frohe Feiertage und guten Appetit!</p>
         </div>
       </article>
 
