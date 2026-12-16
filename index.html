@@ -74,11 +74,12 @@
   .app.has-nav main{padding-bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   /* Feiner Übergang beim Ansichtenwechsel */
   main > section:not([hidden]),#mein-home:not([hidden]),#mein-plan:not([hidden]),
-  #mein-kueche:not([hidden]),#mein-freizeit:not([hidden]){animation:view-in .22s ease both}
+  #mein-kueche:not([hidden]),#mein-freizeit:not([hidden]),#mein-nachrichten:not([hidden]),
+  #mein-nachricht-senden:not([hidden]){animation:view-in .22s ease both}
   @keyframes view-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    main > section,#mein-home,#mein-plan,#mein-kueche,#mein-freizeit{animation:none}
+    main > section,#mein-home,#mein-plan,#mein-kueche,#mein-freizeit,#mein-nachrichten,#mein-nachricht-senden{animation:none}
     body{transition:none}
   }
 
@@ -1370,6 +1371,43 @@
   .tab-btn[aria-current="page"]{color:var(--heading);font-weight:700}
   .tab-btn[aria-current="page"] .tab-icon{background:var(--accent);color:var(--on-accent)}
   .tab-btn .tab-label{display:flex;flex-direction:column;align-items:center;min-height:26px}
+  /* Rote Zahl am „Mein RinggenGO!“-Icon: ungelesene Admin-Nachrichten */
+  .tab-btn .tab-icon{position:relative}
+  .tab-badge{
+    position:absolute;top:-7px;right:-9px;min-width:21px;height:21px;padding:0 5px;
+    border-radius:999px;background:#c62828;color:#fff;border:2px solid var(--surface);
+    font-size:12px;font-weight:800;line-height:17px;text-align:center;
+  }
+  /* Admin-Registrierung: Hinweis statt Briefkasten-Feld */
+  .admin-register-hint{
+    background:var(--surface-alt);border-radius:12px;padding:12px 14px;
+    font-size:16px;font-weight:600;color:var(--heading);margin-bottom:14px;
+  }
+  /* Nachrichten vom Klinik-Team (Admin-Nachrichten an Patienten) */
+  .nachrichten-neu{
+    display:flex;align-items:center;gap:9px;background:#fdecea;border:1px solid #f0c4bf;
+    color:#7a1a14;border-radius:12px;padding:12px 15px;font-weight:700;margin-bottom:16px;
+  }
+  .nachrichten-neu .dot{flex:none;width:11px;height:11px;border-radius:50%;background:#c62828}
+  html[data-theme="dark"] .nachrichten-neu{background:#3d1a17;border-color:#6b2a26;color:#ffc4bc}
+  .admin-message-list{display:grid;gap:12px;margin-bottom:20px}
+  .admin-message{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:15px 17px;box-shadow:var(--shadow-sm);
+  }
+  .admin-message-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:5px}
+  .admin-message-head b{color:var(--heading);overflow-wrap:anywhere}
+  .admin-message-head time{color:var(--dim);font-size:14px}
+  .admin-message-new{
+    background:#c62828;color:#fff;border-radius:999px;padding:2px 10px;
+    font-size:13px;font-weight:800;
+  }
+  .admin-message-body{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+  .nachrichten-empty{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:20px 16px;text-align:center;color:var(--dim);margin-bottom:20px;
+  }
+  .nachrichten-empty b{display:block;color:var(--text);font-size:18px;margin-bottom:4px}
   .tab-btn .tab-label .nowrap{white-space:nowrap;font-size:10px;letter-spacing:-.02em}
 </style>
 </head>
@@ -1488,11 +1526,12 @@
             <input id="register-name" name="name" type="text" autocomplete="name" placeholder="Vor- und Nachname" required />
             <small>Bitte mit Nachnamen eingeben. Dein Name erscheint im Chat und auf Teilnehmerlisten.</small>
           </div>
-          <div class="field">
+          <div class="field" id="register-briefkasten-field">
             <label for="register-briefkastennummer">Briefkastennummer</label>
             <input id="register-briefkastennummer" name="briefkastennummer" type="text" autocomplete="off" spellcheck="false" placeholder="z. B. 42" required />
             <small>Pflichtfeld: Anhand von Nachnamen und Briefkastennummer wird dein Zugang bei Entlassung schnell widerrufen und deine Daten werden gelöscht.</small>
           </div>
+          <p class="admin-register-hint" id="register-admin-hint" hidden>Admin-Registrierung: keine Briefkastennummer nötig</p>
           <div class="field">
             <label for="register-email">E-Mail</label>
             <input id="register-email" name="email" type="email" autocomplete="email" placeholder="deine@email.de" required />
@@ -2038,6 +2077,40 @@
         </section>
 
         <div class="tile-grid">
+          <div class="tile" id="tile-nachrichten">
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-mein-open="nachrichten" aria-label="Nachrichten öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Nachrichten</b>
+                  <span class="tile-badge" id="tile-nachrichten-badge">Nachrichten ansehen</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+              <button type="button" class="info-btn" id="tile-nachrichten-info-btn" aria-expanded="false" aria-controls="tile-nachrichten-info-panel" aria-label="Informationen zu Nachrichten anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
+            </div>
+            <div class="info-panel" id="tile-nachrichten-info-panel" hidden>
+            <p>Nachrichten vom Klinik-Team an dich persönlich. Nur du siehst sie – andere Patienten können sie nicht lesen.</p>
+            <button type="button" class="close-info" id="tile-nachrichten-info-close">× Schließen</button>
+          </div>
+          </div>
+          <div class="tile" id="tile-nachricht-senden" hidden>
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-mein-open="nachricht-senden" aria-label="Nachricht senden öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Nachricht senden</b>
+                  <span class="tile-badge">An einen Patienten schreiben</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+              <button type="button" class="info-btn" id="tile-nachricht-senden-info-btn" aria-expanded="false" aria-controls="tile-nachricht-senden-info-panel" aria-label="Informationen zu Nachricht senden anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
+            </div>
+            <div class="info-panel" id="tile-nachricht-senden-info-panel" hidden>
+            <p>Nachricht an einen Patienten senden: Nachname und Briefkastennummer des Patienten eingeben, Nachricht schreiben und absenden. Nur der Patient sieht die Nachricht.</p>
+            <button type="button" class="close-info" id="tile-nachricht-senden-info-close">× Schließen</button>
+          </div>
+          </div>
           <div class="tile">
             <div class="tile-row">
               <button type="button" class="tile-open" data-mein-open="plan" aria-label="Mein Therapieplan öffnen">
@@ -2089,6 +2162,41 @@
             <button type="button" class="close-info" id="tile-freizeit-info-close">× Schließen</button>
           </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Nachrichten (Patient): Nachrichten vom Klinik-Team -->
+      <div id="mein-nachrichten" hidden>
+        <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
+        <h2 class="view-title"><span class="view-title-track"><span class="view-title-copy">Nachrichten</span><span class="view-title-copy" aria-hidden="true">Nachrichten</span><span class="view-title-copy" aria-hidden="true">Nachrichten</span><span class="view-title-copy" aria-hidden="true">Nachrichten</span><span class="view-title-copy" aria-hidden="true">Nachrichten</span><span class="view-title-copy" aria-hidden="true">Nachrichten</span></span></h2>
+        <p class="nachrichten-neu" id="nachrichten-neu" role="status" hidden><span class="dot" aria-hidden="true"></span><span id="nachrichten-neu-text"></span></p>
+        <div id="nachrichten-box" aria-live="polite">
+          <p class="nachrichten-empty">Deine Nachrichten werden geladen …</p>
+        </div>
+        <p class="status" id="nachrichten-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- Nachricht senden (nur Admins) -->
+      <div id="mein-nachricht-senden" hidden>
+        <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
+        <h2 class="view-title"><span class="view-title-track"><span class="view-title-copy">Nachricht senden</span><span class="view-title-copy" aria-hidden="true">Nachricht senden</span><span class="view-title-copy" aria-hidden="true">Nachricht senden</span><span class="view-title-copy" aria-hidden="true">Nachricht senden</span><span class="view-title-copy" aria-hidden="true">Nachricht senden</span><span class="view-title-copy" aria-hidden="true">Nachricht senden</span></span></h2>
+        <div class="card">
+          <form id="admin-message-form" novalidate>
+            <div class="field">
+              <label for="admin-message-nachname">Nachname des Patienten</label>
+              <input id="admin-message-nachname" name="nachname" type="text" autocomplete="off" placeholder="z. B. Mustermann" required />
+            </div>
+            <div class="field">
+              <label for="admin-message-briefkasten">Briefkastennummer</label>
+              <input id="admin-message-briefkasten" name="briefkastennummer" type="text" autocomplete="off" spellcheck="false" placeholder="z. B. 42" required />
+            </div>
+            <div class="field">
+              <label for="admin-message-body">Nachricht schreiben</label>
+              <textarea id="admin-message-body" name="nachricht" rows="5" placeholder="Nachricht schreiben" required></textarea>
+            </div>
+            <button type="submit" class="btn block" id="admin-message-submit">Nachricht senden</button>
+          </form>
+          <p class="status" id="admin-message-status" role="status" aria-live="polite"></p>
         </div>
       </div>
 
@@ -2416,6 +2524,7 @@
           <li>für den Chat mit anderen Patienten,</li>
           <li>für Anmeldungen, zum Beispiel zu Sport, Veranstaltungen oder der Ried-Wanderung,</li>
           <li>für deinen eigenen Therapieplan unter „Mein RinggenGO!“,</li>
+          <li>für Nachrichten des Klinik-Teams an dich unter „Mein RinggenGO!“ (Admin-Nachrichten): Die Zuordnung läuft über deinen Nachnamen und deine Briefkastennummer, und nur du als Empfänger siehst diese Nachrichten,</li>
           <li>für die Zuordnung deines Kontos über Nachnamen und Briefkastennummer, damit dein Zugang bei Entlassung schnell widerrufen und deine Daten gelöscht werden können.</li>
         </ul>
         <p>Für andere Zwecke werden deine Daten nicht verwendet.</p>
@@ -2423,10 +2532,11 @@
         <h4>3. Welche Daten entstehen?</h4>
         <p>Bei der Registrierung und bei der Nutzung entstehen nur die Daten, die für diese Funktionen nötig sind:</p>
         <ul>
-          <li><strong>Bei der Registrierung:</strong> dein Name beziehungsweise Anzeigename, deine Briefkastennummer (Pflichtfeld), deine E-Mail-Adresse und dein Passwort (siehe Punkt 5). Name, Briefkastennummer und E-Mail-Adresse werden bei einer Neuanmeldung an den Betreiber übermittelt, damit dein Konto zugeordnet werden kann.</li>
+          <li><strong>Bei der Registrierung:</strong> dein Name beziehungsweise Anzeigename, deine Briefkastennummer (Pflichtfeld für Patienten; bei einer Admin-Registrierung ist sie nicht nötig), deine E-Mail-Adresse und dein Passwort (siehe Punkt 5). Name, Briefkastennummer und E-Mail-Adresse werden bei einer Neuanmeldung an den Betreiber übermittelt, damit dein Konto zugeordnet werden kann.</li>
           <li><strong>Im Chat:</strong> deine Nachrichten zusammen mit deinem Anzeigenamen und der Uhrzeit.</li>
           <li><strong>Bei Anmeldungen:</strong> zu welchen Terminen oder Veranstaltungen du dich angemeldet hast.</li>
           <li><strong>Beim Therapieplan:</strong> die Termine, die du selbst eingetragen oder nach dem Prüfen übernommen hast.</li>
+          <li><strong>Bei Admin-Nachrichten:</strong> Nachrichten des Klinik-Teams an dich mit Absendername, Zeitpunkt und Text. Sie werden dir über Nachnamen und Briefkastennummer zugeordnet, nur du als Empfänger siehst sie, und es wird gespeichert, ob du sie schon gelesen hast (damit die Zahl der neuen Nachrichten verschwindet).</li>
         </ul>
         <p>Bitte schreibe in den Chat keine besonders privaten Angaben über dich oder andere – was dort steht, können andere angemeldete Patienten lesen.</p>
 
@@ -2440,7 +2550,7 @@
         <h4>6. Dienstleister: Supabase und GitHub Pages</h4>
         <p>Damit die Seite technisch läuft, werden zwei Dienstleister eingesetzt:</p>
         <ul>
-          <li><strong>Supabase</strong> (Server in Frankfurt, EU) für dein Konto und die gespeicherten Daten wie Chat-Nachrichten, Anmeldungen und Therapieplan.</li>
+          <li><strong>Supabase</strong> (Server in Frankfurt, EU) für dein Konto und die gespeicherten Daten wie Chat-Nachrichten, Admin-Nachrichten, Anmeldungen und Therapieplan.</li>
           <li><strong>GitHub Pages</strong> für die Bereitstellung der Webseite selbst.</li>
         </ul>
         <p>Diese Dienstleister verarbeiten Daten nur, damit RinggenGO! funktioniert. Eine Weitergabe an sonstige Dritte findet nicht statt.</p>
@@ -2489,8 +2599,8 @@
       <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
       <span class="tab-label">Chat</span>
     </button>
-    <button type="button" class="tab-btn" data-tab="mein">
-      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>
+    <button type="button" class="tab-btn" data-tab="mein" id="tab-mein">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span class="tab-badge" id="mein-tab-badge" hidden>0</span></span>
       <span class="tab-label"><span>Mein</span><span class="nowrap">RinggenGO!</span></span>
     </button>
     <button type="button" class="tab-btn" data-tab="tipps">
@@ -2533,6 +2643,10 @@
   var signupsLoaded = false;
   var signupsLoadError = "";
   var selectedMenuDay = 0;
+  var currentRole = "patient"; /* aus user_metadata.role: "patient" oder "admin" */
+  var adminMessages = [];      /* eigene Nachrichten aus admin_messages (Patient) */
+  var adminMessagesFor = null; /* Nutzer-ID, für die adminMessages geladen wurden */
+  var unreadAdminMessages = 0;
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -2662,6 +2776,8 @@
    ["tile-plan-info-btn", "tile-plan-info-panel", "tile-plan-info-close", "Mein Therapieplan"],
    ["tile-kueche-info-btn", "tile-kueche-info-panel", "tile-kueche-info-close", "Meine Küche"],
    ["tile-freizeit-info-btn", "tile-freizeit-info-panel", "tile-freizeit-info-close", "Mein Freizeit"],
+   ["tile-nachrichten-info-btn", "tile-nachrichten-info-panel", "tile-nachrichten-info-close", "Nachrichten"],
+   ["tile-nachricht-senden-info-btn", "tile-nachricht-senden-info-panel", "tile-nachricht-senden-info-close", "Nachricht senden"],
    ["plan-info-btn", "plan-info-panel", "plan-info-close", "Mein Therapieplan"],
    ["freizeit-info-btn", "freizeit-info-panel", "freizeit-info-close", "Mein Freizeit"],
    ["sport-info-btn", "sport-info-panel", "sport-info-close", "Sport in der Sporthalle"],
@@ -3545,6 +3661,246 @@
   /* Falls die App über Mitternacht offen bleibt: Datum und Banner laufend prüfen */
   setInterval(renderAbsenceBanner, 60000);
 
+
+  /* ---------- Admin-Nachrichten ----------
+     Rolle aus den Nutzer-Metadaten (user_metadata.role, vom Server aus dem
+     Einladungscode gesetzt): Admins senden über die RPC send_admin_message
+     an einen Patienten (Nachname + Briefkastennummer), Patienten sehen ihre
+     Nachrichten aus der Tabelle admin_messages. Nur der Empfänger sieht sie. */
+  function roleOf(user) {
+    var meta = (user && user.user_metadata) || {};
+    return meta.role === "admin" ? "admin" : "patient";
+  }
+  function isAdmin() { return currentRole === "admin"; }
+  function applyRoleTiles() {
+    document.getElementById("tile-nachrichten").hidden = isAdmin();
+    document.getElementById("tile-nachricht-senden").hidden = !isAdmin();
+  }
+  function newMessagesText(count) {
+    return count === 1 ? "1 Neue Nachricht" : count + " Neue Nachrichten";
+  }
+  function updateUnreadBadge() {
+    var badge = document.getElementById("mein-tab-badge");
+    var show = !isAdmin() && unreadAdminMessages > 0;
+    badge.hidden = !show;
+    badge.textContent = unreadAdminMessages > 99 ? "99+" : String(unreadAdminMessages);
+    var tab = document.getElementById("tab-mein");
+    if (show) {
+      tab.setAttribute("aria-label", "Mein RinggenGO!, " + newMessagesText(unreadAdminMessages));
+    } else {
+      tab.removeAttribute("aria-label");
+    }
+    var tileBadge = document.getElementById("tile-nachrichten-badge");
+    if (tileBadge) {
+      tileBadge.textContent = show ? newMessagesText(unreadAdminMessages) : "Nachrichten ansehen";
+    }
+  }
+  function messageSender(row) {
+    return row.sender_name || row.sender_display_name || row.from_name ||
+      row.absender_name || row.admin_name || row.sender || "Klinik-Team";
+  }
+  function messageBody(row) {
+    return row.body || row.message || row.text || row.content || "";
+  }
+  function messageDate(row) {
+    var raw = row.created_at || row.sent_at || row.inserted_at || "";
+    var date = raw ? new Date(raw) : null;
+    return date && !isNaN(date.getTime()) ? date : null;
+  }
+  function renderAdminMessages() {
+    var box = document.getElementById("nachrichten-box");
+    box.innerHTML = "";
+    if (!adminMessages.length) {
+      var empty = el("div", "nachrichten-empty");
+      empty.appendChild(el("b", "", "Noch keine Nachrichten"));
+      empty.appendChild(el("span", "", "Nachrichten vom Klinik-Team erscheinen hier."));
+      box.appendChild(empty);
+      return;
+    }
+    var list = el("div", "admin-message-list");
+    adminMessages.forEach(function (row) {
+      var item = el("article", "admin-message");
+      var head = el("div", "admin-message-head");
+      head.appendChild(el("b", "", messageSender(row)));
+      var date = messageDate(row);
+      if (date) {
+        var time = el("time", "", date.toLocaleString("de-DE", {
+          day: "2-digit", month: "2-digit", year: "numeric",
+          hour: "2-digit", minute: "2-digit"
+        }) + " Uhr");
+        time.setAttribute("datetime", date.toISOString());
+        head.appendChild(time);
+      }
+      if (row._wasUnread || !row.read_at) {
+        head.appendChild(el("span", "admin-message-new", "Neu"));
+      }
+      item.appendChild(head);
+      item.appendChild(el("p", "admin-message-body", messageBody(row)));
+      list.appendChild(item);
+    });
+    box.appendChild(list);
+  }
+  function resetAdminMessages() {
+    adminMessages = [];
+    adminMessagesFor = null;
+    unreadAdminMessages = 0;
+    document.getElementById("nachrichten-neu").hidden = true;
+    setStatusBox(document.getElementById("nachrichten-status"), "");
+    setStatusBox(document.getElementById("admin-message-status"), "");
+    renderAdminMessages();
+    updateUnreadBadge();
+  }
+  /* Nachrichten laden; mit markRead=true (Nachrichten-Bereich geöffnet)
+     werden ungelesene als gelesen markiert (read_at setzen) und die rote
+     Zahl verschwindet. Der Hinweis „1 Neue Nachricht“ bleibt für diese
+     Ansicht stehen, damit klar ist, was neu war. */
+  function loadAdminMessages(markRead) {
+    if (!client || !currentUser || isAdmin()) return;
+    var userId = currentUser.id;
+    client.from("admin_messages").select("*").limit(100).then(function (result) {
+      if (!currentUser || currentUser.id !== userId) return;
+      if (result.error) {
+        setStatusBox(document.getElementById("nachrichten-status"),
+          "Deine Nachrichten konnten nicht geladen werden. Bitte prüfe deine Internetverbindung und öffne „Mein RinggenGO!“ noch einmal.", "error");
+        return;
+      }
+      setStatusBox(document.getElementById("nachrichten-status"), "");
+      var rows = (result.data || []).slice();
+      rows.sort(function (a, b) {
+        var da = messageDate(a), db = messageDate(b);
+        return (db ? db.getTime() : 0) - (da ? da.getTime() : 0);
+      });
+      adminMessages = rows;
+      adminMessagesFor = userId;
+      var unread = rows.filter(function (row) { return !row.read_at; });
+      unreadAdminMessages = unread.length;
+      var banner = document.getElementById("nachrichten-neu");
+      if (markRead && unread.length) {
+        document.getElementById("nachrichten-neu-text").textContent =
+          newMessagesText(unread.length);
+        banner.hidden = false;
+        unread.forEach(function (row) { row._wasUnread = true; });
+        renderAdminMessages();
+        updateUnreadBadge();
+        var ids = unread.map(function (row) { return row.id; })
+          .filter(function (id) { return id !== null && id !== undefined; });
+        var query = client.from("admin_messages")
+          .update({ read_at: new Date().toISOString() });
+        query = ids.length ? query.in("id", ids) : query.is("read_at", null);
+        query.select("id").then(function (updateResult) {
+          if (!currentUser || currentUser.id !== userId) return;
+          if (updateResult.error || (ids.length &&
+              (!updateResult.data || updateResult.data.length < ids.length))) {
+            setStatusBox(document.getElementById("nachrichten-status"),
+              "Die Nachrichten konnten nicht als gelesen markiert werden. Bitte öffne den Bereich später noch einmal.", "error");
+            return;
+          }
+          unread.forEach(function (row) { row.read_at = new Date().toISOString(); });
+          unreadAdminMessages = 0;
+          updateUnreadBadge();
+        }).catch(function () {
+          if (!currentUser || currentUser.id !== userId) return;
+          setStatusBox(document.getElementById("nachrichten-status"),
+            "Die Nachrichten konnten nicht als gelesen markiert werden. Bitte öffne den Bereich später noch einmal.", "error");
+        });
+      } else {
+        banner.hidden = true;
+        renderAdminMessages();
+        updateUnreadBadge();
+      }
+    }).catch(function () {
+      if (!currentUser || currentUser.id !== userId) return;
+      setStatusBox(document.getElementById("nachrichten-status"),
+        "Deine Nachrichten konnten nicht geladen werden. Bitte prüfe deine Internetverbindung und öffne „Mein RinggenGO!“ noch einmal.", "error");
+    });
+  }
+  /* Regelmäßig neue Nachrichten prüfen, solange ein Patient angemeldet ist */
+  setInterval(function () {
+    if (!currentUser || isAdmin()) return;
+    var nachrichtenOpen = currentView === "mein" &&
+      !document.getElementById("mein-nachrichten").hidden;
+    loadAdminMessages(nachrichtenOpen);
+  }, 60000);
+
+  /* Nachricht senden (nur Admins): Zuordnung über Nachname +
+     Briefkastennummer des Patienten, Rückmeldung genau wie vorgegeben. */
+  function adminMessageSent(data) {
+    if (data === true) return true;
+    if (typeof data === "string") {
+      var value = data.trim().toLowerCase();
+      return value === "ok" || value === "true" || value === "sent" ||
+        value === "gesendet" || value === "nachricht gesendet" ||
+        value === "nachricht gesendet." ||
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(value);
+    }
+    if (Array.isArray(data)) return data.length > 0 && adminMessageSent(data[0]);
+    if (data && typeof data === "object") {
+      if (data.ok === true || data.success === true || data.sent === true) return true;
+      if (data.id) return true;
+      if (typeof data.status === "string") return adminMessageSent(data.status);
+    }
+    return false;
+  }
+  document.getElementById("admin-message-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var statusBox = document.getElementById("admin-message-status");
+    if (!client || !currentUser) {
+      setStatusBox(statusBox, "Die Verbindung zur Datenbank konnte nicht aufgebaut werden. Bitte lade die Seite neu.", "error");
+      return;
+    }
+    var nachnameInput = document.getElementById("admin-message-nachname");
+    var briefkastenInput = document.getElementById("admin-message-briefkasten");
+    var bodyInput = document.getElementById("admin-message-body");
+    var nachname = nachnameInput.value.trim();
+    var briefkasten = briefkastenInput.value.trim();
+    var body = bodyInput.value.trim();
+    if (!nachname) {
+      setStatusBox(statusBox, "Bitte den Nachnamen des Patienten eingeben.", "error");
+      nachnameInput.focus();
+      return;
+    }
+    if (!briefkasten) {
+      setStatusBox(statusBox, "Bitte die Briefkastennummer des Patienten eingeben.", "error");
+      briefkastenInput.focus();
+      return;
+    }
+    if (!body) {
+      setStatusBox(statusBox, "Bitte eine Nachricht schreiben.", "error");
+      bodyInput.focus();
+      return;
+    }
+    var button = document.getElementById("admin-message-submit");
+    setBusy(button, true, "Nachricht wird gesendet …", "Nachricht senden");
+    setStatusBox(statusBox, "");
+    client.rpc("send_admin_message", {
+      p_nachname: nachname,
+      p_briefkasten: briefkasten,
+      p_body: body
+    }).then(function (result) {
+      setBusy(button, false, "", "Nachricht senden");
+      if (result.error) {
+        var msg = String(result.error.message || "").toLowerCase();
+        if (msg.indexOf("stimmen nicht") !== -1 || msg.indexOf("mismatch") !== -1 ||
+            msg.indexOf("not found") !== -1 || msg.indexOf("kein patient") !== -1 ||
+            msg.indexOf("patient nicht") !== -1) {
+          setStatusBox(statusBox, "Daten stimmen nicht überein.", "error");
+        } else {
+          setStatusBox(statusBox, "Die Nachricht konnte nicht gesendet werden. Bitte prüfe deine Internetverbindung und versuche es noch einmal.", "error");
+        }
+        return;
+      }
+      if (adminMessageSent(result.data)) {
+        bodyInput.value = "";
+        setStatusBox(statusBox, "Nachricht gesendet.", "ok");
+      } else {
+        setStatusBox(statusBox, "Daten stimmen nicht überein.", "error");
+      }
+    }).catch(function () {
+      setBusy(button, false, "", "Nachricht senden");
+      setStatusBox(statusBox, "Die Nachricht konnte nicht gesendet werden. Bitte prüfe deine Internetverbindung und versuche es noch einmal.", "error");
+    });
+  });
+
   /* ---------- Untere Navigationsleiste ---------- */
   var bottomNav = document.getElementById("bottom-nav");
 
@@ -3580,10 +3936,14 @@
   function openMein(sub) {
     if (!sub) setStatusBox(document.getElementById("my-signups-status"), "");
     document.getElementById("mein-home").hidden = !!sub;
-    ["plan", "kueche", "freizeit"].forEach(function (key) {
+    ["plan", "kueche", "freizeit", "nachrichten", "nachricht-senden"].forEach(function (key) {
       document.getElementById("mein-" + key).hidden = key !== sub;
     });
     window.scrollTo(0, 0);
+    /* Beim Öffnen von „Mein RinggenGO!“ Nachrichten neu laden (rote Zahl
+       aktualisieren); im Nachrichten-Bereich gleich als gelesen markieren. */
+    if (sub === "nachrichten") loadAdminMessages(true);
+    else if (!sub) loadAdminMessages(false);
   }
   document.querySelectorAll("[data-mein-open]").forEach(function (btn) {
     btn.addEventListener("click", function () { openMein(btn.getAttribute("data-mein-open")); });
@@ -5553,6 +5913,28 @@
   function authStatus(message, type) {
     setStatusBox(document.getElementById("auth-status"), message, type);
   }
+  /* Admin-Registrierung: Beginnt der Einladungscode mit „ADM-“, ist keine
+     Briefkastennummer nötig – Feld ausblenden/deaktivieren, Hinweis zeigen.
+     Bei Patienten-Codes bleibt die Briefkastennummer Pflicht. Die Rolle
+     (patient/admin) setzt der Server aus dem Code. */
+  function isAdminInviteCode(code) {
+    return String(code || "").trim().toUpperCase().indexOf("ADM-") === 0;
+  }
+  var registerInviteInput = document.getElementById("register-invite-code");
+  var registerBriefkastenField = document.getElementById("register-briefkasten-field");
+  var registerBriefkastenInput = document.getElementById("register-briefkastennummer");
+  var registerAdminHint = document.getElementById("register-admin-hint");
+  function updateRegisterBriefkasten() {
+    var admin = isAdminInviteCode(registerInviteInput.value);
+    registerBriefkastenField.hidden = admin;
+    registerAdminHint.hidden = !admin;
+    registerBriefkastenInput.disabled = admin;
+    registerBriefkastenInput.required = !admin;
+  }
+  registerInviteInput.addEventListener("input", updateRegisterBriefkasten);
+  registerInviteInput.addEventListener("change", updateRegisterBriefkasten);
+  updateRegisterBriefkasten();
+
   /* Registrierung: Der Einladungscode wird serverseitig geprüft (Trigger).
      Meldet Supabase einen ungültigen Code oder einen Datenbank-/Trigger-
      Fehler beim Anlegen des Kontos, heißt das für die Person: Code ungültig. */
@@ -5598,20 +5980,25 @@
     var password = document.getElementById("register-password").value;
     if (!inviteCode) { authStatus("Bitte deinen Einladungscode eingeben. Den Code bekommst du von der Klinik.", "error"); return; }
     if (!name) { authStatus("Bitte deinen Vor- und Nachnamen eingeben.", "error"); return; }
-    if (!briefkastennummer) { authStatus("Bitte deine Briefkastennummer eingeben – sie ist ein Pflichtfeld.", "error"); document.getElementById("register-briefkastennummer").focus(); return; }
+    var isAdminCode = isAdminInviteCode(inviteCode);
+    if (!isAdminCode && !briefkastennummer) { authStatus("Bitte deine Briefkastennummer eingeben – sie ist ein Pflichtfeld.", "error"); document.getElementById("register-briefkastennummer").focus(); return; }
     if (!email) { authStatus("Bitte deine E-Mail eingeben.", "error"); return; }
     if (!password || password.length < 6) { authStatus("Bitte ein Passwort mit mindestens 6 Zeichen wählen.", "error"); return; }
     var button = document.getElementById("register-submit");
     setBusy(button, true, "Registrierung läuft …", "Registrieren und anmelden");
     authStatus("", "info");
-    /* briefkastennummer geht in den Metadaten mit, damit sie bei der
-       Neuanmeldung mitgeteilt wird und das Konto bei Entlassung anhand
-       von Nachnamen und Briefkastennummer schnell zugeordnet, der
-       Zugang widerrufen und die Daten gelöscht werden können. */
+    /* briefkastennummer geht bei Patienten in den Metadaten mit, damit sie
+       bei der Neuanmeldung mitgeteilt wird und das Konto bei Entlassung
+       anhand von Nachnamen und Briefkastennummer schnell zugeordnet, der
+       Zugang widerrufen und die Daten gelöscht werden können. Bei einer
+       Admin-Registrierung (Code beginnt mit „ADM-“) gibt es keine
+       Briefkastennummer; die Rolle setzt der Server aus dem Code. */
+    var registerData = { display_name: name, invite_code: inviteCode };
+    if (!isAdminCode) registerData.briefkastennummer = briefkastennummer;
     client.auth.signUp({
       email: email,
       password: password,
-      options: { data: { display_name: name, invite_code: inviteCode, briefkastennummer: briefkastennummer } }
+      options: { data: registerData }
     }).then(function (result) {
       setBusy(button, false, "", "Registrieren und anmelden");
       if (result.error) { authStatus(germanRegisterError(result.error), "error"); return; }
@@ -5710,6 +6097,9 @@
     showAuthTab("login");
     var wasLoggedIn = !!currentUser;
     currentUser = null;
+    currentRole = "patient";
+    resetAdminMessages();
+    applyRoleTiles();
     entriesLoadedFor = null;
     editingId = null;
     signupsByEvent = {};
@@ -5734,6 +6124,9 @@
   function showLoggedIn(user) {
     var sameUser = currentUser && currentUser.id === user.id;
     currentUser = user;
+    currentRole = roleOf(user);
+    if (adminMessagesFor && adminMessagesFor !== user.id) resetAdminMessages();
+    applyRoleTiles();
     document.getElementById("view-auth").hidden = true;
     bottomNav.hidden = false;
     document.querySelector(".app").classList.add("has-nav");
@@ -5751,6 +6144,16 @@
       switchView("chat");
       loadSignups();
       if (entriesLoadedFor !== user.id) loadEntries();
+    }
+    /* Patienten: Nachrichten laden, damit die rote Zahl am
+       „Mein RinggenGO!“-Icon stimmt. Admins bekommen keine Zahl. */
+    if (isAdmin()) {
+      unreadAdminMessages = 0;
+      updateUnreadBadge();
+    } else {
+      var nachrichtenOpen = currentView === "mein" &&
+        !document.getElementById("mein-nachrichten").hidden;
+      loadAdminMessages(nachrichtenOpen);
     }
   }
 
