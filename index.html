@@ -1094,9 +1094,73 @@
   .event-details-body{border-top:1px dashed var(--border)}
   @media (prefers-reduced-motion:reduce){.event-toggle svg{transition:none}}
 
-  /* ---------- Tipps ---------- */
+  /* ---------- Tipps: Heute für dich + Sammlung ---------- */
   .tip-card .pill{margin-bottom:8px}
   .tip-card h3{font-size:22px}
+  .daily-head{margin:4px 0 14px}
+  .daily-head h3{
+    font-family:"Iowan Old Style",Palatino,Georgia,serif;color:var(--heading);
+    font-size:28px;line-height:1.15;margin:0;
+  }
+  .daily-date{margin:4px 0 0;color:var(--dim);font-weight:600}
+  .daily-note{margin:6px 0 0;color:var(--dim);font-size:15px}
+  .daily-list{display:grid;gap:14px;margin-bottom:20px}
+  .media-card{margin-bottom:0}
+  .media-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .media-icon{
+    flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+    background:var(--surface-alt);color:var(--heading);
+  }
+  .media-icon svg{width:22px;height:22px}
+  .media-card[data-type="video"] .media-icon{background:var(--accent-bright);color:var(--on-accent-bright)}
+  .media-card[data-type="podcast"] .media-icon{background:var(--highlight);color:#221503}
+  .media-type{font-size:14px;font-weight:800;letter-spacing:.02em;color:var(--accent);text-transform:uppercase}
+  .media-top .pill{margin:0 0 0 auto}
+  .media-card h3,.media-card h4{
+    font-family:"Iowan Old Style",Palatino,Georgia,serif;color:var(--heading);
+    font-size:22px;line-height:1.25;margin:0 0 6px;
+  }
+  .media-card p{margin:0 0 10px}
+  .media-source{color:var(--dim);font-size:15px;margin:0 0 12px}
+  .media-source b{color:var(--text)}
+  .collection-head{margin:26px 0 6px}
+  .collection-head h3{
+    font-family:"Iowan Old Style",Palatino,Georgia,serif;color:var(--heading);
+    font-size:26px;line-height:1.2;margin:0;
+  }
+  .collection-head p{margin:4px 0 0;color:var(--dim)}
+  .tips-search{position:relative;margin:16px 0 12px}
+  .tips-search>svg{
+    position:absolute;left:14px;top:50%;transform:translateY(-50%);
+    width:21px;height:21px;color:var(--accent);pointer-events:none;
+  }
+  .tips-search input{
+    width:100%;min-width:0;border:1px solid var(--border);border-radius:16px;
+    background:var(--surface);padding:13px 16px 13px 46px;font:inherit;font-size:17px;
+    color:var(--text);min-height:56px;outline:none;box-shadow:var(--shadow-sm);
+  }
+  .tips-search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(240,125,26,.28)}
+  .tips-count{color:var(--dim);font-size:15px;font-weight:600;margin:0 0 12px}
+  .collection-list{display:grid;gap:12px;margin-bottom:20px}
+  .collection-list .media-card{padding:15px 16px}
+  .collection-list .media-card h4{font-size:20px}
+  .collection-list .media-icon{width:40px;height:40px}
+  .tips-empty{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:20px 16px;text-align:center;color:var(--dim);margin-bottom:20px;
+  }
+  .tips-empty b{display:block;color:var(--text);font-size:18px;margin-bottom:4px}
+
+  /* Datenschutz (Regeln) */
+  .privacy-card h4{
+    font-family:"Iowan Old Style",Palatino,Georgia,serif;color:var(--heading);
+    font-size:20px;line-height:1.3;margin:20px 0 6px;
+  }
+  .privacy-card h4:first-of-type{margin-top:14px}
+  .privacy-card p{margin:0 0 10px}
+  .privacy-card ul{margin:0 0 10px;padding-left:22px;display:grid;gap:6px}
+  .privacy-card li{overflow-wrap:anywhere}
+  .privacy-card .privacy-contact{margin-top:14px}
 
   footer.app-foot{
     border-top:1px solid var(--border);margin-top:8px;padding-top:16px;
@@ -1971,6 +2035,13 @@
       <h2 class="view-title"><span class="view-title-track"><span class="view-title-copy">Gesundheitstipps</span><span class="view-title-copy" aria-hidden="true">Gesundheitstipps</span><span class="view-title-copy" aria-hidden="true">Gesundheitstipps</span><span class="view-title-copy" aria-hidden="true">Gesundheitstipps</span><span class="view-title-copy" aria-hidden="true">Gesundheitstipps</span><span class="view-title-copy" aria-hidden="true">Gesundheitstipps</span></span></h2>
       <p class="view-sub">Allgemeine Informationen rund um Gesundheit und Sucht – keine medizinische Beratung im Einzelfall.</p>
 
+      <div class="daily-head">
+        <h3>Heute für dich</h3>
+        <p class="daily-date" id="tips-today-date"></p>
+        <p class="daily-note">Jeden Tag eine neue Auswahl: eine Info, ein Video und ein Podcast. Morgen gibt es die nächste.</p>
+      </div>
+      <div class="daily-list" id="tips-daily" aria-label="Auswahl für heute"></div>
+
       <aside class="card crisis-card" aria-label="Hilfe in Krisen">
         <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:23px;height:23px;vertical-align:-4px"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg> Wenn es dir schlecht geht – wichtige Nummern</h3>
         <p class="crisis-intro">RinggenGO! ersetzt keine Therapie und keine ärztliche Behandlung. Bei starkem Suchtdruck oder in einer Krise wende dich an das Behandlungsteam vor Ort – oder anonym und kostenlos an:</p>
@@ -1986,33 +2057,23 @@
         </div>
       </aside>
 
-      <article class="card tip-card">
-        <span class="pill">Schlaf</span>
-        <h3>Gut schlafen</h3>
-        <p>Feste Schlafenszeiten helfen dem Körper. Handy eine halbe Stunde vor dem Schlafen weglegen und das Zimmer abdunkeln.</p>
-      </article>
-      <article class="card tip-card">
-        <span class="pill">Bewegung</span>
-        <h3>Bewegung an der frischen Luft</h3>
-        <p>Ein Spaziergang im Ried oder Sport am Abend in der Sporthalle tut Körper und Kopf gut – die Zeiten stehen unter „Mein Freizeit“.</p>
-        <button type="button" class="btn ghost small-btn" data-goto="mein" data-goto-sub="freizeit">Sportzeiten ansehen</button>
-      </article>
-      <article class="card tip-card">
-        <span class="pill">Ernährung</span>
-        <h3>Ausreichend trinken</h3>
-        <p>Über den Tag verteilt Wasser trinken – am besten zu jeder Mahlzeit ein Glas und eine Flasche dabeihaben.</p>
-      </article>
-      <article class="card tip-card">
-        <span class="pill">Alltag &amp; Routine</span>
-        <h3>Pausen und Tagesstruktur</h3>
-        <p>Zwischen den Terminen kurze Pausen einplanen. Dein Therapieplan unter „Mein RinggenGO!“ hilft, den Tag zu überblicken.</p>
-      </article>
-      <article class="card tip-card">
-        <span class="pill">Umgang mit Suchtdruck</span>
-        <h3>Hilfe holen ist Stärke</h3>
-        <p>Wenn es dir schlecht geht, sprich mit dem Team oder nutze die wichtigen Nummern oben – rund um die Uhr erreichbar.</p>
-      </article>
-      <p class="small muted">Diese Tipps sind allgemeine Informationen und ersetzen kein Gespräch mit dem Behandlungsteam.</p>
+      <div class="collection-head">
+        <h3>Alle Infos, Videos &amp; Podcasts</h3>
+        <p>Nach Thema filtern oder gezielt suchen – von verlässlichen Quellen wie DHS, drugcom.de, Stiftung Deutsche Depressionshilfe und Gesundheitsinformation.de.</p>
+      </div>
+      <div class="tips-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <label class="sr-only" for="tips-search-input">Tipps durchsuchen</label>
+        <input id="tips-search-input" type="search" placeholder="Suchen, z. B. Suchtdruck, Schlaf, Podcast …" autocomplete="off" />
+      </div>
+      <div class="filter-row" id="tips-filters" role="group" aria-label="Nach Thema filtern"></div>
+      <p class="tips-count" id="tips-count" aria-live="polite"></p>
+      <div class="collection-list" id="tips-collection"></div>
+      <div class="tips-empty" id="tips-empty" hidden>
+        <b>Nichts gefunden</b>
+        Probiere ein anderes Wort oder wähle oben „Alle“.
+      </div>
+      <p class="small muted">Diese Tipps sind allgemeine Informationen und ersetzen kein Gespräch mit dem Behandlungsteam. Externe Links öffnen sich in einem neuen Fenster.</p>
     </section>
 
     <!-- ===== Regeln ===== -->
@@ -2047,14 +2108,72 @@
         </ul>
       </div>
 
-      <div class="card">
-        <h3>Datenschutz in Kürze</h3>
-        <ul class="check-list">
-          <li>Daten werden in der EU gespeichert, der Therapieplan in einer Datenbank in Frankfurt</li>
-          <li>Jede Person sieht nur ihren eigenen Therapieplan – auch andere Angemeldete nicht</li>
-          <li>Die Küche erhält nur Gesamtzahlen pro Tag, keine Namenslisten</li>
-          <li>Keine Werbung, kein Tracking für Werbezwecke, keine Weitergabe an Dritte</li>
+      <div class="card privacy-card" aria-label="Datenschutz">
+        <h3>Datenschutz</h3>
+        <p>Hier steht in klarer Sprache, welche Daten in RinggenGO! entstehen, wofür sie gebraucht werden und welche Rechte du hast. Kurz gesagt: Deine Daten werden nur intern für den Klinikalltag verwendet – für Chat, Anmeldungen, Essenswahl und deinen eigenen Therapieplan. Es gibt keine Werbung, keinen Verkauf von Daten und keine Weitergabe an Dritte zu Werbe- oder sonstigen fremden Zwecken.</p>
+
+        <h4>1. Wer ist verantwortlich?</h4>
+        <p>Verantwortlicher für RinggenGO! ist <strong>W. Sugier</strong> – selbst Patient und Betreiber dieser Seite. Bei Fragen zum Datenschutz oder zu deinen Daten erreichst du ihn per E-Mail unter <a href="mailto:ringgengo.app@gmail.com">ringgengo.app@gmail.com</a>.</p>
+
+        <h4>2. Wofür werden deine Daten verwendet?</h4>
+        <p>Nur, damit RinggenGO! im Klinikalltag funktioniert:</p>
+        <ul>
+          <li>damit du dich anmelden und die geschlossenen Bereiche nutzen kannst,</li>
+          <li>für den Chat mit anderen Patienten,</li>
+          <li>für Anmeldungen, zum Beispiel zu Sport, Veranstaltungen oder der Ried-Wanderung,</li>
+          <li>für deine Essenswahl in „Meine Küche“ (die Küche erhält nur Gesamtzahlen pro Tag, keine Namenslisten),</li>
+          <li>für deinen eigenen Therapieplan unter „Mein RinggenGO!“.</li>
         </ul>
+        <p>Für andere Zwecke werden deine Daten nicht verwendet.</p>
+
+        <h4>3. Welche Daten entstehen?</h4>
+        <p>Bei der Registrierung und bei der Nutzung entstehen nur die Daten, die für diese Funktionen nötig sind:</p>
+        <ul>
+          <li><strong>Bei der Registrierung:</strong> dein Name beziehungsweise Anzeigename, deine E-Mail-Adresse und dein Passwort (siehe Punkt 5).</li>
+          <li><strong>Im Chat:</strong> deine Nachrichten zusammen mit deinem Anzeigenamen und der Uhrzeit.</li>
+          <li><strong>Bei Anmeldungen:</strong> zu welchen Terminen oder Veranstaltungen du dich angemeldet hast.</li>
+          <li><strong>Bei der Essenswahl:</strong> welche Gerichte du für welche Tage gewählt hast.</li>
+          <li><strong>Beim Therapieplan:</strong> die Termine, die du selbst eingetragen oder nach dem Prüfen übernommen hast.</li>
+        </ul>
+        <p>Bitte schreibe in den Chat keine besonders privaten Angaben über dich oder andere – was dort steht, können andere angemeldete Patienten lesen.</p>
+
+        <h4>4. Rechtsgrundlage: deine Einwilligung</h4>
+        <p>Die Verarbeitung deiner Daten beruht auf deiner Einwilligung. Du gibst sie, indem du dich mit dem Einladungscode registrierst und RinggenGO! nutzt. Du kannst diese Einwilligung jederzeit für die Zukunft widerrufen – am einfachsten per E-Mail an <a href="mailto:ringgengo.app@gmail.com">ringgengo.app@gmail.com</a>. Dann wird dein Konto mit deinen Daten gelöscht (siehe Punkt 7).</p>
+
+        <h4>5. Passwörter und dein Therapieplan</h4>
+        <p>Dein Passwort wird <strong>nicht im Klartext</strong> gespeichert, sondern nur verschlüsselt als sogenannter Hash. Der Admin hat <strong>keinen Zugang zu deinem Passwort</strong>: Er kann es nicht sehen, nicht auslesen und nicht für dich zurücksetzen. Gib dein Passwort deshalb an niemanden weiter.</p>
+        <p>Dein Therapieplan ist nur in deinem eigenen Konto sichtbar. Andere Patienten können ihn nicht sehen. Gespeichert werden erst die Termine, die du selbst geprüft und übernommen hast.</p>
+
+        <h4>6. Dienstleister: Supabase und GitHub Pages</h4>
+        <p>Damit die Seite technisch läuft, werden zwei Dienstleister eingesetzt:</p>
+        <ul>
+          <li><strong>Supabase</strong> (Server in Frankfurt, EU) für dein Konto und die gespeicherten Daten wie Chat-Nachrichten, Anmeldungen, Essenswahlen und Therapieplan.</li>
+          <li><strong>GitHub Pages</strong> für die Bereitstellung der Webseite selbst.</li>
+        </ul>
+        <p>Diese Dienstleister verarbeiten Daten nur, damit RinggenGO! funktioniert. Eine Weitergabe an sonstige Dritte findet nicht statt.</p>
+        <p>Wenn du unter „Tipps“ einen externen Link öffnest (zum Beispiel YouTube, Spotify oder eine Informationsseite), verlässt du RinggenGO!. Für diese Seiten gelten die Datenschutzregeln des jeweiligen Anbieters.</p>
+
+        <h4>7. Speicherdauer und Löschung</h4>
+        <p>Deine Daten werden nur so lange gespeichert, wie du RinggenGO! nutzt und sie für die oben genannten Zwecke gebraucht werden. <strong>Die Login-Daten der Patienten – also das Konto mit E-Mail-Adresse und Passwort – werden am Entlassungstag gelöscht.</strong> Auf deinen Wunsch werden dein Konto und deine Daten auch schon vorher gelöscht. Schreibe dazu einfach eine E-Mail an <a href="mailto:ringgengo.app@gmail.com">ringgengo.app@gmail.com</a>. Einzelne Inhalte, zum Beispiel eigene Chat-Nachrichten oder Anmeldungen, kannst du – wo die Funktion vorhanden ist – auch selbst wieder entfernen beziehungsweise abmelden.</p>
+
+        <h4>8. Deine Rechte</h4>
+        <p>Du hast jederzeit das Recht auf:</p>
+        <ul>
+          <li><strong>Auskunft</strong> darüber, welche Daten über dich gespeichert sind,</li>
+          <li><strong>Berichtigung</strong> falscher oder unvollständiger Daten,</li>
+          <li><strong>Löschung</strong> deines Kontos und deiner Daten,</li>
+          <li><strong>Einschränkung</strong> der Verarbeitung deiner Daten,</li>
+          <li><strong>Widerspruch</strong> gegen die Verarbeitung deiner Daten.</li>
+        </ul>
+        <p>Für all das genügt eine E-Mail an <a href="mailto:ringgengo.app@gmail.com">ringgengo.app@gmail.com</a>. Wenn du der Meinung bist, dass mit deinen Daten nicht korrekt umgegangen wird, hast du außerdem das Recht, dich bei der zuständigen Datenschutz-Aufsichtsbehörde zu beschweren.</p>
+
+        <h4>9. Keine automatisierte Entscheidung, keine Werbung</h4>
+        <p>Es gibt in RinggenGO! keine automatisierte Entscheidungsfindung und kein Profiling. Deine Daten werden nicht für Werbung genutzt, nicht verkauft und nicht für Werbezwecke ausgewertet.</p>
+
+        <h4>10. Sicherheit</h4>
+        <p>RinggenGO! ist ein geschlossener Bereich: Zugang gibt es nur mit Einladungscode und Anmeldung. Ohne Anmeldung sind nur die Startansicht und die Krisennummern sichtbar. Bitte gib deine Zugangsdaten und den Einladungscode nicht an andere weiter und melde dich ab, wenn du ein fremdes Gerät benutzt hast.</p>
+
+        <p class="privacy-contact"><a class="btn ghost small-btn" href="mailto:ringgengo.app@gmail.com?subject=RinggenGO!%3A%20Frage%20zum%20Datenschutz">Frage zum Datenschutz per E-Mail</a></p>
       </div>
     </section>
 
@@ -5287,6 +5406,247 @@
     showLoggedOut();
     authStatus("Die Anmeldung konnte nicht geladen werden. Bitte Internetverbindung prüfen und die Seite neu laden.", "error");
   }
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+
+  var THEMES = ["Sucht", "Suchtdruck", "Depression", "Psychose", "Gesundheit", "Abstinenz"];
+
+  var INFOS = [
+    { theme: "Suchtdruck", title: "Suchtdruck kommt in Wellen",
+      text: "Starker Suchtdruck fühlt sich oft endlos an, klingt aber häufig nach etwa 15 bis 30 Minuten wieder ab. Hilfreich kann sein, die Welle bewusst zu „reiten“: aufstehen, sich bewegen, Wasser trinken und eine vertraute Person ansprechen. Wenn der Druck stark bleibt, wende dich an das Behandlungsteam.",
+      source: "Techniker Krankenkasse (TK)", url: "https://www.tk.de/techniker/krankheit-und-behandlungen/erkrankungen/behandlungen-und-medizin/sucht/rueckfall-wenn-das-suchtgedaechtnis-dominiert-2016034" },
+    { theme: "Suchtdruck", title: "Die HALT-Regel",
+      text: "HALT steht für hungrig, wütend (angry), einsam (lonely) und müde (tired). In diesen Zuständen steigt die Rückfallgefahr deutlich. Ein kurzer Check – „Was brauche ich gerade wirklich?“ – hilft, erst das Grundbedürfnis zu stillen, statt dem Suchtdruck nachzugeben.",
+      source: "Deutsche Hauptstelle für Suchtfragen (DHS)", url: "https://www.dhs.de/fileadmin/user_upload/KritischeSituationen_2023_Einzelseiten.pdf" },
+    { theme: "Abstinenz", title: "Ein Notfallpass für kritische Momente",
+      text: "In einem Notfallpass stehen Kontaktpersonen, hilfreiche Sätze und konkrete Schritte für den Ernstfall. Ihn in Ruhe vorzubereiten hilft, wenn in einer schwierigen Situation das Denken eng wird. So musst du nicht erst überlegen, was zu tun ist – du kannst einfach der Liste folgen.",
+      source: "Techniker Krankenkasse (TK)", url: "https://www.tk.de/techniker/krankheit-und-behandlungen/erkrankungen/behandlungen-und-medizin/sucht/rueckfall-wenn-das-suchtgedaechtnis-dominiert-2016034" },
+    { theme: "Gesundheit", title: "Gut schlafen ist Therapie",
+      text: "Feste Schlafenszeiten helfen dem Körper, zur Ruhe zu kommen. Handy eine halbe Stunde vor dem Schlafen weglegen, das Zimmer abdunkeln und abends auf schwere Mahlzeiten verzichten kann den Schlaf verbessern. Anhaltende Schlafprobleme solltest du mit dem Behandlungsteam besprechen.",
+      source: "Gesundheitsinformation.de (IQWiG)", url: "https://www.gesundheitsinformation.de/psychische-probleme-wo-gibt-es-hilfe.inc.html" },
+    { theme: "Depression", title: "Bewegung gegen Stimmungstiefs",
+      text: "Regelmäßige Bewegung an der frischen Luft kann die Stimmung stabilisieren und den Schlaf fördern – auch ein Spaziergang im Ried zählt. Wichtig ist nicht die Leistung, sondern die Regelmäßigkeit in kleinen Schritten. Die Sportzeiten stehen unter „Mein Freizeit“.",
+      source: "Stiftung Deutsche Depressionshilfe", url: "https://www.deutsche-depressionshilfe.de/" },
+    { theme: "Psychose", title: "Frühwarnzeichen einer Psychose erkennen",
+      text: "Eine Psychose kündigt sich oft Wochen vorher an, zum Beispiel durch Schlafstörungen, Unruhe, Misstrauen oder Konzentrationsprobleme. Wer seine persönlichen Frühwarnzeichen kennt, kann früher Hilfe holen und gegensteuern. Sprich Veränderungen früh mit dem Behandlungsteam an – das ist ein Zeichen von Stärke, nicht von Schwäche.",
+      source: "Gesundheitsinformation.de (IQWiG)", url: "https://www.gesundheitsinformation.de/schizophrenie.html" },
+    { theme: "Depression", title: "Depression ist behandelbar",
+      text: "Eine Depression ist eine Erkrankung – kein Zeichen von Schwäche oder Versagen. Psychotherapie und, wenn nötig, Medikamente können gut helfen, oft in Kombination. Erste Anlaufstelle ist meist der Hausarzt oder das Behandlungsteam vor Ort.",
+      source: "Stiftung Deutsche Depressionshilfe", url: "https://www.deutsche-depressionshilfe.de/" },
+    { theme: "Abstinenz", title: "Ein Rückfall ist kein Scheitern",
+      text: "Ein Rückfall bedeutet nicht, dass alles umsonst war. Entscheidend ist, ihn früh zu stoppen, ehrlich darüber zu sprechen und schnell Hilfe zu holen, statt aus Scham weiterzumachen. Aus der Situation zu lernen, schützt vor dem nächsten Mal.",
+      source: "Deutsche Hauptstelle für Suchtfragen (DHS)", url: "https://www.dhs.de/fileadmin/user_upload/KritischeSituationen_2023_Einzelseiten.pdf" },
+    { theme: "Gesundheit", title: "Tagesstruktur und kleine Ziele",
+      text: "Ein klarer Tagesablauf mit festen Zeiten für Aufstehen, Essen, Therapie und Pausen gibt Halt. Kleine, erreichbare Ziele sind dabei wirksamer als große Vorsätze. Dein Therapieplan unter „Mein RinggenGO!“ hilft, den Tag zu überblicken.",
+      source: "Stiftung Deutsche Depressionshilfe – Downloads", url: "https://www.deutsche-depressionshilfe.de/wissen/downloads-und-literatur" },
+    { theme: "Sucht", title: "Selbsthilfegruppen: nicht allein bleiben",
+      text: "In Selbsthilfegruppen treffen sich Menschen mit ähnlichen Erfahrungen – ohne Bewertung und auf Augenhöhe. Der Austausch kann Mut machen und in schwierigen Phasen Halt geben. Informationen und Beratung zu Drogen und Sucht gibt es auch anonym bei drugcom.de.",
+      source: "drugcom.de (BIÖG/BZgA)", url: "https://www.drugcom.de/" },
+    { theme: "Abstinenz", title: "Nein sagen kann man üben",
+      text: "Angebote abzulehnen fällt leichter, wenn man einen kurzen Satz vorbereitet hat, zum Beispiel: „Nein danke, ich trinke nichts.“ Den Satz vorher laut zu üben und Situationen mit hohem Druck erst einmal zu meiden, ist kein Rückzug – es ist Schutz. Mit der Zeit wird das Nein immer selbstverständlicher.",
+      source: "kenn-dein-limit.de (Alkohol)", url: "https://www.kenn-dein-limit.de/" },
+    { theme: "Gesundheit", title: "Essen, trinken, Routine",
+      text: "Regelmäßige Mahlzeiten und ausreichend Wasser über den Tag verteilt stabilisieren Körper und Stimmung. Ein leerer Magen kann Suchtdruck und Reizbarkeit verstärken. Am besten zu jeder Mahlzeit ein Glas Wasser und eine Flasche dabeihaben.",
+      source: "Gesundheitsinformation.de (IQWiG)", url: "https://www.gesundheitsinformation.de/psychische-probleme-wo-gibt-es-hilfe.inc.html" },
+    { theme: "Sucht", title: "Das Suchtgedächtnis und seine Auslöser",
+      text: "Das Gehirn speichert Orte, Menschen und Gefühle, die früher mit Konsum verbunden waren. Treffen diese Auslöser wieder aufeinander, kann Suchtdruck entstehen – auch nach langer Abstinenz. Wer seine persönlichen Auslöser kennt, kann kritische Situationen besser planen und meiden.",
+      source: "Techniker Krankenkasse (TK)", url: "https://www.tk.de/techniker/krankheit-und-behandlungen/erkrankungen/behandlungen-und-medizin/sucht/rueckfall-wenn-das-suchtgedaechtnis-dominiert-2016034" },
+    { theme: "Psychose", title: "Hilfe und Selbsthilfe bei Schizophrenie",
+      text: "Neben der medizinischen Behandlung helfen Psychoedukation, Psychotherapie und der Austausch mit anderen Betroffenen. Auch Angehörige können einbezogen werden und lernen, Frühwarnzeichen zu erkennen. Welche Angebote passen, lässt sich am besten mit dem Behandlungsteam besprechen.",
+      source: "Gesundheitsinformation.de (IQWiG)", url: "https://www.gesundheitsinformation.de/schizophrenie-hilfe-und-selbsthilfe.inc.html" },
+    { theme: "Psychose", title: "Medikamente: Fragen offen ansprechen",
+      text: "Medikamente können psychotische Symptome deutlich lindern und Rückfälle verhindern. Wirkung und mögliche Nebenwirkungen sind von Person zu Person verschieden. Änderungen sollten immer mit dem Behandlungsteam besprochen werden – sprich Fragen und Bedenken offen an.",
+      source: "Gesundheitsinformation.de (IQWiG)", url: "https://www.gesundheitsinformation.de/medikamente-bei-schizophrenie.html" },
+    { theme: "Depression", title: "Wo gibt es Hilfe bei psychischen Problemen?",
+      text: "Bei psychischen Problemen gibt es viele Anlaufstellen: Hausarzt, Psychotherapie, Beratungsstellen, Krisendienste und die Telefonseelsorge. Hilfe zu suchen ist ein normaler und wichtiger Schritt – je früher, desto besser. In akuten Krisen stehen die Nummern oben auf dieser Seite.",
+      source: "Gesundheitsinformation.de (IQWiG)", url: "https://www.gesundheitsinformation.de/psychische-probleme-wo-gibt-es-hilfe.inc.html" },
+    { theme: "Sucht", title: "Alkohol: Beratung ohne Vorwürfe",
+      text: "Wer seinen Alkoholkonsum verändern möchte, findet bei „Alkohol? Kenn dein Limit.“ Informationen, Selbsttests und anonyme Beratung. Ehrlich auf den eigenen Konsum zu schauen, ist oft der erste Schritt. Unterstützung gibt es auch jederzeit über das Behandlungsteam.",
+      source: "kenn-dein-limit.de (Alkohol)", url: "https://www.kenn-dein-limit.de/" },
+    { theme: "Gesundheit", title: "Pausen gehören zum Tag",
+      text: "Zwischen Terminen kurze Pausen einzuplanen schützt vor Überforderung und innerer Anspannung. Ein paar Minuten an der frischen Luft, bewusst atmen oder einfach nichts tun – auch das ist Teil der Genesung. Wer seine Kräfte einteilt, bleibt länger stabil.",
+      source: "Stiftung Deutsche Depressionshilfe – Downloads", url: "https://www.deutsche-depressionshilfe.de/wissen/downloads-und-literatur" }
+  ];
+
+  var VIDEOS = [
+    { theme: "Sucht", title: "Entgiftung: So hart ist der erste Schritt raus aus der Sucht",
+      text: "Die ARD-Reihe „Die Frage“ begleitet den schwierigen ersten Schritt aus der Sucht und zeigt, was eine Entgiftung bedeutet.",
+      source: "YouTube · Die Frage (ARD)", url: "https://www.youtube.com/watch?v=3PciHy6XHUg" },
+    { theme: "Sucht", title: "Wie kriegen wir Sucht in den Griff?",
+      text: "Weitere Folgen der ARD-Reihe „Die Frage“ zum Thema Sucht – als YouTube-Suche, damit du die passende Folge wählen kannst.",
+      source: "YouTube-Suche · Die Frage (ARD)", url: "https://www.youtube.com/results?search_query=Wie+kriegen+wir+Sucht+in+den+Griff+Die+Frage" },
+    { theme: "Suchtdruck", title: "Suchtdruck und Craving bewältigen",
+      text: "Videos mit Strategien gegen Suchtdruck und Craving – als YouTube-Suche zum Stöbern und Auswählen.",
+      source: "YouTube-Suche", url: "https://www.youtube.com/results?search_query=Suchtdruck+Craving+bew%C3%A4ltigen" },
+    { theme: "Psychose", title: "Psychose: Frühwarnzeichen erklärt",
+      text: "Videos, die Frühwarnzeichen einer Psychose verständlich erklären – als YouTube-Suche zum Auswählen.",
+      source: "YouTube-Suche", url: "https://www.youtube.com/results?search_query=Psychose+Fr%C3%BChwarnzeichen+erkl%C3%A4rt" },
+    { theme: "Abstinenz", title: "leben.lieben.leiden – DRUGTALK",
+      text: "Ehrliche Erfahrungsberichte von Betroffenen über Sucht, Ausstieg und ein Leben ohne Drogen.",
+      source: "YouTube · leben.lieben.leiden", url: "https://www.youtube.com/results?search_query=leben.lieben.leiden+DRUGTALK" }
+  ];
+
+  var PODCASTS = [
+    { theme: "Depression", title: "Raus aus der Depression",
+      text: "Der Podcast von NDR Info und der Stiftung Deutsche Depressionshilfe: Wissen, Erfahrungen und Wege aus der Depression.",
+      source: "Podcast · NDR Info / Stiftung Deutsche Depressionshilfe", url: "https://deutschepodcasts.de/podcast/raus-aus-der-depression" },
+    { theme: "Abstinenz", title: "SodaKlub – Deeptalk auf nüchtern",
+      text: "Gespräche über ein nüchternes Leben – diese Folge: sich nüchtern der Vergangenheit stellen.",
+      source: "Podcast · SodaKlub", url: "https://shows.acast.com/sodaklub-deeptalk-auf-nuchtern/episodes/246-aufsturz-sich-nuchtern-der-vergangenheit-stellen" },
+    { theme: "Sucht", title: "Sucht & Süchtig",
+      text: "Ein Podcast über Sucht, Abhängigkeit und den Weg heraus – ehrlich und ohne Beschönigung.",
+      source: "Podcast · Sucht & Süchtig", url: "https://www.jiosaavn.com/shows/sucht-suchtig/1/lVSTg2-8RlM_" },
+    { theme: "Abstinenz", title: "High vom Leben",
+      text: "Clean leben nach der Langzeittherapie: Erfahrungen und Alltag ohne Suchtmittel.",
+      source: "Podcast · High vom Leben", url: "https://www.listennotes.com/it/podcasts/high-vom-leben-marek-und-lynus-2w4vRZ9aKAW/" },
+    { theme: "Sucht", title: "Vom Trinken und vom Nüchtern werden",
+      text: "Geschichten aus den Anonymen Alkoholikern: vom Trinken, vom Aufhören und vom Nüchternbleiben.",
+      source: "Podcast · AA-Geschichten", url: "https://podcastinsight.de/podcast/vom-trinken-und-vom-nuechtern-werden" },
+    { theme: "Sucht", title: "Nüchtern mit Vlada",
+      text: "Diese Folge: ein Interview über Amphetamine, Mama-Sein und das Suchthilfesystem.",
+      source: "Podcast · Nüchtern mit Vlada", url: "https://nuechternmitvlada.simplecast.com/episodes/142-interview-mit-isabell-uber-amphetamine-mama-sein-das-suchthilfesystem-JIhmCPIQ" },
+    { theme: "Abstinenz", title: "Podcasts zu Sucht und Abstinenz auf Spotify",
+      text: "Die Spotify-Suche zu Sucht und Abstinenz – zum Stöbern und Auswählen nach deinem Thema.",
+      source: "Spotify-Suche", url: "https://open.spotify.com/search/Sucht%20Abstinenz%20Podcast" }
+  ];
+
+  var TYPE_LABEL = { info: "Info des Tages", video: "Video", podcast: "Podcast" };
+  var TYPE_ACTION = { info: "Lesen", video: "Ansehen", podcast: "Anhören" };
+  var TYPE_ICON = {
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
+    video: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
+    podcast: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>'
+  };
+
+  function withType(list, type) {
+    return list.map(function (item) {
+      return { type: type, theme: item.theme, title: item.title, text: item.text, source: item.source, url: item.url };
+    });
+  }
+  var ALL = withType(INFOS, "info").concat(withType(VIDEOS, "video"), withType(PODCASTS, "podcast"));
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function card(item, headingTag, daily) {
+    var article = el("article", "card media-card");
+    article.setAttribute("data-type", item.type);
+    var top = el("div", "media-top");
+    var icon = el("span", "media-icon");
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML = TYPE_ICON[item.type];
+    top.appendChild(icon);
+    top.appendChild(el("span", "media-type", daily && item.type === "info" ? TYPE_LABEL.info : (item.type === "info" ? "Info / Artikel" : TYPE_LABEL[item.type])));
+    top.appendChild(el("span", "pill", item.theme));
+    article.appendChild(top);
+    article.appendChild(el(headingTag, "", item.title));
+    article.appendChild(el("p", "", item.text));
+    var source = el("p", "media-source");
+    source.appendChild(document.createTextNode("Quelle: "));
+    source.appendChild(el("b", "", item.source));
+    article.appendChild(source);
+    var link = el("a", "btn ghost small-btn", TYPE_ACTION[item.type] + " \u2197");
+    link.href = item.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute("aria-label", TYPE_ACTION[item.type] + ": " + item.title + " (öffnet in neuem Fenster)");
+    article.appendChild(link);
+    return article;
+  }
+
+  /* --- Heute für dich: Auswahl wechselt täglich (datumsbasiert) --- */
+  var dailyBox = document.getElementById("tips-daily");
+  var dateBox = document.getElementById("tips-today-date");
+  if (dailyBox) {
+    var now = new Date();
+    if (dateBox) {
+      try {
+        dateBox.textContent = now.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      } catch (e) {
+        dateBox.textContent = now.getDate() + "." + (now.getMonth() + 1) + "." + now.getFullYear();
+      }
+    }
+    var dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+    function pick(list, offset, step) {
+      var idx = ((dayNumber * step + offset) % list.length + list.length) % list.length;
+      return list[idx];
+    }
+    var todays = [
+      { type: "info", item: pick(INFOS, 0, 1) },
+      { type: "video", item: pick(VIDEOS, 1, 2) },
+      { type: "podcast", item: pick(PODCASTS, 2, 3) }
+    ];
+    todays.forEach(function (entry) {
+      var item = entry.item;
+      dailyBox.appendChild(card(
+        { type: entry.type, theme: item.theme, title: item.title, text: item.text, source: item.source, url: item.url },
+        "h3", true
+      ));
+    });
+  }
+
+  /* --- Sammlung: Suche + Themenfilter --- */
+  var collectionBox = document.getElementById("tips-collection");
+  var filtersBox = document.getElementById("tips-filters");
+  var searchInput = document.getElementById("tips-search-input");
+  var countBox = document.getElementById("tips-count");
+  var emptyBox = document.getElementById("tips-empty");
+  if (!collectionBox || !filtersBox) return;
+
+  var activeTheme = "Alle";
+  var sorted = ALL.slice().sort(function (a, b) {
+    var byTheme = THEMES.indexOf(a.theme) - THEMES.indexOf(b.theme);
+    if (byTheme !== 0) return byTheme;
+    var order = { info: 0, video: 1, podcast: 2 };
+    return order[a.type] - order[b.type];
+  });
+
+  function normalize(str) {
+    return String(str || "").toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/ß/g, "ss");
+  }
+
+  function render() {
+    var query = normalize(searchInput ? searchInput.value.trim() : "");
+    var hits = sorted.filter(function (item) {
+      if (activeTheme !== "Alle" && item.theme !== activeTheme) return false;
+      if (!query) return true;
+      var haystack = normalize(item.title + " " + item.text + " " + item.theme + " " + item.source + " " +
+        (item.type === "info" ? "info artikel lesen" : item.type === "video" ? "video youtube ansehen" : "podcast spotify anhoeren"));
+      return query.split(/\s+/).every(function (word) { return haystack.indexOf(word) !== -1; });
+    });
+    collectionBox.innerHTML = "";
+    hits.forEach(function (item) { collectionBox.appendChild(card(item, "h4", false)); });
+    if (emptyBox) emptyBox.hidden = hits.length !== 0;
+    if (countBox) {
+      countBox.textContent = hits.length === 1 ? "1 Inhalt" : hits.length + " Inhalte" +
+        (activeTheme !== "Alle" ? " zum Thema " + activeTheme : "");
+    }
+  }
+
+  ["Alle"].concat(THEMES).forEach(function (theme) {
+    var btn = el("button", "filter-btn", theme);
+    btn.type = "button";
+    btn.setAttribute("aria-pressed", theme === activeTheme ? "true" : "false");
+    btn.addEventListener("click", function () {
+      activeTheme = theme;
+      filtersBox.querySelectorAll(".filter-btn").forEach(function (other) {
+        other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+      });
+      render();
+    });
+    filtersBox.appendChild(btn);
+  });
+  if (searchInput) searchInput.addEventListener("input", render);
+  render();
 })();
 </script>
 </body>
