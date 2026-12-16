@@ -661,8 +661,20 @@
   }
   .dept-people .place svg{width:14px;height:14px;flex:none}
   .clinic-stand{margin:14px 0 0;font-size:15px;color:var(--dim)}
-  .opening-card{margin-bottom:16px}
-  .opening-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+  /* Öffnungszeiten in „Klinik“: alphabetisch, kompakt, erst nach Antippen sichtbar */
+  .opening-card{margin-bottom:12px;padding:0;overflow:hidden}
+  .opening-head{
+    display:flex;align-items:center;gap:12px;min-height:68px;
+    padding:13px 15px;cursor:pointer;list-style:none;
+  }
+  .opening-head::-webkit-details-marker{display:none}
+  .opening-head:focus-visible{outline:3px solid rgba(240,125,26,.45);outline-offset:-3px;border-radius:var(--radius)}
+  .opening-head-main{flex:1;min-width:0}
+  .opening-chev{flex:none;color:var(--accent);transition:transform .18s ease}
+  .opening-chev svg{width:24px;height:24px;display:block}
+  .opening-card[open] .opening-chev{transform:rotate(180deg)}
+  .opening-body{border-top:1px dashed var(--border);padding:2px 15px 15px}
+  @media (prefers-reduced-motion:reduce){.opening-chev{transition:none}}
   .opening-icon{
     flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;
     background:var(--accent-bright);color:var(--on-accent-bright);
@@ -673,8 +685,8 @@
     font-size:21px;margin:0;
   }
   .opening-status{
-    margin-left:auto;display:inline-flex;align-items:center;gap:7px;
-    border-radius:999px;padding:5px 12px;font-size:14px;font-weight:800;
+    display:inline-flex;align-items:center;gap:7px;margin-top:6px;
+    border-radius:999px;padding:5px 12px;font-size:14px;font-weight:800;line-height:1.3;
     background:var(--surface-alt);color:var(--dim);
   }
   .opening-status.open{background:var(--ok-bg);color:var(--ok-text)}
@@ -1637,7 +1649,7 @@
       <!-- 3. Öffnungszeiten -->
       <section class="clinic-block" id="clinic-panel-oeffnungszeiten" role="tabpanel" aria-labelledby="clinic-tab-oeffnungszeiten" data-clinic-panel="oeffnungszeiten" tabindex="0" hidden>
         <h3 class="clinic-section-title">Öffnungszeiten</h3>
-        <p class="clinic-section-sub">Speisesaal, Kasse und Fitnessstudio – der heutige Tag ist hervorgehoben.</p>
+        <p class="clinic-section-sub">Fitnessstudio, Kasse und Speisesaal – antippen, um die Zeiten zu sehen. Der heutige Tag ist hervorgehoben.</p>
         <div id="opening-hours"></div>
       </section>
 
@@ -2974,28 +2986,46 @@
     return { open: false, text: "Gerade geschlossen" };
   }
 
+  /* Aufgeklappte Einträge merken, damit das minütliche Neuzeichnen
+     (Live-Status) sie nicht wieder zuklappt. Standard: zugeklappt. */
+  var openingOpen = {};
   function renderOpeningHours() {
     var wrap = document.getElementById("opening-hours");
     if (!wrap) return;
     var now = berlinNow();
     wrap.innerHTML = "";
-    OPENING_HOURS.forEach(function (hours) {
+    /* Alphabetisch: Fitnessstudio, Kasse, Speisesaal */
+    var sorted = OPENING_HOURS.slice().sort(function (a, b) {
+      return a.title.localeCompare(b.title, "de");
+    });
+    sorted.forEach(function (hours) {
       var status = openingStatus(hours, now.day, now.minutes);
-      var card = el("article", "card opening-card");
-      var head = el("div", "opening-head");
+      var card = el("details", "card opening-card");
+      if (openingOpen[hours.id]) card.open = true;
+      card.addEventListener("toggle", function () {
+        openingOpen[hours.id] = card.open;
+      });
+      var head = el("summary", "opening-head");
       var icon = el("span", "opening-icon");
       icon.setAttribute("aria-hidden", "true");
       icon.innerHTML = hours.icon;
       head.appendChild(icon);
-      head.appendChild(el("h4", "", hours.title));
+      var headMain = el("div", "opening-head-main");
+      headMain.appendChild(el("h4", "", hours.title));
       var statusBox = el("span", "opening-status" + (status.open ? " open" : ""));
       statusBox.setAttribute("role", "status");
       var dot = el("span", "dot");
       dot.setAttribute("aria-hidden", "true");
       statusBox.appendChild(dot);
       statusBox.appendChild(document.createTextNode(status.text));
-      head.appendChild(statusBox);
+      headMain.appendChild(statusBox);
+      head.appendChild(headMain);
+      var chev = el("span", "opening-chev");
+      chev.setAttribute("aria-hidden", "true");
+      chev.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+      head.appendChild(chev);
       card.appendChild(head);
+      var body = el("div", "opening-body");
       var days = el("ul", "opening-days");
       CLINIC_DAY_NAMES.forEach(function (dayName, day) {
         var ranges = hours.days[day] || [];
@@ -3017,8 +3047,9 @@
         }
         days.appendChild(li);
       });
-      card.appendChild(days);
-      if (hours.note) card.appendChild(el("p", "opening-note", hours.note));
+      body.appendChild(days);
+      if (hours.note) body.appendChild(el("p", "opening-note", hours.note));
+      card.appendChild(body);
       wrap.appendChild(card);
     });
   }
