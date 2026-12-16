@@ -321,7 +321,7 @@
   .post-dates b{color:var(--heading);white-space:nowrap}
   /* Feiertags-Plakat: Öffnungszeiten Speisesaal (dunkles Blau + Gold, Essensmotiv) */
   .dining-poster{
-    position:relative;overflow:hidden;padding:26px 20px 22px;
+    position:relative;overflow:hidden;padding:22px 14px 18px;
     border:1px solid #c9a24b;border-radius:20px;color:#f7efdb;
     background:
       radial-gradient(1.6px 1.6px at 10% 6%,rgba(255,224,160,.95) 50%,transparent 52%),
@@ -335,65 +335,76 @@
     box-shadow:0 12px 30px rgba(10,28,61,.38);
   }
   .dining-poster::before{
-    content:"";position:absolute;inset:8px;border:1px solid rgba(232,196,104,.45);
+    content:"";position:absolute;inset:6px;border:1px solid rgba(232,196,104,.45);
     border-radius:14px;pointer-events:none;
   }
-  .dining-inner{position:relative;z-index:1}
-  .dining-cloche{display:block;width:156px;max-width:60%;height:auto;margin:0 auto 4px}
+  .dining-inner{position:relative;z-index:1;min-width:0}
+  .dining-cloche{display:block;width:132px;max-width:55%;height:auto;margin:0 auto 2px}
   .card.dining-poster h3{
-    text-align:center;color:#f3d489;font-size:27px;line-height:1.22;margin:0 0 6px;
+    text-align:center;color:#f3d489;font-size:24px;line-height:1.22;margin:0 0 5px;
   }
-  .dining-sub{text-align:center;color:#cdd9ee;font-size:15px;margin:0 0 8px}
-  .dining-table{width:100%;border-collapse:collapse}
+  .dining-sub{text-align:center;color:#cdd9ee;font-size:14px;margin:0 0 6px}
+  /* Feste Spaltenbreiten: die Abendessen-Zeiten bleiben auf dem Handy
+     immer komplett sichtbar, nichts wird abgeschnitten. */
+  .dining-table{width:100%;max-width:100%;border-collapse:collapse;table-layout:fixed}
   .dining-table th{
-    color:#e8c468;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-    text-align:left;padding:8px 6px;border-bottom:1.5px solid rgba(232,196,104,.65);
+    color:#e8c468;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    text-align:left;padding:7px 3px;border-bottom:1.5px solid rgba(232,196,104,.65);
+    overflow-wrap:anywhere;
   }
   .dining-table th:last-child{text-align:right}
   .dining-table td{
-    padding:10px 6px;border-bottom:1px solid rgba(232,196,104,.18);vertical-align:middle;
+    padding:8px 3px;border-bottom:1px solid rgba(232,196,104,.18);vertical-align:middle;
+    min-width:0;overflow-wrap:break-word;
   }
   .dining-table td:last-child{text-align:right}
-  .dining-group td{border-bottom:0;padding:18px 6px 2px}
+  .dining-group td{border-bottom:0;padding:14px 3px 2px}
   .dining-group span{
-    display:flex;align-items:center;gap:12px;
+    display:flex;align-items:center;gap:10px;
     font-family:"Iowan Old Style",Palatino,Georgia,serif;font-style:italic;
-    font-size:18px;color:#f3d489;white-space:nowrap;
+    font-size:16px;color:#f3d489;white-space:nowrap;
   }
   .dining-group span::after{
     content:"";flex:1;height:1px;
     background:linear-gradient(90deg,rgba(232,196,104,.7),rgba(232,196,104,0));
   }
-  .dining-day b{display:block;font-size:15.5px;line-height:1.25;color:#fdf6e3}
-  .dining-day span{display:block;font-size:13.5px;color:#e8c468;margin-top:1px}
-  .dining-meal{display:block;font-size:13.5px;line-height:1.3;color:#b9c8e2}
+  .dining-day b{
+    display:block;font-size:14px;line-height:1.25;color:#fdf6e3;
+    overflow-wrap:break-word;hyphens:auto;
+  }
+  .dining-day span{display:block;font-size:12px;color:#e8c468;margin-top:1px;overflow-wrap:break-word}
+  .dining-meal{display:block;font-size:12.5px;line-height:1.3;color:#b9c8e2;overflow-wrap:break-word;hyphens:auto}
   .dining-time{
-    display:block;font-size:15.5px;font-weight:700;color:#ffffff;
-    font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em;
+    display:block;font-size:14px;font-weight:700;color:#ffffff;
+    font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.03em;
   }
   .dining-brunch{
     display:inline-block;background:#e8c468;color:#2a1d02;border-radius:999px;
-    font-size:13px;font-weight:800;padding:1px 10px;margin-bottom:2px;
+    font-size:12px;font-weight:800;padding:1px 8px;margin-bottom:2px;
   }
   .dining-highlight td{background:rgba(255,196,0,.14);border-bottom-color:rgba(255,196,0,.35)}
   .dining-highlight td:first-child{border-radius:10px 0 0 10px}
   .dining-highlight td:last-child{border-radius:0 10px 10px 0}
   .dining-highlight .dining-time{color:#ffd968}
   .dining-note{
-    display:flex;gap:11px;align-items:flex-start;margin-top:18px;
+    display:flex;gap:10px;align-items:flex-start;margin-top:14px;
     background:linear-gradient(180deg,#f4d67e,#eec95f);color:#2a1d02;
-    border-radius:12px;padding:13px 15px;font-size:16px;line-height:1.4;
+    border-radius:12px;padding:11px 12px;font-size:15px;line-height:1.4;
   }
-  .dining-note svg{width:22px;height:22px;flex:none;margin-top:1px}
-  .dining-note p{margin:0}
-  .dining-foot{text-align:center;color:#aebfda;font-size:14.5px;margin:16px 0 0}
+  .dining-note svg{width:20px;height:20px;flex:none;margin-top:1px}
+  .dining-note p{margin:0;min-width:0}
+  .dining-foot{text-align:center;color:#aebfda;font-size:14px;margin:12px 0 0}
   @media (max-width:380px){
-    .dining-poster{padding:24px 15px 20px}
-    .card.dining-poster h3{font-size:24px}
-    .dining-table td,.dining-table th{padding-left:4px;padding-right:4px}
-    .dining-day b{font-size:14.5px}
-    .dining-time{font-size:14px}
-    .dining-meal{font-size:12.5px}
+    .dining-poster{padding:20px 11px 16px}
+    .card.dining-poster h3{font-size:22px}
+    .dining-sub{font-size:13px}
+    .dining-table td,.dining-table th{padding-left:2px;padding-right:2px}
+    .dining-table th{font-size:10.5px;letter-spacing:.02em}
+    .dining-day b{font-size:13px}
+    .dining-day span{font-size:11.5px}
+    .dining-time{font-size:13px}
+    .dining-meal{font-size:11.5px}
+    .dining-group span{font-size:15px}
   }
 
   .participants-box{background:var(--surface-alt);border-radius:12px;padding:14px 15px;margin-top:16px}
@@ -1258,7 +1269,7 @@
           <h3>Öffnungszeiten Speisesaal über die Feiertage</h3>
           <p class="dining-sub">24. Dezember 2026 – 3. Januar 2027 · alle Zeiten in Uhr</p>
           <table class="dining-table">
-            <colgroup><col style="width:31%" /><col style="width:37%" /><col style="width:32%" /></colgroup>
+            <colgroup><col style="width:33%" /><col style="width:34%" /><col style="width:33%" /></colgroup>
             <thead>
               <tr><th scope="col">Tag</th><th scope="col">Tagsüber</th><th scope="col">Abendessen</th></tr>
             </thead>
