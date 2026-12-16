@@ -4855,7 +4855,16 @@
   }
   function kiFormulieren(promptText) {
     kiAnbieter.prompt = promptText;
-    return kiAnbieter("https://text.pollinations.ai/openai", { "Content-Type": "application/json" })
+    var viaSupabase = client && client.functions
+      ? client.functions.invoke("ki-formulieren", { body: { prompt: promptText } }).then(function (res) {
+          if (res.error) throw res.error;
+          var text = res.data && res.data.text ? String(res.data.text).trim() : "";
+          if (!text) throw new Error("KI leer");
+          return text;
+        })
+      : Promise.reject(new Error("kein Client"));
+    return viaSupabase
+      .catch(function () { return kiAnbieter("https://text.pollinations.ai/openai", { "Content-Type": "application/json" }); })
       .catch(function () {
         return fetch("https://api.llm7.io/v1/chat/completions", {
           method: "POST",
