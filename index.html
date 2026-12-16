@@ -325,7 +325,7 @@
     --ok-bg:#dcf2e3; --ok-text:#14532d; --ok-dot:#1e9e52;
     --map-land:#eef4e4; --map-meadow:#dcebd0; --map-water:#7fb6dd;
     --map-path:#f3e5c8; --map-road:#c9d2de; --map-tree:#8fbf7f;
-    --map-court:#5f9e6e; --map-label:#33506e; --map-building-stroke:#33506e;
+    --map-court:#5f9e6e; --map-parking:#d9dee6; --map-label:#33506e; --map-building-stroke:#33506e;
     --map-building-haeuser:#dbe7f5; --map-building-therapie:#fbe3c2;
     --map-building-versorgung:#fff3b8;
   }
@@ -333,7 +333,7 @@
     --ok-bg:#173d28; --ok-text:#9fe8bb; --ok-dot:#3fce7c;
     --map-land:#1c2b22; --map-meadow:#24382a; --map-water:#2e6ea6;
     --map-path:#4a4232; --map-road:#3c4c61; --map-tree:#3f7a4a;
-    --map-court:#2f6b42; --map-label:#c4d6ea; --map-building-stroke:#9dbfef;
+    --map-court:#2f6b42; --map-parking:#39434f; --map-label:#c4d6ea; --map-building-stroke:#9dbfef;
     --map-building-haeuser:#2c4a73; --map-building-therapie:#6e4a1e;
     --map-building-versorgung:#6b5d1a;
   }
@@ -395,8 +395,6 @@
   }
   .clinic-map-btn svg{width:20px;height:20px}
   .clinic-map-btn:disabled{opacity:.4;cursor:default}
-  .clinic-map-btn.wide{width:auto;border-radius:999px;padding:0 14px;font-size:15px}
-  .clinic-map-btn.wide svg{width:18px;height:18px}
   .clinic-legend{
     display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;padding:0;list-style:none;
     font-size:14px;color:var(--dim);
@@ -425,13 +423,6 @@
   }
   .building-cat svg{width:16px;height:16px;flex:none}
   .building-detail>p{margin:12px 0 0}
-  .building-depts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .building-dept-btn{
-    display:inline-flex;align-items:center;gap:7px;min-height:46px;
-    border:1px solid var(--border);border-radius:999px;background:var(--surface-alt);
-    color:var(--heading);font-weight:700;font-size:15px;padding:8px 14px;
-  }
-  .building-dept-btn svg{width:17px;height:17px;flex:none}
   .clinic-count{margin:20px 0 8px;font-size:15px;font-weight:700;color:var(--dim)}
   .building-list,.staff-hits{margin:0;padding:0;list-style:none;display:grid;gap:8px}
   @media (min-width:440px){
@@ -1126,7 +1117,6 @@
                 <path d="M365 370 C 360 300, 380 220, 405 160" stroke-width="11"/>
                 <path d="M240 450 C 230 500, 245 540, 275 565" stroke-width="10"/>
               </g>
-              <path d="M330 255 C 360 228, 430 222, 478 240 C 512 253, 505 285, 462 300 C 410 318, 338 305, 322 282 C 314 270, 318 262, 330 255 Z" fill="var(--map-water)"/>
               <ellipse cx="622" cy="198" rx="74" ry="17" transform="rotate(-7 622 198)" fill="var(--map-water)"/>
               <g fill="var(--map-tree)" opacity="0.75">
                 <circle cx="90" cy="90" r="15"/><circle cx="140" cy="60" r="11"/><circle cx="210" cy="110" r="11"/>
@@ -1137,21 +1127,31 @@
                 <circle cx="520" cy="160" r="15"/><circle cx="255" cy="250" r="11"/><circle cx="355" cy="420" r="11"/>
               </g>
               <g>
-                <rect x="292" y="178" width="50" height="124" rx="6" fill="var(--map-court)" stroke="var(--map-building-stroke)" stroke-width="2"/>
+                <rect x="292" y="150" width="50" height="118" rx="6" fill="var(--map-court)" stroke="var(--map-building-stroke)" stroke-width="2"/>
                 <g stroke="#ffffff" stroke-width="2" opacity="0.85">
-                  <rect x="300" y="188" width="34" height="104" fill="none"/>
-                  <line x1="292" y1="240" x2="342" y2="240"/>
-                  <line x1="317" y1="214" x2="317" y2="266"/>
+                  <rect x="300" y="160" width="34" height="98" fill="none"/>
+                  <line x1="292" y1="209" x2="342" y2="209"/>
+                  <line x1="317" y1="183" x2="317" y2="235"/>
                 </g>
-                <text x="282" y="240" transform="rotate(-90 282 240)" text-anchor="middle" font-size="17" font-weight="600" fill="var(--map-label)">Tennisplatz</text>
+                <text x="282" y="209" transform="rotate(-90 282 209)" text-anchor="middle" font-size="17" font-weight="600" fill="var(--map-label)">Tennisplatz</text>
+              </g>
+              <g aria-label="Parkplatz">
+                <title>Parkplatz</title>
+                <rect x="262" y="278" width="158" height="52" rx="7" fill="var(--map-parking)" stroke="var(--map-building-stroke)" stroke-width="2"/>
+                <g stroke="#ffffff" stroke-width="2.5" opacity="0.65">
+                  <line x1="342" y1="278" x2="342" y2="296"/>
+                  <line x1="374" y1="278" x2="374" y2="296"/>
+                  <line x1="406" y1="278" x2="406" y2="296"/>
+                  <line x1="342" y1="312" x2="342" y2="330"/>
+                  <line x1="374" y1="312" x2="374" y2="330"/>
+                  <line x1="406" y1="312" x2="406" y2="330"/>
+                </g>
+                <rect x="273" y="289" width="30" height="30" rx="5" fill="#1d5fb8"/>
+                <text x="288" y="312" text-anchor="middle" font-size="22" font-weight="800" fill="#ffffff">P</text>
+                <text x="313" y="311" font-size="19" font-weight="700" fill="var(--map-label)">Parkplatz</text>
               </g>
               <text x="578" y="30" text-anchor="middle" font-size="19" font-weight="700" fill="var(--map-label)">Hofgut Riedweiler</text>
               <g id="clinic-buildings"></g>
-              <g aria-hidden="true">
-                <path d="M398 420 c-11 0 -18 8 -18 17 c0 13 18 27 18 27 s18 -14 18 -27 c0 -9 -7 -17 -18 -17 Z" fill="var(--danger)" stroke="#ffffff" stroke-width="2.5"/>
-                <circle cx="398" cy="437" r="6.5" fill="#ffffff"/>
-                <text x="398" y="410" text-anchor="middle" font-size="17" font-weight="800" fill="var(--danger)">Standort</text>
-              </g>
               <path d="M0 602 C 220 585, 520 590, 780 578" fill="none" stroke="var(--map-road)" stroke-width="17"/>
               <path d="M0 602 C 220 585, 520 590, 780 578" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="16 12" opacity="0.8"/>
               <text x="612" y="612" text-anchor="middle" font-size="16" font-weight="600" fill="var(--map-label)">Riedhauser Straße</text>
@@ -1167,10 +1167,6 @@
             <button type="button" class="clinic-map-btn" id="map-zoom-reset" aria-label="Kartenansicht zurücksetzen" hidden>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
             </button>
-            <button type="button" class="clinic-map-btn wide" id="map-standort">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h3M19 12h3M12 2v3M12 19v3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/></svg>
-              Standort (Nr. 10)
-            </button>
           </div>
         </div>
 
@@ -1178,6 +1174,7 @@
           <li><span class="swatch" style="background:var(--map-building-haeuser)" aria-hidden="true"></span> Wohnhaus</li>
           <li><span class="swatch" style="background:var(--map-building-therapie)" aria-hidden="true"></span> Therapie &amp; Arbeit</li>
           <li><span class="swatch" style="background:var(--map-building-versorgung)" aria-hidden="true"></span> Versorgung &amp; Gemeinschaft</li>
+          <li><span class="swatch" style="background:var(--map-parking)" aria-hidden="true"></span> Parkplatz</li>
         </ul>
 
         <article class="building-detail" id="building-detail" aria-live="polite"></article>
@@ -1903,48 +1900,35 @@
   };
   var BUILDINGS = [
     { nr: "1", name: "Haus Baden", category: "haeuser", x: 570, y: 398, w: 60, h: 54,
-      info: "Wohnhaus. Hier sitzt die Fachabteilung Sucht und Psychose (Leitung im Obergeschoss).",
-      departments: ["sucht-psychose"] },
+      info: "Wohnhaus. Hier sitzt die Fachabteilung Sucht und Psychose (Leitung im Obergeschoss).", },
     { nr: "2", name: "Haus Württemberg", category: "haeuser", x: 528, y: 498, w: 60, h: 50,
-      info: "Wohnhaus. Leitung der Fachabteilung Alkohol und Spielsucht im Obergeschoss.",
-      departments: ["alkohol-spielsucht"] },
+      info: "Wohnhaus. Leitung der Fachabteilung Alkohol und Spielsucht im Obergeschoss.", },
     { nr: "3", name: "Haus Pfalz", category: "haeuser", x: 612, y: 476, w: 54, h: 50,
-      info: "Wohnhaus. Sporttherapie (Marcus Heller) im Erdgeschoss.",
-      departments: ["sport-physio"] },
+      info: "Wohnhaus. Sporttherapie im Erdgeschoss.", },
     { nr: "4", name: "Haus Saar / Saarland", category: "haeuser", x: 670, y: 392, w: 78, h: 62,
-      info: "Wohnhaus. Fachabteilung Drogen: Leitung im Obergeschoss, Bezugstherapeuten im Erdgeschoss.",
-      departments: ["drogen"] },
+      info: "Wohnhaus. Fachabteilung Drogen: Leitung im Obergeschoss, Bezugstherapeuten im Erdgeschoss.", },
     { nr: "5", name: "Haus Allgäu", category: "haeuser", x: 232, y: 352, w: 64, h: 60,
-      info: "Wohnhaus und Therapiezentrum: Medizinische Abteilung, Arbeits- und Ergotherapie, Sport- und Physiotherapie, Kunsttherapie und Sozialberatung.",
-      departments: ["medizin", "arbeit-ergo", "sport-physio", "kunst-musik-sozial"] },
+      info: "Wohnhaus und Therapiezentrum: Medizinische Abteilung, Arbeits- und Ergotherapie, Sport- und Physiotherapie, Kunsttherapie und Sozialberatung.", },
     { nr: "6", name: "Haus Franken", category: "haeuser", x: 566, y: 232, w: 60, h: 44,
-      info: "Wohnhaus. Bezugstherapie und Arbeitstherapie im Erdgeschoss.",
-      departments: ["alkohol-spielsucht", "arbeit-ergo"] },
+      info: "Wohnhaus. Bezugstherapie und Arbeitstherapie im Erdgeschoss.", },
     { nr: "7", name: "Haus Schwaben", category: "haeuser", x: 640, y: 222, w: 60, h: 44,
-      info: "Wohnhaus. Bezugstherapeuten der Fachabteilungen Alkohol/Spielsucht und Drogen im Erdgeschoss.",
-      departments: ["alkohol-spielsucht", "drogen"] },
+      info: "Wohnhaus. Bezugstherapeuten der Fachabteilungen Alkohol/Spielsucht und Drogen im Erdgeschoss.", },
     { nr: "8", name: "Haus Breisgau", category: "haeuser", x: 246, y: 552, w: 62, h: 36,
       info: "Wohnhaus am südlichen Rand des Geländes, nahe der Riedhauser Straße." },
     { nr: "9", name: "Haus Schwarzwald", category: "haeuser", x: 188, y: 472, w: 50, h: 62,
-      info: "Wohnhaus. Bezugstherapie im Erdgeschoss, dazu Ernährungsberatung und Kochschulung.",
-      departments: ["alkohol-spielsucht", "verwaltung"] },
-    { nr: "10", name: "Zentralgebäude / Speisesaal und Turnhalle", category: "versorgung", x: 398, y: 438, w: 98, h: 80,
-      info: "Das Herz der Klinik: Speisesaal, Turnhalle, Verwaltung, Hauswirtschaft und Ausgabeküche. Hier ist auch der Standort des Lageplans markiert.",
-      departments: ["verwaltung", "drogen", "sucht-psychose"] },
+      info: "Wohnhaus. Bezugstherapie im Erdgeschoss, dazu Ernährungsberatung und Kochschulung.", },
+    { nr: "10", name: "Zentrale", category: "versorgung", x: 398, y: 438, w: 98, h: 80,
+      info: "Das Herz der Klinik: Speisesaal und Turnhalle, Verwaltung, Hauswirtschaft und Ausgabeküche.", },
     { nr: "11", name: "Haus Hegau / Linzgau", category: "haeuser", x: 716, y: 202, w: 44, h: 44,
       info: "Wohnhaus am östlichen Rand des Geländes." },
     { nr: "12", name: "Gemeinschaftshaus Riedweiler", category: "versorgung", x: 606, y: 132, w: 82, h: 54, rotate: -3,
-      info: "Gemeinschaftshaus beim Hofgut Riedweiler. Arbeitstherapie (Ulrich Schnizler) in Riedweiler.",
-      departments: ["arbeit-ergo"] },
+      info: "Gemeinschaftshaus beim Hofgut Riedweiler. Arbeitstherapie in Riedweiler.", },
     { nr: "13", name: "Grüne Werkstatt", category: "therapie", x: 352, y: 118, w: 112, h: 54, rotate: -4,
-      info: "Arbeitstherapie in der Grünen Werkstatt (Friedrich Worf).",
-      departments: ["arbeit-ergo"] },
+      info: "Arbeitstherapie in der Grünen Werkstatt.", },
     { nr: "14", name: "Schreinerei und Hausmeisterei", category: "therapie", x: 306, y: 338, w: 124, h: 64,
-      info: "Schreinerei der Arbeitstherapie (Willy Dörhöfer) und Hausmeisterei.",
-      departments: ["arbeit-ergo"] },
+      info: "Schreinerei der Arbeitstherapie und Hausmeisterei.", },
     { nr: "15", name: "Haus Bodensee", category: "haeuser", x: 252, y: 428, w: 70, h: 46,
-      info: "Wohnhaus. Arztsekretariat und Bezugstherapie im Obergeschoss.",
-      departments: ["medizin", "alkohol-spielsucht"] },
+      info: "Wohnhaus. Arztsekretariat und Bezugstherapie im Obergeschoss.", },
     { nr: "16", name: "Werkstatt Landwirtschaft und Schlosserei", category: "therapie", x: 724, y: 108, w: 40, h: 82, rotate: 3,
       info: "Werkstatt für Landwirtschaft und Schlosserei beim Hofgut Riedweiler." },
     { nr: "17", name: "Schafstall und Bergehalle", category: "therapie", x: 676, y: 48, w: 84, h: 46, rotate: -4,
@@ -1954,7 +1938,7 @@
     { nr: "19", name: "Hühnerstall", category: "therapie", x: 512, y: 58, w: 46, h: 66, rotate: -7,
       info: "Hühnerstall der Landwirtschaft." },
     { nr: "105", name: "Kirche am Weg", category: "versorgung", x: 420, y: 532, w: 52, h: 36,
-      info: "Die Kirche am Weg, direkt südlich des Zentralgebäudes an der Riedhauser Straße." }
+      info: "Die Kirche am Weg, direkt südlich der Zentrale an der Riedhauser Straße." }
   ];
 
   /* 2. Abteilungen & Ansprechpartner (Stand April 2024) */
@@ -1983,7 +1967,7 @@
       ["Bezugstherapeuten", [
         ["Kirstin Döhmann", "Allgäu (UG)"], ["Petra Paarmann", "Allgäu (EG)"],
         ["Ines Aicher", "Saar (EG)"], ["Annika Klein", "Schwaben (EG)"],
-        ["Reinhilde Kirchmaier", "Zentralgebäude (EG)"], ["Alexandra Beck-Seyffer", "Saar (EG)"],
+        ["Reinhilde Kirchmaier", "Zentrale (EG)"], ["Alexandra Beck-Seyffer", "Saar (EG)"],
         ["Maria Ribeiro", "Saar (EG)"]
       ]]
     ] },
@@ -1993,7 +1977,7 @@
       ["Bezugstherapeuten", [
         ["Sophie Mihalovic", "Allgäu (UG)"], ["Sarah Schiegg", "Allgäu (EG)"],
         ["Ellika Kohlhaase", "Baden (EG)"], ["Mykhailo Vydrak", "Allgäu (OG)"],
-        ["Volker Merwerth", "Zentralgebäude (EG)"]
+        ["Volker Merwerth", "Zentrale (EG)"]
       ]]
     ] },
     { id: "medizin", title: "Medizinische Abteilung", area: "medizin", groups: [
@@ -2011,7 +1995,7 @@
       ["Arbeitstherapeuten", [
         ["Regine Foth", "Allgäu (UG)"], ["Ulrich Schnizler", "Riedweiler"],
         ["Willy Dörhöfer", "Schreinerei"], ["Hans-Peter Graf", "Franken (EG)"],
-        ["Friedrich Worf", "Zentralgebäude (EG) / Grüne Werkstatt"]
+        ["Friedrich Worf", "Zentrale (EG) / Grüne Werkstatt"]
       ]],
       ["Ergotherapie", [["Andrea Weinel", "Allgäu (OG)"]]]
     ] },
@@ -2032,18 +2016,18 @@
     ] },
     { id: "verwaltung", title: "Verwaltung & Hauswirtschaft", area: "verwaltung", groups: [
       ["Verwaltung", [
-        ["Birgit Bammert", "Allgäu (EG)"], ["Anni Köser", "Zentralgebäude (EG)"],
-        ["Birgit Strobel", "Zentralgebäude (EG)"], ["Elke Wettenmann", "Zentralgebäude (EG)"],
-        ["Milica Keyser", "Zentralgebäude (EG)"], ["Manuela Ibele", "Zentralgebäude (EG)"]
+        ["Birgit Bammert", "Allgäu (EG)"], ["Anni Köser", "Zentrale (EG)"],
+        ["Birgit Strobel", "Zentrale (EG)"], ["Elke Wettenmann", "Zentrale (EG)"],
+        ["Milica Keyser", "Zentrale (EG)"], ["Manuela Ibele", "Zentrale (EG)"]
       ]],
-      ["QM-Beauftragter", [["Friedrich Worf", "Zentralgebäude (EG)"]]],
+      ["QM-Beauftragter", [["Friedrich Worf", "Zentrale (EG)"]]],
       ["Hauswirtschaft", [
-        ["Lucia Pfeiffer (Leitung)", "Zentralgebäude (EG)"],
-        ["Sonja Schönenberger", "Zentralgebäude (EG)"]
+        ["Lucia Pfeiffer (Leitung)", "Zentrale (EG)"],
+        ["Sonja Schönenberger", "Zentrale (EG)"]
       ]],
       ["Ernährungsberatung", [["Lea Knöpfler", "Schwarzwald"]]],
       ["Kochschulung", [["Sabine Ruthardt-Storz", "Schwarzwald"]]],
-      ["Ausgabeküche", [["Elisabeth Sigg (Leitung)", "Zentralgebäude (EG)"]]]
+      ["Ausgabeküche", [["Elisabeth Sigg (Leitung)", "Zentrale (EG)"]]]
     ] },
     { id: "nacht-wochen", title: "Nacht- und Wochendienst", area: "nacht", groups: [
       ["Leitung Pflegedienst", [["Evi Krah"]]],
@@ -2064,12 +2048,6 @@
     staffQuery: "", staffArea: "alle", openDepartment: "leitung"
   };
 
-  function departmentById(id) {
-    for (var i = 0; i < DEPARTMENTS.length; i++) {
-      if (DEPARTMENTS[i].id === id) return DEPARTMENTS[i];
-    }
-    return null;
-  }
   function buildingByNr(nr) {
     for (var i = 0; i < BUILDINGS.length; i++) {
       if (BUILDINGS[i].nr === nr) return BUILDINGS[i];
@@ -2181,25 +2159,11 @@
     var cat = el("p", "building-cat");
     cat.innerHTML = ICON_PIN;
     cat.appendChild(document.createTextNode(
-      BUILDING_CATEGORY[b.category] + (b.nr === "10" ? " · Standort des Lageplans" : "")));
+      BUILDING_CATEGORY[b.category]));
     headText.appendChild(cat);
     head.appendChild(headText);
     box.appendChild(head);
     box.appendChild(el("p", "", b.info));
-    if (b.departments && b.departments.length) {
-      var row = el("div", "building-depts");
-      b.departments.forEach(function (id) {
-        var dept = departmentById(id);
-        if (!dept) return;
-        var btn = el("button", "building-dept-btn");
-        btn.type = "button";
-        btn.innerHTML = ICON_USERS;
-        btn.appendChild(document.createTextNode(dept.title));
-        btn.addEventListener("click", function () { openDepartmentAndScroll(id); });
-        row.appendChild(btn);
-      });
-      box.appendChild(row);
-    }
   }
 
   function renderBuildingList() {
@@ -2558,7 +2522,6 @@
     var zoomIn = document.getElementById("map-zoom-in");
     var zoomOut = document.getElementById("map-zoom-out");
     var zoomReset = document.getElementById("map-zoom-reset");
-    var standort = document.getElementById("map-standort");
     if (zoomIn) zoomIn.addEventListener("click", function () {
       clinicState.zoom = Math.min(1.9, Math.round((clinicState.zoom + 0.45) * 100) / 100);
       renderClinicMap();
@@ -2570,10 +2533,6 @@
     if (zoomReset) zoomReset.addEventListener("click", function () {
       clinicState.zoom = 1;
       renderClinicMap();
-    });
-    if (standort) standort.addEventListener("click", function () {
-      clinicState.zoom = 1.45;
-      selectBuilding("10");
     });
 
     var staffSearch = document.getElementById("staff-search");
