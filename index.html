@@ -232,20 +232,42 @@
   }
   .auth-tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 
-  /* ---------- Krisen- / Klinik-Nummern (wie CrisisBox in der App) ---------- */
-  .crisis-card{background:var(--warn-bg);border:2px solid var(--warn-border);color:var(--warn-text);padding:20px}
+  /* ---------- Krisen- / Klinik-Nummern (wie CrisisBox in der App) ----------
+     Aufklappbar und kompakt: zugeklappt nur die Titelzeile mit Herz-Symbol
+     und „Anzeigen“, Hinweistext und Nummern erst nach Antippen. */
+  .crisis-card{background:var(--warn-bg);border:2px solid var(--warn-border);color:var(--warn-text);padding:12px 16px}
+  #view-klinik .crisis-card{margin-top:20px}
   .crisis-card h3{color:var(--warn-text)}
-  .crisis-card .crisis-intro{font-size:15px;margin-bottom:4px}
-  .num-group h4{margin:16px 0 4px;font-size:17px;color:var(--warn-text)}
+  .crisis-summary{
+    display:flex;flex-direction:column;align-items:flex-start;gap:7px;
+    min-height:44px;cursor:pointer;list-style:none;padding:2px 0;
+  }
+  .crisis-summary::-webkit-details-marker{display:none}
+  .crisis-summary:focus-visible{outline:3px solid rgba(240,125,26,.5);outline-offset:2px;border-radius:8px}
+  .crisis-summary h3{margin:0;font-size:18px;line-height:1.3;min-width:0}
+  .crisis-toggle{
+    display:inline-flex;align-items:center;gap:4px;flex:none;
+    color:var(--warn-text);font-weight:700;font-size:14px;white-space:nowrap;
+    border:1px solid var(--warn-border);border-radius:999px;padding:4px 12px;
+  }
+  .crisis-toggle svg{width:18px;height:18px;transition:transform .18s ease}
+  .crisis-details[open] .crisis-toggle svg{transform:rotate(180deg)}
+  .crisis-details .when-open{display:none}
+  .crisis-details[open] .when-open{display:inline}
+  .crisis-details[open] .when-closed{display:none}
+  @media (prefers-reduced-motion:reduce){.crisis-toggle svg{transition:none}}
+  .crisis-body{border-top:1px dashed var(--warn-border);margin-top:8px;padding-top:8px}
+  .crisis-card .crisis-intro{font-size:14px;line-height:1.45;margin-bottom:2px}
+  .num-group h4{margin:10px 0 2px;font-size:15px;color:var(--warn-text)}
   .num-row{margin:0}
   .num-link-row{
-    display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;min-height:48px;
-    padding:7px 2px;color:var(--warn-text);text-decoration:none;
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-height:44px;
+    padding:5px 2px;color:var(--warn-text);text-decoration:none;font-size:15px;
   }
-  .num-link-row .num-label{display:inline-flex;align-items:center;gap:7px;font-weight:600}
-  .num-link-row .num-label svg{width:19px;height:19px;flex:none}
-  .num-link-row .num{font-size:22px;font-weight:700;letter-spacing:.02em;text-decoration:underline}
-  .num-link-row small{font-size:15px}
+  .num-link-row .num-label{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+  .num-link-row .num-label svg{width:16px;height:16px;flex:none}
+  .num-link-row .num{font-size:19px;font-weight:700;letter-spacing:.02em;text-decoration:underline}
+  .num-link-row small{font-size:13px}
   /* Klinik-Nummern als Kacheln */
   .num-tiles{display:grid;gap:12px;margin-top:12px}
   .num-tile{
@@ -1331,20 +1353,25 @@
         <p class="status" id="auth-status" role="status" aria-live="polite"></p>
       </div>
 
-      <aside class="card crisis-card" aria-label="Hilfe in Krisen">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:23px;height:23px;vertical-align:-4px"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg> Wenn es dir schlecht geht – wichtige Nummern</h3>
-        <p class="crisis-intro">RinggenGO! ersetzt keine Therapie und keine ärztliche Behandlung. Bei starkem Suchtdruck oder in einer Krise wende dich an das Behandlungsteam vor Ort – oder anonym und kostenlos an:</p>
-        <div class="num-group">
-          <h4>Fachklinik Ringgenhof</h4>
-          <p class="num-row"><a class="num-link-row" href="tel:+497503920162" aria-label="Medizinische Abteilung anrufen: 07503 920162"><span class="num-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Medizinische Abteilung:</span><span class="num">07503 920162</span></a></p>
-          <p class="num-row"><a class="num-link-row" href="tel:+4915118236788" aria-label="Tages/Nachtdienst anrufen: 0151 18236788"><span class="num-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Tages/Nachtdienst:</span><span class="num">0151 18236788</span></a></p>
+      <details class="card crisis-card crisis-details" aria-label="Hilfe in Krisen">
+        <summary class="crisis-summary">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px;vertical-align:-3px"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg> Wenn es dir schlecht geht – wichtige Nummern</h3>
+          <span class="crisis-toggle"><span class="when-closed">Anzeigen</span><span class="when-open">Ausblenden</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </summary>
+        <div class="crisis-body">
+          <p class="crisis-intro">RinggenGO! ersetzt keine Therapie und keine ärztliche Behandlung. Bei starkem Suchtdruck oder in einer Krise wende dich an das Behandlungsteam vor Ort – oder anonym und kostenlos an:</p>
+          <div class="num-group">
+            <h4>Fachklinik Ringgenhof</h4>
+            <p class="num-row"><a class="num-link-row" href="tel:+497503920162" aria-label="Medizinische Abteilung anrufen: 07503 920162"><span class="num-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Medizinische Abteilung:</span><span class="num">07503 920162</span></a></p>
+            <p class="num-row"><a class="num-link-row" href="tel:+4915118236788" aria-label="Tages/Nachtdienst anrufen: 0151 18236788"><span class="num-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Tages/Nachtdienst:</span><span class="num">0151 18236788</span></a></p>
+          </div>
+          <div class="num-group">
+            <h4>Extern</h4>
+            <p class="num-row"><a class="num-link-row" href="tel:+498001110111" aria-label="Telefonseelsorge anrufen: 0800 111 0 111"><span class="num-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Telefonseelsorge:</span><span class="num">0800 111 0 111</span><small>(rund um die Uhr, kostenlos)</small></a></p>
+            <p class="num-row"><a class="num-link-row" href="tel:112" aria-label="Notruf anrufen: 112"><span class="num-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Notruf:</span><span class="num">112</span><small>(bei akuter Gefahr)</small></a></p>
+          </div>
         </div>
-        <div class="num-group">
-          <h4>Extern</h4>
-          <p class="num-row"><a class="num-link-row" href="tel:+498001110111" aria-label="Telefonseelsorge anrufen: 0800 111 0 111"><span class="num-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Telefonseelsorge:</span><span class="num">0800 111 0 111</span><small>(rund um die Uhr, kostenlos)</small></a></p>
-          <p class="num-row"><a class="num-link-row" href="tel:112" aria-label="Notruf anrufen: 112"><span class="num-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Notruf:</span><span class="num">112</span><small>(bei akuter Gefahr)</small></a></p>
-        </div>
-      </aside>
+      </details>
     </section>
 
     <!-- ===== Aktuelles ===== -->
@@ -1515,8 +1542,6 @@
     <!-- ===== Klinik ===== -->
     <section id="view-klinik" data-view="klinik" aria-label="Klinik" hidden>
       <h2 class="view-title"><span class="view-title-track"><span class="view-title-copy">Klinik</span><span class="view-title-copy" aria-hidden="true">Klinik</span><span class="view-title-copy" aria-hidden="true">Klinik</span><span class="view-title-copy" aria-hidden="true">Klinik</span><span class="view-title-copy" aria-hidden="true">Klinik</span><span class="view-title-copy" aria-hidden="true">Klinik</span></span></h2>
-      <p class="view-sub">Fachklinik Ringgenhof – Lageplan, Ansprechpartner, Öffnungszeiten und wichtige Nummern.</p>
-
       <div class="clinic-tabs" role="tablist" aria-label="Bereiche der Klinik">
         <button type="button" class="clinic-tab" id="clinic-tab-lageplan" role="tab" aria-selected="true" aria-controls="clinic-panel-lageplan" data-clinic-tab="lageplan">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.1 5.6 9 3 3.7 5.3a1 1 0 0 0-.7 1v13.1a.5.5 0 0 0 .7.5L9 17.7l6 2.7 5.3-2.3a1 1 0 0 0 .7-1V4.1a.5.5 0 0 0-.7-.5Z"/><path d="M9 3v14.7M15 5.6v14.8"/></svg>
@@ -1702,6 +1727,26 @@
         </div>
         <p class="clinic-phone-note">Wenn es dir akut schlecht geht: Wende dich an das Team vor Ort, den Tages-/Nachtdienst oder die Telefonseelsorge. Bei akuter Gefahr immer <strong>112</strong> wählen.</p>
       </section>
+
+      <details class="card crisis-card crisis-details" aria-label="Hilfe in Krisen">
+        <summary class="crisis-summary">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px;vertical-align:-3px"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg> Wenn es dir schlecht geht – wichtige Nummern</h3>
+          <span class="crisis-toggle"><span class="when-closed">Anzeigen</span><span class="when-open">Ausblenden</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </summary>
+        <div class="crisis-body">
+          <p class="crisis-intro">RinggenGO! ersetzt keine Therapie und keine ärztliche Behandlung. Bei starkem Suchtdruck oder in einer Krise wende dich an das Behandlungsteam vor Ort – oder anonym und kostenlos an:</p>
+          <div class="num-group">
+            <h4>Fachklinik Ringgenhof</h4>
+            <p class="num-row"><a class="num-link-row" href="tel:+497503920162" aria-label="Medizinische Abteilung anrufen: 07503 920162"><span class="num-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Medizinische Abteilung:</span><span class="num">07503 920162</span></a></p>
+            <p class="num-row"><a class="num-link-row" href="tel:+4915118236788" aria-label="Tages/Nachtdienst anrufen: 0151 18236788"><span class="num-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Tages/Nachtdienst:</span><span class="num">0151 18236788</span></a></p>
+          </div>
+          <div class="num-group">
+            <h4>Extern</h4>
+            <p class="num-row"><a class="num-link-row" href="tel:+498001110111" aria-label="Telefonseelsorge anrufen: 0800 111 0 111"><span class="num-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Telefonseelsorge:</span><span class="num">0800 111 0 111</span><small>(rund um die Uhr, kostenlos)</small></a></p>
+            <p class="num-row"><a class="num-link-row" href="tel:112" aria-label="Notruf anrufen: 112"><span class="num-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Notruf:</span><span class="num">112</span><small>(bei akuter Gefahr)</small></a></p>
+          </div>
+        </div>
+      </details>
     </section>
 
     <!-- ===== Chat ===== -->
@@ -1731,7 +1776,7 @@
         <form class="chat-form" id="chat-form">
           <div class="field">
             <label for="chat-input" class="sr-only" id="chat-as-label">Nachricht schreiben</label>
-            <textarea id="chat-input" rows="2" maxlength="500" placeholder="Nachricht schreiben …"></textarea>
+            <textarea id="chat-input" rows="2" maxlength="500" placeholder="Schreiben…"></textarea>
           </div>
           <button type="submit" class="btn" id="chat-send" aria-label="Nachricht senden">
             <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
@@ -2084,20 +2129,25 @@
       </div>
       <div class="daily-list" id="tips-daily" aria-label="Auswahl für heute"></div>
 
-      <aside class="card crisis-card" aria-label="Hilfe in Krisen">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:23px;height:23px;vertical-align:-4px"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg> Wenn es dir schlecht geht – wichtige Nummern</h3>
-        <p class="crisis-intro">RinggenGO! ersetzt keine Therapie und keine ärztliche Behandlung. Bei starkem Suchtdruck oder in einer Krise wende dich an das Behandlungsteam vor Ort – oder anonym und kostenlos an:</p>
-        <div class="num-group">
-          <h4>Fachklinik Ringgenhof</h4>
-          <p class="num-row"><a class="num-link-row" href="tel:+497503920162" aria-label="Medizinische Abteilung anrufen: 07503 920162"><span class="num-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Medizinische Abteilung:</span><span class="num">07503 920162</span></a></p>
-          <p class="num-row"><a class="num-link-row" href="tel:+4915118236788" aria-label="Tages/Nachtdienst anrufen: 0151 18236788"><span class="num-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Tages/Nachtdienst:</span><span class="num">0151 18236788</span></a></p>
+      <details class="card crisis-card crisis-details" aria-label="Hilfe in Krisen">
+        <summary class="crisis-summary">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px;vertical-align:-3px"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg> Wenn es dir schlecht geht – wichtige Nummern</h3>
+          <span class="crisis-toggle"><span class="when-closed">Anzeigen</span><span class="when-open">Ausblenden</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </summary>
+        <div class="crisis-body">
+          <p class="crisis-intro">RinggenGO! ersetzt keine Therapie und keine ärztliche Behandlung. Bei starkem Suchtdruck oder in einer Krise wende dich an das Behandlungsteam vor Ort – oder anonym und kostenlos an:</p>
+          <div class="num-group">
+            <h4>Fachklinik Ringgenhof</h4>
+            <p class="num-row"><a class="num-link-row" href="tel:+497503920162" aria-label="Medizinische Abteilung anrufen: 07503 920162"><span class="num-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Medizinische Abteilung:</span><span class="num">07503 920162</span></a></p>
+            <p class="num-row"><a class="num-link-row" href="tel:+4915118236788" aria-label="Tages/Nachtdienst anrufen: 0151 18236788"><span class="num-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Tages/Nachtdienst:</span><span class="num">0151 18236788</span></a></p>
+          </div>
+          <div class="num-group">
+            <h4>Extern</h4>
+            <p class="num-row"><a class="num-link-row" href="tel:+498001110111" aria-label="Telefonseelsorge anrufen: 0800 111 0 111"><span class="num-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Telefonseelsorge:</span><span class="num">0800 111 0 111</span><small>(rund um die Uhr, kostenlos)</small></a></p>
+            <p class="num-row"><a class="num-link-row" href="tel:112" aria-label="Notruf anrufen: 112"><span class="num-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Notruf:</span><span class="num">112</span><small>(bei akuter Gefahr)</small></a></p>
+          </div>
         </div>
-        <div class="num-group">
-          <h4>Extern</h4>
-          <p class="num-row"><a class="num-link-row" href="tel:+498001110111" aria-label="Telefonseelsorge anrufen: 0800 111 0 111"><span class="num-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Telefonseelsorge:</span><span class="num">0800 111 0 111</span><small>(rund um die Uhr, kostenlos)</small></a></p>
-          <p class="num-row"><a class="num-link-row" href="tel:112" aria-label="Notruf anrufen: 112"><span class="num-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Notruf:</span><span class="num">112</span><small>(bei akuter Gefahr)</small></a></p>
-        </div>
-      </aside>
+      </details>
 
       <div class="collection-head">
         <h3>Alle Infos, Videos &amp; Podcasts</h3>
@@ -3914,8 +3964,7 @@
     if (!client || !currentUser) return;
     var box = document.getElementById("chat-messages");
     document.getElementById("chat-channel-title").textContent = CHANNELS[currentChannel];
-    document.getElementById("chat-input").placeholder =
-      "Nachricht an „" + CHANNELS[currentChannel] + "“ schreiben …";
+    document.getElementById("chat-input").placeholder = "Schreiben…";
     if (!box.children.length) {
       var skel = el("div", "skeleton");
       skel.style.height = "76px";
