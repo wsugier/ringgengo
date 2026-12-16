@@ -394,6 +394,28 @@
   .dining-note svg{width:20px;height:20px;flex:none;margin-top:1px}
   .dining-note p{margin:0;min-width:0}
   .dining-foot{text-align:center;color:#aebfda;font-size:14px;margin:12px 0 0}
+  /* Feiertags-Plakat aufklappbar: zugeklappt nur Titel mit „Anzeigen“,
+     die Öffnungszeiten erscheinen erst nach Antippen. */
+  .dining-summary{
+    position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:9px;
+    cursor:pointer;list-style:none;padding:2px 4px;
+  }
+  .dining-summary::-webkit-details-marker{display:none}
+  .dining-summary:focus-visible{outline:3px solid rgba(232,196,104,.65);outline-offset:3px;border-radius:10px}
+  .card.dining-poster .dining-summary h3{margin:0}
+  .dining-toggle{
+    display:inline-flex;align-items:center;gap:5px;flex:none;
+    color:#f3d489;font-weight:700;font-size:15px;white-space:nowrap;
+    border:1px solid rgba(232,196,104,.55);border-radius:999px;padding:5px 14px;
+    background:rgba(232,196,104,.08);
+  }
+  .dining-toggle svg{width:20px;height:20px;transition:transform .18s ease}
+  .dining-details[open] .dining-toggle svg{transform:rotate(180deg)}
+  .dining-details .when-open{display:none}
+  .dining-details[open] .when-open{display:inline}
+  .dining-details[open] .when-closed{display:none}
+  .dining-details-body{margin-top:10px}
+  @media (prefers-reduced-motion:reduce){.dining-toggle svg{transition:none}}
   @media (max-width:380px){
     .dining-poster{padding:20px 11px 16px}
     .card.dining-poster h3{font-size:22px}
@@ -1357,8 +1379,12 @@
         </div>
       </article>
 
-      <article class="card dining-poster" aria-label="Öffnungszeiten Speisesaal über die Feiertage">
-        <div class="dining-inner">
+      <details class="card dining-poster dining-details">
+        <summary class="dining-summary">
+          <h3>Öffnungszeiten Speisesaal über die Feiertage</h3>
+          <span class="dining-toggle"><span class="when-closed">Anzeigen</span><span class="when-open">Ausblenden</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </summary>
+        <div class="dining-inner dining-details-body">
           <svg class="dining-cloche" viewBox="0 0 160 94" fill="none" aria-hidden="true">
             <g stroke="#e8c468" stroke-width="2.4" stroke-linecap="round" opacity="0.85">
               <path d="M62 24c-4-5 4-7 0-12"/>
@@ -1377,7 +1403,6 @@
             <path d="M16 80h128" stroke="#e8c468" stroke-width="3.2" stroke-linecap="round"/>
             <path d="M46 88h68" stroke="#e8c468" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
           </svg>
-          <h3>Öffnungszeiten Speisesaal über die Feiertage</h3>
           <p class="dining-sub">24. Dezember 2026 – 3. Januar 2027 · alle Zeiten in Uhr</p>
           <table class="dining-table">
             <colgroup><col style="width:33%" /><col style="width:34%" /><col style="width:33%" /></colgroup>
@@ -1435,7 +1460,7 @@
           </div>
           <p class="dining-foot">Frohe Feiertage und guten Appetit!</p>
         </div>
-      </article>
+      </details>
 
       <article class="card ried-card">
         <div class="ried-body">
@@ -2045,10 +2070,15 @@
     <!-- ===== Tipps ===== -->
     <section id="view-tipps" data-view="tipps" aria-label="Tipps" hidden>
       <h2 class="view-title"><span class="view-title-track"><span class="view-title-copy">Gesundheitstipps</span><span class="view-title-copy" aria-hidden="true">Gesundheitstipps</span><span class="view-title-copy" aria-hidden="true">Gesundheitstipps</span><span class="view-title-copy" aria-hidden="true">Gesundheitstipps</span><span class="view-title-copy" aria-hidden="true">Gesundheitstipps</span><span class="view-title-copy" aria-hidden="true">Gesundheitstipps</span></span></h2>
-      <p class="view-sub">Allgemeine Informationen rund um Gesundheit und Sucht – keine medizinische Beratung im Einzelfall.</p>
-
       <div class="daily-head">
-        <h3>Heute für dich</h3>
+        <div class="title-row">
+          <h3>Heute für dich</h3>
+          <button type="button" class="info-btn" id="tips-daily-info-btn" aria-expanded="false" aria-controls="tips-daily-info-panel" aria-label="Informationen zu Heute für dich anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
+        </div>
+        <div class="info-panel title-info-panel" id="tips-daily-info-panel" hidden>
+          <p>Allgemeine Informationen rund um Gesundheit und Sucht – keine medizinische Beratung im Einzelfall.</p>
+          <button type="button" class="close-info" id="tips-daily-info-close">× Schließen</button>
+        </div>
         <p class="daily-date" id="tips-today-date"></p>
         <p class="daily-note">Jeden Tag eine neue Auswahl: eine Info, ein Video und ein Podcast. Morgen gibt es die nächste.</p>
       </div>
@@ -2377,7 +2407,8 @@
    ["plan-info-btn", "plan-info-panel", "plan-info-close", "Mein Therapieplan"],
    ["freizeit-info-btn", "freizeit-info-panel", "freizeit-info-close", "Mein Freizeit"],
    ["sport-info-btn", "sport-info-panel", "sport-info-close", "Sport in der Sporthalle"],
-   ["chat-info-btn", "chat-info-panel", "chat-info-close", "dem Chat"]].forEach(function (cfg) {
+   ["chat-info-btn", "chat-info-panel", "chat-info-close", "dem Chat"],
+   ["tips-daily-info-btn", "tips-daily-info-panel", "tips-daily-info-close", "Heute für dich"]].forEach(function (cfg) {
     var btn = document.getElementById(cfg[0]);
     var panel = document.getElementById(cfg[1]);
     var close = document.getElementById(cfg[2]);
@@ -5443,13 +5474,13 @@
 (function () {
   "use strict";
 
-  var THEMES = ["Sucht", "Suchtdruck", "Depression", "Psychose", "Gesundheit", "Abstinenz"];
+  var THEMES = ["Sucht", "Suchtdruck und Craving", "Depression", "Psychose", "Gesundheit", "Abstinenz"];
 
   var INFOS = [
-    { theme: "Suchtdruck", title: "Suchtdruck kommt in Wellen",
+    { theme: "Suchtdruck und Craving", title: "Suchtdruck kommt in Wellen",
       text: "Starker Suchtdruck fühlt sich oft endlos an, klingt aber häufig nach etwa 15 bis 30 Minuten wieder ab. Hilfreich kann sein, die Welle bewusst zu „reiten“: aufstehen, sich bewegen, Wasser trinken und eine vertraute Person ansprechen. Wenn der Druck stark bleibt, wende dich an das Behandlungsteam.",
       source: "Techniker Krankenkasse (TK)", url: "https://www.tk.de/techniker/krankheit-und-behandlungen/erkrankungen/behandlungen-und-medizin/sucht/rueckfall-wenn-das-suchtgedaechtnis-dominiert-2016034" },
-    { theme: "Suchtdruck", title: "Die HALT-Regel",
+    { theme: "Suchtdruck und Craving", title: "Die HALT-Regel",
       text: "HALT steht für hungrig, wütend (angry), einsam (lonely) und müde (tired). In diesen Zuständen steigt die Rückfallgefahr deutlich. Ein kurzer Check – „Was brauche ich gerade wirklich?“ – hilft, erst das Grundbedürfnis zu stillen, statt dem Suchtdruck nachzugeben.",
       source: "Deutsche Hauptstelle für Suchtfragen (DHS)", url: "https://www.dhs.de/fileadmin/user_upload/KritischeSituationen_2023_Einzelseiten.pdf" },
     { theme: "Abstinenz", title: "Ein Notfallpass für kritische Momente",
@@ -5509,7 +5540,7 @@
     { theme: "Sucht", title: "Wie kriegen wir Sucht in den Griff?",
       text: "Weitere Folgen der ARD-Reihe „Die Frage“ zum Thema Sucht – als YouTube-Suche, damit du die passende Folge wählen kannst.",
       source: "YouTube-Suche · Die Frage (ARD)", url: "https://www.youtube.com/results?search_query=Wie+kriegen+wir+Sucht+in+den+Griff+Die+Frage" },
-    { theme: "Suchtdruck", title: "Suchtdruck und Craving bewältigen",
+    { theme: "Suchtdruck und Craving", title: "Suchtdruck und Craving bewältigen",
       text: "Videos mit Strategien gegen Suchtdruck und Craving – als YouTube-Suche zum Stöbern und Auswählen.",
       source: "YouTube-Suche", url: "https://www.youtube.com/results?search_query=Suchtdruck+Craving+bew%C3%A4ltigen" },
     { theme: "Psychose", title: "Psychose: Frühwarnzeichen erklärt",
@@ -5609,8 +5640,12 @@
       var idx = ((dayNumber * step + offset) % list.length + list.length) % list.length;
       return list[idx];
     }
+    /* "Info des Tages" nur aus Sucht, Suchtdruck und Craving oder Abstinenz */
+    var dailyInfos = INFOS.filter(function (item) {
+      return item.theme === "Sucht" || item.theme === "Suchtdruck und Craving" || item.theme === "Abstinenz";
+    });
     var todays = [
-      { type: "info", item: pick(INFOS, 0, 1) },
+      { type: "info", item: pick(dailyInfos.length ? dailyInfos : INFOS, 0, 1) },
       { type: "video", item: pick(VIDEOS, 1, 2) },
       { type: "podcast", item: pick(PODCASTS, 2, 3) }
     ];
