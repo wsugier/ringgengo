@@ -861,6 +861,24 @@
   }
   .dept-people li{flex-wrap:wrap}
   .clinic-stand{margin:14px 0 0;font-size:15px;color:var(--dim)}
+  /* Admin-Konsole + dynamische Beiträge/Hinweise */
+  .notice-card{border:2px solid #f07d1a;background:#fff7ef}
+  html[data-theme="dark"] .notice-card{background:#2c1e10}
+  .notice-card h3{margin:0 0 4px}
+  .notice-card p{margin:0}
+  .dyn-post-meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 6px}
+  .konsole-box{margin-bottom:16px}
+  .konsole-box label{display:block;font-weight:700;margin:12px 0 6px;color:var(--heading)}
+  .konsole-box input[type="text"],.konsole-box textarea,.konsole-box select,.konsole-box input[type="datetime-local"]{
+    width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--border);border-radius:10px;
+    background:var(--surface);color:var(--text);font:inherit}
+  .konsole-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .konsole-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .konsole-list li{border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--surface)}
+  .konsole-list .kl-head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+  .konsole-list time{color:var(--dim);font-size:14px}
+  .konsole-list p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+  .konsole-del{margin-left:auto}
   /* Öffnungszeiten in „Klinik“: alphabetisch, kompakt, erst nach Antippen sichtbar */
   .opening-card{margin-bottom:12px;padding:0;overflow:hidden}
   .opening-head{
@@ -1645,6 +1663,9 @@
         </div>
       </article>
 
+      <div id="dynamic-notices"></div>
+      <div id="dynamic-posts"></div>
+
       <article class="card">
         <p class="ried-meta">
           <span class="pill">Hinweis</span>
@@ -2122,6 +2143,18 @@
         </section>
 
         <div class="tile-grid">
+          <div class="tile" id="tile-konsole" hidden>
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-mein-open="konsole" aria-label="Admin-Konsole öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-6-6-6M12 19h8"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Admin-Konsole</b>
+                  <span class="tile-badge">Beiträge und Hinweise veröffentlichen</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
           <div class="tile" id="tile-postfach">
             <div class="tile-row">
               <button type="button" class="tile-open" data-mein-open="postfach" aria-label="Postfach öffnen">
@@ -2191,6 +2224,61 @@
           </div>
           </div>
         </div>
+      </div>
+
+      <!-- Admin-Konsole: nur für Admin-Konten -->
+      <div id="mein-konsole" hidden>
+        <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
+        <h2 class="view-title"><span class="view-title-track"><span class="view-title-copy">Admin-Konsole</span><span class="view-title-copy" aria-hidden="true">Admin-Konsole</span><span class="view-title-copy" aria-hidden="true">Admin-Konsole</span><span class="view-title-copy" aria-hidden="true">Admin-Konsole</span><span class="view-title-copy" aria-hidden="true">Admin-Konsole</span><span class="view-title-copy" aria-hidden="true">Admin-Konsole</span></span></h2>
+        <p class="view-sub">Hier veröffentlichst du Beiträge für „Aktuelles“ und Tages-Hinweise – direkt, ohne Freigabe. Die Konsole ändert nur Inhalte, nie den Aufbau oder die Funktionen von RinggenGO!.</p>
+
+        <section class="card konsole-box" aria-label="Neuer Beitrag für Aktuelles">
+          <h3>Neuer Beitrag für „Aktuelles“</h3>
+          <label for="konsole-thema">Worum geht es? (kurz beschreiben)</label>
+          <textarea id="konsole-thema" rows="3" placeholder="z. B. Morgen fällt die Ried-Wanderung wegen Regen aus, Ersatztermin nächsten Sonntag"></textarea>
+          <label for="konsole-kategorie">Art</label>
+          <select id="konsole-kategorie">
+            <option value="info">Info / Hinweis</option>
+            <option value="event">Veranstaltung</option>
+          </select>
+          <label for="konsole-termin">Termin (nur bei Veranstaltungen, optional)</label>
+          <input type="datetime-local" id="konsole-termin">
+          <div class="konsole-actions">
+            <button type="button" class="btn" id="konsole-ki">Mit KI formulieren</button>
+          </div>
+          <label for="konsole-titel">Titel</label>
+          <input type="text" id="konsole-titel" placeholder="Titel des Beitrags">
+          <label for="konsole-text">Text</label>
+          <textarea id="konsole-text" rows="5" placeholder="Beitragstext – oder oben mit KI formulieren lassen"></textarea>
+          <div class="konsole-actions">
+            <button type="button" class="btn" id="konsole-veroeffentlichen">Beitrag veröffentlichen</button>
+          </div>
+          <p class="status" id="konsole-beitrag-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="card konsole-box" aria-label="Tages-Hinweis">
+          <h3>Tages-Hinweis (gilt nur heute)</h3>
+          <label for="konsole-bereich">Bereich</label>
+          <select id="konsole-bereich">
+            <option value="allgemein">Allgemein (Aktuelles)</option>
+            <option value="sport">Sport (Aktuelles + Mein Freizeit)</option>
+            <option value="kueche">Küche / Speisesaal</option>
+            <option value="klinik">Klinik</option>
+          </select>
+          <label for="konsole-hinweis">Hinweis (ein Satz genügt)</label>
+          <input type="text" id="konsole-hinweis" placeholder="z. B. Die Sporthalle hat heute zu.">
+          <div class="konsole-actions">
+            <button type="button" class="btn" id="konsole-hinweis-ki">Mit KI formulieren</button>
+            <button type="button" class="btn" id="konsole-hinweis-senden">Hinweis für heute veröffentlichen</button>
+          </div>
+          <p class="status" id="konsole-hinweis-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="card konsole-box" aria-label="Veröffentlichte Beiträge und Hinweise">
+          <h3 id="konsole-liste-titel">Meine Beiträge &amp; Hinweise</h3>
+          <ul class="konsole-list" id="konsole-liste"></ul>
+          <p class="status" id="konsole-liste-status" role="status" aria-live="polite"></p>
+        </section>
       </div>
 
       <!-- Postfach (Patienten und Admins): Eingang, Gesendet, Neue Nachricht -->
@@ -2433,6 +2521,7 @@
         <!-- Ganz oben: Sport für heute -->
         <div class="title-row sport-title-row">
           <h3 class="sport-section-title">Sport für heute</h3>
+          <div id="sport-notices"></div>
           <button type="button" class="info-btn" id="sport-info-btn" aria-expanded="false" aria-controls="sport-info-panel" aria-label="Informationen zu Sport in der Sporthalle anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
         </div>
         <div class="info-panel title-info-panel" id="sport-info-panel" hidden>
@@ -2700,6 +2789,10 @@
   var signupsLoadError = "";
   var selectedMenuDay = 0;
   var currentRole = "patient"; /* aus user_metadata.role: "patient" oder "admin" */
+  function updateKonsoleTile() {
+    var tile = document.getElementById("tile-konsole");
+    if (tile) tile.hidden = !(currentUser && currentRole === "admin");
+  }
   var postfachEingang = [];    /* empfangene Nachrichten aus admin_messages */
   var postfachGesendet = [];   /* eigene gesendete Nachrichten aus admin_messages */
   var postfachFor = null;      /* Nutzer-ID, für die das Postfach geladen wurde */
@@ -4357,7 +4450,7 @@
   function openMein(sub) {
     if (!sub) setStatusBox(document.getElementById("my-signups-status"), "");
     document.getElementById("mein-home").hidden = !!sub;
-    ["plan", "kueche", "freizeit", "postfach"].forEach(function (key) {
+    ["plan", "kueche", "freizeit", "postfach", "konsole"].forEach(function (key) {
       document.getElementById("mein-" + key).hidden = key !== sub;
     });
     window.scrollTo(0, 0);
@@ -4365,6 +4458,7 @@
        aktualisieren); im Eingang gleich als gelesen markieren. */
     if (sub === "postfach") loadPostfach(postfachTab === "eingang");
     else if (!sub) loadPostfach(false);
+    if (sub === "konsole" || sub === "freizeit") loadDynamicContent();
   }
   document.querySelectorAll("[data-mein-open]").forEach(function (btn) {
     btn.addEventListener("click", function () { openMein(btn.getAttribute("data-mein-open")); });
@@ -4625,6 +4719,223 @@
       });
     });
   }
+
+  /* ---------- Admin-Konsole + dynamische Beiträge/Hinweise ---------- */
+  var SUPERADMIN_EMAIL = "ringgengo.data@gmail.com";
+  function isSuperAdmin() {
+    return !!(currentUser && currentUser.email === SUPERADMIN_EMAIL);
+  }
+  function todayBerlin() {
+    return new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Berlin" });
+  }
+  function fmtDateTime(iso) {
+    try {
+      return new Date(iso).toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) + " Uhr";
+    } catch (e) { return ""; }
+  }
+  function fmtDate(iso) {
+    try {
+      return new Date(iso).toLocaleDateString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric" });
+    } catch (e) { return ""; }
+  }
+  var NOTICE_AREAS = { allgemein: "Hinweis", sport: "Sport", kueche: "Küche", klinik: "Klinik" };
+
+  function renderDynamicContent(posts, notices) {
+    var today = todayBerlin();
+    var todays = (notices || []).filter(function (n) { return n.valid_date === today; });
+    var nWrap = document.getElementById("dynamic-notices");
+    if (nWrap) {
+      nWrap.innerHTML = "";
+      todays.forEach(function (n) {
+        var card = el("article", "card notice-card");
+        var meta = el("p", "dyn-post-meta");
+        meta.appendChild(el("span", "pill", NOTICE_AREAS[n.area] || "Hinweis"));
+        meta.appendChild(el("span", "when", "Heute"));
+        card.appendChild(meta);
+        card.appendChild(el("h3", "", n.text));
+        nWrap.appendChild(card);
+      });
+    }
+    var sWrap = document.getElementById("sport-notices");
+    if (sWrap) {
+      sWrap.innerHTML = "";
+      todays.filter(function (n) { return n.area === "sport"; }).forEach(function (n) {
+        var card = el("article", "card notice-card");
+        card.appendChild(el("h3", "", n.text));
+        sWrap.appendChild(card);
+      });
+    }
+    var pWrap = document.getElementById("dynamic-posts");
+    if (pWrap) {
+      pWrap.innerHTML = "";
+      (posts || []).forEach(function (post) {
+        var card = el("article", "card");
+        var meta = el("p", "dyn-post-meta");
+        meta.appendChild(el("span", "pill", post.category === "event" ? "Veranstaltung" : "Hinweis"));
+        meta.appendChild(el("span", "when", post.event_at ? fmtDateTime(post.event_at) : fmtDate(post.created_at)));
+        card.appendChild(meta);
+        card.appendChild(el("h3", "", post.title));
+        if (post.body) {
+          var body = el("p", "", post.body);
+          body.style.whiteSpace = "pre-wrap";
+          card.appendChild(body);
+        }
+        pWrap.appendChild(card);
+      });
+    }
+  }
+
+  function loadDynamicContent() {
+    if (!client) return Promise.resolve();
+    return Promise.all([
+      client.from("posts").select("*").order("created_at", { ascending: false }).limit(30),
+      client.from("notices").select("*").order("created_at", { ascending: false }).limit(30)
+    ]).then(function (res) {
+      var posts = res[0].data || [];
+      var notices = res[1].data || [];
+      renderDynamicContent(posts, notices);
+      renderKonsoleList(posts, notices);
+    }).catch(function () { /* dynamische Inhalte sind Zusatz, Fehler still ignorieren */ });
+  }
+
+  function renderKonsoleList(posts, notices) {
+    var list = document.getElementById("konsole-liste");
+    if (!list || !currentUser) return;
+    var title = document.getElementById("konsole-liste-titel");
+    if (title) title.textContent = isSuperAdmin() ? "Alle Beiträge & Hinweise" : "Meine Beiträge & Hinweise";
+    list.innerHTML = "";
+    var mine = function (row) { return isSuperAdmin() || row.created_by === currentUser.id; };
+    var items = [];
+    (posts || []).filter(mine).forEach(function (p) { items.push({ kind: "post", row: p }); });
+    (notices || []).filter(mine).forEach(function (n) { items.push({ kind: "notice", row: n }); });
+    items.sort(function (a, b) { return String(b.row.created_at).localeCompare(String(a.row.created_at)); });
+    if (!items.length) {
+      list.appendChild(el("li", "", "Noch nichts veröffentlicht."));
+      return;
+    }
+    items.forEach(function (item) {
+      var li = el("li");
+      var head = el("div", "kl-head");
+      head.appendChild(el("b", "", item.kind === "post" ? item.row.title : (NOTICE_AREAS[item.row.area] || "Hinweis") + ": " + item.row.text));
+      head.appendChild(el("time", "", fmtDateTime(item.row.created_at)));
+      if (isSuperAdmin() && item.row.author_name) head.appendChild(el("span", "", "von " + item.row.author_name));
+      var del = el("button", "btn ghost small-btn konsole-del", "Löschen");
+      del.type = "button";
+      del.addEventListener("click", function () {
+        if (!window.confirm("Wirklich löschen?")) return;
+        client.from(item.kind === "post" ? "posts" : "notices").delete().eq("id", item.row.id).then(function (res) {
+          var st = document.getElementById("konsole-liste-status");
+          if (res.error) { if (st) st.textContent = "Löschen fehlgeschlagen: " + res.error.message; return; }
+          if (st) st.textContent = "Gelöscht.";
+          loadDynamicContent();
+        });
+      });
+      head.appendChild(del);
+      li.appendChild(head);
+      if (item.kind === "post" && item.row.body) li.appendChild(el("p", "", item.row.body));
+      list.appendChild(li);
+    });
+  }
+
+  function kiFormulieren(promptText) {
+    var url = "https://text.pollinations.ai/" + encodeURIComponent(promptText) + "?model=openai";
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error("KI nicht erreichbar");
+      return r.text();
+    }).then(function (text) {
+      text = String(text || "").trim();
+      if (!text) throw new Error("KI leer");
+      return text;
+    });
+  }
+
+  function setupKonsole() {
+    var kiBtn = document.getElementById("konsole-ki");
+    if (kiBtn) kiBtn.addEventListener("click", function () {
+      var thema = document.getElementById("konsole-thema").value.trim();
+      var status = document.getElementById("konsole-beitrag-status");
+      if (!thema) { status.textContent = "Bitte zuerst kurz beschreiben, worum es geht."; return; }
+      var kategorie = document.getElementById("konsole-kategorie").value;
+      var termin = document.getElementById("konsole-termin").value;
+      status.textContent = "KI formuliert …";
+      kiBtn.disabled = true;
+      var prompt = "Du schreibst Beiträge für RinggenGO!, die Patienten-App der Fachklinik Ringgenhof. Formuliere aus dieser Beschreibung einen kurzen, freundlichen Beitrag auf Deutsch in der Du-Form. Antworte NUR so: erste Zeile = Titel (kurz, ohne Anführungszeichen), dann eine Leerzeile, dann der Text (2 bis 4 Sätze). Keine Aufzählungen, keine Emojis. Beschreibung: " + thema + (kategorie === "event" ? " Es ist eine Veranstaltung." : " Es ist eine Information.") + (termin ? " Termin: " + termin.replace("T", " um ") + " Uhr." : "");
+      kiFormulieren(prompt).then(function (text) {
+        var parts = text.split(/\n\s*\n/);
+        var titel = (parts[0] || "").replace(/^#+\s*/, "").trim();
+        var body = parts.slice(1).join("\n\n").trim() || titel;
+        if (parts.length < 2) { body = titel; titel = thema.slice(0, 60); }
+        document.getElementById("konsole-titel").value = titel;
+        document.getElementById("konsole-text").value = body;
+        status.textContent = "Fertig formuliert – bitte kurz prüfen und dann veröffentlichen.";
+      }).catch(function () {
+        document.getElementById("konsole-titel").value = thema.slice(0, 60);
+        document.getElementById("konsole-text").value = thema;
+        status.textContent = "Die KI war gerade nicht erreichbar – dein Text steht unverändert im Formular, du kannst ihn anpassen und veröffentlichen.";
+      }).finally(function () { kiBtn.disabled = false; });
+    });
+
+    var pubBtn = document.getElementById("konsole-veroeffentlichen");
+    if (pubBtn) pubBtn.addEventListener("click", function () {
+      var status = document.getElementById("konsole-beitrag-status");
+      var titel = document.getElementById("konsole-titel").value.trim();
+      var text = document.getElementById("konsole-text").value.trim();
+      if (!titel) { status.textContent = "Bitte einen Titel eintragen."; return; }
+      var termin = document.getElementById("konsole-termin").value;
+      pubBtn.disabled = true;
+      client.from("posts").insert({
+        title: titel, body: text,
+        category: document.getElementById("konsole-kategorie").value,
+        event_at: termin ? new Date(termin).toISOString() : null,
+        created_by: currentUser.id, author_name: displayNameOf(currentUser)
+      }).then(function (res) {
+        pubBtn.disabled = false;
+        if (res.error) { status.textContent = "Veröffentlichen fehlgeschlagen: " + res.error.message; return; }
+        status.textContent = "Beitrag veröffentlicht – er steht jetzt in „Aktuelles“.";
+        document.getElementById("konsole-thema").value = "";
+        document.getElementById("konsole-titel").value = "";
+        document.getElementById("konsole-text").value = "";
+        document.getElementById("konsole-termin").value = "";
+        loadDynamicContent();
+      });
+    });
+
+    var hinweisKi = document.getElementById("konsole-hinweis-ki");
+    if (hinweisKi) hinweisKi.addEventListener("click", function () {
+      var input = document.getElementById("konsole-hinweis");
+      var status = document.getElementById("konsole-hinweis-status");
+      var raw = input.value.trim();
+      if (!raw) { status.textContent = "Bitte zuerst den Hinweis kurz eintragen."; return; }
+      status.textContent = "KI formuliert …";
+      hinweisKi.disabled = true;
+      kiFormulieren("Formuliere diesen Hinweis für Patienten einer Klinik freundlich und klar in einem einzigen kurzen Satz auf Deutsch (Du-Form, keine Emojis, nur der Satz): " + raw).then(function (text) {
+        input.value = text.replace(/\s+/g, " ").trim();
+        status.textContent = "Fertig – bitte kurz prüfen und dann veröffentlichen.";
+      }).catch(function () {
+        status.textContent = "Die KI war gerade nicht erreichbar – dein Satz bleibt unverändert.";
+      }).finally(function () { hinweisKi.disabled = false; });
+    });
+
+    var hinweisBtn = document.getElementById("konsole-hinweis-senden");
+    if (hinweisBtn) hinweisBtn.addEventListener("click", function () {
+      var status = document.getElementById("konsole-hinweis-status");
+      var text = document.getElementById("konsole-hinweis").value.trim();
+      if (!text) { status.textContent = "Bitte einen Hinweis eintragen."; return; }
+      hinweisBtn.disabled = true;
+      client.from("notices").insert({
+        area: document.getElementById("konsole-bereich").value,
+        text: text, valid_date: todayBerlin(),
+        created_by: currentUser.id, author_name: displayNameOf(currentUser)
+      }).then(function (res) {
+        hinweisBtn.disabled = false;
+        if (res.error) { status.textContent = "Veröffentlichen fehlgeschlagen: " + res.error.message; return; }
+        status.textContent = "Hinweis veröffentlicht – er gilt für heute.";
+        document.getElementById("konsole-hinweis").value = "";
+        loadDynamicContent();
+      });
+    });
+  }
+  setupKonsole();
 
   /* ---------- Meine Anmeldungen in „Mein RinggenGO!“ ----------
      Nur Termine, für die sich die angemeldete Person selbst gemeldet hat
@@ -6517,6 +6828,7 @@
     var wasLoggedIn = !!currentUser;
     currentUser = null;
     currentRole = "patient";
+    updateKonsoleTile();
     resetPostfach();
     entriesLoadedFor = null;
     editingId = null;
@@ -6543,6 +6855,8 @@
     var sameUser = currentUser && currentUser.id === user.id;
     currentUser = user;
     currentRole = roleOf(user);
+    updateKonsoleTile();
+    loadDynamicContent();
     if (postfachFor && postfachFor !== user.id) resetPostfach();
     document.getElementById("view-auth").hidden = true;
     bottomNav.hidden = false;
