@@ -2590,11 +2590,12 @@
         <p>Dein Passwort wird <strong>nicht im Klartext</strong> gespeichert, sondern nur verschlüsselt als sogenannter Hash. Der Admin hat <strong>keinen Zugang zu deinem Passwort</strong>: Er kann es nicht sehen, nicht auslesen und nicht für dich zurücksetzen. Gib dein Passwort deshalb an niemanden weiter.</p>
         <p>Dein Therapieplan ist nur in deinem eigenen Konto sichtbar. Andere Patienten können ihn nicht sehen. Gespeichert werden erst die Termine, die du selbst geprüft und übernommen hast.</p>
 
-        <h4>6. Dienstleister: Supabase und GitHub Pages</h4>
-        <p>Damit die Seite technisch läuft, werden zwei Dienstleister eingesetzt:</p>
+        <h4>6. Dienstleister: Supabase, GitHub Pages und Resend</h4>
+        <p>Damit die Seite technisch läuft, werden drei Dienstleister eingesetzt:</p>
         <ul>
           <li><strong>Supabase</strong> (Server in Frankfurt, EU) für dein Konto und die gespeicherten Daten wie Chat-Nachrichten, Postfach-Nachrichten, Anmeldungen und Therapieplan.</li>
           <li><strong>GitHub Pages</strong> für die Bereitstellung der Webseite selbst.</li>
+          <li><strong>Resend</strong> für den Versand der E-Mails von RinggenGO! über die Domain ringgengo.de, zum Beispiel die E-Mail zum Zurücksetzen deines Passworts und die Benachrichtigung an den Betreiber bei einer Neuanmeldung. Dafür wird deine E-Mail-Adresse an Resend übermittelt, damit die Nachricht zugestellt werden kann.</li>
         </ul>
         <p>Diese Dienstleister verarbeiten Daten nur, damit RinggenGO! funktioniert. Eine Weitergabe an sonstige Dritte findet nicht statt.</p>
         <p>Wenn du unter „Tipps“ einen externen Link öffnest (zum Beispiel YouTube, Spotify oder eine Informationsseite), verlässt du RinggenGO!. Für diese Seiten gelten die Datenschutzregeln des jeweiligen Anbieters.</p>
@@ -6243,13 +6244,11 @@
   var resetForm = document.getElementById("reset-form");
   /* Passwort zurücksetzen über Supabase Auth: Statt eines temporären
      Passworts kommt eine E-Mail mit einem einmaligen Link; darüber wählt
-     die Person ein neues Passwort. Die E-Mail verschickt Supabase –
-     Absender ist standardmäßig Supabase (noreply@mail.app.supabase.io).
-     Damit sie von ringgengo.app@gmail.com kommt, müsste im Supabase-
-     Dashboard unter Authentication → Emails ein eigener SMTP-Zugang
-     (Custom SMTP) für dieses Postfach eingetragen werden; aus dieser
-     Seite heraus lässt sich der Absender nicht ändern. */
-  var PASSWORD_RESET_REDIRECT = "https://wsugier.github.io/ringgengo/";
+     die Person ein neues Passwort. Die E-Mail verschickt Supabase über
+     den eigenen SMTP-Zugang (Custom SMTP via Resend, Absender
+     RinggenGO! <noreply@ringgengo.de>); aus dieser Seite heraus lässt
+     sich der Absender nicht ändern. */
+  var PASSWORD_RESET_REDIRECT = "https://ringgengo.de/";
   /* Recovery-Link aus der E-Mail erkennen, bevor Supabase den Hash aus
      der Adresse entfernt: type=recovery bzw. ein Fehler (Link abgelaufen). */
   var recoveryMode = /(?:^|[#&])type=recovery(?:&|$)/.test(window.location.hash || "");
