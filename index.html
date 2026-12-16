@@ -2160,6 +2160,22 @@
           </button>
         </div>
 
+        <section class="card" id="password-card" aria-label="Passwort ändern">
+          <h3>Passwort ändern</h3>
+          <form id="password-form" novalidate>
+            <div class="field">
+              <label for="new-password">Neues Passwort</label>
+              <input id="new-password" type="password" autocomplete="new-password" minlength="8" required>
+            </div>
+            <div class="field">
+              <label for="new-password-repeat">Neues Passwort wiederholen</label>
+              <input id="new-password-repeat" type="password" autocomplete="new-password" minlength="8" required>
+            </div>
+            <button type="submit" class="btn" id="password-save">Passwort speichern</button>
+            <p class="status" id="password-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
         <section class="card" id="my-signups" aria-label="Meine Anmeldungen">
           <div class="my-signups-head">
             <h3>Meine Anmeldungen</h3>
@@ -6913,6 +6929,28 @@
     }).catch(function (error) { authStatus(germanError(error), "error"); });
   }
   document.getElementById("logout-btn").addEventListener("click", doLogout);
+
+  document.getElementById("password-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!client || !currentUser) return;
+    var p1 = document.getElementById("new-password").value;
+    var p2 = document.getElementById("new-password-repeat").value;
+    var status = document.getElementById("password-status");
+    if (p1.length < 8) { setStatusBox(status, "Das Passwort braucht mindestens 8 Zeichen.", "error"); return; }
+    if (p1 !== p2) { setStatusBox(status, "Die beiden Passwörter stimmen nicht überein. Bitte prüfe deine Eingabe.", "error"); return; }
+    var btn = document.getElementById("password-save");
+    setBusy(btn, true, "Speichern …", "Passwort speichern");
+    client.auth.updateUser({ password: p1 }).then(function (result) {
+      setBusy(btn, false, "", "Passwort speichern");
+      if (result.error) { setStatusBox(status, germanError(result.error), "error"); return; }
+      document.getElementById("new-password").value = "";
+      document.getElementById("new-password-repeat").value = "";
+      setStatusBox(status, "Gespeichert ✓ Dein Passwort wurde geändert.", "ok");
+    }).catch(function (error) {
+      setBusy(btn, false, "", "Passwort speichern");
+      setStatusBox(status, germanError(error), "error");
+    });
+  });
 
   function showLoggedOut() {
     recoveryMode = false;
