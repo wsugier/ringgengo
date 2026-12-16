@@ -1149,6 +1149,7 @@
         </div>
         <div class="info-panel" id="welcome-info-panel" hidden>
           <p>Aktuelles und Events lesen, im Chat austauschen, Gesundheitstipps finden – und unter „Mein RinggenGO!“ Therapieplan, Küche und Freizeit nutzen.</p>
+          <p>Mit dem Einladungscode ist RinggenGO! nur für Patienten der Fachklinik Ringgenhof offen. Unter „Mein RinggenGO!“ findest du Therapieplan, Küche und Freizeit – Therapieplan und Essenswahl verlangen eine Anmeldung.</p>
           <button type="button" class="close-info" id="welcome-info-close">× Schließen</button>
         </div>
         <p><strong>Zugang nur mit Einladungscode der Klinik.</strong></p>
@@ -1977,7 +1978,7 @@
       <div class="card">
         <h3>Verstoß melden</h3>
         <p>Im Chat kannst du jede Nachricht anderer über „Melden“ melden. Alternativ schreibst du direkt an die Moderation – bitte mit Kanal und kurzer Beschreibung, was passiert ist.</p>
-        <a class="btn" href="mailto:ringgengo.data@gmail.com?subject=RinggenGO!%3A%20Meldung%20an%20die%20Moderation&amp;body=Hallo%20Moderation%2C%0A%0Aich%20m%C3%B6chte%20einen%20Versto%C3%9F%20gegen%20die%20Hausregeln%20melden.%0AKanal%3A%20%0AWas%20ist%20passiert%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Meldung per E-Mail senden</a>
+        <a class="btn" href="mailto:ringgengo.app@gmail.com?subject=RinggenGO!%3A%20Meldung%20an%20die%20Moderation&amp;body=Hallo%20Moderation%2C%0A%0Aich%20m%C3%B6chte%20einen%20Versto%C3%9F%20gegen%20die%20Hausregeln%20melden.%0AKanal%3A%20%0AWas%20ist%20passiert%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Meldung per E-Mail senden</a>
       </div>
 
       <div class="card">
@@ -2002,8 +2003,7 @@
     </section>
 
     <footer class="app-foot">
-      Mit dem Einladungscode ist RinggenGO! nur für Patienten der Fachklinik Ringgenhof offen. Unter „Mein RinggenGO!“ findest du Therapieplan, Küche und Freizeit – Therapieplan und Essenswahl verlangen eine Anmeldung.<br />
-      Kontakt: <a href="mailto:ringgengo.data@gmail.com">ringgengo.data@gmail.com</a>
+      Kontakt: <a href="mailto:ringgengo.app@gmail.com">ringgengo.app@gmail.com</a>
     </footer>
   </main>
 
@@ -3712,7 +3712,7 @@
             var actions = el("p", "msg-actions");
             var report = el("a", "msg-report");
             report.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg> Melden';
-            report.href = "mailto:ringgengo.data@gmail.com?subject=" +
+            report.href = "mailto:ringgengo.app@gmail.com?subject=" +
               encodeURIComponent("RinggenGO!: Chatnachricht melden") + "&body=" +
               encodeURIComponent("Hallo Moderation,\n\nich möchte eine Nachricht im Kanal „" +
                 CHANNELS[currentChannel] + "“ von " + (m.display_name || "Patient") +
