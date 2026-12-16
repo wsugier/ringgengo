@@ -1729,7 +1729,7 @@
       <!-- 3. Öffnungszeiten -->
       <section class="clinic-block" id="clinic-panel-oeffnungszeiten" role="tabpanel" aria-labelledby="clinic-tab-oeffnungszeiten" data-clinic-panel="oeffnungszeiten" tabindex="0" hidden>
         <h3 class="clinic-section-title">Öffnungszeiten</h3>
-        <p class="clinic-section-sub">Fitnessstudio, Kasse, Speisesaal und Zentrale – antippen, um die Zeiten zu sehen. Der heutige Tag ist hervorgehoben.</p>
+        <p class="clinic-section-sub">Fitnessstudio, Kasse, Medikamenten Ausgabe, Medizinische Abteilung, Speisesaal und Zentrale – antippen, um die Zeiten zu sehen. Der heutige Tag ist hervorgehoben.</p>
         <div id="opening-hours"></div>
       </section>
 
@@ -3034,6 +3034,27 @@
              [clinicRange("13:00", "15:00"), clinicRange("19:00", "21:00")],
              [clinicRange("13:00", "15:00"), clinicRange("19:00", "21:00")]],
       note: "Kurzfristige Änderungen vorbehalten. Fragen Sie bei Bedarf bei den Sporttherapeuten nach." },
+    { id: "medikamenten-ausgabe", title: "Medikamenten Ausgabe",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>',
+      days: (function () {
+        var weekday = [clinicRange("7:40", "8:15", "Morgens"),
+                       clinicRange("12:00", "12:40", "Mittags"),
+                       clinicRange("18:30", "19:00", "Abends"),
+                       clinicRange("20:45", "21:15", "Nachts")];
+        var weekend = [clinicRange("8:45", "9:15", "Morgens"),
+                       clinicRange("12:00", "12:30", "Mittags"),
+                       clinicRange("18:30", "19:00", "Abends"),
+                       clinicRange("20:45", "21:15", "Nachts")];
+        return [weekday, weekday, weekday, weekday, weekday, weekend, weekend];
+      })(),
+      note: "Samstag/Sonntag/Feiertage sind wir von 13:30–13:45 Uhr & 19:00–19:15 Uhr in der Übergabe. In dieser Zeit sind keine Testungen und Medikamenten Ausgaben möglich! Bei dringenden Fällen/Notfällen bitte die Notfallnummer kontaktieren." },
+    { id: "medizinische-abteilung", title: "Medizinische Abteilung (Haus Allgäu)",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>',
+      days: (function () {
+        var weekday = [clinicRange("7:30", "12:30"), clinicRange("13:30", "16:00")];
+        return [weekday, weekday, weekday, weekday, weekday, [], []];
+      })(),
+      note: "Vereinbarte Termine außerhalb dieser Zeiten finden selbstverständlich statt! In dringenden Fällen erreichen Sie den Tages-/Nachtdienst rund um die Uhr unter Tel. 0151/18 23 67 88 oder von einem Haustelefon unter 222." },
     { id: "zentrale", title: "Zentrale",
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></svg>',
       days: [[clinicRange("9:00", "12:00"), clinicRange("14:00", "15:00")],
@@ -3104,7 +3125,8 @@
     if (!wrap) return;
     var now = berlinNow();
     wrap.innerHTML = "";
-    /* Alphabetisch: Fitnessstudio, Kasse, Speisesaal, Zentrale */
+    /* Alphabetisch: Fitnessstudio, Kasse, Medikamenten Ausgabe,
+       Medizinische Abteilung, Speisesaal, Zentrale */
     var sorted = OPENING_HOURS.slice().sort(function (a, b) {
       return a.title.localeCompare(b.title, "de");
     });
