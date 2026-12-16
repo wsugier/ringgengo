@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="RinggenGO – Patienten-App der Fachklinik Ringgenhof: Aktuelles, Klinik, Chat, Mein Therapieplan, Meine Küche und Mein Freizeit. Zugang nur nach Anmeldung." />
+<meta name="description" content="RinggenGO! – Patienten-App der Fachklinik Ringgenhof: Aktuelles, Klinik, Chat, Mein Therapieplan, Meine Küche und Mein Freizeit. Zugang nur nach Anmeldung." />
 <link rel="icon" href="data:," />
-<title>RinggenGO – Fachklinik Ringgenhof</title>
+<title>RinggenGO! – Fachklinik Ringgenhof</title>
 <style>
-  /* ===== RinggenGO Designsystem – 1:1 wie in der App (Space patienten-app-prototyp) =====
+  /* ===== RinggenGO! Designsystem – 1:1 wie in der App (Space patienten-app-prototyp) =====
      Farbwelt nach dem Klinik-Schild: kräftiges Orange, Dunkelblau, Gelb als
      sparsames Highlight, Weiß als helle Fläche auf warmem Cremeweiß.
      --accent ist das tiefere Orange für Buttons mit weißer Schrift (Kontrast ca. 5:1);
@@ -661,7 +661,7 @@
   .clinic-phone-note{margin:14px 0 0;color:var(--dim)}
   .clinic-phone-note strong{color:var(--danger)}
 
-  /* Mein RinggenGO kompakt: Kacheln mit „i“ statt sichtbarem Erklärtext */
+  /* Mein RinggenGO! kompakt: Kacheln mit „i“ statt sichtbarem Erklärtext */
   .title-row{display:flex;align-items:center;gap:4px}
   .title-row .view-title{margin-bottom:0}
   .title-row .sport-section-title{margin:0}
@@ -741,7 +741,7 @@
   .chat-head h3{margin:0}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  /* ---------- Mein RinggenGO: Kacheln wie in der App ---------- */
+  /* ---------- Mein RinggenGO!: Kacheln wie in der App ---------- */
   .tile-grid{display:grid;gap:16px;margin-bottom:20px}
   .tile{
     display:block;width:100%;text-align:left;background:var(--surface);
@@ -774,6 +774,34 @@
     margin-left:auto;border:0;background:none;color:var(--accent);font-weight:600;
     display:inline-flex;align-items:center;gap:6px;padding:9px 2px;min-height:44px;
   }
+
+  /* ---------- Meine Anmeldungen (nur eigene „Bin dabei“-Termine) ---------- */
+  .my-signups-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .my-signups-head h3{margin:0}
+  .my-signups-count{
+    background:var(--surface-alt);color:var(--heading);border-radius:999px;
+    padding:3px 12px;font-size:15px;font-weight:700;
+  }
+  .my-signups-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+  .my-signup{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    border:1px solid var(--border);border-radius:12px;padding:13px 14px;
+  }
+  .my-signup-date{
+    flex:none;width:58px;text-align:center;background:var(--surface-alt);
+    color:var(--heading);border-radius:12px;padding:8px 2px;line-height:1.15;
+  }
+  .my-signup-date b{display:block;font-size:24px}
+  .my-signup-date span{display:block;font-size:13px;font-weight:700}
+  .my-signup.is-today .my-signup-date{background:var(--accent-bright);color:var(--on-accent-bright)}
+  .my-signup-main{flex:1;min-width:150px}
+  .my-signup-title{font-weight:700;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+  .my-signup-when{color:var(--accent);font-weight:700;margin-top:2px}
+  .my-signup-when .pill{margin-left:8px;vertical-align:1px}
+  .my-signup-detail{color:var(--dim);font-size:15px;margin-top:2px;overflow-wrap:anywhere}
+  .my-signup-cancel{flex:none;margin-left:auto}
+  .my-signups-empty{color:var(--dim);margin:12px 0 0}
+  #my-signups-status{margin-top:12px}
 
   /* ---------- Therapieplan ---------- */
   .upload-box{margin-top:14px}
@@ -1014,10 +1042,10 @@
 </head>
 <body>
 
-<!-- RinggenGO-Logo (SVG, wie in der App) -->
+<!-- RinggenGO!-Logo (SVG, wie in der App) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <!-- RinggenGO-Logo, sehr einfach wie am Anfang: kleine Klinik mit Kreuz
+    <!-- RinggenGO!-Logo, sehr einfach wie am Anfang: kleine Klinik mit Kreuz
          unter einem goldenen Bogen, in Orange/Dunkelblau/Gold. -->
     <symbol id="ringgengo-logo" viewBox="0 0 64 64">
       <rect x="2" y="2" width="60" height="60" rx="16" fill="#1F4E9C"/>
@@ -1038,7 +1066,7 @@
     <div class="brand">
       <span class="logo-tile" aria-hidden="true"><svg><use href="#ringgengo-logo"/></svg></span>
       <span class="brand-text">
-        <b>Ringgen<span class="go">GO</span></b>
+        <b>Ringgen<span class="go">GO!</span></b>
         <small id="brand-sub">Gemeinsam durch den Klinikalltag</small>
       </span>
     </div>
@@ -1058,8 +1086,8 @@
     <section id="view-auth" aria-label="Anmeldung">
       <div class="auth-hero">
         <div class="auth-logo" aria-hidden="true"><svg><use href="#ringgengo-logo"/></svg></div>
-        <h2>Ringgen<span class="go">GO</span></h2>
-        <p>Die App für Patienten unserer Klinik: Aktuelles und Events lesen, im Chat austauschen, Gesundheitstipps finden – und unter „Mein RinggenGO“ Therapieplan, Küche und Freizeit nutzen.<br /><strong>Zugang nur mit Einladungscode der Klinik.</strong></p>
+        <h2>Ringgen<span class="go">GO!</span></h2>
+        <p>Die App für Patienten unserer Klinik: Aktuelles und Events lesen, im Chat austauschen, Gesundheitstipps finden – und unter „Mein RinggenGO!“ Therapieplan, Küche und Freizeit nutzen.<br /><strong>Zugang nur mit Einladungscode der Klinik.</strong></p>
       </div>
 
       <div class="card">
@@ -1108,7 +1136,7 @@
 
       <aside class="card crisis-card" aria-label="Hilfe in Krisen">
         <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:23px;height:23px;vertical-align:-4px"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg> Wenn es dir schlecht geht – wichtige Nummern</h3>
-        <p class="crisis-intro">RinggenGO ersetzt keine Therapie und keine ärztliche Behandlung. Bei starkem Suchtdruck oder in einer Krise wende dich an das Behandlungsteam vor Ort – oder anonym und kostenlos an:</p>
+        <p class="crisis-intro">RinggenGO! ersetzt keine Therapie und keine ärztliche Behandlung. Bei starkem Suchtdruck oder in einer Krise wende dich an das Behandlungsteam vor Ort – oder anonym und kostenlos an:</p>
         <div class="num-group">
           <h4>Fachklinik Ringgenhof</h4>
           <p class="num-row"><a class="num-link-row" href="tel:+497503920162" aria-label="Medizinische Abteilung anrufen: 07503 920162"><span class="num-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Medizinische Abteilung:</span><span class="num">07503 920162</span></a></p>
@@ -1479,7 +1507,7 @@
     <!-- ===== Chat ===== -->
     <section id="view-chat" data-view="chat" aria-label="Chat" hidden>
       <div class="title-row">
-        <h2 class="view-title">Chat in RinggenGO</h2>
+        <h2 class="view-title">Chat in RinggenGO!</h2>
         <button type="button" class="info-btn" id="chat-info-btn" aria-expanded="false" aria-controls="chat-info-panel" aria-label="Informationen zum Chat anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
       </div>
       <div class="info-panel title-info-panel" id="chat-info-panel" hidden>
@@ -1518,16 +1546,16 @@
       </div>
     </section>
 
-    <!-- ===== Mein RinggenGO ===== -->
-    <section id="view-mein" data-view="mein" aria-label="Mein RinggenGO" hidden>
+    <!-- ===== Mein RinggenGO! ===== -->
+    <section id="view-mein" data-view="mein" aria-label="Mein RinggenGO!" hidden>
 
       <div id="mein-home">
         <div class="title-row">
-          <h2 class="view-title" id="mein-greeting">Mein RinggenGO</h2>
-          <button type="button" class="info-btn" id="mein-home-info-btn" aria-expanded="false" aria-controls="mein-home-info-panel" aria-label="Informationen zu Mein RinggenGO anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
+          <h2 class="view-title" id="mein-greeting">Mein RinggenGO!</h2>
+          <button type="button" class="info-btn" id="mein-home-info-btn" aria-expanded="false" aria-controls="mein-home-info-panel" aria-label="Informationen zu Mein RinggenGO! anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
         </div>
         <div class="info-panel title-info-panel" id="mein-home-info-panel" hidden>
-            <p>Dein persönlicher Bereich: Therapieplan, Küche und Freizeit an einem Ort.</p>
+            <p>Dein persönlicher Bereich: deine Anmeldungen, Therapieplan, Küche und Freizeit an einem Ort. Unter „Meine Anmeldungen“ stehen nur Termine, für die du dich selbst angemeldet hast – sie bleiben bis zum Termin sichtbar und verschwinden danach automatisch.</p>
             <p><strong>Gut zu wissen:</strong> Du bist angemeldet – Aktuelles, Klinik, Chat, Tipps und Regeln sind für dich offen. Therapieplan und Essenswahl gehören zu deinem persönlichen Bereich und sind nur für dich sichtbar.</p>
             <button type="button" class="close-info" id="mein-home-info-close">× Schließen</button>
           </div>
@@ -1538,6 +1566,17 @@
             Abmelden
           </button>
         </div>
+
+        <section class="card" id="my-signups" aria-label="Meine Anmeldungen">
+          <div class="my-signups-head">
+            <h3>Meine Anmeldungen</h3>
+            <span class="my-signups-count" id="my-signups-count" hidden></span>
+          </div>
+          <div id="my-signups-box" aria-live="polite">
+            <p class="my-signups-empty">Deine Anmeldungen werden geladen …</p>
+          </div>
+          <p class="status" id="my-signups-status" role="status" aria-live="polite"></p>
+        </section>
 
         <div class="tile-grid">
           <div class="tile">
@@ -1596,15 +1635,15 @@
 
       <!-- Mein Therapieplan -->
       <div id="mein-plan" hidden>
-        <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO">← Mein RinggenGO</button>
+        <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
         <div class="title-row">
           <h2 class="view-title">Mein Therapieplan</h2>
           <button type="button" class="info-btn" id="plan-info-btn" aria-expanded="false" aria-controls="plan-info-panel" aria-label="Informationen zu Mein Therapieplan anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
         </div>
         <div class="info-panel title-info-panel" id="plan-info-panel" hidden>
-            <p>Dein persönlicher Wochenplan in RinggenGO – nur für dich sichtbar. Fotografiere deinen ausgedruckten Therapieplan oder lade ein Foto hoch; RinggenGO liest Wochentage, exakte Uhrzeiten und den Ort in Klammern und zeigt alles erst in einer Korrekturansicht.</p>
+            <p>Dein persönlicher Wochenplan in RinggenGO! – nur für dich sichtbar. Fotografiere deinen ausgedruckten Therapieplan oder lade ein Foto hoch; RinggenGO! liest Wochentage, exakte Uhrzeiten und den Ort in Klammern und zeigt alles erst in einer Korrekturansicht.</p>
             <p>Fehlt ein Termin oder stimmt etwas nicht? Weiter unten kannst du Termine von Hand eintragen und ändern.</p>
-            <p><strong>Datenschutz:</strong> Der Therapieplan enthält Gesundheitsdaten und ist deshalb der einzige Bereich in RinggenGO mit Anmeldung. Er wird in einer Datenbank in Frankfurt gespeichert, und jede Person sieht nur ihren eigenen Plan. Gespeichert werden erst die Termine, die du in der Korrekturansicht geprüft und übernommen hast.</p>
+            <p><strong>Datenschutz:</strong> Der Therapieplan enthält Gesundheitsdaten und ist deshalb der einzige Bereich in RinggenGO! mit Anmeldung. Er wird in einer Datenbank in Frankfurt gespeichert, und jede Person sieht nur ihren eigenen Plan. Gespeichert werden erst die Termine, die du in der Korrekturansicht geprüft und übernommen hast.</p>
             <button type="button" class="close-info" id="plan-info-close">× Schließen</button>
           </div>
 
@@ -1616,7 +1655,7 @@
             <button type="button" class="info-btn" id="upload-info-btn" aria-expanded="false" aria-controls="upload-info-panel" aria-label="Informationen zum Therapieplan-Upload anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
           </div>
           <div class="info-panel" id="upload-info-panel" hidden>
-            <p>RinggenGO liest die Termine mit den <strong>exakten Uhrzeiten</strong> (Start und Ende) und dem <strong>Therapieort in Klammern</strong>, z. B. „Gruppentherapie (Gruppenraum 2)“. Danach prüfst du alle Termine in der Korrekturansicht, bevor sie gespeichert werden. Was nicht sicher lesbar ist, bleibt leer und wird gelb markiert – es wird nichts geraten.</p>
+            <p>RinggenGO! liest die Termine mit den <strong>exakten Uhrzeiten</strong> (Start und Ende) und dem <strong>Therapieort in Klammern</strong>, z. B. „Gruppentherapie (Gruppenraum 2)“. Danach prüfst du alle Termine in der Korrekturansicht, bevor sie gespeichert werden. Was nicht sicher lesbar ist, bleibt leer und wird gelb markiert – es wird nichts geraten.</p>
             <button type="button" class="close-info" id="upload-info-close">× Schließen</button>
           </div>
           <p style="margin-top:6px">Fotografiere deinen ausgedruckten Therapieplan oder lade ein Foto davon hoch.</p>
@@ -1709,7 +1748,7 @@
 
       <!-- Meine Küche -->
       <div id="mein-kueche" hidden>
-        <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO">← Mein RinggenGO</button>
+        <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
         <div class="card-head" style="align-items:flex-start">
           <h2 class="view-title">Meine Küche</h2>
           <button type="button" class="info-btn" id="kitchen-info-btn" aria-expanded="false" aria-controls="kitchen-info-panel" aria-label="Informationen zu Meine Küche anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
@@ -1759,7 +1798,7 @@
 
       <!-- Mein Freizeit -->
       <div id="mein-freizeit" hidden>
-        <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO">← Mein RinggenGO</button>
+        <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
         <div class="title-row">
           <h2 class="view-title">Mein Freizeit</h2>
           <button type="button" class="info-btn" id="freizeit-info-btn" aria-expanded="false" aria-controls="freizeit-info-panel" aria-label="Informationen zu Mein Freizeit anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
@@ -1808,7 +1847,7 @@
 
       <aside class="card crisis-card" aria-label="Hilfe in Krisen">
         <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:23px;height:23px;vertical-align:-4px"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg> Wenn es dir schlecht geht – wichtige Nummern</h3>
-        <p class="crisis-intro">RinggenGO ersetzt keine Therapie und keine ärztliche Behandlung. Bei starkem Suchtdruck oder in einer Krise wende dich an das Behandlungsteam vor Ort – oder anonym und kostenlos an:</p>
+        <p class="crisis-intro">RinggenGO! ersetzt keine Therapie und keine ärztliche Behandlung. Bei starkem Suchtdruck oder in einer Krise wende dich an das Behandlungsteam vor Ort – oder anonym und kostenlos an:</p>
         <div class="num-group">
           <h4>Fachklinik Ringgenhof</h4>
           <p class="num-row"><a class="num-link-row" href="tel:+497503920162" aria-label="Medizinische Abteilung anrufen: 07503 920162"><span class="num-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Medizinische Abteilung:</span><span class="num">07503 920162</span></a></p>
@@ -1840,7 +1879,7 @@
       <article class="card tip-card">
         <span class="pill">Alltag &amp; Routine</span>
         <h3>Pausen und Tagesstruktur</h3>
-        <p>Zwischen den Terminen kurze Pausen einplanen. Dein Therapieplan unter „Mein RinggenGO“ hilft, den Tag zu überblicken.</p>
+        <p>Zwischen den Terminen kurze Pausen einplanen. Dein Therapieplan unter „Mein RinggenGO!“ hilft, den Tag zu überblicken.</p>
       </article>
       <article class="card tip-card">
         <span class="pill">Umgang mit Suchtdruck</span>
@@ -1853,12 +1892,12 @@
     <!-- ===== Regeln ===== -->
     <section id="view-regeln" data-view="regeln" aria-label="Regeln" hidden>
       <h2 class="view-title">Hausregeln</h2>
-      <p class="view-sub">Diese Regeln gelten in RinggenGO – besonders im Chat.</p>
+      <p class="view-sub">Diese Regeln gelten in RinggenGO! – besonders im Chat.</p>
 
       <div class="card">
         <ul class="rule-list">
           <li><b>Respektvoll miteinander</b>Behandle Mitpatienten so, wie du selbst behandelt werden möchtest. Keine Beleidigungen, keine Drohungen, kein Ausgrenzen.</li>
-          <li><b>Keine Substanzen</b>In RinggenGO wird nichts über Beschaffung, Preise oder Konsumorte von Alkohol, Drogen oder Medikamenten geschrieben – auch nicht als Scherz.</li>
+          <li><b>Keine Substanzen</b>In RinggenGO! wird nichts über Beschaffung, Preise oder Konsumorte von Alkohol, Drogen oder Medikamenten geschrieben – auch nicht als Scherz.</li>
           <li><b>Keine medizinischen Ratschläge</b>Teile gern deine eigenen Erfahrungen, aber gib anderen keine Empfehlungen zu Medikamenten, Dosierungen oder Behandlungen. Dafür ist das Behandlungsteam da.</li>
           <li><b>Privatsphäre schützen</b>Was andere im Chat oder in der Therapie erzählen, bleibt in der Klinik. Keine Namen, Fotos oder Geschichten von Mitpatienten nach außen tragen.</li>
           <li><b>Krisen gehören nicht in den Chat</b>Wenn es dir akut schlecht geht, wende dich an das Team vor Ort oder an die Telefonseelsorge (0800 111 0 111). Der Chat wird nicht rund um die Uhr gelesen.</li>
@@ -1869,13 +1908,13 @@
       <div class="card">
         <h3>Verstoß melden</h3>
         <p>Im Chat kannst du jede Nachricht anderer über „Melden“ melden. Alternativ schreibst du direkt an die Moderation – bitte mit Kanal und kurzer Beschreibung, was passiert ist.</p>
-        <a class="btn" href="mailto:ringgengo.data@gmail.com?subject=RinggenGO%3A%20Meldung%20an%20die%20Moderation&amp;body=Hallo%20Moderation%2C%0A%0Aich%20m%C3%B6chte%20einen%20Versto%C3%9F%20gegen%20die%20Hausregeln%20melden.%0AKanal%3A%20%0AWas%20ist%20passiert%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Meldung per E-Mail senden</a>
+        <a class="btn" href="mailto:ringgengo.data@gmail.com?subject=RinggenGO!%3A%20Meldung%20an%20die%20Moderation&amp;body=Hallo%20Moderation%2C%0A%0Aich%20m%C3%B6chte%20einen%20Versto%C3%9F%20gegen%20die%20Hausregeln%20melden.%0AKanal%3A%20%0AWas%20ist%20passiert%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Meldung per E-Mail senden</a>
       </div>
 
       <div class="card">
         <h3>Zugang</h3>
         <ul class="check-list">
-          <li>RinggenGO ist nur für Patienten der Fachklinik Ringgenhof</li>
+          <li>RinggenGO! ist nur für Patienten der Fachklinik Ringgenhof</li>
           <li>Ohne Anmeldung sind nur die Startansicht und die Krisennummern sichtbar</li>
           <li>Im Chat und auf Teilnehmerlisten erscheint dein Name aus der Registrierung</li>
           <li>Zugangsdaten nicht an andere weitergeben</li>
@@ -1894,13 +1933,13 @@
     </section>
 
     <footer class="app-foot">
-      Mit dem Einladungscode ist RinggenGO nur für Patienten der Fachklinik Ringgenhof offen. Unter „Mein RinggenGO“ findest du Therapieplan, Küche und Freizeit – Therapieplan und Essenswahl verlangen eine Anmeldung.<br />
+      Mit dem Einladungscode ist RinggenGO! nur für Patienten der Fachklinik Ringgenhof offen. Unter „Mein RinggenGO!“ findest du Therapieplan, Küche und Freizeit – Therapieplan und Essenswahl verlangen eine Anmeldung.<br />
       Kontakt: <a href="mailto:ringgengo.data@gmail.com">ringgengo.data@gmail.com</a>
     </footer>
   </main>
 
   <!-- Untere Navigationsleiste (erst nach Anmeldung sichtbar) -->
-  <nav class="bottom-nav" id="bottom-nav" aria-label="Hauptbereiche von RinggenGO" hidden>
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Hauptbereiche von RinggenGO!" hidden>
     <button type="button" class="tab-btn" data-tab="aktuelles" aria-current="page">
       <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg></span>
       <span class="tab-label">Aktuelles</span>
@@ -2080,7 +2119,7 @@
   /* ---------- „i“-Erklärungen aufklappen (wie in der App) ---------- */
   [["upload-info-btn", "upload-info-panel", "upload-info-close", "Therapieplan-Upload"],
    ["kitchen-info-btn", "kitchen-info-panel", "kitchen-info-close", "Meine Küche"],
-   ["mein-home-info-btn", "mein-home-info-panel", "mein-home-info-close", "Mein RinggenGO"],
+   ["mein-home-info-btn", "mein-home-info-panel", "mein-home-info-close", "Mein RinggenGO!"],
    ["tile-plan-info-btn", "tile-plan-info-panel", "tile-plan-info-close", "Mein Therapieplan"],
    ["tile-kueche-info-btn", "tile-kueche-info-panel", "tile-kueche-info-close", "Meine Küche"],
    ["tile-freizeit-info-btn", "tile-freizeit-info-panel", "tile-freizeit-info-close", "Mein Freizeit"],
@@ -2933,8 +2972,9 @@
     });
   });
 
-  /* Mein RinggenGO: Kacheln und Unteransichten */
+  /* Mein RinggenGO!: Kacheln und Unteransichten */
   function openMein(sub) {
+    if (!sub) setStatusBox(document.getElementById("my-signups-status"), "");
     document.getElementById("mein-home").hidden = !!sub;
     ["plan", "kueche", "freizeit"].forEach(function (key) {
       document.getElementById("mein-" + key).hidden = key !== sub;
@@ -3102,6 +3142,7 @@
     document.querySelectorAll("[data-signup-select]").forEach(function (sel) {
       sel.disabled = !!mySignup(sel.getAttribute("data-signup-select"));
     });
+    renderMySignups();
   }
   function loadSignups() {
     if (!client || !currentUser) return;
@@ -3136,7 +3177,15 @@
     if (!client || !currentUser) return;
     var mine = mySignup(eventKey);
     btn.disabled = true;
-    signupNote(eventKey, mine ? "Abmeldung läuft …" : "Anmeldung läuft …");
+    /* Abmelden aus „Meine Anmeldungen“ meldet den Stand auch dort zurück */
+    var inMySignups = !!(btn && btn.closest && btn.closest("#my-signups"));
+    function note(message, type) {
+      signupNote(eventKey, message);
+      if (inMySignups) {
+        setStatusBox(document.getElementById("my-signups-status"), message, type || "info");
+      }
+    }
+    note(mine ? "Abmeldung läuft …" : "Anmeldung läuft …", "info");
     var request;
     if (mine) {
       request = client.from("signups").delete()
@@ -3153,23 +3202,23 @@
       btn.disabled = false;
       if (result.error) {
         if (!mine && isDuplicateError(result.error)) {
-          signupNote(eventKey, "Du bist schon angemeldet ✓ Gespeichert.");
+          note("Du bist schon angemeldet ✓ Gespeichert.", "ok");
           loadSignups();
           return;
         }
-        signupNote(eventKey, saveErrorMessage(mine ? "Die Abmeldung" : "Die Anmeldung", result.error));
+        note(saveErrorMessage(mine ? "Die Abmeldung" : "Die Anmeldung", result.error), "error");
         loadSignups();
         return;
       }
       if (mine && result.data && result.data.length === 0) {
-        signupNote(eventKey, "Du warst schon abgemeldet. Gespeichert.");
+        note("Du warst schon abgemeldet. Gespeichert.", "ok");
       } else {
-        signupNote(eventKey, mine ? "Du bist abgemeldet. Gespeichert ✓" : "Du bist angemeldet ✓ Gespeichert.");
+        note(mine ? "Du bist abgemeldet. Gespeichert ✓" : "Du bist angemeldet ✓ Gespeichert.", "ok");
       }
       loadSignups();
     }).catch(function (error) {
       btn.disabled = false;
-      signupNote(eventKey, saveErrorMessage(mine ? "Die Abmeldung" : "Die Anmeldung", error));
+      note(saveErrorMessage(mine ? "Die Abmeldung" : "Die Anmeldung", error), "error");
     });
   }
   function bindSignupButtons(scope) {
@@ -3190,6 +3239,235 @@
         toggleSignup(eventKey, detail, btn);
       });
     });
+  }
+
+  /* ---------- Meine Anmeldungen in „Mein RinggenGO!“ ----------
+     Nur Termine, für die sich die angemeldete Person selbst gemeldet hat
+     („Bin dabei“, „Ich helfe mit“, Sport) – keine allgemeine Terminliste.
+     Jede Anmeldung bleibt mit Datum und Uhrzeit sichtbar, bis ihr Termin
+     vorbei ist; danach wird sie hier nur ausgeblendet (nichts gelöscht).
+     Die signups-Tabelle speichert kein Termindatum, deshalb gilt:
+     Heilig Abend fest am 24.12.2026 um 16:00 Uhr; Ried-Wanderung und
+     Sport am ersten passenden Wochentag ab der Anmeldung (created_at),
+     Sport mit der gewählten Wunschzeit und bis 20:00 Uhr sichtbar.
+     Alle Zeiten Europe/Berlin. */
+  var mySignupsSignature = "";
+  var MONTHS_SHORT = ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni",
+    "Juli", "Aug.", "Sep.", "Okt.", "Nov.", "Dez."];
+  function berlinParts(date) {
+    try {
+      var parts = {};
+      new Intl.DateTimeFormat("de-DE", {
+        timeZone: "Europe/Berlin", weekday: "long",
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+      }).formatToParts(date).forEach(function (part) { parts[part.type] = part.value; });
+      return {
+        year: Number(parts.year), month: Number(parts.month), day: Number(parts.day),
+        hour: Number(parts.hour) % 24, minute: Number(parts.minute),
+        second: Number(parts.second) || 0,
+        weekdayIndex: WEEKDAYS.indexOf(parts.weekday)
+      };
+    } catch (e) {
+      return {
+        year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate(),
+        hour: date.getHours(), minute: date.getMinutes(), second: date.getSeconds(),
+        weekdayIndex: (date.getDay() + 6) % 7
+      };
+    }
+  }
+  /* Berliner Wanduhrzeit als Zeitpunkt (Sommer-/Winterzeit inklusive) */
+  function berlinWallTime(year, month, day, hour, minute) {
+    var target = Date.UTC(year, month - 1, day, hour, minute, 0);
+    var guess = target;
+    for (var i = 0; i < 3; i++) {
+      var p = berlinParts(new Date(guess));
+      var shown = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+      var diff = target - shown;
+      if (!diff) break;
+      guess += diff;
+    }
+    return new Date(guess);
+  }
+  function addCalendarDays(parts, days) {
+    var d = new Date(Date.UTC(parts.year, parts.month - 1, parts.day + days, 12));
+    return {
+      year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate(),
+      weekdayIndex: (d.getUTCDay() + 6) % 7
+    };
+  }
+  /* Erster passender Wochentag, dessen Termin ab der Anmeldung noch läuft */
+  function signupOccurrence(anchor, weekdayIndex, hour, minute, untilHour, untilMinute) {
+    var start = berlinParts(anchor);
+    for (var add = 0; add < 15; add++) {
+      var date = addCalendarDays(start, add);
+      if (date.weekdayIndex !== weekdayIndex) continue;
+      var until = berlinWallTime(date.year, date.month, date.day, untilHour, untilMinute);
+      if (until.getTime() > anchor.getTime()) {
+        return {
+          when: berlinWallTime(date.year, date.month, date.day, hour, minute),
+          until: until
+        };
+      }
+    }
+    return null;
+  }
+  function signupEventInfo(row) {
+    var key = String(row.event_key || "");
+    var detail = String(row.detail || "").trim();
+    var created = row.created_at ? new Date(row.created_at) : null;
+    if (!created || isNaN(created.getTime())) created = new Date();
+    if (key === "heiligabend-helfer") {
+      var feier = berlinWallTime(2026, 12, 24, 16, 0);
+      return {
+        key: key, title: "Heilig Abend Feier – Helferteam",
+        detail: (detail || "Ich helfe mit") + " · Kirche am Weg",
+        when: feier, until: feier, timeLabel: "16:00 Uhr"
+      };
+    }
+    if (key === "ried-wanderung") {
+      var wanderung = signupOccurrence(created, 6, 12, 0, 12, 0);
+      return {
+        key: key, title: "Ried-Wanderung",
+        detail: detail || "Treffpunkt Haupteingang",
+        when: wanderung.when, until: wanderung.until, timeLabel: "12:00 Uhr"
+      };
+    }
+    var slot = null;
+    if (typeof SPORT !== "undefined" && SPORT) {
+      for (var i = 0; i < SPORT.length; i++) {
+        if (SPORT[i].key === key) { slot = SPORT[i]; break; }
+      }
+    }
+    if (slot) {
+      var wish = detail.match(/(\d{1,2}):(\d{2})/);
+      var hour = wish ? Number(wish[1]) : 18;
+      var minute = wish ? Number(wish[2]) : 0;
+      var sportName = detail.split("·")[0].trim();
+      if (!sportName || /^ab\s/i.test(sportName)) sportName = slot.sports[0];
+      var sport = signupOccurrence(
+        created, WEEKDAYS.indexOf(slot.day), hour, minute, 20, 0);
+      function pad(n) { return (n < 10 ? "0" : "") + n; }
+      return {
+        key: key, title: sportName + " in der Sporthalle",
+        detail: "Sport am Abend · Sportzeit 18:00–20:00 Uhr",
+        when: sport.when, until: sport.until,
+        timeLabel: "ab " + pad(hour) + ":" + pad(minute) + " Uhr"
+      };
+    }
+    /* Unbekannter Termin: trotzdem zeigen, nur ohne festes Datum */
+    var fallbackTitle = key.replace(/[-_]+/g, " ").trim();
+    return {
+      key: key,
+      title: fallbackTitle
+        ? fallbackTitle.charAt(0).toUpperCase() + fallbackTitle.slice(1)
+        : "Anmeldung",
+      detail: detail, when: null, until: null, timeLabel: ""
+    };
+  }
+  function renderMySignups() {
+    var box = document.getElementById("my-signups-box");
+    var count = document.getElementById("my-signups-count");
+    if (!box) return;
+    var now = new Date();
+    var items = [];
+    if (currentUser) {
+      Object.keys(signupsByEvent).forEach(function (eventKey) {
+        (signupsByEvent[eventKey] || []).forEach(function (row) {
+          if (row.user_id !== currentUser.id) return;
+          var info = signupEventInfo(row);
+          /* Vorbei = hier ausblenden, die Anmeldung bleibt gespeichert */
+          if (!info.until || info.until.getTime() > now.getTime()) items.push(info);
+        });
+      });
+    }
+    items.sort(function (a, b) {
+      if (a.when && b.when) return a.when - b.when;
+      if (a.when) return -1;
+      if (b.when) return 1;
+      return a.title.localeCompare(b.title, "de");
+    });
+    var signature = [
+      currentUser ? currentUser.id : "", signupsLoaded ? "1" : "0",
+      signupsLoadError, berlinToday().key,
+      items.map(function (item) {
+        return item.key + "@" + (item.when ? item.when.getTime() : "") + ":" + item.detail;
+      }).join("|")
+    ].join("::");
+    if (signature === mySignupsSignature && box.children.length) return;
+    mySignupsSignature = signature;
+    if (count) {
+      count.hidden = !items.length;
+      count.textContent = items.length +
+        (items.length === 1 ? " Anmeldung" : " Anmeldungen");
+    }
+    box.innerHTML = "";
+    if (!currentUser) {
+      box.appendChild(el("p", "my-signups-empty",
+        "Melde dich an, um deine Anmeldungen zu sehen."));
+      return;
+    }
+    if (signupsLoadError && !items.length) {
+      box.appendChild(el("p", "my-signups-empty",
+        signupsLoadError.replace("Teilnehmerliste konnte",
+          "Deine Anmeldungen konnten")));
+      return;
+    }
+    if (!signupsLoaded) {
+      box.appendChild(el("p", "my-signups-empty",
+        "Deine Anmeldungen werden geladen …"));
+      return;
+    }
+    if (!items.length) {
+      box.appendChild(el("p", "my-signups-empty",
+        "Du bist noch nirgends angemeldet. Sobald du dich z. B. beim Sport " +
+        "am Abend oder mit „Ich helfe mit“ anmeldest, steht der Termin " +
+        "hier – bis er vorbei ist."));
+      return;
+    }
+    var todayParts = berlinParts(now);
+    var todayUtc = Date.UTC(todayParts.year, todayParts.month - 1, todayParts.day);
+    var list = el("ul", "my-signups-list");
+    items.forEach(function (item) {
+      var li = el("li", "my-signup");
+      var dateBox = el("div", "my-signup-date");
+      dateBox.setAttribute("aria-hidden", "true");
+      var whenLabel = "Termin steht noch nicht fest";
+      if (item.when) {
+        var p = berlinParts(item.when);
+        function pad2(n) { return (n < 10 ? "0" : "") + n; }
+        dateBox.appendChild(el("b", null, String(p.day)));
+        dateBox.appendChild(el("span", null, MONTHS_SHORT[p.month - 1]));
+        whenLabel = WEEKDAYS[p.weekdayIndex] + ", " + pad2(p.day) + "." +
+          pad2(p.month) + "." + p.year + " · " + item.timeLabel;
+        var dayDiff = Math.round(
+          (Date.UTC(p.year, p.month - 1, p.day) - todayUtc) / 86400000);
+        if (dayDiff === 0) li.classList.add("is-today");
+        item.relative = dayDiff === 0 ? "Heute" : (dayDiff === 1 ? "Morgen" : "");
+      } else {
+        dateBox.appendChild(el("b", null, "–"));
+        dateBox.appendChild(el("span", null, "offen"));
+        item.relative = "";
+      }
+      li.appendChild(dateBox);
+      var main = el("div", "my-signup-main");
+      main.appendChild(el("div", "my-signup-title", item.title));
+      var whenLine = el("div", "my-signup-when", whenLabel);
+      if (item.relative) whenLine.appendChild(el("span", "pill", item.relative));
+      main.appendChild(whenLine);
+      if (item.detail) main.appendChild(el("div", "my-signup-detail", item.detail));
+      li.appendChild(main);
+      var cancel = el("button", "btn ghost small-btn my-signup-cancel", "Abmelden");
+      cancel.type = "button";
+      cancel.setAttribute("aria-label",
+        "Von „" + item.title + "“ (" + whenLabel + ") abmelden");
+      cancel.addEventListener("click", function () {
+        toggleSignup(item.key, "", cancel);
+      });
+      li.appendChild(cancel);
+      list.appendChild(li);
+    });
+    box.appendChild(list);
   }
 
   /* ---------- Sportzeiten (heute oben, jeden Tag 18:00–20:00 Uhr) ---------- */
@@ -3299,6 +3577,8 @@
   renderSport();
   bindSignupButtons(document);
   renderSignups();
+  /* Abgelaufene Termine auch bei offener App aus „Meine Anmeldungen“ nehmen */
+  setInterval(renderMySignups, 60000);
 
   /* ---------- Chat ---------- */
   function chatStatus(message, type) {
@@ -3363,7 +3643,7 @@
             var report = el("a", "msg-report");
             report.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg> Melden';
             report.href = "mailto:ringgengo.data@gmail.com?subject=" +
-              encodeURIComponent("RinggenGO: Chatnachricht melden") + "&body=" +
+              encodeURIComponent("RinggenGO!: Chatnachricht melden") + "&body=" +
               encodeURIComponent("Hallo Moderation,\n\nich möchte eine Nachricht im Kanal „" +
                 CHANNELS[currentChannel] + "“ von " + (m.display_name || "Patient") +
                 " melden:\n„" + (m.body || "") + "“\n\nGrund: \n\nViele Grüße");
@@ -4829,7 +5109,7 @@
     bottomNav.hidden = false;
     document.querySelector(".app").classList.add("has-nav");
     var name = displayNameOf(user);
-    document.getElementById("mein-greeting").textContent = "Mein RinggenGO";
+    document.getElementById("mein-greeting").textContent = "Mein RinggenGO!";
     document.getElementById("mein-user-line").textContent =
       "Angemeldet als " + (name || user.email || "");
     var tileBadge = document.getElementById("tile-plan-badge");
