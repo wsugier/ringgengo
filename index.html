@@ -1886,14 +1886,19 @@
           </div>
         </details>
 
-        <div class="card">
-          <h3>Meine Woche</h3>
-          <div class="week-progress" role="progressbar" aria-label="Gewählte Mittagessen in dieser Woche" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="week-progress">
-            <div class="week-progress-fill" id="week-progress-fill" style="width:0%"></div>
+        <details class="card hours-details">
+          <summary>
+            <h3>Meine Woche</h3>
+            <span class="hours-toggle"><span class="when-closed">Anzeigen</span><span class="when-open">Ausblenden</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+          </summary>
+          <div class="hours-details-body">
+            <div class="week-progress" role="progressbar" aria-label="Gewählte Mittagessen in dieser Woche" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="week-progress">
+              <div class="week-progress-fill" id="week-progress-fill" style="width:0%"></div>
+            </div>
+            <p class="small muted" id="week-progress-text" style="margin-bottom:8px"></p>
+            <ul class="week-list" id="my-week"></ul>
           </div>
-          <p class="small muted" id="week-progress-text" style="margin-bottom:8px"></p>
-          <ul class="week-list" id="my-week"></ul>
-        </div>
+        </details>
 
         <div class="card">
           <div class="day-tabs" role="group" aria-label="Wochentag für den Speiseplan wählen" id="day-tabs"></div>
