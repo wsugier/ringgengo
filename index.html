@@ -714,6 +714,9 @@
   }
   .clinic-section-sub{margin:0 0 16px;color:var(--dim)}
   .clinic-search{position:relative;margin-bottom:12px}
+  .building-select-label{display:block;font-weight:700;margin:0 0 6px;color:var(--heading)}
+  .building-select{width:100%;padding:12px 14px;font-size:16px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);margin-bottom:12px}
+  .building-select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(240,125,26,.28);outline:none}
   .clinic-search>svg{
     position:absolute;left:14px;top:50%;transform:translateY(-50%);
     width:21px;height:21px;color:var(--accent);pointer-events:none;
@@ -2006,22 +2009,10 @@
       <!-- 1. Lageplan -->
       <section class="clinic-block" id="clinic-panel-lageplan" role="tabpanel" aria-labelledby="clinic-tab-lageplan" data-clinic-panel="lageplan" tabindex="0">
         <h3 class="clinic-section-title">Lageplan</h3>
-        <p class="clinic-section-sub">Fachklinik Ringgenhof – tippe ein Gebäude auf der Karte oder in der Liste an.</p>
+        <p class="clinic-section-sub">Fachklinik Ringgenhof – wähle ein Gebäude aus der Liste oder tippe es auf der Karte an.</p>
 
-        <div class="clinic-search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="search" id="building-search" placeholder="Gebäude suchen, z. B. Allgäu oder 10" aria-label="Gebäude nach Name oder Nummer suchen" autocomplete="off" />
-          <button type="button" class="clinic-search-clear" id="building-search-clear" aria-label="Suche löschen" hidden>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-          </button>
-        </div>
-
-        <div class="clinic-chips" role="group" aria-label="Karte nach Bereich filtern" id="map-filters">
-          <button type="button" class="filter-btn" data-map-filter="alle" aria-pressed="true">Alle</button>
-          <button type="button" class="filter-btn" data-map-filter="haeuser" aria-pressed="false">Häuser</button>
-          <button type="button" class="filter-btn" data-map-filter="therapie" aria-pressed="false">Therapie &amp; Arbeit</button>
-          <button type="button" class="filter-btn" data-map-filter="versorgung" aria-pressed="false">Versorgung</button>
-        </div>
+        <label class="building-select-label" for="building-select">Gebäude auswählen</label>
+        <select id="building-select" class="building-select" aria-label="Gebäude auswählen"></select>
 
         <div class="clinic-map-wrap">
           <div class="clinic-map-zoom" id="clinic-map-zoom">
@@ -2099,11 +2090,16 @@
           <li><span class="swatch" style="background:var(--map-parking)" aria-hidden="true"></span> Parkplatz</li>
         </ul>
 
-        <article class="building-detail" id="building-detail" aria-live="polite"></article>
-
+        <div class="clinic-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="building-search" placeholder="Gebäude suchen, z. B. Allgäu oder 10" aria-label="Gebäude nach Name oder Nummer suchen" autocomplete="off" />
+          <button type="button" class="clinic-search-clear" id="building-search-clear" aria-label="Suche löschen" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
         <p class="clinic-count" id="building-count" role="status"></p>
-        <p class="card" id="building-empty" hidden>Kein Gebäude gefunden. Prüfe die Schreibweise oder lösche Suche und Filter.</p>
-        <ul class="building-list" id="building-list"></ul>
+
+        <article class="building-detail" id="building-detail" aria-live="polite"></article>
       </section>
 
       <!-- 2. Abteilungen & Ansprechpartner (Therapeut/-in und Mitarbeiter/-in Suche) -->
@@ -3373,12 +3369,7 @@
     var q = clinicState.mapQuery.trim();
     return BUILDINGS.filter(function (b) {
       /* Wohn- und Therapiehäuser zählen zu „Häuser“ und zu „Therapie & Arbeit“. */
-      if (clinicState.mapFilter === "haeuser" &&
-          b.category !== "haeuser" && b.category !== "wohntherapie") return false;
-      if (clinicState.mapFilter === "therapie" &&
-          b.category !== "therapie" && b.category !== "wohntherapie") return false;
-      if (clinicState.mapFilter !== "alle" && clinicState.mapFilter !== "haeuser" &&
-          clinicState.mapFilter !== "therapie" && b.category !== clinicState.mapFilter) return false;
+
       if (!q) return true;
       var categoryWords = BUILDING_CATEGORY[b.category] +
         (b.category === "wohntherapie" ? " Wohnhaus Therapiehaus" : "");
@@ -3505,31 +3496,30 @@
   }
 
   function renderBuildingList() {
-    var list = document.getElementById("building-list");
+    var sel = document.getElementById("building-select");
     var count = document.getElementById("building-count");
-    var empty = document.getElementById("building-empty");
-    if (!list) return;
+    if (!sel) return;
     var visible = visibleBuildings();
-    if (count) count.textContent = visible.length + " von " + BUILDINGS.length + " Gebäuden";
-    if (empty) empty.hidden = visible.length !== 0;
-    list.innerHTML = "";
+    var q = clinicState.mapQuery.trim();
+    if (count) {
+      count.textContent = q
+        ? (visible.length === 0 ? "Kein Gebäude gefunden. Prüfe die Schreibweise oder lösche die Suche." : visible.length + " von " + BUILDINGS.length + " Gebäuden – oben auswählen.")
+        : "";
+    }
+    sel.innerHTML = "";
     visible.forEach(function (b) {
-      var isSelected = b.nr === clinicState.selectedNr;
-      var li = el("li");
-      var btn = el("button", "building-list-btn");
-      btn.type = "button";
-      btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
-      var nr = el("span", "building-list-nr", b.nr);
-      nr.setAttribute("aria-hidden", "true");
-      btn.appendChild(nr);
-      var text = el("span");
-      text.appendChild(el("b", "", b.name));
-      text.appendChild(el("small", "", BUILDING_CATEGORY[b.category]));
-      btn.appendChild(text);
-      btn.addEventListener("click", function () { selectBuilding(b.nr); });
-      li.appendChild(btn);
-      list.appendChild(li);
+      var opt = document.createElement("option");
+      opt.value = b.nr;
+      opt.textContent = b.nr + " · " + b.name + " (" + BUILDING_CATEGORY[b.category] + ")";
+      if (b.nr === clinicState.selectedNr) opt.selected = true;
+      sel.appendChild(opt);
     });
+    if (visible.length === 1 && visible[0].nr !== clinicState.selectedNr) {
+      clinicState.selectedNr = visible[0].nr;
+      sel.value = visible[0].nr;
+      renderClinicMap();
+      renderBuildingDetail();
+    }
   }
 
   function selectBuilding(nr) {
@@ -4108,16 +4098,8 @@
         buildingSearch.focus();
       });
     }
-    document.querySelectorAll("[data-map-filter]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        clinicState.mapFilter = btn.getAttribute("data-map-filter");
-        document.querySelectorAll("[data-map-filter]").forEach(function (other) {
-          other.setAttribute("aria-pressed", other === btn ? "true" : "false");
-        });
-        renderClinicMap();
-        renderBuildingList();
-      });
-    });
+    var bsel = document.getElementById("building-select");
+    if (bsel) bsel.addEventListener("change", function () { selectBuilding(bsel.value); });
     var zoomIn = document.getElementById("map-zoom-in");
     var zoomOut = document.getElementById("map-zoom-out");
     var zoomReset = document.getElementById("map-zoom-reset");
