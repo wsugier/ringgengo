@@ -1932,8 +1932,14 @@
 
       <!-- 1. Lageplan -->
       <section class="clinic-block" id="clinic-panel-lageplan" role="tabpanel" aria-labelledby="clinic-tab-lageplan" data-clinic-panel="lageplan" tabindex="0">
-        <h3 class="clinic-section-title">Lageplan</h3>
-        <p class="clinic-section-sub">Fachklinik Ringgenhof – wähle ein Gebäude aus der Liste oder tippe es auf der Karte an.</p>
+        <div class="title-row">
+          <h3 class="clinic-section-title">Lageplan</h3>
+          <button type="button" class="info-btn" id="klinik-lageplan-info-btn" aria-expanded="false" aria-controls="klinik-lageplan-info-panel" aria-label="Informationen zum Lageplan anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
+        </div>
+        <div class="info-panel" id="klinik-lageplan-info-panel" hidden>
+          <p>Fachklinik Ringgenhof – wähle ein Gebäude aus der Liste oder tippe es auf der Karte an.</p>
+          <button type="button" class="close-info" id="klinik-lageplan-info-close">× Schließen</button>
+        </div>
 
         <label class="building-select-label" for="building-select">Gebäude auswählen</label>
         <select id="building-select" class="building-select" aria-label="Gebäude auswählen"></select>
@@ -2028,8 +2034,14 @@
 
       <!-- 2. Abteilungen & Ansprechpartner (Therapeut/-in und Mitarbeiter/-in Suche) -->
       <section class="clinic-block" id="clinic-panel-abteilungen" role="tabpanel" aria-labelledby="clinic-tab-abteilungen" data-clinic-panel="abteilungen" tabindex="0" hidden>
-        <h3 class="clinic-section-title">Abteilungen &amp; Ansprechpartner</h3>
-        <p class="clinic-section-sub">Therapeut/-in oder Mitarbeiter/-in suchen – nach Name, Abteilung oder Ort (Haus, EG/OG/UG).</p>
+        <div class="title-row">
+          <h3 class="clinic-section-title">Abteilungen &amp; Ansprechpartner</h3>
+          <button type="button" class="info-btn" id="klinik-abteilungen-info-btn" aria-expanded="false" aria-controls="klinik-abteilungen-info-panel" aria-label="Informationen zu Abteilungen und Ansprechpartnern anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
+        </div>
+        <div class="info-panel" id="klinik-abteilungen-info-panel" hidden>
+          <p>Therapeut/-in oder Mitarbeiter/-in suchen – nach Name, Abteilung oder Ort (Haus, EG/OG/UG).</p>
+          <button type="button" class="close-info" id="klinik-abteilungen-info-close">× Schließen</button>
+        </div>
 
         <div class="clinic-search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -2050,22 +2062,40 @@
 
       <!-- 3. Öffnungszeiten -->
       <section class="clinic-block" id="clinic-panel-oeffnungszeiten" role="tabpanel" aria-labelledby="clinic-tab-oeffnungszeiten" data-clinic-panel="oeffnungszeiten" tabindex="0" hidden>
-        <h3 class="clinic-section-title">Öffnungszeiten</h3>
-        <p class="clinic-section-sub">Fitnessstudio, Kasse, Kegelbahn, Medikamenten Ausgabe, Medizinische Abteilung, Sauna, Speisesaal und Zentrale – antippen, um die Zeiten zu sehen. Der heutige Tag ist hervorgehoben.</p>
+        <div class="title-row">
+          <h3 class="clinic-section-title">Öffnungszeiten</h3>
+          <button type="button" class="info-btn" id="klinik-oeffnungszeiten-info-btn" aria-expanded="false" aria-controls="klinik-oeffnungszeiten-info-panel" aria-label="Informationen zu den Öffnungszeiten anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
+        </div>
+        <div class="info-panel" id="klinik-oeffnungszeiten-info-panel" hidden>
+          <p>Fitnessstudio, Kasse, Kegelbahn, Medikamenten Ausgabe, Medizinische Abteilung, Sauna, Speisesaal und Zentrale – antippen, um die Zeiten zu sehen. Der heutige Tag ist hervorgehoben.</p>
+          <button type="button" class="close-info" id="klinik-oeffnungszeiten-info-close">× Schließen</button>
+        </div>
         <div id="opening-hours"></div>
       </section>
 
       <!-- 4. Patientenbeauftragte und Ämter -->
       <section class="clinic-block" id="clinic-panel-patientenaemter" role="tabpanel" aria-labelledby="clinic-tab-patientenaemter" data-clinic-panel="patientenaemter" tabindex="0" hidden>
-        <h3 class="clinic-section-title">Patientenbeauftragte und Ämter</h3>
-        <p class="clinic-section-sub">Wer ist für was zuständig? Fitnessraumbeauftragte und Patientenämter – der heutige Tag ist hervorgehoben.</p>
+        <div class="title-row">
+          <h3 class="clinic-section-title">Patientenbeauftragte und Ämter</h3>
+          <button type="button" class="info-btn" id="klinik-patientenaemter-info-btn" aria-expanded="false" aria-controls="klinik-patientenaemter-info-panel" aria-label="Informationen zu Patientenbeauftragten und Ämtern anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
+        </div>
+        <div class="info-panel" id="klinik-patientenaemter-info-panel" hidden>
+          <p>Wer ist für was zuständig? Fitnessraumbeauftragte und Patientenämter – der heutige Tag ist hervorgehoben.</p>
+          <button type="button" class="close-info" id="klinik-patientenaemter-info-close">× Schließen</button>
+        </div>
         <div id="patient-offices"></div>
       </section>
 
       <!-- 4. Telefonnummern -->
       <section class="clinic-block" id="clinic-panel-telefonnummern" role="tabpanel" aria-labelledby="clinic-tab-telefonnummern" data-clinic-panel="telefonnummern" tabindex="0" hidden>
-        <h3 class="clinic-section-title">Telefonnummern</h3>
-        <p class="clinic-section-sub">Antippen, um direkt anzurufen.</p>
+        <div class="title-row">
+          <h3 class="clinic-section-title">Telefonnummern</h3>
+          <button type="button" class="info-btn" id="klinik-telefonnummern-info-btn" aria-expanded="false" aria-controls="klinik-telefonnummern-info-panel" aria-label="Informationen zu den Telefonnummern anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
+        </div>
+        <div class="info-panel" id="klinik-telefonnummern-info-panel" hidden>
+          <p>Antippen, um direkt anzurufen.</p>
+          <button type="button" class="close-info" id="klinik-telefonnummern-info-close">× Schließen</button>
+        </div>
         <div class="phone-grid">
           <a class="phone-tile" href="tel:+497503920162" aria-label="Fachklinik Ringgenhof (Medizinische Abteilung) anrufen: 07503 920162">
             <span class="phone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"/></svg></span>
@@ -2976,7 +3006,12 @@
    ["freizeit-info-btn", "freizeit-info-panel", "freizeit-info-close", "Mein Freizeit"],
    ["sport-info-btn", "sport-info-panel", "sport-info-close", "Sport in der Sporthalle"],
    ["chat-info-btn", "chat-info-panel", "chat-info-close", "dem Chat"],
-   ["tips-daily-info-btn", "tips-daily-info-panel", "tips-daily-info-close", "Heute für dich"]].forEach(function (cfg) {
+   ["tips-daily-info-btn", "tips-daily-info-panel", "tips-daily-info-close", "Heute für dich"],
+   ["klinik-lageplan-info-btn", "klinik-lageplan-info-panel", "klinik-lageplan-info-close", "dem Lageplan"],
+   ["klinik-abteilungen-info-btn", "klinik-abteilungen-info-panel", "klinik-abteilungen-info-close", "den Abteilungen & Ansprechpartnern"],
+   ["klinik-oeffnungszeiten-info-btn", "klinik-oeffnungszeiten-info-panel", "klinik-oeffnungszeiten-info-close", "den Öffnungszeiten"],
+   ["klinik-patientenaemter-info-btn", "klinik-patientenaemter-info-panel", "klinik-patientenaemter-info-close", "den Patientenbeauftragten und Ämtern"],
+   ["klinik-telefonnummern-info-btn", "klinik-telefonnummern-info-panel", "klinik-telefonnummern-info-close", "den Telefonnummern"]].forEach(function (cfg) {
     var btn = document.getElementById(cfg[0]);
     var panel = document.getElementById(cfg[1]);
     var close = document.getElementById(cfg[2]);
