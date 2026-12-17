@@ -1,6 +1,6 @@
-/* RinggenGO! Service Worker: macht die App installierbar.
+/* RinggenGO! Service Worker: macht die App installierbar und zeigt Push-Meldungen.
    Strategie: Seite immer frisch vom Netz (network-first), Bilder/Symbole aus dem Cache. */
-var CACHE = "ringgengo-v1";
+var CACHE = "ringgengo-v2";
 var CORE = ["/", "/manifest.webmanifest", "/assets/icon-192.png", "/assets/icon-512.png", "/assets/apple-touch-icon.png"];
 
 self.addEventListener("install", function (event) {
@@ -32,5 +32,32 @@ self.addEventListener("fetch", function (event) {
       return res;
     }).catch(function () { return hit; });
     return hit || net;
+  }));
+});
+
+/* Push-Meldung anzeigen */
+self.addEventListener("push", function (event) {
+  var data = {};
+  try { data = event.data ? event.data.json() : {}; } catch (e) { data = { body: event.data ? event.data.text() : "" }; }
+  var title = data.title || "RinggenGO!";
+  var options = {
+    body: data.body || "Es gibt etwas Neues.",
+    icon: "/assets/icon-192.png",
+    badge: "/assets/icon-192.png",
+    tag: data.tag || "ringgengo",
+    data: { url: data.url || "/" }
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+/* Tipp auf die Meldung öffnet RinggenGO! */
+self.addEventListener("notificationclick", function (event) {
+  event.notification.close();
+  var target = (event.notification.data && event.notification.data.url) || "/";
+  event.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].url.indexOf(self.location.origin) === 0 && "focus" in list[i]) return list[i].focus();
+    }
+    if (clients.openWindow) return clients.openWindow(target);
   }));
 });
