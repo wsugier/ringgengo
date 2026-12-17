@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
+<script>try{var t=localStorage.getItem("ringgengo-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <meta name="description" content="RinggenGO! – Patienten-App der Fachklinik Ringgenhof: Aktuelles, Klinik, Chat, Mein Therapieplan, Meine Küche und Mein Freizeit. Zugang nur nach Anmeldung." />
 <link rel="icon" href="assets/icon-192.png" />
 <link rel="manifest" href="manifest.webmanifest" />
@@ -3079,17 +3080,22 @@
   /* ---------- Hell/Dunkel-Schalter (Pille mit Sonne und Mond, wie in der App) ---------- */
   var themeLightBtn = document.getElementById("theme-light");
   var themeDarkBtn = document.getElementById("theme-dark");
-  function applyTheme(theme) {
+  function applyTheme(theme, save) {
     document.documentElement.setAttribute("data-theme", theme);
     var dark = theme === "dark";
     themeLightBtn.setAttribute("aria-pressed", dark ? "false" : "true");
     themeDarkBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+    if (save) { try { localStorage.setItem("ringgengo-theme", theme); } catch (e) {} }
   }
-  if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-    applyTheme("dark");
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem("ringgengo-theme"); } catch (e) {}
+  if (savedTheme === "dark" || savedTheme === "light") {
+    applyTheme(savedTheme, false);
+  } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    applyTheme("dark", false);
   }
-  themeLightBtn.addEventListener("click", function () { applyTheme("light"); });
-  themeDarkBtn.addEventListener("click", function () { applyTheme("dark"); });
+  themeLightBtn.addEventListener("click", function () { applyTheme("light", true); });
+  themeDarkBtn.addEventListener("click", function () { applyTheme("dark", true); });
 
   /* ---------- „i“-Erklärungen aufklappen (wie in der App) ---------- */
   [["welcome-info-btn", "welcome-info-panel", "welcome-info-close", "RinggenGO!"],
