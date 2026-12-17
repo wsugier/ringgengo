@@ -1022,6 +1022,10 @@
   .konto-daten{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}
   .konto-daten dt{font-weight:700;color:var(--dim)}
   .konto-daten dd{margin:0;overflow-wrap:anywhere}
+  .konsole-box > h3.konsole-toggle{cursor:pointer;display:flex;justify-content:space-between;align-items:center;margin:0;padding:4px 0;user-select:none}
+  .konsole-box > h3.konsole-toggle .chev{transition:transform .2s}
+  .konsole-box.open > h3.konsole-toggle .chev{transform:rotate(90deg)}
+  .konsole-body{margin-top:10px}
   @media (max-width:560px){
     .chat-messages{gap:10px}
     .bubble{max-width:92%;padding:11px 13px;border-radius:18px}
@@ -5021,6 +5025,36 @@
       renderEntlassungListe();
     }).catch(function () { st.textContent = "Verbindung fehlgeschlagen. Bitte erneut versuchen."; });
   });
+
+  /* Admin-Konsole: Bereiche kompakt, klappen erst bei Klick auf */
+  (function setupKonsoleAccordion() {
+    document.querySelectorAll(".konsole-box").forEach(function (box) {
+      var h = box.querySelector("h3");
+      if (!h || h.classList.contains("konsole-toggle")) return;
+      var body = el("div", "konsole-body");
+      body.hidden = true;
+      var node = h.nextSibling;
+      while (node) { var next = node.nextSibling; body.appendChild(node); node = next; }
+      box.appendChild(body);
+      h.classList.add("konsole-toggle");
+      h.setAttribute("role", "button");
+      h.setAttribute("tabindex", "0");
+      h.setAttribute("aria-expanded", "false");
+      var chev = el("span", "chev", "›");
+      chev.setAttribute("aria-hidden", "true");
+      h.appendChild(chev);
+      function toggle() {
+        var open = body.hidden;
+        body.hidden = !open;
+        box.classList.toggle("open", open);
+        h.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      h.addEventListener("click", toggle);
+      h.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+      });
+    });
+  })();
 
   function renderKonsoleList(posts, notices) {
     var list = document.getElementById("konsole-liste");
