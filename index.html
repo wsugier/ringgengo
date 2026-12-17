@@ -1308,8 +1308,8 @@
     background:var(--surface-alt);color:var(--heading);
   }
   .media-icon svg{width:22px;height:22px}
-  .media-card[data-type="video"] .media-icon{background:var(--accent-bright);color:var(--on-accent-bright)}
-  .media-card[data-type="podcast"] .media-icon{background:var(--highlight);color:#221503}
+  .media-card[data-type="video"] .media-icon,.media-card[data-type="podcast"] .media-icon{background:#fff;border:1px solid var(--border)}
+  .media-icon svg{width:24px;height:24px}
   .media-type{font-size:14px;font-weight:800;letter-spacing:.02em;color:var(--accent);text-transform:uppercase}
   .media-top .pill{margin:0 0 0 auto}
   .media-card h3,.media-card h4{
@@ -1522,7 +1522,7 @@
           <button type="button" class="info-btn auth-info-btn" id="welcome-info-btn" aria-expanded="false" aria-controls="welcome-info-panel" aria-label="Informationen zu RinggenGO! anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
         </div>
         <div class="info-panel" id="welcome-info-panel" hidden>
-          <p>Aktuelles, Chat, Tipps und Events – und unter „Mein RinggenGO!“ deine Küche und Freizeit.</p>
+          <p>Aktuelles, Chat, Magazin und Events – und unter „Mein RinggenGO!“ deine Küche und Freizeit.</p>
           <p>Nur für Patienten der Fachklinik Ringgenhof – Zugang mit Einmalcode.</p>
           <button type="button" class="close-info" id="welcome-info-close">× Schließen</button>
         </div>
@@ -2155,7 +2155,7 @@
         </div>
         <div class="info-panel title-info-panel" id="mein-home-info-panel" hidden>
             <p>Dein persönlicher Bereich: deine Anmeldungen, Küche und Freizeit an einem Ort. Unter „Meine Anmeldungen“ stehen nur Termine, für die du dich selbst angemeldet hast – sie bleiben bis zum Termin sichtbar und verschwinden danach automatisch.</p>
-            <p><strong>Gut zu wissen:</strong> Du bist angemeldet – Aktuelles, Klinik, Chat, Tipps und Regeln sind für dich offen.</p>
+            <p><strong>Gut zu wissen:</strong> Du bist angemeldet – Aktuelles, Klinik, Chat, Magazin und Regeln sind für dich offen.</p>
             <button type="button" class="close-info" id="mein-home-info-close">× Schließen</button>
           </div>
         <div class="account-strip">
@@ -2574,10 +2574,10 @@
     </section>
 
     <!-- ===== Tipps ===== -->
-    <section id="view-tipps" data-view="tipps" aria-label="Tipps" hidden>
+    <section id="view-tipps" data-view="tipps" aria-label="Magazin" hidden>
       <div class="daily-head">
         <div class="title-row">
-          <h3>Heute für dich</h3>
+          <h3>Dein Magazin für heute</h3>
           <button type="button" class="info-btn" id="tips-daily-info-btn" aria-expanded="false" aria-controls="tips-daily-info-panel" aria-label="Informationen zu Heute für dich anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
         </div>
         <div class="info-panel title-info-panel" id="tips-daily-info-panel" hidden>
@@ -2585,7 +2585,7 @@
           <button type="button" class="close-info" id="tips-daily-info-close">× Schließen</button>
         </div>
         <p class="daily-date" id="tips-today-date"></p>
-        <p class="daily-note">Jeden Tag eine neue Auswahl: eine Info, ein Video und ein Podcast. Morgen gibt es die nächste.</p>
+        <p class="daily-note">Jeden Tag frisch für dich: eine Doku zum Lesen, ein Video zum Schauen und ein Podcast zum Hören. Morgen gibt es die nächste Ausgabe.</p>
       </div>
       <div class="daily-list" id="tips-daily" aria-label="Auswahl für heute"></div>
 
@@ -2610,12 +2610,12 @@
       </details>
 
       <div class="collection-head">
-        <h3>Alle Infos, Videos &amp; Podcasts</h3>
+        <h3>Stöbern im Magazin</h3>
         <p>Nach Thema filtern oder gezielt suchen – von verlässlichen Quellen wie DHS, drugcom.de, Stiftung Deutsche Depressionshilfe und Gesundheitsinformation.de.</p>
       </div>
       <div class="tips-search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-        <label class="sr-only" for="tips-search-input">Tipps durchsuchen</label>
+        <label class="sr-only" for="tips-search-input">Magazin durchsuchen</label>
         <input id="tips-search-input" type="search" placeholder="Suchen, z. B. Suchtdruck, Schlaf, Podcast …" autocomplete="off" />
       </div>
       <div class="filter-row" id="tips-filters" role="group" aria-label="Nach Thema filtern"></div>
@@ -2625,7 +2625,7 @@
         <b>Nichts gefunden</b>
         Probiere ein anderes Wort oder wähle oben „Alle“.
       </div>
-      <p class="small muted">Diese Tipps sind allgemeine Informationen und ersetzen kein Gespräch mit dem Behandlungsteam. Externe Links öffnen sich in einem neuen Fenster.</p>
+      <p class="small muted">Diese Inhalte sind allgemeine Informationen und ersetzen kein Gespräch mit dem Behandlungsteam. Externe Links öffnen sich in einem neuen Fenster.</p>
     </section>
 
     <!-- ===== Regeln ===== -->
@@ -2704,7 +2704,7 @@
           <li><strong>GitHub Pages</strong> für die Bereitstellung der Webseite selbst.</li>
           <li><strong>Resend</strong> für den Versand der E-Mails von RinggenGO! über die Domain ringgengo.de (Absender noreply@ringgengo.de), zum Beispiel zum Zurücksetzen deines Passworts. Dafür wird deine E-Mail-Adresse an Resend übermittelt, damit die Nachricht zugestellt werden kann.</li>
         </ul>
-        <p>Diese Dienstleister verarbeiten Daten nur im Auftrag und nur, damit RinggenGO! funktioniert. Eine Weitergabe an sonstige Dritte findet nicht statt. Beiträge und Tages-Hinweise in „Aktuelles“ werden von Admins über die Admin-Konsole veröffentlicht und mit dem Namen des Admins gespeichert. Zum Formulieren kann ein Admin einen KI-Dienst nutzen; dabei wird nur der von ihm eingegebene Beschreibungstext gesendet – keine Patientendaten. Wenn du unter „Tipps“ einen externen Link öffnest (zum Beispiel YouTube oder Spotify), verlässt du RinggenGO!; für diese Seiten gelten die Datenschutzregeln des jeweiligen Anbieters.</p>
+        <p>Diese Dienstleister verarbeiten Daten nur im Auftrag und nur, damit RinggenGO! funktioniert. Eine Weitergabe an sonstige Dritte findet nicht statt. Beiträge und Tages-Hinweise in „Aktuelles“ werden von Admins über die Admin-Konsole veröffentlicht und mit dem Namen des Admins gespeichert. Zum Formulieren kann ein Admin einen KI-Dienst nutzen; dabei wird nur der von ihm eingegebene Beschreibungstext gesendet – keine Patientendaten. Wenn du im „Magazin“ einen externen Link öffnest (zum Beispiel YouTube oder Spotify), verlässt du RinggenGO!; für diese Seiten gelten die Datenschutzregeln des jeweiligen Anbieters.</p>
 
         <h4>8. Speicherdauer und Löschung bei Entlassung</h4>
         <p>Deine Daten werden nur so lange gespeichert, wie du RinggenGO! nutzt und sie für die oben genannten Zwecke gebraucht werden. <strong>Die Login-Daten der Patienten – also das Konto mit E-Mail-Adresse und Passwort – werden am Entlassungstag gelöscht.</strong> Anhand von Nachnamen und Briefkastennummer wird das Konto dabei schnell zugeordnet, der Zugang widerrufen und die Daten werden gelöscht (Meldung durch Admins über die Admin-Konsole oder per E-Mail an info@ringgengo.de; gelöscht werden Konto, Anmeldungen, Postfach- und Chat-Nachrichten). Danach ist die Briefkastennummer für einen neuen Patienten frei. Auf deinen Wunsch werden dein Konto und deine Daten auch schon vorher gelöscht – eine E-Mail an <a href="mailto:datenschutz@ringgengo.de">datenschutz@ringgengo.de</a> genügt. Einzelne Inhalte, zum Beispiel eigene Chat-Nachrichten oder Anmeldungen, kannst du – wo die Funktion vorhanden ist – auch selbst entfernen beziehungsweise dich abmelden.</p>
@@ -2783,7 +2783,7 @@
     </button>
     <button type="button" class="tab-btn" data-tab="tipps">
       <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5A6 6 0 1 0 7.5 11.5c.8.8 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg></span>
-      <span class="tab-label">Tipps</span>
+      <span class="tab-label">Magazin</span>
     </button>
     <button type="button" class="tab-btn" data-tab="regeln">
       <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h12M8 17h12M8 13h12M8 9h12M8 5h12M4 5h.01M4 9h.01M4 13h.01M4 17h.01M4 21h.01"/></svg></span>
@@ -6987,12 +6987,12 @@
       source: "Spotify-Suche", url: "https://open.spotify.com/search/Sucht%20Abstinenz%20Podcast" }
   ];
 
-  var TYPE_LABEL = { info: "Info des Tages", video: "Video", podcast: "Podcast" };
+  var TYPE_LABEL = { info: "Doku des Tages", video: "Video des Tages", podcast: "Podcast des Tages" };
   var TYPE_ACTION = { info: "Lesen", video: "Ansehen", podcast: "Anhören" };
   var TYPE_ICON = {
     info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
-    video: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
-    podcast: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>'
+    video: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path d="M10 9.2v5.6L15.2 12z" fill="#fff"/></svg>',
+    podcast: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1DB954"/><path d="M7 9.6c3.2-.9 6.6-.7 9.6.7M7.3 12.4c2.7-.7 5.4-.5 7.9.7M7.6 15c2.2-.5 4.3-.3 6.3.6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>'
   };
 
   function withType(list, type) {
