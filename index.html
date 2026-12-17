@@ -318,6 +318,10 @@
     .ticker-copy[aria-hidden="true"]{display:none}
   }
   /* Wetter-Karte Wilhelmsdorf (kompakt, alle Angaben bleiben) */
+  .install-banner{display:flex;align-items:center;gap:10px;background:var(--blue,#1F4E9C);color:#fff;border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:14px;line-height:1.4}
+  .install-banner-text{flex:1}
+  .install-banner-btn{background:#fff;color:var(--blue,#1F4E9C);border:0;border-radius:10px;padding:8px 12px;font-weight:700;white-space:nowrap}
+  .install-banner-close{background:transparent;border:0;color:#fff;font-size:20px;line-height:1;padding:4px 6px;cursor:pointer}
   .poster-strip{overflow-x:auto;overflow-y:hidden;padding:4px 2px 6px;margin:0 -2px 2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
   .poster-track{display:flex;gap:10px;width:max-content}
   .poster-tile{scroll-snap-align:start}
@@ -1738,6 +1742,11 @@
 
     <!-- ===== Aktuelles ===== -->
     <section id="view-aktuelles" data-view="aktuelles" aria-label="Aktuelles" hidden>
+      <div class="install-banner" id="install-banner" hidden>
+        <span class="install-banner-text" id="install-banner-text"></span>
+        <button type="button" class="btn install-banner-btn" id="install-banner-btn" hidden>App installieren</button>
+        <button type="button" class="install-banner-close" id="install-banner-close" aria-label="Hinweis schließen">×</button>
+      </div>
       <p class="view-sub" id="aktuelles-stand"></p>
 
       <p class="ticker" id="absence-ticker" role="status" hidden>
@@ -4060,11 +4069,47 @@
     e.preventDefault();
     deferredInstallPrompt = e;
     updateInstallUI();
+    updateInstallBanner();
   });
   window.addEventListener("appinstalled", function () {
     deferredInstallPrompt = null;
     updateInstallUI();
+    updateInstallBanner();
   });
+  function updateInstallBanner() {
+    var banner = document.getElementById("install-banner");
+    if (!banner) return;
+    var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    var dismissed = false;
+    try { dismissed = localStorage.getItem("ringgengo-install-dismissed") === "1"; } catch (e) {}
+    if (standalone || dismissed) { banner.hidden = true; return; }
+    var text = document.getElementById("install-banner-text");
+    var btn = document.getElementById("install-banner-btn");
+    var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    if (deferredInstallPrompt) {
+      text.textContent = "RinggenGO! gibt es auch als App – mit eigenem Symbol auf deinem Startbildschirm.";
+      btn.hidden = false;
+      banner.hidden = false;
+    } else if (isIOS) {
+      text.textContent = "RinggenGO! als App: unten auf „Teilen“ tippen → „Zum Home-Bildschirm“.";
+      btn.hidden = true;
+      banner.hidden = false;
+    } else {
+      banner.hidden = true;
+    }
+  }
+  var bannerBtn = document.getElementById("install-banner-btn");
+  if (bannerBtn) bannerBtn.addEventListener("click", function () {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(function () { deferredInstallPrompt = null; updateInstallUI(); updateInstallBanner(); });
+  });
+  var bannerClose = document.getElementById("install-banner-close");
+  if (bannerClose) bannerClose.addEventListener("click", function () {
+    try { localStorage.setItem("ringgengo-install-dismissed", "1"); } catch (e) {}
+    updateInstallBanner();
+  });
+  updateInstallBanner();
   var installBtn = document.getElementById("app-install-btn");
   if (installBtn) installBtn.addEventListener("click", function () {
     if (!deferredInstallPrompt) return;
