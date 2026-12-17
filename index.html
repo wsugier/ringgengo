@@ -318,11 +318,12 @@
     .ticker-copy[aria-hidden="true"]{display:none}
   }
   /* Wetter-Karte Wilhelmsdorf (kompakt, alle Angaben bleiben) */
-  .poster-strip{overflow:hidden;padding:4px 0 10px;margin:0 -2px 6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
-  .poster-track{display:flex;gap:10px;width:max-content;animation:poster-scroll 40s linear infinite}
-  .poster-strip:hover .poster-track,.poster-strip:focus-within .poster-track,.poster-strip.paused .poster-track{animation-play-state:paused}
-  @keyframes poster-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  @media (prefers-reduced-motion: reduce){.poster-track{animation:none}.poster-strip{overflow-x:auto}}
+  .poster-strip{overflow-x:auto;overflow-y:hidden;padding:4px 2px 6px;margin:0 -2px 2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .poster-track{display:flex;gap:10px;width:max-content}
+  .poster-tile{scroll-snap-align:start}
+  .poster-hint{font-size:11.5px;color:var(--muted,#5a6a85);text-align:center;margin:0 0 8px}
+  .poster-info-face{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,var(--blue,#1F4E9C),#2f66c4);color:#fff;border-radius:10px 10px 0 0}
+  .poster-info-face svg{width:44px;height:44px}
   .poster-tile{flex:none;width:104px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface);cursor:pointer;padding:0;text-align:left;color:var(--text)}
   .poster-tile:hover{border-color:var(--accent)}
   .poster-tile img{width:100%;height:72px;object-fit:cover;display:block}
@@ -886,6 +887,10 @@
   .notice-card h3{margin:0 0 4px}
   .notice-card p{margin:0}
   .dyn-post-meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 6px}
+  .pill-event{background:var(--accent-bright);color:#221503}
+  .pill-wichtig{background:#c0392b;color:#fff}
+  .pill-therapie{background:#2e7d4f;color:#fff}
+  .dyn-post-wichtig{border:2px solid #c0392b}
   .konsole-box{margin-bottom:16px}
   .konsole-box label{display:block;font-weight:700;margin:12px 0 6px;color:var(--heading)}
   .konsole-box input[type="text"],.konsole-box textarea,.konsole-box select,.konsole-box input[type="datetime-local"]{
@@ -1057,10 +1062,15 @@
   .konto-daten{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}
   .konto-daten dt{font-weight:700;color:var(--dim)}
   .konto-daten dd{margin:0;overflow-wrap:anywhere}
-  .konsole-box > h3.konsole-toggle{cursor:pointer;display:flex;justify-content:space-between;align-items:center;margin:0;padding:4px 0;user-select:none}
+  .konsole-box{padding:10px 12px;margin-bottom:8px}
+  .konsole-box > h3.konsole-toggle{cursor:pointer;display:flex;justify-content:space-between;align-items:center;margin:0;padding:2px 0;font-size:15.5px;user-select:none}
+  .konsole-box label{font-size:13px;margin-top:6px}
+  .konsole-box input,.konsole-box select,.konsole-box textarea{padding:7px 9px;font-size:14px}
+  .konsole-box .btn{padding:7px 12px;font-size:14px}
+  .konsole-actions{gap:6px;margin-top:6px}
   .konsole-box > h3.konsole-toggle .chev{transition:transform .2s}
   .konsole-box.open > h3.konsole-toggle .chev{transform:rotate(90deg)}
-  .konsole-body{margin-top:10px}
+  .konsole-body{margin-top:6px}
   @media (max-width:560px){
     .chat-messages{gap:10px}
     .bubble{max-width:92%;padding:11px 13px;border-radius:18px}
@@ -1732,6 +1742,7 @@
       </p>
 
       <div class="poster-strip" id="poster-strip" aria-label="Übersicht: Beiträge in Aktuelles"></div>
+        <p class="poster-hint">← wischen zum Blättern →</p>
 
       <article class="card weather-card" data-weather-card aria-label="Wetter in Wilhelmsdorf">
         <div class="skeleton weather-skeleton" data-weather-skeleton role="status" aria-label="Wetter für Wilhelmsdorf wird geladen"></div>
@@ -1759,7 +1770,7 @@
       <div id="dynamic-notices"></div>
       <div id="dynamic-posts"></div>
 
-      <article class="card" id="akt-cafeteria" data-poster-title="Cafeteria-Hinweis" data-poster-img="assets/cafeteria-hinweis.jpg">
+      <article class="card" id="akt-cafeteria" data-poster-title="Cafeteria-Hinweis" data-poster-info="1">
         <p class="ried-meta">
           <span class="pill">Hinweis</span>
           <span class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> 16.12.2026</span>
@@ -2396,8 +2407,11 @@
           <textarea id="konsole-thema" rows="3" placeholder="z. B. Morgen fällt die Ried-Wanderung wegen Regen aus, Ersatztermin nächsten Sonntag"></textarea>
           <label for="konsole-kategorie">Art</label>
           <select id="konsole-kategorie">
-            <option value="info">Info / Hinweis</option>
-            <option value="event">Veranstaltung</option>
+            <option value="info">Info</option>
+            <option value="event">Event</option>
+            <option value="veranstaltung">Veranstaltung</option>
+            <option value="wichtig">Wichtig</option>
+            <option value="therapievorschlag">Therapievorschlag</option>
           </select>
           <label for="konsole-termin">Termin (nur bei Veranstaltungen, optional)</label>
           <input type="datetime-local" id="konsole-termin">
@@ -4065,12 +4079,6 @@
   updateInstallUI();
 
   renderPatientOffices();
-  (function () {
-    var stripEl = document.getElementById("poster-strip");
-    if (!stripEl) return;
-    stripEl.addEventListener("touchstart", function () { stripEl.classList.add("paused"); }, { passive: true });
-    stripEl.addEventListener("touchend", function () { setTimeout(function () { stripEl.classList.remove("paused"); }, 2500); }, { passive: true });
-  })();
   buildPosterStrip();
 
   /* Klinik-Steuerung verdrahten und erstmals anzeigen */
@@ -5220,14 +5228,18 @@
       targets.push({ id: card.id, title: t ? t.textContent.trim() : "Beitrag", img: "" });
     });
     document.querySelectorAll("#view-aktuelles [data-poster-title]").forEach(function (card) {
-      targets.push({ id: card.id, title: card.getAttribute("data-poster-title"), img: card.getAttribute("data-poster-img") || "" });
+      targets.push({ id: card.id, title: card.getAttribute("data-poster-title"), img: card.getAttribute("data-poster-img") || "", info: card.getAttribute("data-poster-info") === "1" });
     });
     targets.forEach(function (t) {
       if (!t.id) return;
       var btn = el("button", "poster-tile");
       btn.type = "button";
       btn.setAttribute("aria-label", "Zu: " + t.title);
-      if (t.img) {
+      if (t.info) {
+        var infoFace = el("span", "poster-info-face");
+        infoFace.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>';
+        btn.appendChild(infoFace);
+      } else if (t.img) {
         var im = document.createElement("img");
         im.src = t.img; im.alt = ""; im.loading = "lazy";
         btn.appendChild(im);
@@ -5245,15 +5257,7 @@
       });
       track.appendChild(btn);
     });
-    /* Für die Endlosschleife die Kacheln einmal wiederholen */
-    Array.prototype.slice.call(track.children).forEach(function (node) {
-      var clone = node.cloneNode(true);
-      clone.setAttribute("aria-hidden", "true");
-      clone.tabIndex = -1;
-      clone.addEventListener("click", function () { node.click(); });
-      track.appendChild(clone);
-    });
-    track.style.animationDuration = Math.max(24, targets.length * 7) + "s";
+
   }
 
   function renderDynamicContent(posts, notices) {
@@ -5288,7 +5292,10 @@
         var card = el("article", "card dyn-post");
         card.id = "dyn-post-" + post.id;
         var meta = el("p", "dyn-post-meta");
-        meta.appendChild(el("span", "pill", post.category === "event" ? "Veranstaltung" : "Hinweis"));
+        var catLabels = { info: "Info", event: "Event", veranstaltung: "Veranstaltung", wichtig: "Wichtig", therapievorschlag: "Therapievorschlag" };
+        var catClass = { info: "pill", event: "pill pill-event", veranstaltung: "pill pill-event", wichtig: "pill pill-wichtig", therapievorschlag: "pill pill-therapie" };
+        meta.appendChild(el("span", catClass[post.category] || "pill", catLabels[post.category] || "Info"));
+        if (post.category === "wichtig") card.classList.add("dyn-post-wichtig");
         meta.appendChild(el("span", "when", post.event_at ? fmtDateTime(post.event_at) : fmtDate(post.created_at)));
         card.appendChild(meta);
         card.appendChild(el("h3", "", post.title));
