@@ -1067,6 +1067,10 @@
   .chat-legend .dot-own{background:var(--accent);border-color:var(--accent)}
   .tab-btn{position:relative}
   .chat-dot{position:absolute;top:6px;right:calc(50% - 20px);width:10px;height:10px;border-radius:50%;background:#d33;border:2px solid var(--surface)}
+  .msg-body.deleted{color:var(--dim);font-style:italic}
+  .msg-admin-del{position:absolute;top:4px;right:6px;width:26px;height:26px;border:none;border-radius:50%;background:transparent;color:var(--dim);font-size:17px;line-height:1;cursor:pointer}
+  .msg-admin-del:hover,.msg-admin-del:focus-visible{background:#fdecea;color:#c62828}
+  .msg .bubble{position:relative}
   .konto-daten{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}
   .konto-daten dt{font-weight:700;color:var(--dim)}
   .konto-daten dd{margin:0;overflow-wrap:anywhere}
@@ -5837,8 +5841,26 @@
           }
           if (isTeam) head.appendChild(el("span", "team-badge", "Team"));
           bubble.appendChild(head);
-          bubble.appendChild(el("p", "msg-body", m.body || ""));
-          if (!own) {
+          if (m.deleted_by_admin) {
+            bubble.appendChild(el("p", "msg-body deleted", "Diese Nachricht wurde durch einen Moderator/Admin gelöscht."));
+          } else {
+            bubble.appendChild(el("p", "msg-body", m.body || ""));
+          }
+          if (!own && !m.deleted_by_admin && isAdmin() && m.id !== null && m.id !== undefined) {
+            var adminDel = el("button", "msg-admin-del", "×");
+            adminDel.type = "button";
+            adminDel.setAttribute("aria-label", "Nachricht als Admin löschen");
+            adminDel.title = "Nachricht löschen (Admin)";
+            adminDel.addEventListener("click", function () {
+              if (!window.confirm("Diese Nachricht als Moderator/Admin löschen?")) return;
+              client.from("chat_messages").update({ deleted_by_admin: true, body: "" }).eq("id", m.id).then(function (res) {
+                if (res.error) { chatStatus("Löschen fehlgeschlagen: " + res.error.message, "error"); return; }
+                loadChat();
+              });
+            });
+            bubble.appendChild(adminDel);
+          }
+          if (!own && !m.deleted_by_admin) {
             var actions = el("p", "msg-actions");
             var report = el("a", "msg-report");
             report.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg> Melden';
@@ -5983,6 +6005,9 @@
           else setChatDot();
         })
         .on("postgres_changes", { event: "DELETE", schema: "public", table: "chat_messages" }, function () {
+          if (currentView === "chat") loadChat();
+        })
+        .on("postgres_changes", { event: "UPDATE", schema: "public", table: "chat_messages" }, function () {
           if (currentView === "chat") loadChat();
         })
         .on("postgres_changes", { event: "INSERT", schema: "public", table: "admin_messages" }, function () {
