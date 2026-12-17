@@ -2446,7 +2446,7 @@
           <p class="status" id="konsole-hinweis-status" role="status" aria-live="polite"></p>
         </section>
 
-        <section class="card konsole-box" aria-label="Veröffentlichte Beiträge und Hinweise">
+        <section class="card konsole-box" aria-label="Abwesenheiten">
           <h3>Abwesenheiten (Laufschrift)</h3>
           <p class="view-sub">Namen der Mitarbeiter, die heute nicht im Haus sind – sie erscheinen in der Laufschrift unter „Aktuelles“. Namen mit Komma trennen. Für morgen kannst du die Namen schon heute eintragen, sie erscheinen erst morgen.</p>
           <label for="abwesenheit-datum">Tag</label>
@@ -2458,8 +2458,11 @@
             <button type="button" class="btn ghost" id="abwesenheit-niemand">Niemand abwesend</button>
           </div>
           <p class="status" id="abwesenheit-status" role="status" aria-live="polite"></p>
-          <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
-          <h3>Entlassung melden</h3>
+        </section>
+
+        <section class="card konsole-box" aria-label="Entlassungen">
+          <h3>Entlassungen</h3>
+          <h4 style="margin:4px 0 6px">Entlassung melden</h4>
           <p class="view-sub">Patient wird entlassen? Trage Nachname und Briefkastennummer ein. Das Konto wird am Entlassungstag gelöscht, die Briefkastennummer wird frei. Bestätigung kommt per E-Mail an info@ringgengo.de und als System-Nachricht in dein Postfach. Alternativ: E-Mail an info@ringgengo.de mit Betreff „Entlassungen“ und Nachname + Briefkastennummer im Text.</p>
           <label for="entlassung-nachname">Nachname des Patienten</label>
           <input type="text" id="entlassung-nachname" placeholder="z. B. Mustermann" autocomplete="off">
@@ -2473,7 +2476,9 @@
           <p class="status" id="entlassung-status" role="status" aria-live="polite"></p>
           <h4 style="margin:14px 0 6px">Zuletzt gemeldete Entlassungen</h4>
           <ul class="konsole-list" id="entlassung-liste"></ul>
-          <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+        </section>
+
+        <section class="card konsole-box" aria-label="Veröffentlichte Beiträge und Hinweise">
           <h3 id="konsole-liste-titel">Meine Beiträge &amp; Hinweise</h3>
           <ul class="konsole-list" id="konsole-liste"></ul>
           <p class="status" id="konsole-liste-status" role="status" aria-live="polite"></p>
