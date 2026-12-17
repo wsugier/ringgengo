@@ -1350,7 +1350,7 @@
     position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:60;
     width:min(480px,100%);background:var(--surface);border-top:1px solid var(--border);
     box-shadow:var(--shadow-nav);
-    display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+    display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
     padding:6px 4px calc(4px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   }
   @supports (backdrop-filter:blur(8px)){
@@ -1366,6 +1366,8 @@
     transition:background-color .15s ease,color .15s ease;
   }
   .tab-btn .tab-icon svg{width:22px;height:22px}
+  #tab-mein .tab-icon{width:58px;height:38px}
+  #tab-mein .tab-icon svg{width:28px;height:28px}
   .tab-btn[aria-current="page"]{color:var(--heading);font-weight:700}
   .tab-btn[aria-current="page"] .tab-icon{background:var(--accent);color:var(--on-accent)}
   .tab-btn .tab-label{display:flex;flex-direction:column;align-items:center;min-height:26px}
@@ -2192,9 +2194,6 @@
           </div>
           </div>
           <div class="tile">
-            
-          </div>
-          <div class="tile">
             <div class="tile-row">
               <button type="button" class="tile-open" data-mein-open="kueche" aria-label="Meine Küche öffnen">
                 <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V2M7 2v20M20 15V2a5 5 0 0 0-3 5v6a2 2 0 0 0 2 2h1Zm0 0v7"/></svg></span>
@@ -2717,8 +2716,12 @@
       <span class="tab-label">Chat</span>
     </button>
     <button type="button" class="tab-btn" data-tab="mein" id="tab-mein">
-      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span class="tab-badge" id="mein-tab-badge" hidden>0</span></span>
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>
       <span class="tab-label"><span>Mein</span><span class="nowrap">RinggenGO!</span></span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="postfach" id="tab-postfach" aria-label="Postfach öffnen">
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span class="tab-badge" id="mein-tab-badge" hidden>0</span></span>
+      <span class="tab-label">Postfach</span>
     </button>
     <button type="button" class="tab-btn" data-tab="tipps">
       <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5A6 6 0 1 0 7.5 11.5c.8.8 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg></span>
@@ -4658,10 +4661,7 @@
     document.querySelectorAll("[data-view]").forEach(function (section) {
       section.hidden = section.getAttribute("data-view") !== name;
     });
-    document.querySelectorAll("[data-tab]").forEach(function (btn) {
-      if (btn.getAttribute("data-tab") === name) btn.setAttribute("aria-current", "page");
-      else btn.removeAttribute("aria-current");
-    });
+    syncTabs();
     window.scrollTo(0, 0);
     if (name === "chat" && currentUser) { loadChat(); }
     if (name === "aktuelles") { loadDynamicContent(); renderAbsenceBanner(); }
@@ -4711,9 +4711,19 @@
     chatUnread = 0;
     renderChatBadge();
   }
+  function syncTabs() {
+    var postfachOpen = currentView === "mein" && !document.getElementById("mein-postfach").hidden;
+    document.querySelectorAll("[data-tab]").forEach(function (btn) {
+      var t = btn.getAttribute("data-tab");
+      var active = postfachOpen ? t === "postfach" : t === currentView;
+      if (active) btn.setAttribute("aria-current", "page");
+      else btn.removeAttribute("aria-current");
+    });
+  }
   document.querySelectorAll("[data-tab]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var name = btn.getAttribute("data-tab");
+      if (name === "postfach") { switchView("mein"); openMein("postfach"); return; }
       switchView(name);
       if (name === "mein") openMein(null);
     });
@@ -4764,6 +4774,7 @@
     else if (!sub) loadPostfach(false);
     if (sub === "konsole" || sub === "freizeit") loadDynamicContent();
     if (sub === "konto") renderKonto();
+    syncTabs();
   }
   document.querySelectorAll("[data-mein-open]").forEach(function (btn) {
     btn.addEventListener("click", function () { openMein(btn.getAttribute("data-mein-open")); });
