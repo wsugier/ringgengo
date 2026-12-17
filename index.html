@@ -1031,18 +1031,32 @@
     font-size:15px;font-weight:600;color:var(--dim);min-height:40px;
   }
   .channel-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-  .chat-messages{display:grid;gap:12px;margin-bottom:16px}
-  .msg{display:flex;justify-content:flex-start}
+  .chat-messages{display:grid;gap:3px;margin-bottom:16px;background:#ECE5DD;border-radius:16px;padding:14px 10px}
+  html[data-theme="dark"] .chat-messages{background:#20262e}
+  .msg{display:flex;justify-content:flex-start;margin-top:2px}
   .msg.own{justify-content:flex-end}
   .bubble{
-    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-    padding:13px 15px;max-width:88%;overflow-wrap:anywhere;box-shadow:var(--shadow-sm);
+    background:#fff;border:0;border-radius:10px;border-top-left-radius:0;
+    padding:7px 9px 6px;max-width:82%;overflow-wrap:anywhere;box-shadow:0 1px 1px rgba(0,0,0,.13);
+    color:#111;
   }
-  .msg.own .bubble{background:var(--accent);border-color:var(--accent);color:var(--on-accent);position:relative;padding-right:44px}
-  .bubble .msg-head{font-size:15px;font-weight:700;color:var(--accent);margin-bottom:3px}
-  .msg.own .bubble .msg-head{color:var(--on-accent);opacity:.88}
-  .bubble .msg-head time{font-weight:400;color:var(--dim);margin-left:8px}
-  .msg.own .bubble .msg-head time{color:var(--on-accent);opacity:.75}
+  html[data-theme="dark"] .bubble{background:#2a313b;color:#f2f2f2}
+  .msg.own .bubble{background:#FFE3B3;border-top-left-radius:10px;border-top-right-radius:0;color:#111}
+  html[data-theme="dark"] .msg.own .bubble{background:#8a5a1d;color:#fff}
+  .chat-day{justify-self:center;background:rgba(255,255,255,.92);color:#54656f;font-size:12.5px;font-weight:600;border-radius:8px;padding:4px 12px;margin:10px 0 6px;box-shadow:0 1px 1px rgba(0,0,0,.13)}
+  html[data-theme="dark"] .chat-day{background:#2a313b;color:#aebac1}
+  .msg-time{display:block;text-align:right;font-size:11.5px;color:#667781;margin-top:2px}
+  .msg.own .msg-time{color:#8a6d3b}
+  html[data-theme="dark"] .msg-time{color:#aebac1}
+  .emoji-panel{display:flex;flex-wrap:wrap;gap:2px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:8px;margin-bottom:8px;max-height:180px;overflow-y:auto}
+  .emoji-panel button{border:0;background:none;font-size:24px;line-height:1.2;padding:5px;border-radius:8px;cursor:pointer;min-width:42px;min-height:42px}
+  .emoji-panel button:hover,.emoji-panel button:focus-visible{background:var(--surface-muted,#eef1f6)}
+  .emoji-toggle{border:0;background:none;font-size:0;padding:8px;border-radius:50%;cursor:pointer;align-self:flex-end}
+  .emoji-toggle svg{width:26px;height:26px;color:var(--dim);display:block}
+  .bubble .msg-head{font-size:14px;font-weight:700;color:#c2570a;margin-bottom:2px}
+  .msg.own .bubble .msg-head{color:#8a5a1d}
+  html[data-theme="dark"] .bubble .msg-head{color:#ffb066}
+  html[data-theme="dark"] .msg.own .bubble .msg-head{color:#ffd9a0}
   .bubble .msg-body{white-space:pre-wrap}
   .bubble .msg-actions{margin-top:8px;display:flex;gap:16px}
   .msg-report{
@@ -1051,13 +1065,13 @@
   }
   .msg-report svg{width:15px;height:15px}
   .msg-delete{
-    position:absolute;top:6px;right:6px;width:34px;height:34px;min-height:34px;border:0;border-radius:50%;
-    background:none;color:var(--on-accent);font-size:20px;line-height:1;display:grid;place-items:center;opacity:.85;
+    position:absolute;top:2px;right:4px;width:30px;height:30px;min-height:30px;border:0;border-radius:50%;
+    background:none;color:#8a6d3b;font-size:18px;line-height:1;display:grid;place-items:center;opacity:.85;
   }
   .msg-delete:hover{opacity:1;background:rgba(255,255,255,.18)}
-  .msg.admin .bubble{background:#1F4E9C;border-color:#1F4E9C;color:#fff}
+  .msg.admin .bubble{background:#1F4E9C;color:#fff}
   .msg.admin .bubble .msg-head{color:#fff}
-  .msg.admin .bubble .msg-head time{color:#fff;opacity:.75}
+  .msg.admin .msg-time{color:#cfddf5}
   .msg.admin .bubble .msg-report{color:#fff;opacity:.85}
   .team-badge{display:inline-block;background:#FFC400;color:#1F4E9C;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:2px;letter-spacing:.02em}
   .chat-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 12px;font-size:13px;color:var(--dim)}
@@ -2111,10 +2125,14 @@
       <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
 
       <div class="chat-form-card">
+        <div class="emoji-panel" id="emoji-panel" hidden aria-label="Emoticons wählen"></div>
         <form class="chat-form" id="chat-form">
+          <button type="button" class="emoji-toggle" id="emoji-toggle" aria-label="Emoticons öffnen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </button>
           <div class="field">
             <label for="chat-input" class="sr-only" id="chat-as-label">Nachricht schreiben</label>
-            <textarea id="chat-input" rows="2" maxlength="500" placeholder="Schreiben…"></textarea>
+            <textarea id="chat-input" rows="2" maxlength="500" placeholder="Nachricht"></textarea>
           </div>
           <button type="submit" class="btn" id="chat-send" aria-label="Nachricht senden">
             <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
@@ -6012,26 +6030,35 @@
           box.appendChild(el("p", "chat-empty", "In diesem Kanal gibt es noch keine Nachrichten. Schreib gern die erste!"));
           return;
         }
+        var lastDay = "";
         messages.forEach(function (m) {
           var own = currentUser && m.user_id === currentUser.id;
           var isTeam = m.sender_role === "admin";
-          var row = el("div", "msg" + (own ? " own" : "") + (isTeam ? " admin" : ""));
-          var bubble = el("div", "bubble");
-          var head = el("p", "msg-head", kurzName(m.display_name || "Patient"));
-          if (m.created_at) {
-            var d = new Date(m.created_at);
-            if (!isNaN(d.getTime())) {
-              head.appendChild(el("time", null, d.toLocaleTimeString("de-DE", {
-                hour: "2-digit", minute: "2-digit"
-              }) + " Uhr"));
+          var d = m.created_at ? new Date(m.created_at) : null;
+          if (d && !isNaN(d.getTime())) {
+            var dayKey = d.toLocaleDateString("de-DE");
+            if (dayKey !== lastDay) {
+              lastDay = dayKey;
+              var todayKey = new Date().toLocaleDateString("de-DE");
+              var yest = new Date(Date.now() - 86400000).toLocaleDateString("de-DE");
+              var label = dayKey === todayKey ? "Heute" : (dayKey === yest ? "Gestern" : d.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric" }));
+              box.appendChild(el("div", "chat-day", label));
             }
           }
-          if (isTeam) head.appendChild(el("span", "team-badge", "Team"));
-          bubble.appendChild(head);
+          var row = el("div", "msg" + (own ? " own" : "") + (isTeam ? " admin" : ""));
+          var bubble = el("div", "bubble");
+          if (!own) {
+            var head = el("p", "msg-head", kurzName(m.display_name || "Patient"));
+            if (isTeam) head.appendChild(el("span", "team-badge", "Team"));
+            bubble.appendChild(head);
+          }
           if (m.deleted_by_admin) {
             bubble.appendChild(el("p", "msg-body deleted", "Diese Nachricht wurde durch einen Moderator/Admin gelöscht."));
           } else {
             bubble.appendChild(el("p", "msg-body", m.body || ""));
+          }
+          if (d && !isNaN(d.getTime())) {
+            bubble.appendChild(el("span", "msg-time", d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })));
           }
           if (!own && !m.deleted_by_admin && isAdmin() && m.id !== null && m.id !== undefined) {
             var adminDel = el("button", "msg-admin-del", "×");
@@ -6130,6 +6157,39 @@
     });
   });
   document.getElementById("chat-refresh").addEventListener("click", loadChat);
+  (function setupEmoji() {
+    var panel = document.getElementById("emoji-panel");
+    var toggle = document.getElementById("emoji-toggle");
+    var input = document.getElementById("chat-input");
+    if (!panel || !toggle || !input) return;
+    var emojis = ["😀","😁","😂","🤣","😊","😍","😘","😎","🤗","🤔","😴","😷","🤒","👍","👎","👏","🙏","💪","🔥","❤️","💚","💙","🧡","⭐","🌞","🌧️","☕","🍰","⚽","🏐","🎯","🏓","🏸","🚶","🌲","📚","🎵","🎸","✅","❌","❓","❗","👋","✌️","🙂","😉","😅","🥳","🎄","🎆"];
+    emojis.forEach(function (e) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = e;
+      b.setAttribute("aria-label", "Emoticon " + e);
+      b.addEventListener("click", function () {
+        var start = input.selectionStart || input.value.length;
+        var end = input.selectionEnd || input.value.length;
+        input.value = input.value.slice(0, start) + e + input.value.slice(end);
+        input.focus();
+        var pos = start + e.length;
+        try { input.setSelectionRange(pos, pos); } catch (err) {}
+      });
+      panel.appendChild(b);
+    });
+    toggle.addEventListener("click", function () {
+      panel.hidden = !panel.hidden;
+      if (!panel.hidden) input.focus();
+    });
+    input.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" && !ev.shiftKey) {
+        ev.preventDefault();
+        var form = document.getElementById("chat-form");
+        if (form.requestSubmit) form.requestSubmit();
+      }
+    });
+  })();
   document.getElementById("chat-form").addEventListener("submit", function (event) {
     event.preventDefault();
     if (!client || !currentUser) return;
