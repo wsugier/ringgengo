@@ -5199,12 +5199,11 @@
     var list = document.getElementById("konsole-liste");
     if (!list || !currentUser) return;
     var title = document.getElementById("konsole-liste-titel");
-    if (title) title.textContent = isSuperAdmin() ? "Alle Beiträge & Hinweise" : "Meine Beiträge & Hinweise";
+    if (title) title.textContent = "Alle Beiträge & Hinweise";
     list.innerHTML = "";
-    var mine = function (row) { return isSuperAdmin() || row.created_by === currentUser.id; };
     var items = [];
-    (posts || []).filter(mine).forEach(function (p) { items.push({ kind: "post", row: p }); });
-    (notices || []).filter(mine).forEach(function (n) { items.push({ kind: "notice", row: n }); });
+    (posts || []).forEach(function (p) { items.push({ kind: "post", row: p }); });
+    (notices || []).forEach(function (n) { items.push({ kind: "notice", row: n }); });
     items.sort(function (a, b) { return String(b.row.created_at).localeCompare(String(a.row.created_at)); });
     if (!items.length) {
       list.appendChild(el("li", "", "Noch nichts veröffentlicht."));
@@ -5215,7 +5214,7 @@
       var head = el("div", "kl-head");
       head.appendChild(el("b", "", item.kind === "post" ? item.row.title : (NOTICE_AREAS[item.row.area] || "Hinweis") + ": " + item.row.text));
       head.appendChild(el("time", "", fmtDateTime(item.row.created_at)));
-      if (isSuperAdmin() && item.row.author_name) head.appendChild(el("span", "", "von " + item.row.author_name));
+      if (item.row.author_name) head.appendChild(el("span", "", "von " + item.row.author_name));
       var del = el("button", "btn ghost small-btn konsole-del", "Löschen");
       del.type = "button";
       del.addEventListener("click", function () {
