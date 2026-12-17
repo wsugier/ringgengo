@@ -2252,6 +2252,12 @@
             <p class="status" id="password-status" role="status" aria-live="polite"></p>
           </form>
         </section>
+<section class="card" id="push-card" aria-label="Benachrichtigungen">
+          <h3>Benachrichtigungen</h3>
+          <p>Push-Meldungen aufs Handy, wenn es eine neue Chat- oder Postfach-Nachricht gibt – auch wenn RinggenGO! geschlossen ist. Geht nur, wenn RinggenGO! als App installiert ist (iPhone: über Safari zum Home-Bildschirm).</p>
+          <p id="push-status" class="small muted"></p>
+          <button type="button" class="btn" id="push-toggle" hidden>Benachrichtigungen einschalten</button>
+        </section>
 <div class="card" id="app-install-card">
           <h3>RinggenGO! als App installieren</h3>
           <p>Installiere RinggenGO! auf deinem Handy – dann hast du ein eigenes Symbol auf dem Startbildschirm und die App startet wie eine richtige App.</p>
@@ -2740,6 +2746,7 @@
   "use strict";
 
   var SUPABASE_URL = "https://btygsgqsfcpdjjskhnas.supabase.co";
+  var VAPID_PUBLIC_KEY = "BLRiYuQ7eXJuTjOT0pZ24EtQThmaOeyrMqQB4KCOSEgWmqc6d85AEp5kiiyPNUo9nEKaUz3GfhJoeY0wCtoclWs";
   var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ0eWdzZ3FzZmNwZGpqc2tobmFzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNTk1OTUsImV4cCI6MjExMjgzNTU5NX0.AW3WgLUh8H3Jw8PRu_3-7NriOoxCD5oPKUr-hoQ9PNQ";
   var WEEKDAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
   var WEEKDAYS_SHORT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
@@ -4645,6 +4652,7 @@
       if (parsed.ok) {
         bodyInput.value = "";
         loadPostfach(false);
+        notifyPush({ kind: "postfach", nachname: nachname, briefkasten: briefkasten, sender_name: kurzName(displayNameOf(currentUser) || "Patient") });
       }
     }).catch(function () {
       setBusy(button, false, "", "Nachricht senden");
@@ -4773,7 +4781,7 @@
     if (sub === "postfach") loadPostfach(postfachTab === "eingang");
     else if (!sub) loadPostfach(false);
     if (sub === "konsole" || sub === "freizeit") loadDynamicContent();
-    if (sub === "konto") renderKonto();
+    if (sub === "konto") { renderKonto(); refreshPushUI(); }
     syncTabs();
   }
   document.querySelectorAll("[data-mein-open]").forEach(function (btn) {
@@ -5985,11 +5993,91 @@
       input.value = "";
       chatStatus("Gespeichert ✓ Nachricht gesendet.", "ok");
       loadChat();
+      notifyPush({ kind: "chat", channel_label: CHANNELS[currentChannel] || "Chat", sender_name: kurzName(displayNameOf(currentUser) || "Patient") });
     }).catch(function (error) {
       setBusy(button, false, "", "Senden");
       chatStatus(saveErrorMessage("Die Nachricht", error), "error");
     });
   });
+
+  /* ---------- Push-Benachrichtigungen (Web Push) ---------- */
+  function urlBase64ToUint8Array(base64String) {
+    var padding = "=".repeat((4 - base64String.length % 4) % 4);
+    var base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+    var raw = window.atob(base64);
+    var arr = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
+    return arr;
+  }
+  function pushSupported() {
+    return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  }
+  function refreshPushUI() {
+    var btn = document.getElementById("push-toggle");
+    var status = document.getElementById("push-status");
+    if (!btn || !status) return;
+    if (!pushSupported()) {
+      status.textContent = "Dieses Gerät oder dieser Browser unterstützt keine Push-Meldungen. Auf dem iPhone RinggenGO! bitte über Safari zum Home-Bildschirm hinzufügen und von dort öffnen.";
+      btn.hidden = true;
+      return;
+    }
+    if (Notification.permission === "denied") {
+      status.textContent = "Benachrichtigungen sind für RinggenGO! blockiert. Bitte in den Geräte-Einstellungen für RinggenGO! erlauben.";
+      btn.hidden = true;
+      return;
+    }
+    navigator.serviceWorker.ready.then(function (reg) {
+      return reg.pushManager.getSubscription();
+    }).then(function (sub) {
+      btn.hidden = false;
+      if (sub) {
+        status.textContent = "Benachrichtigungen sind eingeschaltet.";
+        btn.textContent = "Benachrichtigungen ausschalten";
+      } else {
+        status.textContent = "Benachrichtigungen sind ausgeschaltet.";
+        btn.textContent = "Benachrichtigungen einschalten";
+      }
+    }).catch(function () {
+      btn.hidden = false;
+    });
+  }
+  var pushToggleBtn = document.getElementById("push-toggle");
+  if (pushToggleBtn) pushToggleBtn.addEventListener("click", function () {
+    if (!client || !currentUser) return;
+    navigator.serviceWorker.ready.then(function (reg) {
+      return reg.pushManager.getSubscription().then(function (sub) {
+        if (sub) {
+          return client.from("push_subscriptions").delete().eq("endpoint", sub.endpoint).then(function () {
+            return sub.unsubscribe();
+          }).then(function () { refreshPushUI(); });
+        }
+        return Notification.requestPermission().then(function (perm) {
+          if (perm !== "granted") { refreshPushUI(); return null; }
+          return reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+          }).then(function (newSub) {
+            var json = newSub.toJSON();
+            return client.from("push_subscriptions").upsert({
+              user_id: currentUser.id,
+              endpoint: json.endpoint,
+              p256dh: json.keys.p256dh,
+              auth: json.keys.auth
+            }, { onConflict: "endpoint" }).then(function (res) {
+              if (res.error) console.warn("Push-Abo speichern fehlgeschlagen", res.error);
+              refreshPushUI();
+            });
+          });
+        });
+      });
+    }).catch(function (e) { console.warn("Push-Umschalten fehlgeschlagen", e); refreshPushUI(); });
+  });
+  function notifyPush(payload) {
+    try {
+      if (!client || !currentUser) return;
+      client.functions.invoke("push-senden", { body: payload }).catch(function () {});
+    } catch (e) {}
+  }
 
   /* ---------- Auto-Refresh (2 Min.) und Echtzeit ---------- */
   function refreshAll() {
