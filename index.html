@@ -2078,7 +2078,7 @@
       <!-- 3. Öffnungszeiten -->
       <section class="clinic-block" id="clinic-panel-oeffnungszeiten" role="tabpanel" aria-labelledby="clinic-tab-oeffnungszeiten" data-clinic-panel="oeffnungszeiten" tabindex="0" hidden>
         <h3 class="clinic-section-title">Öffnungszeiten</h3>
-        <p class="clinic-section-sub">Fitnessstudio, Kasse, Medikamenten Ausgabe, Medizinische Abteilung, Sauna, Speisesaal und Zentrale – antippen, um die Zeiten zu sehen. Der heutige Tag ist hervorgehoben.</p>
+        <p class="clinic-section-sub">Fitnessstudio, Kasse, Kegelbahn, Medikamenten Ausgabe, Medizinische Abteilung, Sauna, Speisesaal und Zentrale – antippen, um die Zeiten zu sehen. Der heutige Tag ist hervorgehoben.</p>
         <div id="opening-hours"></div>
       </section>
 
@@ -3698,6 +3698,14 @@
         "Türe abschließen",
         "Neue Saunaaufgüsse gibt es bei der Putzmittelausgabe (mittwochs 13:00–14:00 Uhr, Haus Pfalz UG)"
       ] },
+    { id: "kegelbahn", title: "Kegelbahn",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.4"/><path d="M12 7.4c-1.8 1.2-2.6 3-2.6 5 0 3.4 1.2 4.6 2.6 7.6 1.4-3 2.6-4.2 2.6-7.6 0-2-.8-3.8-2.6-5Z"/><path d="M4 21h16"/></svg>',
+      days: [[clinicRange("17:30", "21:00")], [clinicRange("17:30", "21:00")],
+             [clinicRange("17:30", "21:00")], [clinicRange("17:30", "21:00")],
+             [clinicRange("17:30", "22:00")],
+             [clinicRange("10:00", "22:00")],
+             [clinicRange("10:00", "21:00")]],
+      note: "Samstags und an Feiertagen 10:00–22:00 Uhr. Ansprechpartner: Hans-Peter Graf, Tel. (270)." },
     { id: "zentrale", title: "Zentrale",
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></svg>',
       days: [[clinicRange("9:00", "12:00"), clinicRange("14:00", "15:00")],
