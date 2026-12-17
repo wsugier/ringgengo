@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<script>try{var t=localStorage.getItem("ringgengo-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<script>document.documentElement.setAttribute("data-theme","light");</script>
 <meta name="description" content="RinggenGO! – Patienten-App der Fachklinik Ringgenhof: Aktuelles, Klinik, Chat, Mein Therapieplan, Meine Küche und Mein Freizeit. Zugang nur nach Anmeldung." />
 <link rel="icon" href="assets/icon-192.png" />
 <link rel="manifest" href="manifest.webmanifest" />
@@ -2125,16 +2125,6 @@
           </button>
         </div>
 
-        <div class="clinic-chips" role="group" aria-label="Ansprechpartner nach Bereich filtern" id="staff-filters">
-          <button type="button" class="filter-btn" data-staff-filter="alle" aria-pressed="true">Alle</button>
-          <button type="button" class="filter-btn" data-staff-filter="leitung" aria-pressed="false">Leitung</button>
-          <button type="button" class="filter-btn" data-staff-filter="fachabteilungen" aria-pressed="false">Fachabteilungen</button>
-          <button type="button" class="filter-btn" data-staff-filter="medizin" aria-pressed="false">Medizin</button>
-          <button type="button" class="filter-btn" data-staff-filter="therapie" aria-pressed="false">Therapie</button>
-          <button type="button" class="filter-btn" data-staff-filter="verwaltung" aria-pressed="false">Verwaltung</button>
-          <button type="button" class="filter-btn" data-staff-filter="nacht" aria-pressed="false">Nacht-/Wochendienst</button>
-        </div>
-
         <div id="staff-hits-wrap" hidden>
           <p class="clinic-count" id="staff-hits-count" role="status" style="margin-top:0"></p>
           <ul class="staff-hits" id="staff-hits"></ul>
@@ -3147,17 +3137,11 @@
     var dark = theme === "dark";
     themeLightBtn.setAttribute("aria-pressed", dark ? "false" : "true");
     themeDarkBtn.setAttribute("aria-pressed", dark ? "true" : "false");
-    if (save) { try { localStorage.setItem("ringgengo-theme", theme); } catch (e) {} }
   }
-  var savedTheme = null;
-  try { savedTheme = localStorage.getItem("ringgengo-theme"); } catch (e) {}
-  if (savedTheme === "dark" || savedTheme === "light") {
-    applyTheme(savedTheme, false);
-  } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-    applyTheme("dark", false);
-  }
-  themeLightBtn.addEventListener("click", function () { applyTheme("light", true); });
-  themeDarkBtn.addEventListener("click", function () { applyTheme("dark", true); });
+  /* Start immer hell – die Dunkel-Wahl gilt nur für die laufende Sitzung */
+  applyTheme("light", false);
+  themeLightBtn.addEventListener("click", function () { applyTheme("light", false); });
+  themeDarkBtn.addEventListener("click", function () { applyTheme("dark", false); });
 
   /* ---------- „i“-Erklärungen aufklappen (wie in der App) ---------- */
   [["welcome-info-btn", "welcome-info-panel", "welcome-info-close", "RinggenGO!"],
@@ -4196,12 +4180,6 @@
         staffSearch.focus();
       });
     }
-    document.querySelectorAll("[data-staff-filter]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        setStaffArea(btn.getAttribute("data-staff-filter"));
-      });
-    });
-
     /* Unter-Navigation: Antippen zeigt nur den gewählten Bereich */
     var clinicTabs = Array.prototype.slice.call(document.querySelectorAll("[data-clinic-tab]"));
     function selectClinicTab(name, focusTab) {
