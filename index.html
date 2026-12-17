@@ -1443,6 +1443,8 @@
   .postfach-vorschlag small{display:block;color:var(--dim);font-size:14px;line-height:1.35}
   .postfach-vorschlag-empty{padding:12px 14px;color:var(--dim);margin:0}
   .tab-btn .tab-label .nowrap{white-space:nowrap;font-size:10px;letter-spacing:-.02em}
+.post-photo{width:100%;border-radius:12px;display:block;margin:0 0 10px}
+.zuordnung-meta{font-size:13px;color:#5a6478}
 </style>
 </head>
 <body>
@@ -2298,8 +2300,13 @@
           <input type="text" id="konsole-titel" placeholder="Titel des Beitrags">
           <label for="konsole-text">Text</label>
           <textarea id="konsole-text" rows="5" placeholder="Beitragstext – oder oben mit KI formulieren lassen"></textarea>
+          <label for="konsole-foto">Foto (optional, erscheint oben im Beitrag)</label>
+          <input type="file" id="konsole-foto" accept="image/*">
+          <p class="status" id="konsole-foto-info" role="status" aria-live="polite"></p>
+          <label id="konsole-foto-loeschen-wrap" hidden><input type="checkbox" id="konsole-foto-loeschen"> Vorhandenes Foto entfernen</label>
           <div class="konsole-actions">
             <button type="button" class="btn" id="konsole-veroeffentlichen">Beitrag veröffentlichen</button>
+            <button type="button" class="btn ghost" id="konsole-abbrechen" hidden>Bearbeiten abbrechen</button>
           </div>
           <p class="status" id="konsole-beitrag-status" role="status" aria-live="polite"></p>
         </section>
@@ -2352,6 +2359,27 @@
           <p class="status" id="entlassung-status" role="status" aria-live="polite"></p>
           <h4 style="margin:14px 0 6px">Zuletzt gemeldete Entlassungen</h4>
           <ul class="konsole-list" id="entlassung-liste"></ul>
+        </section>
+
+        <section class="card konsole-box" aria-label="Code-Zuordnung">
+          <h3>Code-Zuordnung (Patienten)</h3>
+          <p class="view-sub">Welcher Einladungscode gehört zu welchem Patienten – immer aktuell aus der Datenbank. Entlassene Patienten bleiben mit Entlassungsdatum sichtbar.</p>
+          <label for="zuordnung-suche">Suchen (Code oder Name)</label>
+          <input type="text" id="zuordnung-suche" placeholder="z. B. RG- oder Sugier" autocomplete="off">
+          <label for="zuordnung-filter">Anzeigen</label>
+          <select id="zuordnung-filter">
+            <option value="alle">Alle Codes</option>
+            <option value="vergeben">Nur vergebene</option>
+            <option value="frei">Nur freie</option>
+            <option value="entlassen">Nur entlassene</option>
+            <option value="admin">Nur Admin-Codes</option>
+          </select>
+          <p class="status" id="zuordnung-status" role="status" aria-live="polite"></p>
+          <ul class="konsole-list" id="zuordnung-liste"></ul>
+          <div class="konsole-actions">
+            <button type="button" class="btn ghost" id="zuordnung-drucken">Liste drucken</button>
+            <button type="button" class="btn ghost" id="zuordnung-neu">Aktualisieren</button>
+          </div>
         </section>
 
         <section class="card konsole-box" aria-label="Veröffentlichte Beiträge und Hinweise">
@@ -5155,6 +5183,14 @@
         if (post.category === "wichtig") card.classList.add("dyn-post-wichtig");
         meta.appendChild(el("span", "when", post.event_at ? fmtDateTime(post.event_at) : fmtDate(post.created_at)));
         card.appendChild(meta);
+        if (post.image_url) {
+          var img = document.createElement("img");
+          img.className = "post-photo";
+          img.src = post.image_url;
+          img.alt = "";
+          img.loading = "lazy";
+          card.appendChild(img);
+        }
         card.appendChild(el("h3", "", post.title));
         if (post.body) {
           var body = el("p", "", post.body);
@@ -5167,6 +5203,68 @@
     buildPosterStrip();
   }
 
+  var zuordnungRows = [];
+  function renderZuordnung() {
+    var list = document.getElementById("zuordnung-liste");
+    if (!list) return;
+    var suche = (document.getElementById("zuordnung-suche").value || "").toLowerCase();
+    var filter = document.getElementById("zuordnung-filter").value;
+    list.innerHTML = "";
+    var shown = 0;
+    zuordnungRows.forEach(function (r) {
+      var status = r.entlassen_am ? "entlassen" : (r.registriert_am ? "vergeben" : "frei");
+      if (filter === "admin" && r.role !== "admin") return;
+      if (filter !== "alle" && filter !== "admin" && status !== filter) return;
+      if (filter === "admin" && r.role !== "admin") return;
+      var hay = (r.code + " " + (r.patient_name || "")).toLowerCase();
+      if (suche && hay.indexOf(suche) < 0) return;
+      shown++;
+      var li = el("li");
+      var head = el("div", "kl-head");
+      head.appendChild(el("b", "", r.code));
+      var txt = status === "frei" ? "Frei" :
+        status === "entlassen" ? (r.patient_name || "Patient") + " · BK " + (r.briefkasten || "-") + " · entlassen am " + fmtDate(r.entlassen_am) :
+        (r.patient_name || "Patient") + " · BK " + (r.briefkasten || "-") + " · seit " + fmtDate(r.registriert_am);
+      head.appendChild(el("span", "zuordnung-meta", txt));
+      li.appendChild(head);
+      list.appendChild(li);
+    });
+    var st = document.getElementById("zuordnung-status");
+    if (st) st.textContent = shown + " von " + zuordnungRows.length + " Codes angezeigt.";
+    if (!shown) list.appendChild(el("li", "", "Keine Codes für diese Auswahl."));
+  }
+  function loadZuordnung() {
+    if (!client || !currentUser || !isAdmin()) return;
+    client.rpc("admin_invite_overview").then(function (res) {
+      if (res.error) {
+        var st = document.getElementById("zuordnung-status");
+        if (st) st.textContent = "Zuordnung konnte nicht geladen werden: " + res.error.message;
+        return;
+      }
+      zuordnungRows = res.data || [];
+      renderZuordnung();
+    }).catch(function () {});
+  }
+  ["zuordnung-suche", "zuordnung-filter"].forEach(function (id) {
+    var elm = document.getElementById(id);
+    if (elm) elm.addEventListener("input", renderZuordnung);
+  });
+  var zuNeu = document.getElementById("zuordnung-neu");
+  if (zuNeu) zuNeu.addEventListener("click", loadZuordnung);
+  var zuDruck = document.getElementById("zuordnung-drucken");
+  if (zuDruck) zuDruck.addEventListener("click", function () {
+    var rows = zuordnungRows.map(function (r) {
+      var status = r.entlassen_am ? "Entlassen " + fmtDate(r.entlassen_am) : (r.registriert_am ? "Vergeben seit " + fmtDate(r.registriert_am) : "Frei");
+      return "<tr><td>" + r.code + "</td><td>" + (r.patient_name || "") + "</td><td>" + (r.briefkasten || "") + "</td><td>" + status + "</td></tr>";
+    }).join("");
+    var w = window.open("", "_blank");
+    if (!w) return;
+    w.document.write("<!DOCTYPE html><html lang='de'><head><meta charset='utf-8'><title>RinggenGO! – Code-Zuordnung</title><style>body{font-family:Arial,sans-serif}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:5px 8px;font-size:13px;text-align:left}</style></head><body><h2>RinggenGO! – Code-Zuordnung</h2><table><tr><th>Code</th><th>Patient</th><th>Briefkasten</th><th>Status</th></tr>" + rows + "</table></body></html>");
+    w.document.close();
+    w.focus();
+    w.print();
+  });
+
   function loadDynamicContent() {
     if (!client) return Promise.resolve();
     return Promise.all([
@@ -5178,6 +5276,7 @@
       renderDynamicContent(posts, notices);
       renderKonsoleList(posts, notices);
       renderEntlassungListe();
+      loadZuordnung();
     }).catch(function () { /* dynamische Inhalte sind Zusatz, Fehler still ignorieren */ });
   }
 
@@ -5291,6 +5390,12 @@
       head.appendChild(el("b", "", item.kind === "post" ? item.row.title : (NOTICE_AREAS[item.row.area] || "Hinweis") + ": " + item.row.text));
       head.appendChild(el("time", "", fmtDateTime(item.row.created_at)));
       if (item.row.author_name) head.appendChild(el("span", "", "von " + kurzName(item.row.author_name)));
+      if (item.kind === "post") {
+        var editBtn = el("button", "btn ghost small-btn", "Bearbeiten");
+        editBtn.type = "button";
+        editBtn.addEventListener("click", function () { startPostEdit(item.row); });
+        head.appendChild(editBtn);
+      }
       var del = el("button", "btn ghost small-btn konsole-del", "Löschen");
       del.type = "button";
       del.addEventListener("click", function () {
@@ -5396,6 +5501,52 @@
       }).finally(function () { kiBtn.disabled = false; });
     });
 
+    var konsoleEditId = null;
+    var konsoleEditImage = null;
+    function resetPostForm() {
+      konsoleEditId = null;
+      konsoleEditImage = null;
+      document.getElementById("konsole-thema").value = "";
+      document.getElementById("konsole-titel").value = "";
+      document.getElementById("konsole-text").value = "";
+      document.getElementById("konsole-termin").value = "";
+      document.getElementById("konsole-foto").value = "";
+      document.getElementById("konsole-foto-info").textContent = "";
+      document.getElementById("konsole-foto-loeschen-wrap").hidden = true;
+      document.getElementById("konsole-foto-loeschen").checked = false;
+      document.getElementById("konsole-veroeffentlichen").textContent = "Beitrag veröffentlichen";
+      document.getElementById("konsole-abbrechen").hidden = true;
+    }
+    window.startPostEdit = function (post) {
+      konsoleEditId = post.id;
+      konsoleEditImage = post.image_url || null;
+      document.getElementById("konsole-titel").value = post.title || "";
+      document.getElementById("konsole-text").value = post.body || "";
+      document.getElementById("konsole-kategorie").value = post.category || "info";
+      document.getElementById("konsole-termin").value = post.event_at ? String(post.event_at).slice(0, 16) : "";
+      document.getElementById("konsole-foto").value = "";
+      document.getElementById("konsole-foto-info").textContent = post.image_url ? "Dieser Beitrag hat ein Foto. Neues Foto wählen, um es zu ersetzen." : "";
+      document.getElementById("konsole-foto-loeschen-wrap").hidden = !post.image_url;
+      document.getElementById("konsole-foto-loeschen").checked = false;
+      document.getElementById("konsole-veroeffentlichen").textContent = "Änderungen speichern";
+      document.getElementById("konsole-abbrechen").hidden = false;
+      document.getElementById("konsole-beitrag-status").textContent = "Du bearbeitest jetzt: „" + (post.title || "") + "“";
+      document.getElementById("konsole-titel").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+    var abbrechenBtn = document.getElementById("konsole-abbrechen");
+    if (abbrechenBtn) abbrechenBtn.addEventListener("click", function () {
+      resetPostForm();
+      document.getElementById("konsole-beitrag-status").textContent = "Bearbeiten abgebrochen.";
+    });
+    function uploadPostPhoto(file) {
+      var ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+      var path = "post-" + Date.now() + "." + ext;
+      return client.storage.from("post-images").upload(path, file, { upsert: true, contentType: file.type || "image/jpeg" })
+        .then(function (r) {
+          if (r.error) throw r.error;
+          return client.storage.from("post-images").getPublicUrl(path).data.publicUrl;
+        });
+    }
     var pubBtn = document.getElementById("konsole-veroeffentlichen");
     if (pubBtn) pubBtn.addEventListener("click", function () {
       var status = document.getElementById("konsole-beitrag-status");
@@ -5403,21 +5554,33 @@
       var text = document.getElementById("konsole-text").value.trim();
       if (!titel) { status.textContent = "Bitte einen Titel eintragen."; return; }
       var termin = document.getElementById("konsole-termin").value;
+      var fotoFile = document.getElementById("konsole-foto").files[0] || null;
+      if (fotoFile && fotoFile.size > 8 * 1024 * 1024) { status.textContent = "Das Foto ist zu groß (max. 8 MB)."; return; }
       pubBtn.disabled = true;
-      client.from("posts").insert({
-        title: titel, body: text,
-        category: document.getElementById("konsole-kategorie").value,
-        event_at: termin ? new Date(termin).toISOString() : null,
-        created_by: currentUser.id, author_name: displayNameOf(currentUser)
-      }).then(function (res) {
+      status.textContent = fotoFile ? "Foto wird hochgeladen …" : "Wird gespeichert …";
+      var fotoPromise = fotoFile ? uploadPostPhoto(fotoFile) : Promise.resolve(undefined);
+      fotoPromise.then(function (fotoUrl) {
+        var payload = {
+          title: titel, body: text,
+          category: document.getElementById("konsole-kategorie").value,
+          event_at: termin ? new Date(termin).toISOString() : null
+        };
+        if (fotoUrl !== undefined) payload.image_url = fotoUrl;
+        else if (konsoleEditId && document.getElementById("konsole-foto-loeschen").checked) payload.image_url = null;
+        var q = konsoleEditId
+          ? client.from("posts").update(payload).eq("id", konsoleEditId)
+          : client.from("posts").insert(Object.assign(payload, { created_by: currentUser.id, author_name: displayNameOf(currentUser) }));
+        return q.then(function (res) {
+          pubBtn.disabled = false;
+          if (res.error) { status.textContent = "Speichern fehlgeschlagen: " + res.error.message; return; }
+          status.textContent = konsoleEditId ? "Änderungen gespeichert – der Beitrag ist aktualisiert." : "Beitrag veröffentlicht – er steht jetzt in „Aktuelles“.";
+          resetPostForm();
+          document.getElementById("konsole-beitrag-status").textContent = status.textContent;
+          loadDynamicContent();
+        });
+      }).catch(function (err) {
         pubBtn.disabled = false;
-        if (res.error) { status.textContent = "Veröffentlichen fehlgeschlagen: " + res.error.message; return; }
-        status.textContent = "Beitrag veröffentlicht – er steht jetzt in „Aktuelles“.";
-        document.getElementById("konsole-thema").value = "";
-        document.getElementById("konsole-titel").value = "";
-        document.getElementById("konsole-text").value = "";
-        document.getElementById("konsole-termin").value = "";
-        loadDynamicContent();
+        status.textContent = "Foto-Upload fehlgeschlagen: " + (err && err.message ? err.message : err);
       });
     });
 
