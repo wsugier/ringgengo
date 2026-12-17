@@ -3366,7 +3366,7 @@
 
   var clinicState = {
     selectedNr: "10", mapFilter: "alle", mapQuery: "", zoom: 1,
-    staffQuery: "", staffArea: "alle", openDepartment: "leitung"
+    staffQuery: "", staffArea: "alle", openDepartment: null
   };
 
   function buildingByNr(nr) {
@@ -3561,6 +3561,18 @@
     return btn;
   }
 
+  var STAFF_PHONES = {};
+  DEPARTMENTS.forEach(function (dept) {
+    dept.groups.forEach(function (group) {
+      group[1].forEach(function (person) {
+        if (person[1]) {
+          var m = person[1].match(/Tel\. \((\d+)\)/);
+          if (m) STAFF_PHONES[person[0]] = m[1];
+        }
+      });
+    });
+  });
+
   function renderDepartments() {
     var wrap = document.getElementById("dept-list");
     if (!wrap) return;
@@ -3601,12 +3613,16 @@
           group[1].forEach(function (person) {
             var li = el("li");
             li.appendChild(el("span", "person", person[0]));
-            if (person[1]) {
+            var info = person[1] || "";
+            if (info.indexOf("Tel. (") === -1 && STAFF_PHONES[person[0]]) {
+              info = info ? info + " · Tel. (" + STAFF_PHONES[person[0]] + ")" : "Tel. (" + STAFF_PHONES[person[0]] + ")";
+            }
+            if (info) {
               var place = el("span", "place");
-              place.innerHTML = ICON_PIN;
-              place.appendChild(document.createTextNode(person[1]));
+              if (info.indexOf("Tel. (") !== 0) place.innerHTML = ICON_PIN;
+              place.appendChild(document.createTextNode(info));
               li.appendChild(place);
-              if (person[1].indexOf("Tel. (") !== -1) {
+              if (info.indexOf("Tel. (") !== -1) {
                 li.appendChild(telInfoBtn(li));
               }
             }
