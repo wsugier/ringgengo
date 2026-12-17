@@ -1019,6 +1019,9 @@
   .chat-legend .dot-own{background:var(--accent);border-color:var(--accent)}
   .tab-btn{position:relative}
   .chat-dot{position:absolute;top:6px;right:calc(50% - 20px);width:10px;height:10px;border-radius:50%;background:#d33;border:2px solid var(--surface)}
+  .konto-daten{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}
+  .konto-daten dt{font-weight:700;color:var(--dim)}
+  .konto-daten dd{margin:0;overflow-wrap:anywhere}
   @media (max-width:560px){
     .chat-messages{gap:10px}
     .bubble{max-width:92%;padding:11px 13px;border-radius:18px}
@@ -2162,22 +2165,6 @@
           </button>
         </div>
 
-        <section class="card" id="password-card" aria-label="Passwort ändern">
-          <h3>Passwort ändern</h3>
-          <form id="password-form" novalidate>
-            <div class="field">
-              <label for="new-password">Neues Passwort</label>
-              <input id="new-password" type="password" autocomplete="new-password" minlength="8" required>
-            </div>
-            <div class="field">
-              <label for="new-password-repeat">Neues Passwort wiederholen</label>
-              <input id="new-password-repeat" type="password" autocomplete="new-password" minlength="8" required>
-            </div>
-            <button type="submit" class="btn" id="password-save">Passwort speichern</button>
-            <p class="status" id="password-status" role="status" aria-live="polite"></p>
-          </form>
-        </section>
-
         <section class="card" id="my-signups" aria-label="Meine Anmeldungen">
           <div class="my-signups-head">
             <h3>Meine Anmeldungen</h3>
@@ -2190,6 +2177,18 @@
         </section>
 
         <div class="tile-grid">
+          <div class="tile" id="tile-konto">
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-mein-open="konto" aria-label="Mein Konto öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Mein Konto</b>
+                  <span class="tile-badge" id="tile-konto-badge">Deine Daten und Passwort</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
           <div class="tile" id="tile-konsole" hidden>
             <div class="tile-row">
               <button type="button" class="tile-open" data-mein-open="konsole" aria-label="Admin-Konsole öffnen">
@@ -2274,6 +2273,31 @@
       </div>
 
       <!-- Admin-Konsole: nur für Admin-Konten -->
+      <div id="mein-konto" hidden>
+        <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
+        <h2 class="view-title"><span class="view-title-track"><span class="view-title-copy">Mein Konto</span><span class="view-title-copy" aria-hidden="true">Mein Konto</span><span class="view-title-copy" aria-hidden="true">Mein Konto</span><span class="view-title-copy" aria-hidden="true">Mein Konto</span><span class="view-title-copy" aria-hidden="true">Mein Konto</span><span class="view-title-copy" aria-hidden="true">Mein Konto</span></span></h2>
+        <section class="card" aria-label="Meine Daten">
+          <h3>Meine Daten</h3>
+          <dl class="konto-daten" id="konto-daten"></dl>
+        </section>
+        <section class="card" id="password-card" aria-label="Passwort ändern">
+          <h3>Passwort ändern</h3>
+          <form id="password-form" novalidate>
+            <div class="field">
+              <label for="new-password">Neues Passwort</label>
+              <input id="new-password" type="password" autocomplete="new-password" minlength="8" required>
+            </div>
+            <div class="field">
+              <label for="new-password-repeat">Neues Passwort wiederholen</label>
+              <input id="new-password-repeat" type="password" autocomplete="new-password" minlength="8" required>
+            </div>
+            <button type="submit" class="btn" id="password-save">Passwort speichern</button>
+            <p class="status" id="password-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+      </div>
+
       <div id="mein-konsole" hidden>
         <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
         <h2 class="view-title"><span class="view-title-track"><span class="view-title-copy">Admin-Konsole</span><span class="view-title-copy" aria-hidden="true">Admin-Konsole</span><span class="view-title-copy" aria-hidden="true">Admin-Konsole</span><span class="view-title-copy" aria-hidden="true">Admin-Konsole</span><span class="view-title-copy" aria-hidden="true">Admin-Konsole</span><span class="view-title-copy" aria-hidden="true">Admin-Konsole</span></span></h2>
@@ -4508,10 +4532,34 @@
   });
 
   /* Mein RinggenGO!: Kacheln und Unteransichten */
+  function renderKonto() {
+    var box = document.getElementById("konto-daten");
+    if (!box || !currentUser) return;
+    var meta = currentUser.user_metadata || {};
+    var role = currentRole === "admin" ? "Admin (Mitarbeiter)" : "Patient";
+    if (isSuperAdmin()) role = "Admin (Mitarbeiter) – Hauptadmin";
+    var rows = [
+      ["Name", displayNameOf(currentUser) || "–"],
+      ["E-Mail", currentUser.email || "–"],
+      ["Kontoart", role]
+    ];
+    if (meta.briefkastennummer) rows.push(["Briefkastennummer", String(meta.briefkastennummer)]);
+    if (meta.invite_code) rows.push(["Einladungscode", String(meta.invite_code)]);
+    if (currentUser.created_at) rows.push(["Registriert am", fmtDateTime(currentUser.created_at)]);
+    if (currentUser.last_sign_in_at) rows.push(["Letzte Anmeldung", fmtDateTime(currentUser.last_sign_in_at)]);
+    box.innerHTML = "";
+    rows.forEach(function (r) {
+      box.appendChild(el("dt", null, r[0]));
+      box.appendChild(el("dd", null, r[1]));
+    });
+    var badge = document.getElementById("tile-konto-badge");
+    if (badge) badge.textContent = (displayNameOf(currentUser) || "") + " · " + role;
+  }
+
   function openMein(sub) {
     if (!sub) setStatusBox(document.getElementById("my-signups-status"), "");
     document.getElementById("mein-home").hidden = !!sub;
-    ["plan", "kueche", "freizeit", "postfach", "konsole"].forEach(function (key) {
+    ["plan", "kueche", "freizeit", "postfach", "konsole", "konto"].forEach(function (key) {
       document.getElementById("mein-" + key).hidden = key !== sub;
     });
     window.scrollTo(0, 0);
@@ -4520,6 +4568,7 @@
     if (sub === "postfach") loadPostfach(postfachTab === "eingang");
     else if (!sub) loadPostfach(false);
     if (sub === "konsole" || sub === "freizeit") loadDynamicContent();
+    if (sub === "konto") renderKonto();
   }
   document.querySelectorAll("[data-mein-open]").forEach(function (btn) {
     btn.addEventListener("click", function () { openMein(btn.getAttribute("data-mein-open")); });
@@ -7043,6 +7092,7 @@
     currentUser = user;
     currentRole = roleOf(user);
     updateKonsoleTile();
+    renderKonto();
     setupRealtime();
     loadDynamicContent();
     if (postfachFor && postfachFor !== user.id) resetPostfach();
