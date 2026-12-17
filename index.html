@@ -2346,6 +2346,21 @@
         </section>
 
         <section class="card konsole-box" aria-label="Veröffentlichte Beiträge und Hinweise">
+          <h3>Entlassung melden</h3>
+          <p class="view-sub">Patient wird entlassen? Trage Nachname und Briefkastennummer ein. Das Konto wird am Entlassungstag gelöscht, die Briefkastennummer wird frei. Bestätigung kommt per E-Mail an info@ringgengo.de und als System-Nachricht in dein Postfach. Alternativ: E-Mail an info@ringgengo.de mit Betreff „Entlassungen“ und Nachname + Briefkastennummer im Text.</p>
+          <label for="entlassung-nachname">Nachname des Patienten</label>
+          <input type="text" id="entlassung-nachname" placeholder="z. B. Mustermann" autocomplete="off">
+          <label for="entlassung-briefkasten">Briefkastennummer</label>
+          <input type="text" id="entlassung-briefkasten" placeholder="z. B. 128" inputmode="numeric" autocomplete="off">
+          <label for="entlassung-datum">Entlassungsdatum (leer = heute)</label>
+          <input type="date" id="entlassung-datum">
+          <div class="konsole-actions">
+            <button type="button" class="btn" id="entlassung-senden">Entlassung melden</button>
+          </div>
+          <p class="status" id="entlassung-status" role="status" aria-live="polite"></p>
+          <h4 style="margin:14px 0 6px">Zuletzt gemeldete Entlassungen</h4>
+          <ul class="konsole-list" id="entlassung-liste"></ul>
+          <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
           <h3 id="konsole-liste-titel">Meine Beiträge &amp; Hinweise</h3>
           <ul class="konsole-list" id="konsole-liste"></ul>
           <p class="status" id="konsole-liste-status" role="status" aria-live="polite"></p>
@@ -2774,7 +2789,7 @@
         <p>Wenn du unter „Tipps“ einen externen Link öffnest (zum Beispiel YouTube, Spotify oder eine Informationsseite), verlässt du RinggenGO!. Für diese Seiten gelten die Datenschutzregeln des jeweiligen Anbieters.</p>
 
         <h4>7. Speicherdauer und Löschung</h4>
-        <p>Deine Daten werden nur so lange gespeichert, wie du RinggenGO! nutzt und sie für die oben genannten Zwecke gebraucht werden. <strong>Die Login-Daten der Patienten – also das Konto mit E-Mail-Adresse und Passwort – werden am Entlassungstag gelöscht.</strong> Anhand von Nachnamen und Briefkastennummer wird das Konto dabei schnell zugeordnet, der Zugang widerrufen und die Daten werden gelöscht. Auf deinen Wunsch werden dein Konto und deine Daten auch schon vorher gelöscht. Schreibe dazu einfach eine E-Mail an <a href="mailto:datenschutz@ringgengo.de">datenschutz@ringgengo.de</a>. Einzelne Inhalte, zum Beispiel eigene Chat-Nachrichten oder Anmeldungen, kannst du – wo die Funktion vorhanden ist – auch selbst wieder entfernen beziehungsweise abmelden.</p>
+        <p>Deine Daten werden nur so lange gespeichert, wie du RinggenGO! nutzt und sie für die oben genannten Zwecke gebraucht werden. <strong>Die Login-Daten der Patienten – also das Konto mit E-Mail-Adresse und Passwort – werden am Entlassungstag gelöscht.</strong> Anhand von Nachnamen und Briefkastennummer wird das Konto dabei schnell zugeordnet, der Zugang widerrufen und die Daten werden gelöscht (Meldung durch Admins über die Admin-Konsole oder per E-Mail an info@ringgengo.de; gelöscht werden Konto, Therapieplan, Anmeldungen, Postfach- und Chat-Nachrichten). Auf deinen Wunsch werden dein Konto und deine Daten auch schon vorher gelöscht. Schreibe dazu einfach eine E-Mail an <a href="mailto:datenschutz@ringgengo.de">datenschutz@ringgengo.de</a>. Einzelne Inhalte, zum Beispiel eigene Chat-Nachrichten oder Anmeldungen, kannst du – wo die Funktion vorhanden ist – auch selbst wieder entfernen beziehungsweise abmelden.</p>
 
         <h4>8. Deine Rechte</h4>
         <p>Du hast jederzeit das Recht auf:</p>
@@ -4905,8 +4920,44 @@
       var notices = res[1].data || [];
       renderDynamicContent(posts, notices);
       renderKonsoleList(posts, notices);
+      renderEntlassungListe();
     }).catch(function () { /* dynamische Inhalte sind Zusatz, Fehler still ignorieren */ });
   }
+
+  function renderEntlassungListe() {
+    var list = document.getElementById("entlassung-liste");
+    if (!list || !client || !currentUser || !isAdmin()) return;
+    client.from("discharge_log").select("*").order("created_at", { ascending: false }).limit(10).then(function (res) {
+      var rows = (res && res.data) || [];
+      list.innerHTML = "";
+      if (!rows.length) { list.appendChild(el("li", "", "Noch keine Entlassungen gemeldet.")); return; }
+      rows.forEach(function (r) {
+        var li = el("li");
+        var statusText = r.status === "deleted" ? "Konto gelöscht" : (r.status === "not_found" ? "Konto nicht gefunden" : "Vorgemerkt für " + fmtDate(r.effective_date));
+        li.appendChild(el("b", "", (r.patient_name || r.nachname) + " · Briefkasten " + r.briefkastennummer));
+        li.appendChild(el("span", "", " – " + statusText));
+        list.appendChild(li);
+      });
+    }).catch(function () {});
+  }
+  var entlassungBtn = document.getElementById("entlassung-senden");
+  if (entlassungBtn) entlassungBtn.addEventListener("click", function () {
+    var st = document.getElementById("entlassung-status");
+    var nachname = document.getElementById("entlassung-nachname").value.trim();
+    var bk = document.getElementById("entlassung-briefkasten").value.trim();
+    var datum = document.getElementById("entlassung-datum").value || null;
+    if (!nachname || !bk) { st.textContent = "Bitte Nachname und Briefkastennummer eintragen."; return; }
+    if (!window.confirm("Entlassung melden für " + nachname + " (Briefkastennummer " + bk + ")" + (datum ? " zum " + datum : " – Konto wird jetzt gelöscht") + "?")) return;
+    st.textContent = "Wird gemeldet …";
+    client.rpc("request_discharge", { p_nachname: nachname, p_briefkasten: bk, p_datum: datum }).then(function (res) {
+      if (res.error) { st.textContent = "Fehler: " + res.error.message; return; }
+      st.textContent = res.data || "Gemeldet.";
+      document.getElementById("entlassung-nachname").value = "";
+      document.getElementById("entlassung-briefkasten").value = "";
+      document.getElementById("entlassung-datum").value = "";
+      renderEntlassungListe();
+    }).catch(function () { st.textContent = "Verbindung fehlgeschlagen. Bitte erneut versuchen."; });
+  });
 
   function renderKonsoleList(posts, notices) {
     var list = document.getElementById("konsole-liste");
