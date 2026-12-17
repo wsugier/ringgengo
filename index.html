@@ -928,6 +928,16 @@
   .sauna-rules[open] .sauna-rules-head::after{content:" ▾"}
   .sauna-rules-list{margin:8px 0 0;padding-left:20px;font-size:14.5px;line-height:1.55;color:var(--text)}
   .opening-note{margin:12px 0 0;font-size:15px;color:var(--dim)}
+  .office-group{margin-bottom:16px}
+  .office-group h4{margin:0 0 8px;font-size:17px;color:var(--heading)}
+  .office-group .office-stand{color:var(--dim);font-size:13px;margin:-4px 0 8px}
+  .office-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .office-row{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;border:1px solid var(--border);border-radius:9px;padding:7px 10px}
+  .office-row.today{border:2px solid var(--accent-bright);background:var(--surface-alt)}
+  .office-role{font-weight:700;min-width:150px}
+  .office-name{flex:1;min-width:160px}
+  .office-house{color:var(--dim);font-size:13.5px}
+  .office-today-tag{color:var(--accent);font-weight:800;font-size:12.5px}
   .phone-grid{display:grid;gap:12px}
   @media (min-width:440px){.phone-grid{grid-template-columns:1fr 1fr}}
   .phone-tile{
@@ -1920,6 +1930,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
           <span>Öffnungszeiten</span>
         </button>
+        <button type="button" class="clinic-tab" id="clinic-tab-patientenaemter" role="tab" aria-selected="false" aria-controls="clinic-panel-patientenaemter" data-clinic-tab="patientenaemter" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><path d="M16 3.1a4 4 0 0 1 0 7.8M22 21v-2a4 4 0 0 0-3-3.9"/></svg>
+          <span>Patientenbeauftragte und Ämter</span>
+        </button>
         <button type="button" class="clinic-tab" id="clinic-tab-telefonnummern" role="tab" aria-selected="false" aria-controls="clinic-panel-telefonnummern" data-clinic-tab="telefonnummern" tabindex="-1">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
           <span>Telefonnummern</span>
@@ -2066,6 +2080,13 @@
         <h3 class="clinic-section-title">Öffnungszeiten</h3>
         <p class="clinic-section-sub">Fitnessstudio, Kasse, Medikamenten Ausgabe, Medizinische Abteilung, Sauna, Speisesaal und Zentrale – antippen, um die Zeiten zu sehen. Der heutige Tag ist hervorgehoben.</p>
         <div id="opening-hours"></div>
+      </section>
+
+      <!-- 4. Patientenbeauftragte und Ämter -->
+      <section class="clinic-block" id="clinic-panel-patientenaemter" role="tabpanel" aria-labelledby="clinic-tab-patientenaemter" data-clinic-panel="patientenaemter" tabindex="0" hidden>
+        <h3 class="clinic-section-title">Patientenbeauftragte und Ämter</h3>
+        <p class="clinic-section-sub">Wer ist für was zuständig? Fitnessraumbeauftragte und Patientenämter – der heutige Tag ist hervorgehoben.</p>
+        <div id="patient-offices"></div>
       </section>
 
       <!-- 4. Telefonnummern -->
@@ -3816,6 +3837,86 @@
       wrap.appendChild(card);
     });
   }
+
+  /* ---------- Patientenbeauftragte und Ämter ---------- */
+  var FITNESS_OFFICERS = [
+    { day: 0, label: "Montag", name: "Weiß, Brian", house: "Saar 441" },
+    { day: 1, label: "Dienstag", name: "Mago, Mike", house: "Baden 112" },
+    { day: 2, label: "Mittwoch", name: "Laubengeiger, Pascal", house: "Saar 432" },
+    { day: 3, label: "Donnerstag", name: "Zatezic, Daniel", house: "Württemberg 221" },
+    { day: 4, label: "Freitag Nachmittag", name: "Lang, Christian", house: "Schwaben 715" },
+    { day: 4, label: "Freitag Abend", name: "Ochmann, Marius", house: "Mainau 12228" },
+    { day: 5, label: "Samstag Nachmittag", name: "Fries, Jan-Luca", house: "Franken 627" },
+    { day: 5, label: "Samstag Abend", name: "Simion, Christian", house: "Mainau 12123" },
+    { day: 6, label: "Sonntag Nachmittag", name: "Eckel, Manuel", house: "Baden 124" },
+    { day: 6, label: "Sonntag Abend", name: "Strunck, Henry", house: "Mainau 12227" },
+    { day: -1, label: "Springer", name: "Gense, Alexander", house: "Saar 423" },
+    { day: -1, label: "Springer", name: "Herbert, Marcel", house: "Pfalz 321" }
+  ];
+  var PATIENT_OFFICES = [
+    { role: "Spiele-Amt", people: ["Herr Schwenk (Hs. Saar)", "Herr Römpp (Hs. Pfalz)"] },
+    { role: "Patientenbibliothek", people: ["Herr Simion (Hs. Breisgau)", "Herr Wergowsky (Hs. Baden)"] },
+    { role: "Kultur", people: [] },
+    { role: "Kegelbahn", people: ["Herr Delker (Hs. Franken)", "Herr Hafner (Hs. Schwaben)"] },
+    { role: "Patientencafeteria", people: ["Herr Balija (Hs. Baden)", "Herr Vokshi (Hs. Hegau)"] },
+    { role: "Offenes Atelier", people: [] },
+    { role: "Sauna", people: ["Herr Yarbas (Hs. Baden)", "Herr Werner (Hs. Pfalz)", "Herr Forstner (Hs. Saar)", "Herr Machold (Hs. Saar)"] },
+    { role: "Musikraum", people: [] },
+    { role: "Bandbeauftragter", people: [] },
+    { role: "Sporthalle", people: ["Herr Putz"] },
+    { role: "Fahrradbeauftragter", people: [] },
+    { role: "Schirme-Amt", people: [] },
+    { role: "Abteilungssprecher Alkohol und Spielsucht", people: [] }
+  ];
+  var HOUSE_SPEAKERS = [
+    ["Haus Breisgau", "Herr Goll"], ["Haus Württemberg", "Herr Stäbler"],
+    ["Haus Baden", "Herr Balija"], ["Haus Pfalz", "Herr Werner"],
+    ["Haus Saar neu", "Herr Kreider"], ["Haus Saar alt", "Herr Schwenk"],
+    ["Haus Allgäu", "Herr Boger"], ["Haus Schwarzwald", "Herr Mekonen"],
+    ["Riedweiler", "Herr Hellmann"], ["Haus Schwaben", "Herr Hellmann"],
+    ["Haus Franken", "Herr Hellie"], ["Haus Linzgau/Hegau", "Herr Schmidt"],
+    ["Haus Mainau", "Herr Simion"]
+  ];
+  function renderPatientOffices() {
+    var wrap = document.getElementById("patient-offices");
+    if (!wrap) return;
+    var today = berlinNow().day;
+    wrap.innerHTML = "";
+    function group(title, stand) {
+      var g = el("div", "office-group");
+      g.appendChild(el("h4", "", title));
+      if (stand) g.appendChild(el("p", "office-stand", stand));
+      var ul = el("ul", "office-list");
+      g.appendChild(ul);
+      wrap.appendChild(g);
+      return ul;
+    }
+    var fit = group("Fitnessraumbeauftragte", "Stand: 09.12.2026");
+    FITNESS_OFFICERS.forEach(function (o) {
+      var li = el("li", "office-row" + (o.day === today ? " today" : ""));
+      var role = el("span", "office-role", o.label);
+      if (o.day === today) role.appendChild(el("span", "office-today-tag", " · Heute"));
+      li.appendChild(role);
+      li.appendChild(el("span", "office-name", o.name));
+      li.appendChild(el("span", "office-house", o.house));
+      fit.appendChild(li);
+    });
+    var offices = group("Patientenämter", "Gültig ab: 08.12.2026");
+    PATIENT_OFFICES.forEach(function (o) {
+      var li = el("li", "office-row");
+      li.appendChild(el("span", "office-role", o.role));
+      li.appendChild(el("span", "office-name", o.people.length ? o.people.join(" · ") : "zurzeit nicht besetzt"));
+      offices.appendChild(li);
+    });
+    var speakers = group("Haussprecher", "");
+    HOUSE_SPEAKERS.forEach(function (h) {
+      var li = el("li", "office-row");
+      li.appendChild(el("span", "office-role", h[0]));
+      li.appendChild(el("span", "office-name", h[1]));
+      speakers.appendChild(li);
+    });
+  }
+  renderPatientOffices();
 
   /* Klinik-Steuerung verdrahten und erstmals anzeigen */
   (function initClinic() {
