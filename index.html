@@ -1720,6 +1720,12 @@
         <p class="status" id="auth-status" role="status" aria-live="polite"></p>
       </div>
 
+      <div class="install-banner" id="install-banner-start" hidden>
+        <span class="install-banner-text" id="install-banner-start-text"></span>
+        <button type="button" class="btn install-banner-btn" id="install-banner-start-btn" hidden>App installieren</button>
+        <button type="button" class="install-banner-close" id="install-banner-start-close" aria-label="Hinweis schließen">×</button>
+      </div>
+
       <details class="card crisis-card crisis-details" aria-label="Hilfe in Krisen">
         <summary class="crisis-summary">
           <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px;vertical-align:-3px"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.4 1-4.5 2.5C10.9 4 9.3 3 7.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg> Wenn es dir schlecht geht – wichtige Nummern</h3>
@@ -4078,37 +4084,44 @@
     updateInstallBanner();
   });
   function updateInstallBanner() {
-    var banner = document.getElementById("install-banner");
-    if (!banner) return;
     var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
     var dismissed = false;
     try { dismissed = localStorage.getItem("ringgengo-install-dismissed") === "1"; } catch (e) {}
-    if (standalone || dismissed) { banner.hidden = true; return; }
-    var text = document.getElementById("install-banner-text");
-    var btn = document.getElementById("install-banner-btn");
     var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    if (deferredInstallPrompt) {
-      text.textContent = "RinggenGO! gibt es auch als App – mit eigenem Symbol auf deinem Startbildschirm.";
-      btn.hidden = false;
-      banner.hidden = false;
-    } else if (isIOS) {
-      text.textContent = "RinggenGO! als App: unten auf „Teilen“ tippen → „Zum Home-Bildschirm“.";
-      btn.hidden = true;
-      banner.hidden = false;
-    } else {
-      banner.hidden = true;
-    }
+    [["install-banner", "install-banner-text", "install-banner-btn"],
+     ["install-banner-start", "install-banner-start-text", "install-banner-start-btn"]].forEach(function (ids) {
+      var banner = document.getElementById(ids[0]);
+      if (!banner) return;
+      if (standalone || dismissed) { banner.hidden = true; return; }
+      var text = document.getElementById(ids[1]);
+      var btn = document.getElementById(ids[2]);
+      if (deferredInstallPrompt) {
+        text.textContent = "RinggenGO! gibt es auch als App – mit eigenem Symbol auf deinem Startbildschirm.";
+        btn.hidden = false;
+        banner.hidden = false;
+      } else if (isIOS) {
+        text.textContent = "RinggenGO! als App: In Safari unten auf „Teilen“ tippen → „Zum Home-Bildschirm“. Auf Android: „App installieren“ antippen.";
+        btn.hidden = true;
+        banner.hidden = false;
+      } else {
+        banner.hidden = true;
+      }
+    });
   }
-  var bannerBtn = document.getElementById("install-banner-btn");
-  if (bannerBtn) bannerBtn.addEventListener("click", function () {
-    if (!deferredInstallPrompt) return;
-    deferredInstallPrompt.prompt();
-    deferredInstallPrompt.userChoice.then(function () { deferredInstallPrompt = null; updateInstallUI(); updateInstallBanner(); });
+  ["install-banner-btn", "install-banner-start-btn"].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (b) b.addEventListener("click", function () {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice.then(function () { deferredInstallPrompt = null; updateInstallUI(); updateInstallBanner(); });
+    });
   });
-  var bannerClose = document.getElementById("install-banner-close");
-  if (bannerClose) bannerClose.addEventListener("click", function () {
-    try { localStorage.setItem("ringgengo-install-dismissed", "1"); } catch (e) {}
-    updateInstallBanner();
+  ["install-banner-close", "install-banner-start-close"].forEach(function (id) {
+    var c = document.getElementById(id);
+    if (c) c.addEventListener("click", function () {
+      try { localStorage.setItem("ringgengo-install-dismissed", "1"); } catch (e) {}
+      updateInstallBanner();
+    });
   });
   updateInstallBanner();
   var installBtn = document.getElementById("app-install-btn");
