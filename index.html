@@ -1002,6 +1002,8 @@
   .title-row .sport-section-title{margin:0}
   .title-info-panel{margin:8px 0 16px}
   #view-chat .title-row{margin-bottom:12px}
+  .chat-motto{font-size:27px;font-style:italic;font-weight:700;line-height:1.15}
+  .chat-motto-row .info-btn{margin-left:2px}
   #view-chat .title-info-panel{margin-top:0}
   .info-btn[aria-expanded="true"]{background:var(--surface-alt)}
   .tile{padding:16px 18px}
@@ -2111,11 +2113,13 @@
 
     <!-- ===== Chat ===== -->
     <section id="view-chat" data-view="chat" aria-label="Chat" hidden>
-      <div class="title-row">
+      <div class="title-row chat-motto-row">
+        <span class="font-display chat-motto">Was geht ab? 😁</span>
         <button type="button" class="info-btn" id="chat-info-btn" aria-expanded="false" aria-controls="chat-info-panel" aria-label="Informationen zum Chat anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
       </div>
       <div class="info-panel title-info-panel" id="chat-info-panel" hidden>
         <p>Du schreibst mit deinem Namen aus der Registrierung. Dunkelblaue Nachrichten sind vom Team Ringgenhof, deine eigenen stehen rechts in Orange. Bitte respektvoll bleiben, die Hausregeln gelten auch hier.</p>
+        <p>Das kleine Ausrufezeichen oben rechts an einer Nachricht ist zum Melden: Damit kannst du eine Nachricht, die gegen die Regeln verstößt, der Moderation melden.</p>
         <button type="button" class="close-info" id="chat-info-close">× Schließen</button>
       </div>
 
@@ -5998,6 +6002,25 @@
     var second = parts.length > 1 ? parts[parts.length - 1].charAt(0) : "";
     return (first + second).toUpperCase();
   }
+  function linkify(node, text) {
+    var re = /(https?:\/\/[^\s]+|www\.[^\s]+)/g;
+    var last = 0, match;
+    while ((match = re.exec(text)) !== null) {
+      if (match.index > last) node.appendChild(document.createTextNode(text.slice(last, match.index)));
+      var url = match[0];
+      var href = url.indexOf("www.") === 0 ? "https://" + url : url;
+      var a = document.createElement("a");
+      a.href = href;
+      a.textContent = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.style.textDecoration = "underline";
+      a.style.wordBreak = "break-all";
+      node.appendChild(a);
+      last = match.index + url.length;
+    }
+    if (last < text.length) node.appendChild(document.createTextNode(text.slice(last)));
+  }
   function loadChat() {
     if (!client || !currentUser) return;
     var box = document.getElementById("chat-messages");
@@ -6050,7 +6073,9 @@
           if (m.deleted_by_admin) {
             bubble.appendChild(el("p", "msg-body deleted", "Diese Nachricht wurde durch einen Moderator/Admin gelöscht."));
           } else {
-            bubble.appendChild(el("p", "msg-body", m.body || ""));
+            var bodyP = el("p", "msg-body");
+            linkify(bodyP, m.body || "");
+            bubble.appendChild(bodyP);
           }
           if (d && !isNaN(d.getTime())) {
             bubble.appendChild(el("span", "msg-time", d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })));
