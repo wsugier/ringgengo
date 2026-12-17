@@ -6033,6 +6033,18 @@
       if (sub) {
         status.textContent = "Benachrichtigungen sind eingeschaltet.";
         btn.textContent = "Benachrichtigungen ausschalten";
+        /* Abo sicherheitshalber erneut in der Datenbank speichern (heilt fehlende Einträge). */
+        if (client && currentUser) {
+          var json = sub.toJSON();
+          client.from("push_subscriptions").upsert({
+            user_id: currentUser.id,
+            endpoint: json.endpoint,
+            p256dh: json.keys.p256dh,
+            auth: json.keys.auth
+          }, { onConflict: "endpoint" }).then(function (res) {
+            if (res.error) status.textContent = "Benachrichtigungen sind eingeschaltet, aber das Speichern auf dem Server ist fehlgeschlagen. Bitte später noch einmal aus- und einschalten.";
+          });
+        }
       } else {
         status.textContent = "Benachrichtigungen sind ausgeschaltet.";
         btn.textContent = "Benachrichtigungen einschalten";
