@@ -1017,6 +1017,8 @@
   .chat-legend .dot-team{background:#1F4E9C;border-color:#1F4E9C}
   .chat-legend .dot-patient{background:var(--surface)}
   .chat-legend .dot-own{background:var(--accent);border-color:var(--accent)}
+  .tab-btn{position:relative}
+  .chat-dot{position:absolute;top:6px;right:calc(50% - 20px);width:10px;height:10px;border-radius:50%;background:#d33;border:2px solid var(--surface)}
   @media (max-width:560px){
     .chat-messages{gap:10px}
     .bubble{max-width:92%;padding:11px 13px;border-radius:18px}
@@ -4475,7 +4477,20 @@
       else btn.removeAttribute("aria-current");
     });
     window.scrollTo(0, 0);
-    if (name === "chat" && currentUser) loadChat();
+    if (name === "chat" && currentUser) { clearChatDot(); loadChat(); }
+    if (name === "aktuelles") { loadDynamicContent(); renderAbsenceBanner(); }
+  }
+  function setChatDot() {
+    var btn = document.querySelector('[data-tab="chat"]');
+    if (btn && !btn.querySelector(".chat-dot")) {
+      var dot = el("span", "chat-dot");
+      dot.setAttribute("aria-hidden", "true");
+      btn.appendChild(dot);
+    }
+  }
+  function clearChatDot() {
+    var dot = document.querySelector('[data-tab="chat"] .chat-dot');
+    if (dot) dot.remove();
   }
   document.querySelectorAll("[data-tab]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -5557,6 +5572,47 @@
       chatStatus(saveErrorMessage("Die Nachricht", error), "error");
     });
   });
+
+  /* ---------- Auto-Refresh (2 Min.) und Echtzeit ---------- */
+  function refreshAll() {
+    if (!client || !currentUser) return;
+    loadDynamicContent();
+    renderAbsenceBanner();
+    if (currentView === "chat") loadChat();
+    loadPostfach(currentView === "mein" && !document.getElementById("mein-postfach").hidden && postfachTab === "eingang");
+    loadSignups();
+  }
+  setInterval(refreshAll, 120000);
+
+  var realtimeChannel = null;
+  function setupRealtime() {
+    if (!client || realtimeChannel) return;
+    try {
+      realtimeChannel = client.channel("ringgengo-live")
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "chat_messages" }, function (payload) {
+          var row = payload.new || {};
+          if (currentUser && row.user_id === currentUser.id) return;
+          if (currentView === "chat") loadChat();
+          else setChatDot();
+        })
+        .on("postgres_changes", { event: "DELETE", schema: "public", table: "chat_messages" }, function () {
+          if (currentView === "chat") loadChat();
+        })
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "admin_messages" }, function () {
+          loadPostfach(currentView === "mein" && !document.getElementById("mein-postfach").hidden && postfachTab === "eingang");
+        })
+        .on("postgres_changes", { event: "*", schema: "public", table: "posts" }, function () { loadDynamicContent(); })
+        .on("postgres_changes", { event: "*", schema: "public", table: "notices" }, function () { loadDynamicContent(); })
+        .subscribe();
+    } catch (e) { /* Echtzeit ist Zusatz; der 2-Minuten-Refresh läuft weiter */ }
+  }
+  function teardownRealtime() {
+    if (client && realtimeChannel) {
+      try { client.removeChannel(realtimeChannel); } catch (e) {}
+      realtimeChannel = null;
+    }
+    clearChatDot();
+  }
 
   /* ---------- Meine Küche: Speiseplan KW 51, 14.–20.12.2026 ---------- */
   var MENU = [
@@ -6923,6 +6979,7 @@
 
   function doLogout() {
     if (!client) return;
+    teardownRealtime();
     client.auth.signOut().then(function (result) {
       if (result && result.error) { authStatus(germanError(result.error), "error"); return; }
       authStatus("Du bist abgemeldet. Deine Daten sind jetzt nicht mehr sichtbar.", "ok");
@@ -6986,6 +7043,7 @@
     currentUser = user;
     currentRole = roleOf(user);
     updateKonsoleTile();
+    setupRealtime();
     loadDynamicContent();
     if (postfachFor && postfachFor !== user.id) resetPostfach();
     document.getElementById("view-auth").hidden = true;
@@ -7004,7 +7062,7 @@
       /* Admins schreiben meist an Patienten, Patienten an Mitarbeiter */
       setPostfachEmpfaenger(isAdmin() ? "patient" : "mitarbeiter", false);
       openMein(null);
-      switchView("chat");
+      switchView("aktuelles");
       loadSignups();
       if (entriesLoadedFor !== user.id) loadEntries();
     }
