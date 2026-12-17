@@ -921,6 +921,12 @@
   .opening-days .range{display:block;font-size:15px}
   .opening-days .range .lbl{color:var(--dim)}
   .opening-days .closed{color:var(--dim);font-size:15px}
+  .sauna-rules{margin-top:10px;border-top:1px dashed var(--border);padding-top:8px}
+  .sauna-rules-head{cursor:pointer;color:var(--accent);font-weight:700;font-size:15px;list-style:none}
+  .sauna-rules-head::-webkit-details-marker{display:none}
+  .sauna-rules-head::after{content:" ▸"}
+  .sauna-rules[open] .sauna-rules-head::after{content:" ▾"}
+  .sauna-rules-list{margin:8px 0 0;padding-left:20px;font-size:14.5px;line-height:1.55;color:var(--text)}
   .opening-note{margin:12px 0 0;font-size:15px;color:var(--dim)}
   .phone-grid{display:grid;gap:12px}
   @media (min-width:440px){.phone-grid{grid-template-columns:1fr 1fr}}
@@ -2058,7 +2064,7 @@
       <!-- 3. Öffnungszeiten -->
       <section class="clinic-block" id="clinic-panel-oeffnungszeiten" role="tabpanel" aria-labelledby="clinic-tab-oeffnungszeiten" data-clinic-panel="oeffnungszeiten" tabindex="0" hidden>
         <h3 class="clinic-section-title">Öffnungszeiten</h3>
-        <p class="clinic-section-sub">Fitnessstudio, Kasse, Medikamenten Ausgabe, Medizinische Abteilung, Speisesaal und Zentrale – antippen, um die Zeiten zu sehen. Der heutige Tag ist hervorgehoben.</p>
+        <p class="clinic-section-sub">Fitnessstudio, Kasse, Medikamenten Ausgabe, Medizinische Abteilung, Sauna, Speisesaal und Zentrale – antippen, um die Zeiten zu sehen. Der heutige Tag ist hervorgehoben.</p>
         <div id="opening-hours"></div>
       </section>
 
@@ -3642,6 +3648,35 @@
         return [weekday, weekday, weekday, weekday, weekday, [], []];
       })(),
       note: "Vereinbarte Termine außerhalb dieser Zeiten finden selbstverständlich statt! In dringenden Fällen erreichen Sie den Tages-/Nachtdienst rund um die Uhr unter Tel. 0151/18 23 67 88 oder von einem Haustelefon unter 222." },
+    { id: "sauna", title: "Sauna",
+      icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-1.5 2-2 3.2-2 4.5A2 2 0 0 0 14 7.5C14 6.2 13.5 5 12 3Z"/><path d="M7 21h10M5 17h14M7 13h10M9 9h6"/></svg>',
+      days: [[clinicRange("18:30", "21:00")], [], [],
+             [clinicRange("18:30", "21:00")],
+             [clinicRange("16:00", "21:00")],
+             [clinicRange("14:00", "21:00")],
+             [clinicRange("14:00", "21:00")]],
+      closedNote: { 1: "geschlossen → Mitarbeitersauna", 2: "geschlossen → Mitarbeitersauna" },
+      rulesTitle: "Sauna-Regeln (Checkliste)",
+      rules: [
+        "Sauna anschalten (jeweils 30 Minuten vor Öffnung)",
+        "Aufguss vorbereiten (auf Dosierung achten)",
+        "Sauna aufschließen",
+        "Außentüre öffnen und lüften",
+        "Bitte in die Liste eintragen",
+        "Keine Speisen, nur Wasserflaschen",
+        "Große Handtücher mitbringen",
+        "Laute Musik verboten (keine Party)",
+        "Keine eigenen Aufgüsse",
+        "Keine Cremes, Peelings etc.",
+        "Absolutes Rauchverbot im Außenbereich",
+        "Am Ende alles wieder aufräumen (Möbel)",
+        "Badewanne entleeren und sauber machen",
+        "Sauna abschalten",
+        "Außentüre unbedingt schließen",
+        "Licht aus",
+        "Türe abschließen",
+        "Neue Saunaaufgüsse gibt es bei der Putzmittelausgabe (mittwochs 13:00–14:00 Uhr, Haus Pfalz UG)"
+      ] },
     { id: "zentrale", title: "Zentrale",
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></svg>',
       days: [[clinicRange("9:00", "12:00"), clinicRange("14:00", "15:00")],
@@ -3768,6 +3803,15 @@
       });
       body.appendChild(days);
       if (hours.note) body.appendChild(el("p", "opening-note", hours.note));
+      if (hours.rules && hours.rules.length) {
+        var rulesBox = el("details", "sauna-rules");
+        var rulesHead = el("summary", "sauna-rules-head", hours.rulesTitle || "Regeln");
+        rulesBox.appendChild(rulesHead);
+        var rulesList = el("ul", "sauna-rules-list");
+        hours.rules.forEach(function (r) { rulesList.appendChild(el("li", "", r)); });
+        rulesBox.appendChild(rulesList);
+        body.appendChild(rulesBox);
+      }
       card.appendChild(body);
       wrap.appendChild(card);
     });
