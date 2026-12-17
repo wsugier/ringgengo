@@ -1634,6 +1634,11 @@
         <button type="button" class="btn install-banner-btn" id="install-banner-btn" hidden>App installieren</button>
         <button type="button" class="install-banner-close" id="install-banner-close" aria-label="Hinweis schließen">×</button>
       </div>
+      <div class="install-banner" id="push-prompt" hidden>
+        <span class="install-banner-text">Möchtest du eine kurze Meldung aufs Handy bekommen, wenn es neue Chat- oder Postfach-Nachrichten gibt?</span>
+        <button type="button" class="btn install-banner-btn" id="push-prompt-yes">Einschalten</button>
+        <button type="button" class="install-banner-close" id="push-prompt-no" aria-label="Später">×</button>
+      </div>
       <p class="view-sub" id="aktuelles-stand"></p>
 
       <p class="ticker" id="absence-ticker" role="status" hidden>
@@ -6053,6 +6058,55 @@
       btn.hidden = false;
     });
   }
+  function pushSubscribe() {
+    return navigator.serviceWorker.ready.then(function (reg) {
+      return Notification.requestPermission().then(function (perm) {
+        if (perm !== "granted") return false;
+        return reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+        }).then(function (newSub) {
+          var json = newSub.toJSON();
+          return client.from("push_subscriptions").upsert({
+            user_id: currentUser.id,
+            endpoint: json.endpoint,
+            p256dh: json.keys.p256dh,
+            auth: json.keys.auth
+          }, { onConflict: "endpoint" }).then(function () { return true; });
+        });
+      });
+    });
+  }
+  function pushPromptKey() { return "ringgengo-push-prompt-" + (currentUser ? currentUser.id : ""); }
+  function maybeShowPushPrompt() {
+    var banner = document.getElementById("push-prompt");
+    if (!banner || !currentUser || !pushSupported()) return;
+    if (Notification.permission !== "default") { banner.hidden = true; return; }
+    try {
+      var later = Number(localStorage.getItem(pushPromptKey()) || 0);
+      if (later && Date.now() - later < 7 * 24 * 3600 * 1000) { banner.hidden = true; return; }
+    } catch (e) {}
+    navigator.serviceWorker.ready.then(function (reg) {
+      return reg.pushManager.getSubscription();
+    }).then(function (sub) {
+      banner.hidden = !!sub;
+    }).catch(function () { banner.hidden = false; });
+  }
+  var pushPromptYes = document.getElementById("push-prompt-yes");
+  if (pushPromptYes) pushPromptYes.addEventListener("click", function () {
+    if (!client || !currentUser) return;
+    pushSubscribe().then(function () {
+      document.getElementById("push-prompt").hidden = true;
+      refreshPushUI();
+    }).catch(function () {
+      document.getElementById("push-prompt").hidden = true;
+    });
+  });
+  var pushPromptNo = document.getElementById("push-prompt-no");
+  if (pushPromptNo) pushPromptNo.addEventListener("click", function () {
+    document.getElementById("push-prompt").hidden = true;
+    try { localStorage.setItem(pushPromptKey(), String(Date.now())); } catch (e) {}
+  });
   var pushToggleBtn = document.getElementById("push-toggle");
   if (pushToggleBtn) pushToggleBtn.addEventListener("click", function () {
     if (!client || !currentUser) return;
@@ -6063,24 +6117,7 @@
             return sub.unsubscribe();
           }).then(function () { refreshPushUI(); });
         }
-        return Notification.requestPermission().then(function (perm) {
-          if (perm !== "granted") { refreshPushUI(); return null; }
-          return reg.pushManager.subscribe({
-            userVisibleOnly: true,
-            applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
-          }).then(function (newSub) {
-            var json = newSub.toJSON();
-            return client.from("push_subscriptions").upsert({
-              user_id: currentUser.id,
-              endpoint: json.endpoint,
-              p256dh: json.keys.p256dh,
-              auth: json.keys.auth
-            }, { onConflict: "endpoint" }).then(function (res) {
-              if (res.error) console.warn("Push-Abo speichern fehlgeschlagen", res.error);
-              refreshPushUI();
-            });
-          });
-        });
+        return pushSubscribe().then(function () { refreshPushUI(); });
       });
     }).catch(function (e) { console.warn("Push-Umschalten fehlgeschlagen", e); refreshPushUI(); });
   });
@@ -6552,6 +6589,7 @@
     if (postfachFor && postfachFor !== user.id) resetPostfach();
     document.getElementById("view-auth").hidden = true;
     bottomNav.hidden = false;
+    maybeShowPushPrompt();
     document.querySelector(".app").classList.add("has-nav");
     var name = displayNameOf(user);
     var greetingCopies = document.querySelectorAll("#mein-greeting .view-title-copy");
