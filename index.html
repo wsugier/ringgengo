@@ -1,11 +1,25 @@
-<!doctype html>
+<!doc
+        <div class="card" id="app-install-card">
+          <h3>RinggenGO! als App installieren</h3>
+          <p>Installiere RinggenGO! auf deinem Handy – dann hast du ein eigenes Symbol auf dem Startbildschirm und die App startet wie eine richtige App.</p>
+          <p id="app-install-status" class="small muted"></p>
+          <button type="button" class="btn" id="app-install-btn" hidden>App installieren</button>
+          <p id="app-install-ios" class="small" hidden>So geht es auf dem iPhone/iPad: Tippe unten auf <strong>Teilen</strong> (Quadrat mit Pfeil) und dann auf <strong>„Zum Home-Bildschirm“</strong>.</p>
+        </div>type html>
 <html lang="de" data-theme="light">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="RinggenGO! – Patienten-App der Fachklinik Ringgenhof: Aktuelles, Klinik, Chat, Mein Therapieplan, Meine Küche und Mein Freizeit. Zugang nur nach Anmeldung." />
-<link rel="icon" href="data:," />
+<link rel="icon" href="assets/icon-192.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#1f4e9c" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="RinggenGO!" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <title>RinggenGO! – Fachklinik Ringgenhof</title>
 <style>
   /* ===== RinggenGO! Designsystem – 1:1 wie in der App (Space patienten-app-prototyp) =====
@@ -3960,6 +3974,53 @@
       speakers.appendChild(li);
     });
   }
+  /* ---------- PWA: als App installierbar ---------- */
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("/sw.js").catch(function () {});
+    });
+  }
+  var deferredInstallPrompt = null;
+  function updateInstallUI() {
+    var btn = document.getElementById("app-install-btn");
+    var ios = document.getElementById("app-install-ios");
+    var status = document.getElementById("app-install-status");
+    if (!btn || !ios || !status) return;
+    var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    if (standalone) {
+      status.textContent = "RinggenGO! ist auf diesem Gerät bereits als App installiert.";
+      btn.hidden = true; ios.hidden = true;
+      return;
+    }
+    var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    if (deferredInstallPrompt) {
+      status.textContent = "Tippe auf den Knopf, um RinggenGO! zu installieren.";
+      btn.hidden = false; ios.hidden = true;
+    } else if (isIOS) {
+      status.textContent = "";
+      btn.hidden = true; ios.hidden = false;
+    } else {
+      status.textContent = "Öffne RinggenGO! im Browser auf deinem Handy – dort erscheint die Installations-Möglichkeit. Alternativ: Browser-Menü → „App installieren“ bzw. „Zum Startbildschirm hinzufügen“.";
+      btn.hidden = true; ios.hidden = true;
+    }
+  }
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    updateInstallUI();
+  });
+  window.addEventListener("appinstalled", function () {
+    deferredInstallPrompt = null;
+    updateInstallUI();
+  });
+  var installBtn = document.getElementById("app-install-btn");
+  if (installBtn) installBtn.addEventListener("click", function () {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(function () { deferredInstallPrompt = null; updateInstallUI(); });
+  });
+  updateInstallUI();
+
   renderPatientOffices();
   buildPosterStrip();
 
