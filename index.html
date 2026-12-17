@@ -2107,21 +2107,10 @@
         <button type="button" class="info-btn" id="chat-info-btn" aria-expanded="false" aria-controls="chat-info-panel" aria-label="Informationen zum Chat anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
       </div>
       <div class="info-panel title-info-panel" id="chat-info-panel" hidden>
-        <p>Du schreibst mit deinem Namen aus der Registrierung. Bitte respektvoll bleiben, die Hausregeln gelten auch hier.</p>
+        <p>Du schreibst mit deinem Namen aus der Registrierung. Dunkelblaue Nachrichten sind vom Team Ringgenhof, deine eigenen stehen rechts in Orange. Bitte respektvoll bleiben, die Hausregeln gelten auch hier.</p>
         <button type="button" class="close-info" id="chat-info-close">× Schließen</button>
       </div>
 
-      <div class="channel-row" role="group" aria-label="Chat-Kanal wählen">
-        <button type="button" class="channel-btn" data-channel="allgemein" aria-pressed="true">Allgemein</button>
-        <button type="button" class="channel-btn" data-channel="haeuser" aria-pressed="false">Häuser</button>
-        <button type="button" class="channel-btn" data-channel="sport-freizeit" aria-pressed="false">Sport &amp; Freizeit</button>
-        <button type="button" class="channel-btn" data-channel="fragen-hilfe" aria-pressed="false">Fragen &amp; Hilfe</button>
-      </div>
-      <div class="chat-head">
-        <h3 class="font-display" id="chat-channel-title" style="font-size:21px">Allgemein</h3>
-        <button type="button" class="btn ghost small-btn" id="chat-refresh">Aktualisieren</button>
-      </div>
-      <p class="chat-legend"><span><span class="dot dot-team"></span>Team Ringgenhof (Mitarbeiter)</span><span><span class="dot dot-patient"></span>Patienten</span><span><span class="dot dot-own"></span>Deine Nachrichten</span></p>
       <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
 
       <div class="chat-form-card">
@@ -6004,8 +5993,7 @@
   function loadChat() {
     if (!client || !currentUser) return;
     var box = document.getElementById("chat-messages");
-    document.getElementById("chat-channel-title").textContent = CHANNELS[currentChannel];
-    document.getElementById("chat-input").placeholder = "Schreiben…";
+    document.getElementById("chat-input").placeholder = "Nachricht";
     if (!box.children.length) {
       var skel = el("div", "skeleton");
       skel.style.height = "76px";
@@ -6014,20 +6002,19 @@
     }
     client.from("chat_messages")
       .select("*")
-      .eq("channel", currentChannel)
       .order("created_at", { ascending: true })
-      .limit(200)
+      .limit(300)
       .then(function (result) {
         box.innerHTML = "";
         if (result.error) {
-          box.appendChild(el("p", "chat-empty", "Der Chat konnte gerade nicht geladen werden. Bitte „Aktualisieren“ tippen. (Grund: " + errorDetail(result.error) + ")"));
+          box.appendChild(el("p", "chat-empty", "Der Chat konnte gerade nicht geladen werden. (Grund: " + errorDetail(result.error) + ")"));
           return;
         }
         var messages = result.data || [];
-        markChatSeen(currentChannel);
+        Object.keys(CHANNELS).forEach(function (ch) { markChatSeen(ch); });
         countUnreadChat();
         if (!messages.length) {
-          box.appendChild(el("p", "chat-empty", "In diesem Kanal gibt es noch keine Nachrichten. Schreib gern die erste!"));
+          box.appendChild(el("p", "chat-empty", "Noch keine Nachrichten. Schreib gern die erste!"));
           return;
         }
         var lastDay = "";
@@ -6080,8 +6067,8 @@
             report.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg> Melden';
             report.href = "mailto:info@ringgengo.de?subject=" +
               encodeURIComponent("RinggenGO!: Chatnachricht melden") + "&body=" +
-              encodeURIComponent("Hallo Moderation,\n\nich möchte eine Nachricht im Kanal „" +
-                CHANNELS[currentChannel] + "“ von " + kurzName(m.display_name || "Patient") +
+              encodeURIComponent("Hallo Moderation,\n\nich möchte eine Nachricht im „" +
+                "Chat“ von " + kurzName(m.display_name || "Patient") +
                 " melden:\n„" + (m.body || "") + "“\n\nGrund: \n\nViele Grüße");
             report.setAttribute("aria-label", "Nachricht von " + kurzName(m.display_name || "Patient") + " melden");
             actions.appendChild(report);
@@ -6142,21 +6129,9 @@
         box.lastElementChild.scrollIntoView({ block: "nearest" });
       }).catch(function (error) {
         box.innerHTML = "";
-        box.appendChild(el("p", "chat-empty", "Der Chat konnte gerade nicht geladen werden. Bitte „Aktualisieren“ tippen. (Grund: " + errorDetail(error) + ")"));
+        box.appendChild(el("p", "chat-empty", "Der Chat konnte gerade nicht geladen werden. (Grund: " + errorDetail(error) + ")"));
       });
   }
-  document.querySelectorAll("[data-channel]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      document.querySelectorAll("[data-channel]").forEach(function (b) {
-        b.setAttribute("aria-pressed", "false");
-      });
-      btn.setAttribute("aria-pressed", "true");
-      currentChannel = btn.getAttribute("data-channel");
-      chatStatus("", "info");
-      loadChat();
-    });
-  });
-  document.getElementById("chat-refresh").addEventListener("click", loadChat);
   (function setupEmoji() {
     var panel = document.getElementById("emoji-panel");
     var toggle = document.getElementById("emoji-toggle");
@@ -6221,7 +6196,7 @@
       input.value = "";
       chatStatus("Gespeichert ✓ Nachricht gesendet.", "ok");
       loadChat();
-      notifyPush({ kind: "chat", channel_label: CHANNELS[currentChannel] || "Chat", sender_name: kurzName(displayNameOf(currentUser) || "Patient") });
+      notifyPush({ kind: "chat", channel_label: "Chat", sender_name: kurzName(displayNameOf(currentUser) || "Patient") });
     }).catch(function (error) {
       setBusy(button, false, "", "Senden");
       chatStatus(saveErrorMessage("Die Nachricht", error), "error");
@@ -6372,7 +6347,7 @@
         .on("postgres_changes", { event: "INSERT", schema: "public", table: "chat_messages" }, function (payload) {
           var row = payload.new || {};
           if (currentUser && row.user_id === currentUser.id) return;
-          if (currentView === "chat" && row.channel === currentChannel) loadChat();
+          if (currentView === "chat") loadChat();
           else setChatDot();
         })
         .on("postgres_changes", { event: "DELETE", schema: "public", table: "chat_messages" }, function () {
