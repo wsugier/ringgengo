@@ -2709,7 +2709,7 @@
       <span class="tab-label">Klinik</span>
     </button>
     <button type="button" class="tab-btn" data-tab="chat" aria-current="page">
-      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg><span class="tab-badge" id="chat-tab-badge" hidden>0</span></span>
       <span class="tab-label">Chat</span>
     </button>
     <button type="button" class="tab-btn" data-tab="mein" id="tab-mein">
@@ -4278,6 +4278,7 @@
     var eingangOpen = currentView === "mein" &&
       !document.getElementById("mein-postfach").hidden && postfachTab === "eingang";
     loadPostfach(eingangOpen);
+    countUnreadChat();
   }, 60000);
 
   /* Reiter im Postfach: Eingang, Gesendet, Neue Nachricht */
@@ -4658,20 +4659,53 @@
       else btn.removeAttribute("aria-current");
     });
     window.scrollTo(0, 0);
-    if (name === "chat" && currentUser) { clearChatDot(); loadChat(); }
+    if (name === "chat" && currentUser) { loadChat(); }
     if (name === "aktuelles") { loadDynamicContent(); renderAbsenceBanner(); }
   }
+  /* Rote Zahl am Chat-Icon: ungelesene Chat-Nachrichten (Echtzeit) */
+  var chatUnread = 0;
+  function chatSeenKey() { return "ringgengo-chat-seen-" + (currentUser ? currentUser.id : ""); }
+  function chatSeenLoad() {
+    try { return JSON.parse(localStorage.getItem(chatSeenKey()) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function chatSeenSave(seen) {
+    try { localStorage.setItem(chatSeenKey(), JSON.stringify(seen)); } catch (e) {}
+  }
+  function renderChatBadge() {
+    var badge = document.getElementById("chat-tab-badge");
+    if (!badge) return;
+    badge.hidden = chatUnread <= 0;
+    badge.textContent = chatUnread > 99 ? "99+" : String(chatUnread);
+  }
+  function countUnreadChat() {
+    if (!client || !currentUser) return;
+    var seen = chatSeenLoad();
+    var channels = Object.keys(CHANNELS);
+    var total = 0, pending = channels.length;
+    channels.forEach(function (ch) {
+      var q = client.from("chat_messages").select("id", { count: "exact", head: true })
+        .eq("channel", ch).neq("user_id", currentUser.id);
+      if (seen[ch]) q = q.gt("created_at", seen[ch]);
+      q.then(function (res) {
+        if (!res.error && typeof res.count === "number") total += res.count;
+        pending--;
+        if (pending === 0) { chatUnread = total; renderChatBadge(); }
+      });
+    });
+  }
+  function markChatSeen(channel) {
+    if (!currentUser) return;
+    var seen = chatSeenLoad();
+    seen[channel] = new Date().toISOString();
+    chatSeenSave(seen);
+  }
   function setChatDot() {
-    var btn = document.querySelector('[data-tab="chat"]');
-    if (btn && !btn.querySelector(".chat-dot")) {
-      var dot = el("span", "chat-dot");
-      dot.setAttribute("aria-hidden", "true");
-      btn.appendChild(dot);
-    }
+    chatUnread++;
+    renderChatBadge();
   }
   function clearChatDot() {
-    var dot = document.querySelector('[data-tab="chat"] .chat-dot');
-    if (dot) dot.remove();
+    chatUnread = 0;
+    renderChatBadge();
   }
   document.querySelectorAll("[data-tab]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -5781,6 +5815,8 @@
           return;
         }
         var messages = result.data || [];
+        markChatSeen(currentChannel);
+        countUnreadChat();
         if (!messages.length) {
           box.appendChild(el("p", "chat-empty", "In diesem Kanal gibt es noch keine Nachrichten. Schreib gern die erste!"));
           return;
@@ -5929,6 +5965,7 @@
     loadAbsences();
     renderAbsenceBanner();
     if (currentView === "chat") loadChat();
+    else countUnreadChat();
     loadPostfach(currentView === "mein" && !document.getElementById("mein-postfach").hidden && postfachTab === "eingang");
     loadSignups();
   }
@@ -5942,7 +5979,7 @@
         .on("postgres_changes", { event: "INSERT", schema: "public", table: "chat_messages" }, function (payload) {
           var row = payload.new || {};
           if (currentUser && row.user_id === currentUser.id) return;
-          if (currentView === "chat") loadChat();
+          if (currentView === "chat" && row.channel === currentChannel) loadChat();
           else setChatDot();
         })
         .on("postgres_changes", { event: "DELETE", schema: "public", table: "chat_messages" }, function () {
