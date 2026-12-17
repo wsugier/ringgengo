@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <script>document.documentElement.setAttribute("data-theme","light");</script>
-<meta name="description" content="RinggenGO! – Patienten-App der Fachklinik Ringgenhof: Aktuelles, Klinik, Chat, Mein Therapieplan, Meine Küche und Mein Freizeit. Zugang nur nach Anmeldung." />
+<meta name="description" content="RinggenGO! – Patienten-App der Fachklinik Ringgenhof: Aktuelles, Klinik, Chat, Meine Küche und Mein Freizeit. Zugang nur nach Anmeldung." />
 <link rel="icon" href="assets/icon-192.png" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#1f4e9c" />
@@ -81,12 +81,12 @@
   main{flex:1;padding:20px 16px calc(32px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .app.has-nav main{padding-bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   /* Feiner Übergang beim Ansichtenwechsel */
-  main > section:not([hidden]),#mein-home:not([hidden]),#mein-plan:not([hidden]),
+  main > section:not([hidden]),#mein-home:not([hidden]),
   #mein-kueche:not([hidden]),#mein-freizeit:not([hidden]),#mein-postfach:not([hidden]){animation:view-in .22s ease both}
   @keyframes view-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    main > section,#mein-home,#mein-plan,#mein-kueche,#mein-freizeit,#mein-postfach{animation:none}
+    main > section,#mein-home,#mein-kueche,#mein-freizeit,#mein-postfach{animation:none}
     body{transition:none}
   }
 
@@ -1175,132 +1175,6 @@
   #my-signups-status{margin-top:8px;font-size:14px}
   .my-signup-cancel .btn{padding:5px 12px;font-size:13px;min-height:0}
 
-  /* ---------- Therapieplan ---------- */
-  .upload-box{margin-top:14px}
-  .upload-label{
-    display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:var(--on-accent);
-    font-weight:600;border-radius:999px;padding:12px 22px;min-height:50px;cursor:pointer;font-size:17px;
-  }
-  .upload-label svg{width:20px;height:20px}
-  .upload-label input{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
-  .upload-label:focus-within{outline:3px solid rgba(240,125,26,.55);outline-offset:2px}
-  .plan-unavailable{
-    background:var(--warn-bg);border:2px solid var(--warn-border);color:var(--warn-text);
-    border-radius:var(--radius);padding:16px 18px;margin:0 0 18px;
-  }
-  .plan-unavailable p{margin:0}
-  .plan-unavailable .plan-unavailable-title{font-size:20px;font-weight:700;line-height:1.35}
-  .plan-unavailable .plan-unavailable-sub{margin-top:6px;font-size:16px}
-  .upload-label.is-disabled{background:var(--surface-alt);color:var(--dim);cursor:not-allowed;opacity:.75}
-  .upload-empty{background:var(--surface-alt);border-radius:12px;padding:14px 15px;font-weight:600;margin-top:12px}
-  .upload-preview{display:none;width:100%;max-height:288px;object-fit:contain;border-radius:12px;margin-top:14px}
-  .upload-preview.show{display:block}
-  .progress-wrap{display:none;margin-top:14px}
-  .progress-wrap.show{display:block}
-  .progress-bar{height:10px;border-radius:999px;background:var(--surface-alt);overflow:hidden}
-  .progress-fill{height:100%;width:0;background:var(--accent-bright);border-radius:999px;transition:width .25s ease}
-  .progress-text{margin:9px 0 0;font-weight:600;color:var(--accent);display:flex;align-items:center;gap:9px}
-  .spinner{
-    display:inline-block;width:17px;height:17px;border-radius:50%;flex:none;
-    border:2.5px solid var(--border);border-top-color:var(--accent);animation:spin .8s linear infinite;
-  }
-  @keyframes spin{to{transform:rotate(360deg)}}
-  @media (prefers-reduced-motion:reduce){.spinner{animation-duration:2.4s}}
-  .correction-group{margin-bottom:18px}
-  .correction-group > h4{
-    font-family:"Iowan Old Style",Palatino,Georgia,serif;color:var(--heading);
-    font-size:21px;margin:0 0 10px;
-  }
-  .correction-list{display:grid;gap:12px}
-  .correction-row{
-    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end;
-    background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:13px;
-  }
-  .correction-row .field{margin-bottom:0}
-  .correction-row .field.wide{grid-column:1 / -1}
-  .correction-row .field label{font-size:14px;margin-bottom:4px}
-  .correction-row .field input,.correction-row .field select{padding:10px 11px;min-height:46px;font-size:16px;background:var(--surface)}
-  .correction-row.needs-location{border:2px solid var(--warn-border);background:var(--warn-bg);color:var(--warn-text)}
-  .correction-row .field-uncertain input,.correction-row .field-uncertain select{
-    background:var(--warn-bg);border:2px solid var(--warn-border);
-  }
-  .field-hint{display:block;margin-top:5px;font-size:14px;font-weight:600;color:var(--warn-text)}
-  .field-hint.plain{font-weight:500;color:var(--dim)}
-  .corr-delete{justify-self:start;color:var(--danger);border:0;background:none;font-weight:600;
-    display:inline-flex;align-items:center;gap:6px;padding:10px 4px;min-height:44px}
-  .corr-delete svg{width:17px;height:17px}
-  .few-warning{
-    background:var(--warn-bg);border:2px solid var(--warn-border);color:var(--warn-text);
-    border-radius:12px;padding:14px 15px;font-weight:600;margin-bottom:14px;
-  }
-  .replace-row{display:flex;gap:11px;align-items:flex-start;font-weight:600;margin-top:16px;cursor:pointer;padding:6px 0}
-  .replace-row input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--accent)}
-  .raw-text{margin-top:14px;font-size:15px;color:var(--dim)}
-  .raw-text summary{cursor:pointer;padding:10px 2px;min-height:44px;font-weight:600}
-  .raw-text pre{
-    white-space:pre-wrap;word-break:break-word;background:var(--surface);border:1px solid var(--border);
-    border-radius:12px;padding:12px;max-height:220px;overflow:auto;font-size:13px;color:var(--text);
-  }
-  .action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-  /* Orte-zu-prüfen-Box wie in der App */
-  .location-issues{
-    background:var(--warn-bg);border:2px solid var(--warn-border);color:var(--warn-text);
-    border-radius:var(--radius);padding:16px 18px;margin-bottom:20px;
-  }
-  .location-issues h3{color:var(--warn-text);margin:0 0 4px;font-size:20px}
-  .location-issues p{margin:0 0 12px}
-  .location-issues ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-  .location-issue-btn{
-    display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;width:100%;text-align:left;
-    background:var(--surface);border:0;border-radius:12px;padding:12px 14px;min-height:52px;
-    font-weight:600;color:var(--text);
-  }
-  .location-issue-btn .li-time{font-weight:700;white-space:nowrap}
-  .location-issue-btn .li-title{flex:1;min-width:120px;overflow-wrap:anywhere}
-  .check-badge{
-    display:inline-block;background:var(--highlight);color:#221503;font-size:14px;font-weight:700;
-    border-radius:999px;padding:3px 11px;white-space:nowrap;
-  }
-  /* Gespeicherte Termine, nach Wochentagen gruppiert */
-  .day-group{margin-bottom:22px}
-  .day-group:last-child{margin-bottom:0}
-  .day-group h4{font-size:24px;margin:0 0 12px}
-  .day-group h4 .today-tag{font-family:system-ui,sans-serif;font-size:14px;font-weight:700;color:var(--accent);vertical-align:middle;margin-left:6px}
-  .entry-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-  .entry{
-    display:flex;gap:12px;align-items:flex-start;background:var(--surface);
-    border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow-sm);
-  }
-  .entry.needs-location{background:var(--warn-bg);border:2px solid var(--warn-border);color:var(--warn-text)}
-  .entry.done{opacity:.6}
-  .entry.done .entry-title{text-decoration:line-through}
-  .entry-check{flex:none;padding-top:3px;cursor:pointer}
-  .entry-check input{width:26px;height:26px;accent-color:#14635d;cursor:pointer}
-  .entry-main{flex:1;min-width:0}
-  .entry-time{font-weight:700;color:var(--accent)}
-  .entry-title{font-weight:700;font-size:19px;overflow-wrap:anywhere}
-  .entry-title .check-badge{margin-left:8px;vertical-align:2px}
-  .entry-loc{color:var(--dim);display:flex;align-items:center;gap:6px;margin-top:2px;overflow-wrap:anywhere}
-  .entry.needs-location .entry-loc{color:var(--warn-text);font-weight:600}
-  .entry-loc svg{width:17px;height:17px;flex:none}
-  .entry-btns{display:flex;flex-direction:column;gap:2px;flex:none}
-  .icon-btn{
-    width:44px;height:44px;min-height:44px;border:0;border-radius:12px;background:none;
-    color:var(--dim);display:grid;place-items:center;padding:0;
-  }
-  .icon-btn svg{width:20px;height:20px}
-  .icon-btn:hover{background:var(--surface-alt)}
-  .icon-btn.danger{color:var(--danger)}
-  .icon-btn.confirm{width:auto;padding:0 12px;background:var(--danger);color:#fff;font-weight:700;font-size:15px}
-  html[data-theme="dark"] .icon-btn.confirm{color:#221503}
-  .empty-box{background:var(--surface-alt);border-radius:var(--radius);padding:20px 18px;margin:0;text-align:center;color:var(--dim)}
-  .empty-box b{display:block;color:var(--text);font-size:19px;margin-bottom:4px}
-  .manual-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end}
-  .manual-grid .field{margin-bottom:0}
-  .manual-grid .field.wide{grid-column:1 / -1}
-  .entries-skeleton{display:grid;gap:12px}
-  .entries-skeleton .skeleton{height:86px}
-
   /* ---------- Küche ---------- */
   .day-tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:16px}
   .day-btn{
@@ -1616,7 +1490,7 @@
           <button type="button" class="info-btn auth-info-btn" id="welcome-info-btn" aria-expanded="false" aria-controls="welcome-info-panel" aria-label="Informationen zu RinggenGO! anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
         </div>
         <div class="info-panel" id="welcome-info-panel" hidden>
-          <p>Aktuelles, Chat, Tipps und Events – und unter „Mein RinggenGO!“ dein Therapieplan, Küche und Freizeit.</p>
+          <p>Aktuelles, Chat, Tipps und Events – und unter „Mein RinggenGO!“ deine Küche und Freizeit.</p>
           <p>Nur für Patienten der Fachklinik Ringgenhof – Zugang mit Einmalcode.</p>
           <button type="button" class="close-info" id="welcome-info-close">× Schließen</button>
         </div>
@@ -2248,8 +2122,8 @@
           <button type="button" class="info-btn" id="mein-home-info-btn" aria-expanded="false" aria-controls="mein-home-info-panel" aria-label="Informationen zu Mein RinggenGO! anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
         </div>
         <div class="info-panel title-info-panel" id="mein-home-info-panel" hidden>
-            <p>Dein persönlicher Bereich: deine Anmeldungen, Therapieplan, Küche und Freizeit an einem Ort. Unter „Meine Anmeldungen“ stehen nur Termine, für die du dich selbst angemeldet hast – sie bleiben bis zum Termin sichtbar und verschwinden danach automatisch.</p>
-            <p><strong>Gut zu wissen:</strong> Du bist angemeldet – Aktuelles, Klinik, Chat, Tipps und Regeln sind für dich offen. Dein Therapieplan gehört zu deinem persönlichen Bereich und ist nur für dich sichtbar.</p>
+            <p>Dein persönlicher Bereich: deine Anmeldungen, Küche und Freizeit an einem Ort. Unter „Meine Anmeldungen“ stehen nur Termine, für die du dich selbst angemeldet hast – sie bleiben bis zum Termin sichtbar und verschwinden danach automatisch.</p>
+            <p><strong>Gut zu wissen:</strong> Du bist angemeldet – Aktuelles, Klinik, Chat, Tipps und Regeln sind für dich offen.</p>
             <button type="button" class="close-info" id="mein-home-info-close">× Schließen</button>
           </div>
         <div class="account-strip">
@@ -2314,21 +2188,7 @@
           </div>
           </div>
           <div class="tile">
-            <div class="tile-row">
-              <button type="button" class="tile-open" data-mein-open="plan" aria-label="Mein Therapieplan öffnen">
-                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h4"/></svg></span>
-                <span class="tile-open-text">
-                  <b>Mein Therapieplan</b>
-                  <span class="tile-badge" id="tile-plan-badge">Zurzeit nicht verfügbar</span>
-                </span>
-                <span class="chev" aria-hidden="true">›</span>
-              </button>
-              <button type="button" class="info-btn" id="tile-plan-info-btn" aria-expanded="false" aria-controls="tile-plan-info-panel" aria-label="Informationen zu Mein Therapieplan anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
-            </div>
-            <div class="info-panel" id="tile-plan-info-panel" hidden>
-            <p><strong>Diese Funktion ist zurzeit nicht verfügbar.</strong> Ein bereits gespeicherter Plan bleibt in „Mein Therapieplan“ sichtbar.</p>
-            <button type="button" class="close-info" id="tile-plan-info-close">× Schließen</button>
-          </div>
+            
           </div>
           <div class="tile">
             <div class="tile-row">
@@ -2548,122 +2408,6 @@
         <p class="status" id="postfach-status" role="status" aria-live="polite"></p>
       </div>
 
-      <!-- Mein Therapieplan -->
-      <div id="mein-plan" hidden>
-        <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
-        <div class="title-row">
-          <button type="button" class="info-btn" id="plan-info-btn" aria-expanded="false" aria-controls="plan-info-panel" aria-label="Informationen zu Mein Therapieplan anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
-        </div>
-        <div class="plan-unavailable" role="note">
-          <p class="plan-unavailable-title">Diese Funktion ist zurzeit nicht verfügbar.</p>
-          <p class="plan-unavailable-sub">Ein neuer Therapieplan kann gerade nicht hochgeladen werden. Ein bereits gespeicherter Plan bleibt darunter sichtbar.</p>
-        </div>
-        <div class="info-panel title-info-panel" id="plan-info-panel" hidden>
-            <p>Dein persönlicher Wochenplan in RinggenGO! – nur für dich sichtbar. Fotografiere deinen ausgedruckten Therapieplan oder lade ein Foto hoch; RinggenGO! liest Wochentage, exakte Uhrzeiten und den Ort in Klammern und zeigt alles erst in einer Korrekturansicht.</p>
-            <p>Fehlt ein Termin oder stimmt etwas nicht? Weiter unten kannst du Termine von Hand eintragen und ändern.</p>
-            <p><strong>Datenschutz:</strong> Der Therapieplan enthält Gesundheitsdaten und ist deshalb der einzige Bereich in RinggenGO! mit Anmeldung. Er wird in einer Datenbank in Frankfurt gespeichert, und jede Person sieht nur ihren eigenen Plan. Gespeichert werden erst die Termine, die du in der Korrekturansicht geprüft und übernommen hast.</p>
-            <button type="button" class="close-info" id="plan-info-close">× Schließen</button>
-          </div>
-
-        <div id="location-issues-box"></div>
-
-        <div class="card">
-          <div class="card-head">
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:22px;height:22px;vertical-align:-3px"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg> Therapieplan hochladen</h3>
-            <button type="button" class="info-btn" id="upload-info-btn" aria-expanded="false" aria-controls="upload-info-panel" aria-label="Informationen zum Therapieplan-Upload anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
-          </div>
-          <div class="info-panel" id="upload-info-panel" hidden>
-            <p>RinggenGO! liest die Termine mit den <strong>exakten Uhrzeiten</strong> (Start und Ende) und dem <strong>Therapieort in Klammern</strong>, z. B. „Gruppentherapie (Gruppenraum 2)“. Danach prüfst du alle Termine in der Korrekturansicht, bevor sie gespeichert werden. Was nicht sicher lesbar ist, bleibt leer und wird gelb markiert – es wird nichts geraten.</p>
-            <button type="button" class="close-info" id="upload-info-close">× Schließen</button>
-          </div>
-          <p style="margin-top:6px">Das Hochladen eines neuen Therapieplans ist zurzeit nicht möglich.</p>
-          <p class="upload-empty" id="upload-empty-hint">Dein Therapieplan ist noch leer. Diese Funktion ist zurzeit nicht verfügbar, deshalb kann gerade kein Foto hochgeladen werden.</p>
-
-          <div class="upload-box">
-            <label class="upload-label is-disabled" for="plan-photo" aria-disabled="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg>
-              Foto vom Therapieplan hochladen
-              <input id="plan-photo" type="file" accept="image/*" aria-label="Foto vom Therapieplan auswählen" disabled />
-            </label>
-            <p class="small muted" id="upload-file-name" style="margin-top:10px">Hochladen ist zurzeit nicht möglich.</p>
-            <img class="upload-preview" id="upload-preview" alt="Dein hochgeladenes Foto vom Therapieplan" />
-            <div class="progress-wrap" id="ocr-progress" role="status" aria-live="polite">
-              <div class="progress-bar"><div class="progress-fill" id="ocr-progress-fill"></div></div>
-              <p class="progress-text" id="ocr-progress-text">Plan wird gelesen …</p>
-            </div>
-          </div>
-
-          <div id="correction-box" hidden>
-            <h3 style="margin-top:22px">Korrekturansicht: erkannte Termine prüfen</h3>
-            <p><strong>Bitte Zeiten und Orte mit dem Papierplan prüfen.</strong></p>
-            <p class="small muted">Vergleiche jeden Termin mit deinem Papierplan – besonders Wochentag, Start- und Endzeit und den Ort (im Plan in Klammern). Gelb markierte Felder waren nicht sicher lesbar und brauchen deine Korrektur. Alle Felder kannst du ändern, falsche Zeilen verwerfen. Erst mit „Termine speichern“ wird gespeichert – vorher kommt nichts in deine Datenbank.</p>
-            <p class="few-warning" id="correction-few-warning" hidden>Wenig erkannt – bitte Termine prüfen oder von Hand eintragen. Die leeren Zeilen kannst du ausfüllen; nichts wird gespeichert, bevor du auf „Termine speichern“ tippst.</p>
-            <div id="correction-list"></div>
-            <label class="replace-row" id="correction-replace-row" hidden>
-              <input type="checkbox" id="correction-replace" />
-              <span id="correction-replace-label">Bestehende Termine ersetzen (neuer Wochenplan ersetzt den alten)</span>
-            </label>
-            <div class="action-row">
-              <button type="button" class="btn ghost small-btn" id="correction-add">+ Fehlenden Termin hinzufügen</button>
-              <button type="button" class="btn small-btn" id="correction-save">Termine speichern</button>
-              <button type="button" class="btn ghost small-btn" id="correction-discard">Abbrechen</button>
-            </div>
-            <details class="raw-text" id="raw-text-box" hidden>
-              <summary>Erkannten Text anzeigen (zum Vergleichen)</summary>
-              <pre id="raw-text"></pre>
-            </details>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Meine Termine</h3>
-          <p class="small muted" id="entries-summary">Termine werden geladen …</p>
-          <div id="entries-box">
-            <div class="entries-skeleton" aria-hidden="true"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
-          </div>
-        </div>
-
-        <div class="card" id="manual-card">
-          <h3 id="manual-title">Termin manuell hinzufügen</h3>
-          <form id="manual-form" novalidate>
-            <div class="manual-grid">
-              <div class="field">
-                <label for="manual-weekday">Wochentag</label>
-                <select id="manual-weekday" required>
-                  <option value="Montag">Montag</option>
-                  <option value="Dienstag">Dienstag</option>
-                  <option value="Mittwoch">Mittwoch</option>
-                  <option value="Donnerstag">Donnerstag</option>
-                  <option value="Freitag">Freitag</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="manual-start">Von (HH:MM)</label>
-                <input id="manual-start" type="time" required />
-              </div>
-              <div class="field">
-                <label for="manual-end">Bis (HH:MM)</label>
-                <input id="manual-end" type="time" />
-              </div>
-              <div class="field wide">
-                <label for="manual-title-input">Therapie / Termin</label>
-                <input id="manual-title-input" type="text" placeholder="z. B. Einzelgespräch" required />
-              </div>
-              <div class="field wide">
-                <label for="manual-location">Ort (im Plan in Klammern, falls vorhanden)</label>
-                <input id="manual-location" type="text" placeholder="z. B. Sporthalle" />
-              </div>
-            </div>
-            <div class="action-row">
-              <button type="submit" class="btn small-btn" id="manual-submit">Termin hinzufügen</button>
-              <button type="button" class="btn ghost small-btn" id="manual-cancel" hidden>Bearbeiten abbrechen</button>
-            </div>
-          </form>
-        </div>
-
-        <p class="status" id="plan-status" role="status" aria-live="polite"></p>
-      </div>
-
       <!-- Meine Küche -->
       <div id="mein-kueche" hidden>
         <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
@@ -2857,7 +2601,7 @@
       <div class="card privacy-card" aria-label="Datenschutz">
         <h3>Datenschutz</h3>
         <p><strong>RinggenGO! ist ein geschlossener, interner Bereich nur für Patienten und Mitarbeiter der Fachklinik Ringgenhof.</strong> Zugang gibt es ausschließlich mit einem persönlichen Einmalcode (Patienten) oder Admin-Code (Mitarbeiter) und nur nach Registrierung. Ohne Anmeldung sind nur die Startansicht und die Krisennummern sichtbar. RinggenGO! ist keine öffentliche Webseite und kein soziales Netzwerk.</p>
-        <p>Hier steht in klarer Sprache, welche Daten entstehen, wofür sie gebraucht werden und welche Rechte du hast. <strong>Kurz gesagt:</strong> Deine Daten werden nur intern für den Klinikalltag verwendet – für Chat, Postfach, Anmeldungen und deinen eigenen Therapieplan. Es gibt keine Werbung, keinen Verkauf von Daten, keine Auswertung für fremde Zwecke und keine Weitergabe an Dritte zu Werbe- oder sonstigen fremden Zwecken.</p>
+        <p>Hier steht in klarer Sprache, welche Daten entstehen, wofür sie gebraucht werden und welche Rechte du hast. <strong>Kurz gesagt:</strong> Deine Daten werden nur intern für den Klinikalltag verwendet – für Chat, Postfach und Anmeldungen. Es gibt keine Werbung, keinen Verkauf von Daten, keine Auswertung für fremde Zwecke und keine Weitergabe an Dritte zu Werbe- oder sonstigen fremden Zwecken.</p>
 
         <h4>1. Wer ist verantwortlich?</h4>
         <p>Verantwortlicher für RinggenGO! ist <strong>W. Sugier</strong> – selbst Patient und Betreiber dieser Seite. Der Einsatz in der Klinik erfolgt in Abstimmung mit der Fachklinik Ringgenhof; die Klinik entscheidet über die Freigabe für ihre Patienten und Mitarbeiter. Bei Fragen zum Datenschutz oder zu deinen Daten erreichst du den Betreiber per E-Mail unter <a href="mailto:datenschutz@ringgengo.de">datenschutz@ringgengo.de</a>.</p>
@@ -2872,7 +2616,6 @@
           <li>für den Chat mit anderen Patienten und dem Team,</li>
           <li>für dein Postfach: Nachrichten zwischen dir und Patienten beziehungsweise Mitarbeitern (Patienten werden über Nachnamen und Briefkastennummer zugeordnet, Mitarbeiter über ihren Nachnamen; nur Absender und Empfänger sehen eine Nachricht),</li>
           <li>für Anmeldungen, zum Beispiel zu Sport, Veranstaltungen oder der Ried-Wanderung,</li>
-          <li>für deinen eigenen Therapieplan unter „Mein RinggenGO!“ (nur du siehst ihn),</li>
           <li>für die Zuordnung deines Kontos über Nachnamen und Briefkastennummer, damit dein Zugang bei Entlassung schnell widerrufen und deine Daten gelöscht werden können,</li>
           <li>für den Versand notwendiger E-Mails, zum Beispiel zum Zurücksetzen deines Passworts.</li>
         </ul>
@@ -2884,28 +2627,26 @@
           <li><strong>Im Chat:</strong> deine Nachrichten mit deinem Anzeigenamen und der Uhrzeit. Nachrichten von Mitarbeitern (Admins) sind als „Team“ gekennzeichnet.</li>
           <li><strong>Im Postfach:</strong> Nachrichten mit Absender- und Empfängername, Zeitpunkt und Text, sowie die Information, ob du eine Nachricht schon gelesen hast. Admins sehen bei der Empfänger-Suche die Namen und Briefkastennummern der Patienten, damit sie die richtige Person auswählen können.</li>
           <li><strong>Bei Anmeldungen:</strong> zu welchen Terminen oder Veranstaltungen du dich angemeldet hast.</li>
-          <li><strong>Beim Therapieplan:</strong> die Termine, die du selbst eingetragen oder nach dem Prüfen übernommen hast.</li>
           <li><strong>Technische Daten:</strong> Für den Betrieb werden nur die technisch notwendigen Daten verarbeitet (zum Beispiel Anmelde- und Sitzungsdaten). Es gibt keine Werbe-Cookies und kein Tracking zu Werbezwecken.</li>
         </ul>
         <p>Bitte schreibe in den Chat keine besonders privaten Angaben über dich oder andere – was dort steht, können andere angemeldete Patienten lesen. Persönliche Dinge gehören ins Postfach oder ins Gespräch mit deinem Behandlungsteam.</p>
 
         <h4>5. Rechtsgrundlage: deine Einwilligung</h4>
-        <p>Die Verarbeitung deiner Daten beruht auf deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO; für Gesundheitsdaten in deinem Therapieplan Art. 9 Abs. 2 lit. a DSGVO). Du gibst sie bei der Registrierung, indem du das Kästchen zu Datenschutz und Nutzungsbedingungen ankreuzt. Du kannst diese Einwilligung jederzeit für die Zukunft widerrufen – am einfachsten per E-Mail an <a href="mailto:datenschutz@ringgengo.de">datenschutz@ringgengo.de</a>. Dann wird dein Konto mit deinen Daten gelöscht (siehe Punkt 8). Die Nutzung von RinggenGO! ist freiwillig; ohne Einwilligung ist keine Registrierung möglich.</p>
+        <p>Die Verarbeitung deiner Daten beruht auf deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du gibst sie bei der Registrierung, indem du das Kästchen zu Datenschutz und Nutzungsbedingungen ankreuzt. Du kannst diese Einwilligung jederzeit für die Zukunft widerrufen – am einfachsten per E-Mail an <a href="mailto:datenschutz@ringgengo.de">datenschutz@ringgengo.de</a>. Dann wird dein Konto mit deinen Daten gelöscht (siehe Punkt 8). Die Nutzung von RinggenGO! ist freiwillig; ohne Einwilligung ist keine Registrierung möglich.</p>
 
-        <h4>6. Passwörter und dein Therapieplan</h4>
+        <h4>6. Passwörter</h4>
         <p>Dein Passwort wird <strong>nicht im Klartext</strong> gespeichert, sondern nur verschlüsselt als sogenannter Hash. Niemand – auch kein Admin – kann dein Passwort sehen oder auslesen. Gib dein Passwort deshalb an niemanden weiter.</p>
-        <p>Dein Therapieplan enthält Gesundheitsdaten und ist deshalb besonders geschützt: Er ist nur in deinem eigenen Konto sichtbar, andere Patienten können ihn nicht sehen. Gespeichert werden erst die Termine, die du selbst geprüft und übernommen hast.</p>
 
         <h4>7. Dienstleister (nur für den technischen Betrieb)</h4>
         <ul>
-          <li><strong>Supabase</strong> (Server in Frankfurt, EU) für dein Konto und die gespeicherten Daten wie Chat- und Postfach-Nachrichten, Anmeldungen und Therapieplan.</li>
+          <li><strong>Supabase</strong> (Server in Frankfurt, EU) für dein Konto und die gespeicherten Daten wie Chat- und Postfach-Nachrichten und Anmeldungen.</li>
           <li><strong>GitHub Pages</strong> für die Bereitstellung der Webseite selbst.</li>
           <li><strong>Resend</strong> für den Versand der E-Mails von RinggenGO! über die Domain ringgengo.de (Absender noreply@ringgengo.de), zum Beispiel zum Zurücksetzen deines Passworts. Dafür wird deine E-Mail-Adresse an Resend übermittelt, damit die Nachricht zugestellt werden kann.</li>
         </ul>
         <p>Diese Dienstleister verarbeiten Daten nur im Auftrag und nur, damit RinggenGO! funktioniert. Eine Weitergabe an sonstige Dritte findet nicht statt. Beiträge und Tages-Hinweise in „Aktuelles“ werden von Admins über die Admin-Konsole veröffentlicht und mit dem Namen des Admins gespeichert. Zum Formulieren kann ein Admin einen KI-Dienst nutzen; dabei wird nur der von ihm eingegebene Beschreibungstext gesendet – keine Patientendaten. Wenn du unter „Tipps“ einen externen Link öffnest (zum Beispiel YouTube oder Spotify), verlässt du RinggenGO!; für diese Seiten gelten die Datenschutzregeln des jeweiligen Anbieters.</p>
 
         <h4>8. Speicherdauer und Löschung bei Entlassung</h4>
-        <p>Deine Daten werden nur so lange gespeichert, wie du RinggenGO! nutzt und sie für die oben genannten Zwecke gebraucht werden. <strong>Die Login-Daten der Patienten – also das Konto mit E-Mail-Adresse und Passwort – werden am Entlassungstag gelöscht.</strong> Anhand von Nachnamen und Briefkastennummer wird das Konto dabei schnell zugeordnet, der Zugang widerrufen und die Daten werden gelöscht (Meldung durch Admins über die Admin-Konsole oder per E-Mail an info@ringgengo.de; gelöscht werden Konto, Therapieplan, Anmeldungen, Postfach- und Chat-Nachrichten). Danach ist die Briefkastennummer für einen neuen Patienten frei. Auf deinen Wunsch werden dein Konto und deine Daten auch schon vorher gelöscht – eine E-Mail an <a href="mailto:datenschutz@ringgengo.de">datenschutz@ringgengo.de</a> genügt. Einzelne Inhalte, zum Beispiel eigene Chat-Nachrichten oder Anmeldungen, kannst du – wo die Funktion vorhanden ist – auch selbst entfernen beziehungsweise dich abmelden.</p>
+        <p>Deine Daten werden nur so lange gespeichert, wie du RinggenGO! nutzt und sie für die oben genannten Zwecke gebraucht werden. <strong>Die Login-Daten der Patienten – also das Konto mit E-Mail-Adresse und Passwort – werden am Entlassungstag gelöscht.</strong> Anhand von Nachnamen und Briefkastennummer wird das Konto dabei schnell zugeordnet, der Zugang widerrufen und die Daten werden gelöscht (Meldung durch Admins über die Admin-Konsole oder per E-Mail an info@ringgengo.de; gelöscht werden Konto, Anmeldungen, Postfach- und Chat-Nachrichten). Danach ist die Briefkastennummer für einen neuen Patienten frei. Auf deinen Wunsch werden dein Konto und deine Daten auch schon vorher gelöscht – eine E-Mail an <a href="mailto:datenschutz@ringgengo.de">datenschutz@ringgengo.de</a> genügt. Einzelne Inhalte, zum Beispiel eigene Chat-Nachrichten oder Anmeldungen, kannst du – wo die Funktion vorhanden ist – auch selbst entfernen beziehungsweise dich abmelden.</p>
 
         <h4>9. Deine Rechte</h4>
         <ul>
@@ -2987,7 +2728,6 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" integrity="sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F" crossorigin="anonymous"></script>
 <script>
 (function () {
   "use strict";
@@ -3046,7 +2786,7 @@
     box.textContent = message || "";
     box.className = "status" + (message ? " show " + (type || "info") : "");
   }
-  /* Therapieplan-Status; ohne Anmeldung landet die Meldung auf der Startansicht */
+  /* Statusmeldungen; ohne Anmeldung landen sie auf der Startansicht */
   function setStatus(message, type) {
     setStatusBox(document.getElementById("plan-status"), message, type);
     if (!currentUser) setStatusBox(document.getElementById("auth-status"), message, type);
@@ -3151,14 +2891,11 @@
 
   /* ---------- „i“-Erklärungen aufklappen (wie in der App) ---------- */
   [["welcome-info-btn", "welcome-info-panel", "welcome-info-close", "RinggenGO!"],
-   ["upload-info-btn", "upload-info-panel", "upload-info-close", "Therapieplan-Upload"],
    ["kitchen-info-btn", "kitchen-info-panel", "kitchen-info-close", "Meine Küche"],
    ["mein-home-info-btn", "mein-home-info-panel", "mein-home-info-close", "Mein RinggenGO!"],
-   ["tile-plan-info-btn", "tile-plan-info-panel", "tile-plan-info-close", "Mein Therapieplan"],
    ["tile-kueche-info-btn", "tile-kueche-info-panel", "tile-kueche-info-close", "Meine Küche"],
    ["tile-freizeit-info-btn", "tile-freizeit-info-panel", "tile-freizeit-info-close", "Mein Freizeit"],
    ["tile-postfach-info-btn", "tile-postfach-info-panel", "tile-postfach-info-close", "Postfach"],
-   ["plan-info-btn", "plan-info-panel", "plan-info-close", "Mein Therapieplan"],
    ["freizeit-info-btn", "freizeit-info-panel", "freizeit-info-close", "Mein Freizeit"],
    ["sport-info-btn", "sport-info-panel", "sport-info-close", "Sport in der Sporthalle"],
    ["chat-info-btn", "chat-info-panel", "chat-info-close", "dem Chat"],
@@ -4965,7 +4702,7 @@
   function openMein(sub) {
     if (!sub) setStatusBox(document.getElementById("my-signups-status"), "");
     document.getElementById("mein-home").hidden = !!sub;
-    ["plan", "kueche", "freizeit", "postfach", "konsole", "konto"].forEach(function (key) {
+    ["kueche", "freizeit", "postfach", "konsole", "konto"].forEach(function (key) {
       document.getElementById("mein-" + key).hidden = key !== sub;
     });
     window.scrollTo(0, 0);
@@ -6305,1045 +6042,6 @@
   }
   renderKitchen();
 
-  /* ---------- Mein Therapieplan ---------- */
-  var NO_LOCATION_TITLES = ["Hausgruppe", "Hausdienst"];
-  function needsLocation(title, location) {
-    if (location && String(location).trim()) return false;
-    var t = String(title || "").toLowerCase();
-    for (var i = 0; i < NO_LOCATION_TITLES.length; i++) {
-      if (t.indexOf(NO_LOCATION_TITLES[i].toLowerCase()) !== -1) return false;
-    }
-    return true;
-  }
-  function suggestedLocation(title, location) {
-    if (location && String(location).trim()) return String(location).trim();
-    var t = String(title || "").toLowerCase();
-    if (t.indexOf("einzelgespräch") !== -1 || t.indexOf("einzelgespraech") !== -1) {
-      return "Einzeltherapeut/-in";
-    }
-    return "";
-  }
-  function normalizeWeekday(value) {
-    if (value === null || value === undefined || value === "") return "";
-    if (typeof value === "number" || /^\d+$/.test(String(value).trim())) {
-      var n = parseInt(value, 10);
-      return WEEKDAYS[n] || "";
-    }
-    var v = String(value).trim().toLowerCase();
-    for (var i = 0; i < WEEKDAYS.length; i++) {
-      if (v === WEEKDAYS[i].toLowerCase() || v === WEEKDAYS_SHORT[i].toLowerCase()) return WEEKDAYS[i];
-    }
-    return String(value).trim();
-  }
-  /* Gespeichert wird exakt: weekday "Montag".."Freitag", Zeiten "HH:MM" */
-  function hhmm(value) {
-    var v = String(value || "").trim();
-    var m = v.match(/^(\d{1,2}):(\d{2})/);
-    if (!m) return v.slice(0, 5);
-    return (m[1].length === 1 ? "0" : "") + m[1] + ":" + m[2];
-  }
-  function toRow(entry) {
-    return {
-      user_id: currentUser.id,
-      weekday: entry.weekday,
-      start_time: hhmm(entry.start_time),
-      end_time: entry.end_time ? hhmm(entry.end_time) : null,
-      title: entry.title,
-      location: entry.location || null
-    };
-  }
-  function insertEntries(entries) {
-    var rows = entries.map(toRow);
-    return client.from("therapy_plan_entries").insert(rows).select();
-  }
-  function updateEntry(id, entry) {
-    return client.from("therapy_plan_entries").update(toRow(entry))
-      .eq("id", id).eq("user_id", currentUser.id).select();
-  }
-  function timeText(value) {
-    if (!value) return "";
-    return String(value).slice(0, 5);
-  }
-  function loadEntries() {
-    if (!client || !currentUser) return;
-    var summary = document.getElementById("entries-summary");
-    summary.textContent = "Dein Therapieplan wird geladen …";
-    var box = document.getElementById("entries-box");
-    box.innerHTML = "";
-    var skel = el("div", "entries-skeleton");
-    skel.setAttribute("aria-hidden", "true");
-    for (var i = 0; i < 3; i++) skel.appendChild(el("div", "skeleton"));
-    box.appendChild(skel);
-    client.from("therapy_plan_entries").select("*").eq("user_id", currentUser.id)
-      .then(function (result) {
-        if (result.error) {
-          summary.textContent = "Deine Termine konnten nicht geladen werden.";
-          setStatus("Deine Termine konnten nicht geladen werden. (Grund: " + errorDetail(result.error) + ")", "error");
-          return;
-        }
-        entriesLoadedFor = currentUser.id;
-        renderEntries(result.data || []);
-      }).catch(function (error) {
-        summary.textContent = "Deine Termine konnten nicht geladen werden.";
-        setStatus("Deine Termine konnten nicht geladen werden. (Grund: " + errorDetail(error) + ")", "error");
-      });
-  }
-  function renderEntries(entries) {
-    var box = document.getElementById("entries-box");
-    var summary = document.getElementById("entries-summary");
-    var issuesBox = document.getElementById("location-issues-box");
-    var emptyHint = document.getElementById("upload-empty-hint");
-    box.innerHTML = "";
-    if (issuesBox) issuesBox.innerHTML = "";
-    currentEntryIds = entries.map(function (e) { return e.id; });
-    var normalized = entries.map(function (e) {
-      var doneColumn = ("done" in e) ? "done" : (("is_done" in e) ? "is_done" :
-        (("completed" in e) ? "completed" : null));
-      return {
-        id: e.id,
-        weekday: normalizeWeekday(e.weekday),
-        start_time: timeText(e.start_time),
-        end_time: timeText(e.end_time),
-        title: e.title || "",
-        location: e.location || "",
-        doneColumn: doneColumn,
-        done: doneColumn ? !!e[doneColumn] : !!doneIds[e.id]
-      };
-    });
-    normalized.sort(function (a, b) {
-      var da = WEEKDAYS.indexOf(a.weekday), db = WEEKDAYS.indexOf(b.weekday);
-      if (da !== db) return (da === -1 ? 99 : da) - (db === -1 ? 99 : db);
-      return a.start_time < b.start_time ? -1 : (a.start_time > b.start_time ? 1 : 0);
-    });
-    if (emptyHint) emptyHint.hidden = normalized.length > 0;
-    if (!normalized.length) {
-      summary.textContent = "Noch keine Termine gespeichert.";
-      var empty = el("p", "empty-box");
-      empty.appendChild(el("b", null, "Noch keine Termine gespeichert"));
-      empty.appendChild(document.createTextNode(
-        "Das Hochladen eines Therapieplans ist zurzeit nicht möglich. Du kannst einen Termin unten von Hand eintragen."));
-      box.appendChild(empty);
-      return;
-    }
-    var missingEntries = normalized.filter(function (e) { return needsLocation(e.title, e.location); });
-    summary.textContent = normalized.length + (normalized.length === 1 ? " Termin" : " Termine") + " gespeichert." +
-      (missingEntries.length ? " " + missingEntries.length +
-        (missingEntries.length === 1 ? " Ort ist" : " Orte sind") + " noch zu prüfen (gelb markiert)." : "");
-    /* Gelbe Box „Orte zu prüfen“ wie in der App – Antippen öffnet den Termin zum Bearbeiten */
-    if (issuesBox && missingEntries.length) {
-      var issues = el("div", "location-issues");
-      issues.setAttribute("role", "status");
-      issues.appendChild(el("h3", null, missingEntries.length +
-        (missingEntries.length === 1 ? " Ort" : " Orte") + " zu prüfen"));
-      issues.appendChild(el("p", null,
-        "Gleiche diese Termine mit deinem Papierplan ab und trage den Ort nach. " +
-        "Tippe einen Termin an – dann öffnet sich direkt das Eingabefeld für den Ort."));
-      var issueList = el("ul");
-      missingEntries.forEach(function (entry) {
-        var li = el("li");
-        var btn = el("button", "location-issue-btn");
-        btn.type = "button";
-        btn.setAttribute("aria-label", entry.weekday + " " + entry.start_time +
-          (entry.end_time ? " bis " + entry.end_time : "") + " Uhr, " + entry.title +
-          ": Ort fehlt, Ort eintragen");
-        btn.appendChild(el("span", "li-time",
-          WEEKDAYS_SHORT[WEEKDAYS.indexOf(entry.weekday)] + " " + entry.start_time +
-          (entry.end_time ? "–" + entry.end_time : "") + " Uhr"));
-        btn.appendChild(el("span", "li-title", entry.title));
-        btn.appendChild(el("span", "check-badge", "Ort fehlt"));
-        btn.addEventListener("click", function () { startEdit(entry); });
-        li.appendChild(btn);
-        issueList.appendChild(li);
-      });
-      issues.appendChild(issueList);
-      issuesBox.appendChild(issues);
-    }
-    var now = new Date();
-    var todayName = WEEKDAYS[(now.getDay() + 6) % 7];
-    WEEKDAYS.forEach(function (day) {
-      var dayEntries = normalized.filter(function (e) { return e.weekday === day; });
-      if (!dayEntries.length) return;
-      var group = el("div", "day-group");
-      var heading = el("h4", null, day);
-      if (day === todayName) heading.appendChild(el("span", "today-tag", "(heute)"));
-      group.appendChild(heading);
-      var list = el("ul", "entry-list");
-      dayEntries.forEach(function (entry) { list.appendChild(entryRow(entry)); });
-      group.appendChild(list);
-      box.appendChild(group);
-    });
-    var other = normalized.filter(function (e) { return WEEKDAYS.indexOf(e.weekday) === -1; });
-    if (other.length) {
-      var group2 = el("div", "day-group");
-      group2.appendChild(el("h4", null, "Wochentag zu prüfen"));
-      var list2 = el("ul", "entry-list");
-      other.forEach(function (entry) { list2.appendChild(entryRow(entry)); });
-      group2.appendChild(list2);
-      box.appendChild(group2);
-    }
-  }
-  function entryRow(entry) {
-    var li = el("li", "entry" + (needsLocation(entry.title, entry.location) ? " needs-location" : "") +
-      (entry.done ? " done" : ""));
-    var missing = needsLocation(entry.title, entry.location);
-    var checkLabel = el("label", "entry-check");
-    var checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.checked = !!entry.done;
-    checkbox.setAttribute("aria-label", "Termin " + (entry.title || "") + " als erledigt markieren");
-    checkbox.addEventListener("change", function () {
-      var wanted = checkbox.checked;
-      li.classList.toggle("done", wanted);
-      if (!entry.doneColumn) {
-        if (wanted) doneIds[entry.id] = true; else delete doneIds[entry.id];
-        setStatus(wanted ? "Termin für diese Sitzung abgehakt ✓" : "Haken entfernt.", "ok");
-        return;
-      }
-      checkbox.disabled = true;
-      var patch = {};
-      patch[entry.doneColumn] = wanted;
-      client.from("therapy_plan_entries").update(patch)
-        .eq("id", entry.id).eq("user_id", currentUser.id).select()
-        .then(function (result) {
-          checkbox.disabled = false;
-          if (result.error) {
-            checkbox.checked = !wanted;
-            li.classList.toggle("done", !wanted);
-            setStatus(saveErrorMessage("Der Haken", result.error), "error");
-            return;
-          }
-          entry.done = wanted;
-          setStatus(wanted ? "Gespeichert ✓ Termin erledigt." : "Gespeichert ✓ Haken entfernt.", "ok");
-        }).catch(function (error) {
-          checkbox.disabled = false;
-          checkbox.checked = !wanted;
-          li.classList.toggle("done", !wanted);
-          setStatus(saveErrorMessage("Der Haken", error), "error");
-        });
-    });
-    checkLabel.appendChild(checkbox);
-    li.appendChild(checkLabel);
-    var main = el("div", "entry-main");
-    main.appendChild(el("div", "entry-time",
-      entry.start_time + (entry.end_time ? "–" + entry.end_time : "") + " Uhr"));
-    var title = el("div", "entry-title", entry.title || "(ohne Titel)");
-    if (missing) title.appendChild(el("span", "check-badge", "Ort zu prüfen"));
-    main.appendChild(title);
-    var loc = el("div", "entry-loc");
-    loc.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>';
-    loc.appendChild(document.createTextNode(entry.location ? entry.location :
-      (missing ? "Ort fehlt – antippen zum Eintragen" : "Kein Ort nötig")));
-    if (missing) {
-      loc.style.cursor = "pointer";
-      loc.addEventListener("click", function () { startEdit(entry); });
-    }
-    main.appendChild(loc);
-    li.appendChild(main);
-
-    var btns = el("div", "entry-btns");
-    var editBtn = el("button", "icon-btn");
-    editBtn.type = "button";
-    editBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg>';
-    editBtn.setAttribute("aria-label", "Termin " + (entry.title || "") + " bearbeiten");
-    editBtn.title = "Bearbeiten";
-    editBtn.addEventListener("click", function () { startEdit(entry); });
-    btns.appendChild(editBtn);
-
-    var deleteBtn = el("button", "icon-btn danger");
-    deleteBtn.type = "button";
-    var trashIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>';
-    deleteBtn.innerHTML = trashIcon;
-    deleteBtn.setAttribute("aria-label", "Termin " + (entry.title || "") + " löschen");
-    deleteBtn.title = "Löschen";
-    deleteBtn.addEventListener("click", function () {
-      if (deleteBtn.getAttribute("data-confirm") !== "1") {
-        deleteBtn.setAttribute("data-confirm", "1");
-        deleteBtn.classList.add("confirm");
-        deleteBtn.textContent = "Wirklich?";
-        deleteBtn.setAttribute("aria-label", "Termin " + (entry.title || "") + " wirklich löschen?");
-        window.setTimeout(function () {
-          deleteBtn.removeAttribute("data-confirm");
-          deleteBtn.classList.remove("confirm");
-          deleteBtn.innerHTML = trashIcon;
-          deleteBtn.setAttribute("aria-label", "Termin " + (entry.title || "") + " löschen");
-        }, 4000);
-        return;
-      }
-      deleteBtn.disabled = true;
-      deleteBtn.textContent = "…";
-      client.from("therapy_plan_entries").delete()
-        .eq("id", entry.id).eq("user_id", currentUser.id).select()
-        .then(function (result) {
-          if (result.error) {
-            deleteBtn.disabled = false;
-            deleteBtn.classList.remove("confirm");
-            deleteBtn.innerHTML = trashIcon;
-            setStatus(saveErrorMessage("Das Löschen", result.error), "error");
-            return;
-          }
-          if (editingId === entry.id) resetManualForm();
-          setStatus("Gespeichert ✓ Termin gelöscht.", "ok");
-          loadEntries();
-        }).catch(function (error) {
-          deleteBtn.disabled = false;
-          deleteBtn.classList.remove("confirm");
-          deleteBtn.innerHTML = trashIcon;
-          setStatus(saveErrorMessage("Das Löschen", error), "error");
-        });
-    });
-    btns.appendChild(deleteBtn);
-    li.appendChild(btns);
-    return li;
-  }
-
-  /* Termin manuell hinzufügen / bearbeiten */
-  var manualForm = document.getElementById("manual-form");
-  var manualTitleInput = document.getElementById("manual-title-input");
-  var manualLocation = document.getElementById("manual-location");
-  manualTitleInput.addEventListener("change", function () {
-    var suggestion = suggestedLocation(manualTitleInput.value, manualLocation.value);
-    if (suggestion && !manualLocation.value.trim()) manualLocation.value = suggestion;
-  });
-  function resetManualForm() {
-    editingId = null;
-    manualForm.reset();
-    document.getElementById("manual-title").textContent = "Termin manuell hinzufügen";
-    document.getElementById("manual-submit").textContent = "Termin hinzufügen";
-    document.getElementById("manual-cancel").hidden = true;
-  }
-  function startEdit(entry) {
-    editingId = entry.id;
-    document.getElementById("manual-weekday").value =
-      WEEKDAYS.slice(0, 5).indexOf(entry.weekday) !== -1 ? entry.weekday : "Montag";
-    document.getElementById("manual-start").value = entry.start_time || "";
-    document.getElementById("manual-end").value = entry.end_time || "";
-    manualTitleInput.value = entry.title || "";
-    manualLocation.value = entry.location || suggestedLocation(entry.title, "");
-    document.getElementById("manual-title").textContent = "Termin bearbeiten";
-    document.getElementById("manual-submit").textContent = "Änderung speichern";
-    document.getElementById("manual-cancel").hidden = false;
-    document.getElementById("manual-title").scrollIntoView({ behavior: "smooth", block: "center" });
-    manualTitleInput.focus();
-  }
-  document.getElementById("manual-cancel").addEventListener("click", function () {
-    resetManualForm();
-    setStatus("Bearbeiten abgebrochen. Es wurde nichts geändert.", "info");
-  });
-  manualForm.addEventListener("submit", function (event) {
-    event.preventDefault();
-    if (!client || !currentUser) { setStatus("Bitte zuerst anmelden.", "error"); return; }
-    var entry = {
-      weekday: document.getElementById("manual-weekday").value,
-      start_time: document.getElementById("manual-start").value,
-      end_time: document.getElementById("manual-end").value,
-      title: manualTitleInput.value.trim(),
-      location: suggestedLocation(manualTitleInput.value, manualLocation.value)
-    };
-    if (!entry.weekday || !entry.start_time || !entry.title) {
-      setStatus("Bitte Wochentag, Startzeit und Therapie ausfüllen.", "error");
-      return;
-    }
-    if (entry.end_time && entry.end_time <= entry.start_time) {
-      setStatus("Die Endzeit muss nach der Startzeit liegen. Bitte Zeiten prüfen.", "error");
-      return;
-    }
-    var button = document.getElementById("manual-submit");
-    var wasEditing = !!editingId;
-    setBusy(button, true, "Speichern läuft …", wasEditing ? "Änderung speichern" : "Termin hinzufügen");
-    var request = wasEditing ? updateEntry(editingId, entry) : insertEntries([entry]);
-    request.then(function (result) {
-      setBusy(button, false, "", wasEditing ? "Änderung speichern" : "Termin hinzufügen");
-      if (result.error) { setStatus(saveErrorMessage("Der Termin", result.error), "error"); return; }
-      resetManualForm();
-      setStatus(wasEditing ? "Gespeichert ✓ Termin geändert." : "Gespeichert ✓ Termin hinzugefügt.", "ok");
-      loadEntries();
-    }).catch(function (error) {
-      setBusy(button, false, "", wasEditing ? "Änderung speichern" : "Termin hinzufügen");
-      setStatus(saveErrorMessage("Der Termin", error), "error");
-    });
-  });
-
-  /* Foto hochladen und Termine erkennen */
-  var photoInput = document.getElementById("plan-photo");
-  var preview = document.getElementById("upload-preview");
-  var previewUrl = null;
-  var uploadWarning = "";
-  function resetUpload() {
-    photoInput.value = "";
-    preview.classList.remove("show");
-    preview.removeAttribute("src");
-    if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
-    document.getElementById("ocr-progress").classList.remove("show");
-    document.getElementById("ocr-progress-fill").style.width = "0";
-    document.getElementById("upload-file-name").textContent = "Hochladen ist zurzeit nicht möglich.";
-    uploadWarning = "";
-  }
-  function setProgress(percent, text) {
-    var wrap = document.getElementById("ocr-progress");
-    wrap.classList.add("show");
-    document.getElementById("ocr-progress-fill").style.width = Math.max(0, Math.min(100, percent)) + "%";
-    var progressText = document.getElementById("ocr-progress-text");
-    progressText.innerHTML = "";
-    if (percent > 0 && percent < 100) {
-      var spinner = el("span", "spinner");
-      spinner.setAttribute("aria-hidden", "true");
-      progressText.appendChild(spinner);
-    }
-    progressText.appendChild(document.createTextNode(text));
-  }
-  photoInput.addEventListener("change", function () {
-    /* Therapieplan-Upload ist zurzeit deaktiviert */
-    photoInput.value = "";
-    setStatus("Diese Funktion ist zurzeit nicht verfügbar.", "info");
-    return;
-    var file = photoInput.files && photoInput.files[0];
-    if (!file) return;
-    if (!client || !currentUser) { setStatus("Bitte zuerst anmelden.", "error"); return; }
-    if (file.type && file.type.indexOf("image/") !== 0) {
-      setStatus("Bitte ein Foto (Bilddatei) auswählen.", "error");
-      return;
-    }
-    uploadWarning = "";
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    previewUrl = URL.createObjectURL(file);
-    preview.src = previewUrl;
-    preview.classList.add("show");
-    document.getElementById("upload-file-name").textContent = "Ausgewähltes Foto: " + file.name;
-    document.getElementById("correction-box").hidden = true;
-    setProgress(3, "Plan wird gelesen …");
-    setStatus("", "info");
-    var path = currentUser.id + "/therapieplan.jpg";
-    var uploadPromise = client.storage.from("therapy-plans").upload(path, file, {
-      upsert: true,
-      contentType: file.type || "image/jpeg",
-      cacheControl: "3600"
-    }).then(function (result) {
-      return result.error
-        ? "Das Foto konnte nicht in der Datenbank gespeichert werden (Grund: " + errorDetail(result.error) + "), die Texterkennung lief trotzdem."
-        : "";
-    }).catch(function (error) {
-      return "Das Foto konnte nicht in der Datenbank gespeichert werden (Grund: " + errorDetail(error) + "), die Texterkennung lief trotzdem.";
-    });
-    runOcr(file, uploadPromise);
-  });
-  /* Bild für die Texterkennung stark aufbereiten (wie in der App):
-     auf ca. 2400 px hochskalieren, Graustufen, Kontrast strecken, leicht
-     schärfen, adaptive Binarisierung (lokaler Mittelwert), weißer Rand */
-  function prepareOcrImage(file) {
-    return new Promise(function (resolve) {
-      var url = URL.createObjectURL(file);
-      var img = new Image();
-      img.onload = function () {
-        try {
-          var w = img.naturalWidth || img.width;
-          var h = img.naturalHeight || img.height;
-          if (!w || !h) throw new Error("Bild leer");
-          var scale = 2400 / w;
-          if (scale > 3.5) scale = 3.5;
-          if (h * scale > 4000) scale = 4000 / h;
-          var border = 28;
-          var canvas = document.createElement("canvas");
-          canvas.width = Math.round(w * scale) + border * 2;
-          canvas.height = Math.round(h * scale) + border * 2;
-          var ctx = canvas.getContext("2d", { willReadFrequently: true });
-          if (!ctx) throw new Error("Kein Canvas");
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-          ctx.imageSmoothingEnabled = true;
-          ctx.imageSmoothingQuality = "high";
-          ctx.drawImage(img, border, border, Math.round(w * scale), Math.round(h * scale));
-          var imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-          var data = imageData.data;
-          var gray = new Uint8ClampedArray(canvas.width * canvas.height);
-          var hist = new Array(256).fill(0);
-          for (var i = 0, j = 0; i < data.length; i += 4, j++) {
-            var g = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
-            gray[j] = g;
-            hist[g]++;
-          }
-          /* Kontrast strecken (1%- und 99%-Grenze), dann Otsu-Schwelle */
-          var total = gray.length;
-          var lowCount = total * 0.01, highCount = total * 0.99;
-          var acc = 0, lo = 0, hi = 255;
-          for (var v = 0; v < 256; v++) { acc += hist[v]; if (acc >= lowCount) { lo = v; break; } }
-          acc = 0;
-          for (var v2 = 0; v2 < 256; v2++) { acc += hist[v2]; if (acc >= highCount) { hi = v2; break; } }
-          if (hi <= lo) { lo = 0; hi = 255; }
-          var stretched = new Uint8ClampedArray(total);
-          var hist2 = new Array(256).fill(0);
-          for (var k = 0; k < total; k++) {
-            var sv = Math.round((gray[k] - lo) * 255 / (hi - lo));
-            sv = sv < 0 ? 0 : (sv > 255 ? 255 : sv);
-            stretched[k] = sv;
-            hist2[sv]++;
-          }
-          /* Leicht schärfen (Unsharp über die 4 Nachbarn) */
-          var cw = canvas.width, ch = canvas.height;
-          var sharp = new Uint8ClampedArray(total);
-          for (var y = 0; y < ch; y++) {
-            var rowOff = y * cw;
-            var upOff = (y > 0 ? y - 1 : y) * cw;
-            var downOff = (y < ch - 1 ? y + 1 : y) * cw;
-            for (var x = 0; x < cw; x++) {
-              var idx = rowOff + x;
-              var v0 = stretched[idx];
-              var avg = (stretched[upOff + x] + stretched[downOff + x] +
-                stretched[rowOff + (x > 0 ? x - 1 : x)] +
-                stretched[rowOff + (x < cw - 1 ? x + 1 : x)]) / 4;
-              var sv2 = Math.round(v0 + 0.65 * (v0 - avg));
-              sharp[idx] = sv2 < 0 ? 0 : (sv2 > 255 ? 255 : sv2);
-            }
-          }
-          /* Adaptive Binarisierung: Schwelle = lokaler Mittelwert im
-             Fenster (Integralbild) minus Offset – robust gegen Schatten
-             und ungleichmäßiges Licht auf dem Foto */
-          var integral = new Float64Array((cw + 1) * (ch + 1));
-          for (var y2 = 0; y2 < ch; y2++) {
-            var rowSum = 0;
-            var srcOff = y2 * cw;
-            var intOff = (y2 + 1) * (cw + 1);
-            var intOffUp = y2 * (cw + 1);
-            for (var x2 = 0; x2 < cw; x2++) {
-              rowSum += sharp[srcOff + x2];
-              integral[intOff + x2 + 1] = integral[intOffUp + x2 + 1] + rowSum;
-            }
-          }
-          var radius = 26, offset = 14;
-          for (var y3 = 0; y3 < ch; y3++) {
-            var y1 = Math.max(0, y3 - radius), y2b = Math.min(ch - 1, y3 + radius);
-            for (var x3 = 0; x3 < cw; x3++) {
-              var x1 = Math.max(0, x3 - radius), x2b = Math.min(cw - 1, x3 + radius);
-              var area = (x2b - x1 + 1) * (y2b - y1 + 1);
-              var sumWin = integral[(y2b + 1) * (cw + 1) + x2b + 1] -
-                integral[y1 * (cw + 1) + x2b + 1] -
-                integral[(y2b + 1) * (cw + 1) + x1] +
-                integral[y1 * (cw + 1) + x1];
-              var mean = sumWin / area;
-              var j3 = y3 * cw + x3;
-              var bw = sharp[j3] <= mean - offset ? 0 : 255;
-              var i3 = j3 * 4;
-              data[i3] = bw; data[i3 + 1] = bw; data[i3 + 2] = bw; data[i3 + 3] = 255;
-            }
-          }
-          ctx.putImageData(imageData, 0, 0);
-          URL.revokeObjectURL(url);
-          resolve(canvas);
-        } catch (err) {
-          URL.revokeObjectURL(url);
-          resolve(file);
-        }
-      };
-      img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
-      img.src = url;
-    });
-  }
-  /* Texterkennung: Deutsch, zwei Durchläufe auf dem aufbereiteten Bild –
-     PSM 6 (einheitlicher Textblock) und PSM 4 (Spalten) – das Ergebnis
-     mit mehr erkannten Zeitbereichen gewinnt. Finden beide fast nichts,
-     kommt als Rückfall das Originalfoto mit Auto-PSM dazu. */
-  function recognizePlan(image, psm, onProgress) {
-    var logger = function (m) {
-      if (m && m.status === "recognizing text" && typeof m.progress === "number") {
-        onProgress(m.progress);
-      }
-    };
-    if (window.Tesseract.createWorker) {
-      return window.Tesseract.createWorker("deu", 1, { logger: logger }).then(function (worker) {
-        return worker.setParameters({
-          tessedit_pageseg_mode: String(psm),
-          preserve_interword_spaces: "1"
-        }).then(function () {
-          return worker.recognize(image);
-        }).then(function (result) {
-          return worker.terminate().then(function () { return result; }, function () { return result; });
-        }, function (err) {
-          return worker.terminate().then(function () { throw err; }, function () { throw err; });
-        });
-      });
-    }
-    return window.Tesseract.recognize(image, "deu", { logger: logger });
-  }
-  function planScore(entries) {
-    var score = entries.length * 10;
-    entries.forEach(function (e) {
-      if (e.weekday) score += 3;
-      if (e.title) score += 2;
-      if (e.location) score += 2;
-      if (e.end_time) score += 1;
-    });
-    return score;
-  }
-  function runOcr(file, uploadPromise) {
-    if (!window.Tesseract || (!window.Tesseract.recognize && !window.Tesseract.createWorker)) {
-      setProgress(0, "Plan wird gelesen … Texterkennung konnte nicht geladen werden.");
-      showCorrection([], "");
-      setStatus("Wenig erkannt – bitte Termine prüfen oder von Hand eintragen. Die Texterkennung konnte nicht geladen werden (Internetverbindung prüfen).", "info");
-      return;
-    }
-    setProgress(6, "Plan wird gelesen … Foto wird vorbereitet.");
-    prepareOcrImage(file).then(function (prepared) {
-      function pass(image, psm, from, to, label) {
-        setProgress(from, "Plan wird gelesen … " + label);
-        return recognizePlan(image, psm, function (progress) {
-          setProgress(Math.round(from + progress * (to - from)),
-            "Plan wird gelesen … " + Math.round(progress * 100) + " %");
-        }).then(function (result) {
-          var text = (result && result.data && result.data.text) ? result.data.text : "";
-          return { text: text, entries: parsePlanText(text) };
-        });
-      }
-      return pass(prepared, 6, 12, 50, "Wochentage, Uhrzeiten und Orte in Klammern.")
-        .catch(function () { return { text: "", entries: [] }; })
-        .then(function (first) {
-          return pass(prepared, 4, 52, 88, "zweiter Durchlauf zur Kontrolle.")
-            .catch(function () { return { text: "", entries: [] }; })
-            .then(function (second) {
-              var best = planScore(second.entries) > planScore(first.entries) ? second : first;
-              if (best.entries.length >= 3 || prepared === file) return best;
-              return pass(file, 3, 90, 98, "noch ein Versuch mit dem Originalfoto.")
-                .catch(function () { return best; })
-                .then(function (third) {
-                  return planScore(third.entries) > planScore(best.entries) ? third : best;
-                });
-            });
-        });
-    }).then(function (outcome) {
-      return (uploadPromise || Promise.resolve("")).then(function (warning) {
-        uploadWarning = warning || "";
-        setProgress(100, "Plan wird gelesen … fertig.");
-        showCorrection(outcome.entries, outcome.text);
-        if (outcome.entries.length >= 3) {
-          setStatus(outcome.entries.length + " Termine erkannt. Bitte Zeiten und Orte mit dem Papierplan prüfen. Erst mit „Termine speichern“ werden sie gespeichert." +
-            (uploadWarning ? " " + uploadWarning : ""), uploadWarning ? "info" : "ok");
-        } else {
-          setStatus("Wenig erkannt – bitte Termine prüfen oder von Hand eintragen. Am besten ein schärferes Foto versuchen (gerade von oben, gutes Licht, keine Schatten)." +
-            (uploadWarning ? " " + uploadWarning : ""), "info");
-        }
-      });
-    }).catch(function () {
-      setProgress(0, "Plan wird gelesen … fehlgeschlagen.");
-      showCorrection([], "");
-      setStatus("Wenig erkannt – bitte Termine prüfen oder von Hand eintragen. Der Plan konnte nicht gelesen werden; bitte ein schärferes, gerades Foto versuchen.", "info");
-    });
-  }
-  /* Erkennung wie in der App: exakte Uhrzeiten HH:MM–HH:MM (nichts geraten),
-     Wochentage Montag–Freitag aus Überschriften, Therapieort immer in
-     Klammern „(Therapieort)“, mehrzeilige Einträge werden zusammengeführt,
-     unsichere/fehlende Felder bleiben leer und stehen in entry.uncertain */
-  function parsePlanText(text) {
-    var PLAN_DAYS = WEEKDAYS.slice(0, 5);
-    var entries = [];
-    var currentDay = "";
-    var pending = [];       /* Titel-/Ortzeilen vor der nächsten Uhrzeit */
-    var lastEntry = null;
-    var lines = String(text || "").split(/\r?\n/);
-    var DAY_ABBR = { mo: "Montag", di: "Dienstag", mi: "Mittwoch", do: "Donnerstag", fr: "Freitag" };
-    function findWeekdays(line) {
-      var lower = " " + line.toLowerCase().replace(/[^a-zäöüß]+/g, " ") + " ";
-      var found = [];
-      PLAN_DAYS.forEach(function (day) {
-        if (lower.indexOf(" " + day.toLowerCase() + " ") !== -1) found.push(day);
-      });
-      return found;
-    }
-    /* Überschrift auch abgekürzt: „Mo“, „Di:“, „Mi 17.12.“ usw. */
-    function weekdayHeading(line) {
-      var trimmed = line.replace(/^[\s\-–—:;|•·]+/, "").trim();
-      var full = findWeekdays(trimmed);
-      if (full.length === 1 &&
-          (trimmed.toLowerCase().indexOf(full[0].toLowerCase()) === 0 ||
-           trimmed.length <= full[0].length + 14)) {
-        return full[0];
-      }
-      var m = trimmed.match(/^(mo|di|mi|do|fr)\b\.?[:\s]*(\d{1,2}\.\d{1,2}\.?)?\s*$/i);
-      if (m) return DAY_ABBR[m[1].toLowerCase()];
-      var m2 = trimmed.match(/^(mo|di|mi|do|fr)\.?[:\s]+\d{1,2}\.\d{1,2}/i);
-      if (m2 && trimmed.length <= 18) return DAY_ABBR[m2[1].toLowerCase()];
-      return "";
-    }
-    function cleanTitle(raw) {
-      var title = String(raw || "");
-      WEEKDAYS.concat(["Sonnabend"]).forEach(function (day) {
-        title = title.replace(new RegExp("\\b" + day + "\\b", "gi"), " ");
-      });
-      title = title.replace(/^\s*(mo|di|mi|do|fr)\.?[:\s]+/i, " ");
-      title = title.replace(/\([^)]*\)/g, " ");
-      title = title.replace(/\bUhr\b/gi, " ");
-      title = title.replace(/^[\s\-–—:;|•·,._]+/, "").replace(/[\s\-–—:;|•·,._]+$/, "");
-      title = title.replace(/\s{2,}/g, " ").trim();
-      /* Reine Zeichenreste aus der Erkennung sind kein Titel */
-      if (title && !/[A-Za-zÄÖÜäöüß]{3,}/.test(title)) return "";
-      return title;
-    }
-    function extractLocation(raw) {
-      var matches = String(raw || "").match(/\(([^)]+)\)/g);
-      if (!matches || !matches.length) return "";
-      var loc = matches[matches.length - 1].replace(/^\(|\)$/g, "").trim();
-      loc = loc.replace(/^[\s\-–—:;|•·,._]+/, "").replace(/[\s\-–—:;|•·,._]+$/, "").trim();
-      if (loc && !/[A-Za-zÄÖÜäöüß]{2,}/.test(loc)) return "";
-      return loc;
-    }
-    function isNoise(line) {
-      var lower = line.toLowerCase();
-      return /therapieplan|wochenplan|fachklinik|ringgenhof|patient|name\s*:|woche|uhrzeit|therapie\s*\/|seite\s*\d/.test(lower) ||
-        !/[A-Za-zÄÖÜäöüß]{3,}/.test(line);
-    }
-    function finishEntry(entry) {
-      entry.location = suggestedLocation(entry.title, entry.location);
-      entry.uncertain = [];
-      if (!entry.weekday) entry.uncertain.push("weekday");
-      if (!entry.start_time) entry.uncertain.push("start_time");
-      if (!entry.end_time) entry.uncertain.push("end_time");
-      if (!entry.title) entry.uncertain.push("title");
-      if (needsLocation(entry.title, entry.location)) entry.uncertain.push("location");
-      return entry;
-    }
-    lines.forEach(function (rawLine) {
-      var line = String(rawLine || "").trim();
-      if (!line) return;
-      /* Typische OCR-Verwechslungen in Uhrzeiten korrigieren (O statt 0) */
-      line = line.replace(/\b[Oo](\d)\s*[:.]/g, "0$1:")
-                 .replace(/(\d)\s*[:.][Oo](\d)/g, "$1:0$2")
-                 .replace(/(\d)\s*[:.][Oo]\b/g, "$1:00");
-      var daysInLine = findWeekdays(line);
-      var timePattern = /(\d{1,2})[:.,;](\d{2})\s*(?:[-–—~]|bis)\s*(\d{1,2})[:.,;](\d{2})/g;
-      var matches = [];
-      var m;
-      while ((m = timePattern.exec(line)) !== null) {
-        var sh = parseInt(m[1], 10), sm = parseInt(m[2], 10);
-        var eh = parseInt(m[3], 10), em = parseInt(m[4], 10);
-        if (sh > 23 || eh > 23 || sm > 59 || em > 59) continue;
-        if (eh * 60 + em <= sh * 60 + sm) continue;
-        matches.push({
-          index: m.index,
-          length: m[0].length,
-          start: (sh < 10 ? "0" : "") + sh + ":" + m[2],
-          end: (eh < 10 ? "0" : "") + eh + ":" + m[4]
-        });
-      }
-      if (!matches.length) {
-        /* Wochentag-Überschrift (Montag–Freitag, auch Mo/Di/Mi/Do/Fr) */
-        var headingDay = weekdayHeading(line);
-        if (headingDay) {
-          currentDay = headingDay;
-          pending = [];
-          lastEntry = null;
-          return;
-        }
-        if (isNoise(line)) return;
-        /* Zeile mit ungültiger Uhrzeit (z. B. 25:00) nie übernehmen */
-        if (/\d{1,2}[:.]\d{2}/.test(line)) return;
-        var lineTitle = cleanTitle(line);
-        var lineLocation = extractLocation(line);
-        /* Fortsetzungszeile: gehört zum vorigen Eintrag, wenn dort der Ort
-           fehlt, der Titel leer ist, die Zeile nur aus dem Ort besteht oder
-           sie klein weiterschreibt (mehrzeiliger Titel) */
-        var continuesTitle = lastEntry && lineTitle &&
-          (/^[a-zäöüß]/.test(lineTitle) || /-$/.test(lastEntry.title || ""));
-        if (lastEntry && (lineLocation && !lastEntry.location ||
-            !lastEntry.title && lineTitle ||
-            !lineTitle && lineLocation || continuesTitle)) {
-          if (lineLocation && !lastEntry.location) lastEntry.location = lineLocation;
-          if (!lastEntry.title && lineTitle) lastEntry.title = lineTitle;
-          else if (continuesTitle) {
-            lastEntry.title = /-$/.test(lastEntry.title)
-              ? lastEntry.title.slice(0, -1) + lineTitle
-              : lastEntry.title + " " + lineTitle;
-          }
-          finishEntry(lastEntry);
-          return;
-        }
-        /* Sonst als mögliche Titelzeile für die nächste Uhrzeit merken */
-        pending.push(line);
-        if (pending.length > 2) pending.shift();
-        return;
-      }
-      if (daysInLine.length === 1) {
-        var before = line.slice(0, matches[0].index).toLowerCase();
-        if (before.indexOf(daysInLine[0].toLowerCase()) !== -1) {
-          currentDay = daysInLine[0];
-          pending = [];
-        }
-      }
-      matches.forEach(function (match, i) {
-        var segment;
-        if (matches.length === 1) {
-          segment = line.slice(0, match.index) + " " + line.slice(match.index + match.length);
-        } else {
-          var segEnd = (i + 1 < matches.length) ? matches[i + 1].index : line.length;
-          segment = line.slice(match.index + match.length, segEnd);
-          if (!cleanTitle(segment) && i === 0) segment = line.slice(0, match.index);
-        }
-        var title = cleanTitle(segment);
-        var location = extractLocation(segment);
-        if (!location && matches.length === 1) location = extractLocation(line);
-        /* Mehrzeilig: Titel/Ort aus den Zeilen direkt vor der Uhrzeit */
-        if (matches.length === 1 && pending.length && (!title || !location)) {
-          var pendingText = pending.join(" ");
-          if (!title) title = cleanTitle(pendingText);
-          if (!location) location = extractLocation(pendingText);
-        }
-        var entry = finishEntry({
-          weekday: currentDay,
-          start_time: match.start,
-          end_time: match.end,
-          title: title,
-          location: location,
-          uncertain: []
-        });
-        entries.push(entry);
-        lastEntry = entry;
-      });
-      pending = [];
-    });
-    entries.sort(function (a, b) {
-      var da = PLAN_DAYS.indexOf(a.weekday), db = PLAN_DAYS.indexOf(b.weekday);
-      if (da !== db) return (da === -1 ? 99 : da) - (db === -1 ? 99 : db);
-      return a.start_time < b.start_time ? -1 : (a.start_time > b.start_time ? 1 : 0);
-    });
-    /* Doppelte Einträge entfernen (z. B. aus zwei OCR-Durchläufen oder
-       doppelt gelesenen Zeilen); der Eintrag mit Ort gewinnt */
-    var deduped = [];
-    var seen = {};
-    entries.forEach(function (entry) {
-      var key = [entry.weekday, entry.start_time, entry.end_time,
-        String(entry.title || "").toLowerCase()].join("|");
-      if (seen[key] !== undefined) {
-        var prev = deduped[seen[key]];
-        if (!prev.location && entry.location) deduped[seen[key]] = entry;
-        return;
-      }
-      seen[key] = deduped.length;
-      deduped.push(entry);
-    });
-    return deduped;
-  }
-  /* Korrekturansicht wie in der App: je Termin Wochentag (Montag–Freitag),
-     Von/Bis, Therapie/Titel, Ort – alles editierbar, unsichere Felder gelb
-     mit Hinweis, Hausgruppe/Hausdienst ohne Ort, Einzelgespräch automatisch */
-  function correctionRow(entry) {
-    var row = el("div", "correction-row");
-    var uncertain = entry.uncertain || [];
-    function field(labelText, input, wide, key) {
-      var wrap = el("div", "field" + (wide ? " wide" : ""));
-      wrap.appendChild(el("label", null, labelText));
-      wrap.appendChild(input);
-      var hint = el("span", "field-hint");
-      hint.hidden = true;
-      wrap.appendChild(hint);
-      wrap.setAttribute("data-corr-field", key);
-      return wrap;
-    }
-    var daySelect = document.createElement("select");
-    daySelect.setAttribute("aria-label", "Wochentag");
-    var placeholder = document.createElement("option");
-    placeholder.value = "";
-    placeholder.textContent = "Bitte wählen";
-    daySelect.appendChild(placeholder);
-    WEEKDAYS.slice(0, 5).forEach(function (day) {
-      var opt = document.createElement("option");
-      opt.value = day;
-      opt.textContent = day;
-      daySelect.appendChild(opt);
-    });
-    daySelect.value = WEEKDAYS.slice(0, 5).indexOf(entry.weekday) !== -1 ? entry.weekday : "";
-    daySelect.className = "corr-weekday";
-    row.appendChild(field("Wochentag", daySelect, false, "weekday"));
-    var start = document.createElement("input");
-    start.type = "time";
-    start.value = entry.start_time || "";
-    start.className = "corr-start";
-    row.appendChild(field("Von (HH:MM)", start, false, "start_time"));
-    var end = document.createElement("input");
-    end.type = "time";
-    end.value = entry.end_time || "";
-    end.className = "corr-end";
-    row.appendChild(field("Bis (HH:MM)", end, false, "end_time"));
-    var title = document.createElement("input");
-    title.type = "text";
-    title.value = entry.title || "";
-    title.placeholder = "Therapie / Termin";
-    title.className = "corr-title";
-    row.appendChild(field("Therapie / Termin", title, true, "title"));
-    var location = document.createElement("input");
-    location.type = "text";
-    location.value = entry.location || "";
-    location.placeholder = "z. B. Sporthalle";
-    location.className = "corr-location";
-    row.appendChild(field("Ort (im Plan in Klammern, falls vorhanden)", location, true, "location"));
-    var deleteBtn = el("button", "corr-delete");
-    deleteBtn.type = "button";
-    deleteBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg> Verwerfen';
-    deleteBtn.setAttribute("aria-label", "Erkannten Termin " + (entry.title || "") + " verwerfen");
-    deleteBtn.addEventListener("click", function () { row.remove(); });
-    row.appendChild(deleteBtn);
-
-    function setHint(key, text, plain) {
-      var wrap = row.querySelector('[data-corr-field="' + key + '"]');
-      if (!wrap) return;
-      var hint = wrap.querySelector(".field-hint");
-      hint.textContent = text || "";
-      hint.hidden = !text;
-      hint.classList.toggle("plain", !!plain);
-      wrap.classList.toggle("field-uncertain", !!text && !plain);
-    }
-    function refreshHighlight() {
-      var missingLoc = needsLocation(title.value, location.value);
-      row.classList.toggle("needs-location", missingLoc);
-      setHint("weekday", !daySelect.value ? "Bitte prüfen – Wochentag fehlt" : "");
-      setHint("start_time", !start.value ? "Bitte prüfen – Startzeit fehlt" : "");
-      setHint("end_time", !end.value && uncertain.indexOf("end_time") !== -1
-        ? "Bitte prüfen – Endzeit nicht sicher erkannt" : "");
-      setHint("title", !title.value.trim() ? "Bitte prüfen – Titel fehlt" : "");
-      if (missingLoc) {
-        setHint("location", "Ort zu prüfen – bitte mit dem Papierplan abgleichen");
-      } else if (!location.value.trim() && /einzelgespräch|einzelgespraech/i.test(title.value)) {
-        setHint("location", "Ort wird automatisch „Einzeltherapeut/-in“ eingetragen.", true);
-      } else if (!location.value.trim()) {
-        setHint("location", "Kein Ort nötig (Hausgruppe, Hausdienst) – Feld darf leer bleiben.", true);
-      } else {
-        setHint("location", "");
-      }
-    }
-    title.addEventListener("change", function () {
-      var suggestion = suggestedLocation(title.value, location.value);
-      if (suggestion && !location.value.trim()) location.value = suggestion;
-      refreshHighlight();
-    });
-    [daySelect, start, end, title, location].forEach(function (input) {
-      input.addEventListener("input", refreshHighlight);
-      input.addEventListener("change", refreshHighlight);
-    });
-    refreshHighlight();
-    return row;
-  }
-  function showCorrection(entries, rawText) {
-    var box = document.getElementById("correction-box");
-    var list = document.getElementById("correction-list");
-    list.innerHTML = "";
-    /* Wenig erkannt: Hinweis zeigen und leere Zeilen zum Eintragen ergänzen,
-       statt Chaos anzuzeigen */
-    var few = entries.length < 3;
-    var fewWarning = document.getElementById("correction-few-warning");
-    if (fewWarning) fewWarning.hidden = !few;
-    var rows = entries.slice();
-    while (rows.length < 3) {
-      rows.push({ weekday: "", start_time: "", end_time: "", title: "", location: "", uncertain: [] });
-    }
-    /* Nach Wochentagen gruppiert (Montag–Freitag), ohne Tag ans Ende */
-    var groupOrder = WEEKDAYS.slice(0, 5).concat([""]);
-    groupOrder.forEach(function (day) {
-      var dayRows = rows.filter(function (e) {
-        return (WEEKDAYS.slice(0, 5).indexOf(e.weekday) !== -1 ? e.weekday : "") === day;
-      });
-      if (!dayRows.length) return;
-      var group = el("div", "correction-group");
-      group.appendChild(el("h4", null, day || "Wochentag zu prüfen"));
-      var groupList = el("div", "correction-list");
-      dayRows.forEach(function (entry) { groupList.appendChild(correctionRow(entry)); });
-      group.appendChild(groupList);
-      list.appendChild(group);
-    });
-    var replaceRow = document.getElementById("correction-replace-row");
-    var replaceBox = document.getElementById("correction-replace");
-    if (currentEntryIds.length && entries.length) {
-      replaceRow.hidden = false;
-      replaceBox.checked = true;
-      document.getElementById("correction-replace-label").textContent =
-        "Bestehende " + currentEntryIds.length + (currentEntryIds.length === 1 ? " Termin" : " Termine") +
-        " ersetzen (neuer Wochenplan ersetzt den alten)";
-    } else {
-      replaceRow.hidden = true;
-      replaceBox.checked = false;
-    }
-    var rawBox = document.getElementById("raw-text-box");
-    if (rawText && rawText.trim()) {
-      document.getElementById("raw-text").textContent = rawText.trim();
-      rawBox.hidden = false;
-    } else {
-      rawBox.hidden = true;
-    }
-    box.hidden = false;
-    box.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-  document.getElementById("correction-add").addEventListener("click", function () {
-    var list = document.getElementById("correction-list");
-    var groups = list.querySelectorAll(".correction-group .correction-list");
-    var host = groups.length ? groups[groups.length - 1] : list;
-    var row = correctionRow({ weekday: "", start_time: "", end_time: "", title: "", location: "" });
-    host.appendChild(row);
-    var firstInput = row.querySelector(".corr-weekday");
-    if (firstInput) firstInput.focus();
-  });
-  document.getElementById("correction-discard").addEventListener("click", function () {
-    document.getElementById("correction-box").hidden = true;
-    document.getElementById("correction-list").innerHTML = "";
-    setStatus("Abgebrochen. Es wurde nichts gespeichert.", "info");
-  });
-  document.getElementById("correction-save").addEventListener("click", function () {
-    if (!client || !currentUser) { setStatus("Bitte zuerst anmelden.", "error"); return; }
-    var rows = document.querySelectorAll("#correction-list .correction-row");
-    var entries = [];
-    var problems = [];
-    rows.forEach(function (row, index) {
-      var entry = {
-        weekday: row.querySelector(".corr-weekday").value,
-        start_time: row.querySelector(".corr-start").value,
-        end_time: row.querySelector(".corr-end").value,
-        title: row.querySelector(".corr-title").value.trim(),
-        location: ""
-      };
-      entry.location = suggestedLocation(entry.title, row.querySelector(".corr-location").value);
-      if (!entry.weekday && !entry.start_time && !entry.title) return;
-      if (!entry.weekday || !entry.start_time || !entry.title) { problems.push(index + 1); return; }
-      if (entry.end_time && entry.end_time <= entry.start_time) { problems.push(index + 1); return; }
-      entries.push(entry);
-    });
-    if (problems.length) {
-      setStatus("Bitte in Zeile " + problems.join(", ") + " Wochentag, Startzeit und Therapie ausfüllen und die Zeiten prüfen. Es wurde noch nichts gespeichert.", "error");
-      return;
-    }
-    if (!entries.length) {
-      setStatus("Keine Termine zum Speichern. Bitte mindestens eine Zeile ausfüllen.", "error");
-      return;
-    }
-    var button = document.getElementById("correction-save");
-    var replaceExisting = document.getElementById("correction-replace").checked &&
-      !document.getElementById("correction-replace-row").hidden;
-    var oldIds = replaceExisting ? currentEntryIds.slice() : [];
-    setBusy(button, true, "Speichern läuft …", "Termine speichern");
-    /* Erst die neuen Termine speichern, danach erst die alten löschen –
-       so geht bei einem Fehler kein Plan verloren. */
-    insertEntries(entries).then(function (result) {
-      if (result.error) throw result.error;
-      if (!oldIds.length) return null;
-      return client.from("therapy_plan_entries").delete()
-        .eq("user_id", currentUser.id).in("id", oldIds).select()
-        .then(function (deleteResult) {
-          return deleteResult.error ? deleteResult.error : null;
-        });
-    }).then(function (deleteError) {
-      setBusy(button, false, "", "Termine speichern");
-      document.getElementById("correction-box").hidden = true;
-      document.getElementById("correction-list").innerHTML = "";
-      if (deleteError) {
-        setStatus("Gespeichert ✓ " + entries.length + (entries.length === 1 ? " Termin" : " Termine") +
-          " übernommen. Die alten Termine konnten aber nicht gelöscht werden und stehen noch zusätzlich im Plan. (Grund: " +
-          errorDetail(deleteError) + ")", "info");
-      } else {
-        setStatus("Gespeichert ✓ " + entries.length + (entries.length === 1 ? " Termin" : " Termine") +
-          " in deinen Therapieplan übernommen" + (oldIds.length ? " (alter Plan ersetzt)" : "") +
-          ". Dein Plan ist jetzt unten nach Wochentagen sichtbar.", "ok");
-      }
-      loadEntries();
-      document.getElementById("entries-box").scrollIntoView({ behavior: "smooth", block: "start" });
-    }).catch(function (error) {
-      setBusy(button, false, "", "Termine speichern");
-      setStatus(saveErrorMessage("Die Termine", error) +
-        " Es wurde nichts aus der Korrekturansicht gespeichert – deine geprüften Zeilen bleiben stehen.", "error");
-    });
-  });
-
   /* ---------- Anmeldung ---------- */
   var tabLogin = document.getElementById("tab-login");
   var tabRegister = document.getElementById("tab-register");
@@ -7674,8 +6372,6 @@
     for (var gi = 0; gi < greetingCopies.length; gi++) greetingCopies[gi].textContent = "Mein RinggenGO!";
     document.getElementById("mein-user-line").textContent =
       "Angemeldet als " + (name || user.email || "");
-    var tileBadge = document.getElementById("tile-plan-badge");
-    if (tileBadge) tileBadge.textContent = "Zurzeit nicht verfügbar";
     document.getElementById("chat-as-label").textContent =
       "Nachricht schreiben" + (name ? " als " + name : "");
     if (!sameUser) {
