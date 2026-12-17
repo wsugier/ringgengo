@@ -1427,6 +1427,11 @@
   }
   .tips-empty b{display:block;color:var(--text);font-size:18px;margin-bottom:4px}
 
+  .consent-label{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;cursor:pointer}
+  .consent-label input{margin-top:3px;width:20px;height:20px;flex:0 0 auto}
+  .consent-text{margin-top:8px}
+  .consent-text summary{color:var(--blue);font-weight:700;cursor:pointer;font-size:14px}
+  .consent-text > div{max-height:260px;overflow:auto;border:1px solid var(--line,#d8e2f2);border-radius:10px;padding:10px 12px;margin-top:6px;font-size:13.5px;line-height:1.5}
   /* Datenschutz (Regeln) */
   .privacy-card h4{
     font-family:"Iowan Old Style",Palatino,Georgia,serif;color:var(--heading);
@@ -1677,7 +1682,21 @@
             <input id="register-password-repeat" name="password-repeat" type="password" autocomplete="new-password" required />
             <small>Bitte dasselbe Passwort noch einmal eingeben.</small>
           </div>
-          <button type="submit" class="btn block" id="register-submit">Registrieren und anmelden</button>
+          <div class="field consent-field">
+            <label class="consent-label" for="register-consent">
+              <input id="register-consent" name="consent" type="checkbox" required />
+              <span>Ich habe den <strong>Datenschutz</strong> und die <strong>Nutzungsbedingungen</strong> gelesen und stimme ihnen zu. Mir ist klar, dass RinggenGO! ein interner Bereich nur für Patienten und Mitarbeiter der Fachklinik Ringgenhof ist und mein Konto bei Entlassung gelöscht wird.</span>
+            </label>
+            <details class="consent-text">
+              <summary>Datenschutz anzeigen</summary>
+              <div id="consent-privacy-text"></div>
+            </details>
+            <details class="consent-text">
+              <summary>Nutzungsbedingungen anzeigen</summary>
+              <div id="consent-terms-text"></div>
+            </details>
+          </div>
+          <button type="submit" class="btn block" id="register-submit" disabled>Registrieren und anmelden</button>
         </form>
 
         <p class="status" id="auth-status" role="status" aria-live="polite"></p>
@@ -2828,75 +2847,101 @@
 
       <div class="card privacy-card" aria-label="Datenschutz">
         <h3>Datenschutz</h3>
-        <p>Hier steht in klarer Sprache, welche Daten in RinggenGO! entstehen, wofür sie gebraucht werden und welche Rechte du hast. Kurz gesagt: Deine Daten werden nur intern für den Klinikalltag verwendet – für Chat, Postfach, Anmeldungen und deinen eigenen Therapieplan. Es gibt keine Werbung, keinen Verkauf von Daten und keine Weitergabe an Dritte zu Werbe- oder sonstigen fremden Zwecken.</p>
+        <p><strong>RinggenGO! ist ein geschlossener, interner Bereich nur für Patienten und Mitarbeiter der Fachklinik Ringgenhof.</strong> Zugang gibt es ausschließlich mit einem persönlichen Einmalcode (Patienten) oder Admin-Code (Mitarbeiter) und nur nach Registrierung. Ohne Anmeldung sind nur die Startansicht und die Krisennummern sichtbar. RinggenGO! ist keine öffentliche Webseite und kein soziales Netzwerk.</p>
+        <p>Hier steht in klarer Sprache, welche Daten entstehen, wofür sie gebraucht werden und welche Rechte du hast. <strong>Kurz gesagt:</strong> Deine Daten werden nur intern für den Klinikalltag verwendet – für Chat, Postfach, Anmeldungen und deinen eigenen Therapieplan. Es gibt keine Werbung, keinen Verkauf von Daten, keine Auswertung für fremde Zwecke und keine Weitergabe an Dritte zu Werbe- oder sonstigen fremden Zwecken.</p>
 
         <h4>1. Wer ist verantwortlich?</h4>
-        <p>Verantwortlicher für RinggenGO! ist <strong>W. Sugier</strong> – selbst Patient und Betreiber dieser Seite. Bei Fragen zum Datenschutz oder zu deinen Daten erreichst du ihn per E-Mail unter <a href="mailto:datenschutz@ringgengo.de">datenschutz@ringgengo.de</a>.</p>
+        <p>Verantwortlicher für RinggenGO! ist <strong>W. Sugier</strong> – selbst Patient und Betreiber dieser Seite. Der Einsatz in der Klinik erfolgt in Abstimmung mit der Fachklinik Ringgenhof; die Klinik entscheidet über die Freigabe für ihre Patienten und Mitarbeiter. Bei Fragen zum Datenschutz oder zu deinen Daten erreichst du den Betreiber per E-Mail unter <a href="mailto:datenschutz@ringgengo.de">datenschutz@ringgengo.de</a>.</p>
 
-        <h4>2. Wofür werden deine Daten verwendet?</h4>
+        <h4>2. Nur intern: Patienten und Mitarbeiter</h4>
+        <p>RinggenGO! darf nur von aktuellen Patienten und Mitarbeitern der Fachklinik Ringgenhof genutzt werden. Deshalb gibt es persönliche Einmalcodes: Jeder Code ist für eine Person bestimmt und darf nicht weitergegeben werden. Nach der Entlassung eines Patienten wird sein Zugang widerrufen und sein Konto gelöscht (siehe Punkt 8). Mitarbeiter-Konten (Admins) werden nur an Personen vergeben, die das Team dafür bestimmt hat.</p>
+
+        <h4>3. Wofür werden deine Daten verwendet?</h4>
         <p>Nur, damit RinggenGO! im Klinikalltag funktioniert:</p>
         <ul>
           <li>damit du dich anmelden und die geschlossenen Bereiche nutzen kannst,</li>
-          <li>für den Chat mit anderen Patienten,</li>
+          <li>für den Chat mit anderen Patienten und dem Team,</li>
+          <li>für dein Postfach: Nachrichten zwischen dir und Patienten beziehungsweise Mitarbeitern (Patienten werden über Nachnamen und Briefkastennummer zugeordnet, Mitarbeiter über ihren Nachnamen; nur Absender und Empfänger sehen eine Nachricht),</li>
           <li>für Anmeldungen, zum Beispiel zu Sport, Veranstaltungen oder der Ried-Wanderung,</li>
-          <li>für deinen eigenen Therapieplan unter „Mein RinggenGO!“,</li>
-          <li>für Nachrichten in deinem Postfach unter „Mein RinggenGO!“, die du mit Patienten und Mitarbeitern austauschst: Patienten werden über Nachnamen und Briefkastennummer zugeordnet, Mitarbeiter über ihren Nachnamen, und nur Absender und Empfänger sehen diese Nachrichten,</li>
-          <li>für die Zuordnung deines Kontos über Nachnamen und Briefkastennummer, damit dein Zugang bei Entlassung schnell widerrufen und deine Daten gelöscht werden können.</li>
+          <li>für deinen eigenen Therapieplan unter „Mein RinggenGO!“ (nur du siehst ihn),</li>
+          <li>für die Zuordnung deines Kontos über Nachnamen und Briefkastennummer, damit dein Zugang bei Entlassung schnell widerrufen und deine Daten gelöscht werden können,</li>
+          <li>für den Versand notwendiger E-Mails, zum Beispiel zum Zurücksetzen deines Passworts.</li>
         </ul>
-        <p>Für andere Zwecke werden deine Daten nicht verwendet.</p>
+        <p>Für andere Zwecke werden deine Daten nicht verwendet. Es gibt keine Werbung, kein Profiling und keine automatisierten Entscheidungen über dich.</p>
 
-        <h4>3. Welche Daten entstehen?</h4>
-        <p>Bei der Registrierung und bei der Nutzung entstehen nur die Daten, die für diese Funktionen nötig sind:</p>
+        <h4>4. Welche Daten entstehen?</h4>
         <ul>
-          <li><strong>Bei der Registrierung:</strong> dein Name beziehungsweise Anzeigename, deine Briefkastennummer (Pflichtfeld für Patienten; bei einer Admin-Registrierung ist sie nicht nötig), deine E-Mail-Adresse und dein Passwort (siehe Punkt 5). Name, Briefkastennummer und E-Mail-Adresse werden bei einer Neuanmeldung an den Betreiber übermittelt, damit dein Konto zugeordnet werden kann.</li>
-          <li><strong>Im Chat:</strong> deine Nachrichten zusammen mit deinem Anzeigenamen und der Uhrzeit.</li>
+          <li><strong>Bei der Registrierung:</strong> dein Name beziehungsweise Anzeigename, deine Briefkastennummer (Pflichtfeld für Patienten; bei einer Admin-Registrierung ist sie nicht nötig), deine E-Mail-Adresse, dein Passwort (siehe Punkt 6) und der Zeitpunkt, zu dem du Datenschutz und Nutzungsbedingungen zugestimmt hast. Name, Briefkastennummer und E-Mail-Adresse werden bei einer Neuanmeldung an den Betreiber übermittelt, damit dein Konto zugeordnet werden kann.</li>
+          <li><strong>Im Chat:</strong> deine Nachrichten mit deinem Anzeigenamen und der Uhrzeit. Nachrichten von Mitarbeitern (Admins) sind als „Team“ gekennzeichnet.</li>
+          <li><strong>Im Postfach:</strong> Nachrichten mit Absender- und Empfängername, Zeitpunkt und Text, sowie die Information, ob du eine Nachricht schon gelesen hast. Admins sehen bei der Empfänger-Suche die Namen und Briefkastennummern der Patienten, damit sie die richtige Person auswählen können.</li>
           <li><strong>Bei Anmeldungen:</strong> zu welchen Terminen oder Veranstaltungen du dich angemeldet hast.</li>
           <li><strong>Beim Therapieplan:</strong> die Termine, die du selbst eingetragen oder nach dem Prüfen übernommen hast.</li>
-          <li><strong>Im Postfach:</strong> Nachrichten zwischen dir und Patienten beziehungsweise Mitarbeitern mit Absender- und Empfängername, Zeitpunkt und Text. Patienten werden über Nachnamen und Briefkastennummer zugeordnet, Mitarbeiter über ihren Nachnamen. Nur Absender und Empfänger sehen eine Nachricht, und es wird gespeichert, ob du sie schon gelesen hast (damit die Zahl der neuen Nachrichten verschwindet). Admins sehen bei der Empfänger-Suche im Postfach die Namen und Briefkastennummern der Patienten, damit sie die richtige Person auswählen können.</li>
+          <li><strong>Technische Daten:</strong> Für den Betrieb werden nur die technisch notwendigen Daten verarbeitet (zum Beispiel Anmelde- und Sitzungsdaten). Es gibt keine Werbe-Cookies und kein Tracking zu Werbezwecken.</li>
         </ul>
-        <p>Bitte schreibe in den Chat keine besonders privaten Angaben über dich oder andere – was dort steht, können andere angemeldete Patienten lesen.</p>
+        <p>Bitte schreibe in den Chat keine besonders privaten Angaben über dich oder andere – was dort steht, können andere angemeldete Patienten lesen. Persönliche Dinge gehören ins Postfach oder ins Gespräch mit deinem Behandlungsteam.</p>
 
-        <h4>4. Rechtsgrundlage: deine Einwilligung</h4>
-        <p>Die Verarbeitung deiner Daten beruht auf deiner Einwilligung. Du gibst sie, indem du dich mit dem Einladungscode registrierst und RinggenGO! nutzt. Du kannst diese Einwilligung jederzeit für die Zukunft widerrufen – am einfachsten per E-Mail an <a href="mailto:datenschutz@ringgengo.de">datenschutz@ringgengo.de</a>. Dann wird dein Konto mit deinen Daten gelöscht (siehe Punkt 7).</p>
+        <h4>5. Rechtsgrundlage: deine Einwilligung</h4>
+        <p>Die Verarbeitung deiner Daten beruht auf deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO; für Gesundheitsdaten in deinem Therapieplan Art. 9 Abs. 2 lit. a DSGVO). Du gibst sie bei der Registrierung, indem du das Kästchen zu Datenschutz und Nutzungsbedingungen ankreuzt. Du kannst diese Einwilligung jederzeit für die Zukunft widerrufen – am einfachsten per E-Mail an <a href="mailto:datenschutz@ringgengo.de">datenschutz@ringgengo.de</a>. Dann wird dein Konto mit deinen Daten gelöscht (siehe Punkt 8). Die Nutzung von RinggenGO! ist freiwillig; ohne Einwilligung ist keine Registrierung möglich.</p>
 
-        <h4>5. Passwörter und dein Therapieplan</h4>
-        <p>Dein Passwort wird <strong>nicht im Klartext</strong> gespeichert, sondern nur verschlüsselt als sogenannter Hash. Der Admin hat <strong>keinen Zugang zu deinem Passwort</strong>: Er kann es nicht sehen, nicht auslesen und nicht für dich zurücksetzen. Gib dein Passwort deshalb an niemanden weiter.</p>
-        <p>Dein Therapieplan ist nur in deinem eigenen Konto sichtbar. Andere Patienten können ihn nicht sehen. Gespeichert werden erst die Termine, die du selbst geprüft und übernommen hast.</p>
+        <h4>6. Passwörter und dein Therapieplan</h4>
+        <p>Dein Passwort wird <strong>nicht im Klartext</strong> gespeichert, sondern nur verschlüsselt als sogenannter Hash. Niemand – auch kein Admin – kann dein Passwort sehen oder auslesen. Gib dein Passwort deshalb an niemanden weiter.</p>
+        <p>Dein Therapieplan enthält Gesundheitsdaten und ist deshalb besonders geschützt: Er ist nur in deinem eigenen Konto sichtbar, andere Patienten können ihn nicht sehen. Gespeichert werden erst die Termine, die du selbst geprüft und übernommen hast.</p>
 
-        <h4>6. Dienstleister: Supabase, GitHub Pages und Resend</h4>
-        <p>Damit die Seite technisch läuft, werden drei Dienstleister eingesetzt:</p>
+        <h4>7. Dienstleister (nur für den technischen Betrieb)</h4>
         <ul>
-          <li><strong>Supabase</strong> (Server in Frankfurt, EU) für dein Konto und die gespeicherten Daten wie Chat-Nachrichten, Postfach-Nachrichten, Anmeldungen und Therapieplan.</li>
+          <li><strong>Supabase</strong> (Server in Frankfurt, EU) für dein Konto und die gespeicherten Daten wie Chat- und Postfach-Nachrichten, Anmeldungen und Therapieplan.</li>
           <li><strong>GitHub Pages</strong> für die Bereitstellung der Webseite selbst.</li>
-          <li><strong>Resend</strong> für den Versand der E-Mails von RinggenGO! über die Domain ringgengo.de, zum Beispiel die E-Mail zum Zurücksetzen deines Passworts (Absender noreply@ringgengo.de) und die Benachrichtigung an den Betreiber bei einer Neuanmeldung. Dafür wird deine E-Mail-Adresse an Resend übermittelt, damit die Nachricht zugestellt werden kann.</li>
+          <li><strong>Resend</strong> für den Versand der E-Mails von RinggenGO! über die Domain ringgengo.de (Absender noreply@ringgengo.de), zum Beispiel zum Zurücksetzen deines Passworts. Dafür wird deine E-Mail-Adresse an Resend übermittelt, damit die Nachricht zugestellt werden kann.</li>
         </ul>
-        <p>Diese Dienstleister verarbeiten Daten nur, damit RinggenGO! funktioniert. Eine Weitergabe an sonstige Dritte findet nicht statt.</p>
-        <p>Beiträge und Tages-Hinweise in „Aktuelles“ werden von Admins über die Admin-Konsole veröffentlicht und mit dem Namen des Admins gespeichert. Zum Formulieren kann ein Admin einen kostenlosen KI-Dienst nutzen; dabei wird nur der von ihm eingegebene Beschreibungstext an den KI-Dienst gesendet – keine Patientendaten.</p>
-        <p>Wenn du unter „Tipps“ einen externen Link öffnest (zum Beispiel YouTube, Spotify oder eine Informationsseite), verlässt du RinggenGO!. Für diese Seiten gelten die Datenschutzregeln des jeweiligen Anbieters.</p>
+        <p>Diese Dienstleister verarbeiten Daten nur im Auftrag und nur, damit RinggenGO! funktioniert. Eine Weitergabe an sonstige Dritte findet nicht statt. Beiträge und Tages-Hinweise in „Aktuelles“ werden von Admins über die Admin-Konsole veröffentlicht und mit dem Namen des Admins gespeichert. Zum Formulieren kann ein Admin einen KI-Dienst nutzen; dabei wird nur der von ihm eingegebene Beschreibungstext gesendet – keine Patientendaten. Wenn du unter „Tipps“ einen externen Link öffnest (zum Beispiel YouTube oder Spotify), verlässt du RinggenGO!; für diese Seiten gelten die Datenschutzregeln des jeweiligen Anbieters.</p>
 
-        <h4>7. Speicherdauer und Löschung</h4>
-        <p>Deine Daten werden nur so lange gespeichert, wie du RinggenGO! nutzt und sie für die oben genannten Zwecke gebraucht werden. <strong>Die Login-Daten der Patienten – also das Konto mit E-Mail-Adresse und Passwort – werden am Entlassungstag gelöscht.</strong> Anhand von Nachnamen und Briefkastennummer wird das Konto dabei schnell zugeordnet, der Zugang widerrufen und die Daten werden gelöscht (Meldung durch Admins über die Admin-Konsole oder per E-Mail an info@ringgengo.de; gelöscht werden Konto, Therapieplan, Anmeldungen, Postfach- und Chat-Nachrichten). Auf deinen Wunsch werden dein Konto und deine Daten auch schon vorher gelöscht. Schreibe dazu einfach eine E-Mail an <a href="mailto:datenschutz@ringgengo.de">datenschutz@ringgengo.de</a>. Einzelne Inhalte, zum Beispiel eigene Chat-Nachrichten oder Anmeldungen, kannst du – wo die Funktion vorhanden ist – auch selbst wieder entfernen beziehungsweise abmelden.</p>
+        <h4>8. Speicherdauer und Löschung bei Entlassung</h4>
+        <p>Deine Daten werden nur so lange gespeichert, wie du RinggenGO! nutzt und sie für die oben genannten Zwecke gebraucht werden. <strong>Die Login-Daten der Patienten – also das Konto mit E-Mail-Adresse und Passwort – werden am Entlassungstag gelöscht.</strong> Anhand von Nachnamen und Briefkastennummer wird das Konto dabei schnell zugeordnet, der Zugang widerrufen und die Daten werden gelöscht (Meldung durch Admins über die Admin-Konsole oder per E-Mail an info@ringgengo.de; gelöscht werden Konto, Therapieplan, Anmeldungen, Postfach- und Chat-Nachrichten). Danach ist die Briefkastennummer für einen neuen Patienten frei. Auf deinen Wunsch werden dein Konto und deine Daten auch schon vorher gelöscht – eine E-Mail an <a href="mailto:datenschutz@ringgengo.de">datenschutz@ringgengo.de</a> genügt. Einzelne Inhalte, zum Beispiel eigene Chat-Nachrichten oder Anmeldungen, kannst du – wo die Funktion vorhanden ist – auch selbst entfernen beziehungsweise dich abmelden.</p>
 
-        <h4>8. Deine Rechte</h4>
-        <p>Du hast jederzeit das Recht auf:</p>
+        <h4>9. Deine Rechte</h4>
         <ul>
           <li><strong>Auskunft</strong> darüber, welche Daten über dich gespeichert sind,</li>
           <li><strong>Berichtigung</strong> falscher oder unvollständiger Daten,</li>
           <li><strong>Löschung</strong> deines Kontos und deiner Daten,</li>
-          <li><strong>Einschränkung</strong> der Verarbeitung deiner Daten,</li>
-          <li><strong>Widerspruch</strong> gegen die Verarbeitung deiner Daten.</li>
+          <li><strong>Einschränkung</strong> der Verarbeitung,</li>
+          <li><strong>Widerspruch</strong> gegen die Verarbeitung,</li>
+          <li><strong>Widerruf</strong> deiner Einwilligung mit Wirkung für die Zukunft.</li>
         </ul>
-        <p>Für all das genügt eine E-Mail an <a href="mailto:datenschutz@ringgengo.de">datenschutz@ringgengo.de</a>. Wenn du der Meinung bist, dass mit deinen Daten nicht korrekt umgegangen wird, hast du außerdem das Recht, dich bei der zuständigen Datenschutz-Aufsichtsbehörde zu beschweren.</p>
-
-        <h4>9. Keine automatisierte Entscheidung, keine Werbung</h4>
-        <p>Es gibt in RinggenGO! keine automatisierte Entscheidungsfindung und kein Profiling. Deine Daten werden nicht für Werbung genutzt, nicht verkauft und nicht für Werbezwecke ausgewertet.</p>
+        <p>Für all das genügt eine E-Mail an <a href="mailto:datenschutz@ringgengo.de">datenschutz@ringgengo.de</a>. Wenn du der Meinung bist, dass mit deinen Daten nicht korrekt umgegangen wird, hast du außerdem das Recht, dich bei der zuständigen Datenschutz-Aufsichtsbehörde zu beschweren (in Baden-Württemberg: Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit).</p>
 
         <h4>10. Sicherheit</h4>
-        <p>RinggenGO! ist ein geschlossener Bereich: Zugang gibt es nur mit Einladungscode und Anmeldung. Ohne Anmeldung sind nur die Startansicht und die Krisennummern sichtbar. Bitte gib deine Zugangsdaten und den Einladungscode nicht an andere weiter und melde dich ab, wenn du ein fremdes Gerät benutzt hast.</p>
+        <p>RinggenGO! ist ein geschlossener Bereich: Zugang nur mit persönlichem Einmalcode und Anmeldung, Datenübertragung verschlüsselt (HTTPS), Passwörter nur als Hash, Server in der EU (Frankfurt). Bitte gib deine Zugangsdaten und deinen Code nicht an andere weiter und melde dich ab, wenn du ein fremdes Gerät benutzt hast. Wenn dir etwas auffällt (zum Beispiel ein fremder Zugriff), melde dich bitte sofort unter <a href="mailto:info@ringgengo.de">info@ringgengo.de</a>.</p>
 
         <p class="privacy-contact"><a class="btn ghost small-btn" href="mailto:datenschutz@ringgengo.de?subject=RinggenGO!%3A%20Frage%20zum%20Datenschutz">Frage zum Datenschutz per E-Mail</a></p>
       </div>
-    </section>
+
+      <div class="card privacy-card" aria-label="Nutzungsbedingungen">
+        <h3>Nutzungsbedingungen</h3>
+        <p>Diese Bedingungen gelten für alle, die RinggenGO! nutzen. Mit der Registrierung und dem Ankreuzen bei der Anmeldung stimmst du ihnen zu.</p>
+        <h4>1. Wer darf RinggenGO! nutzen?</h4>
+        <p>Nur aktuelle Patienten und Mitarbeiter der Fachklinik Ringgenhof, die einen persönlichen Einmalcode (Patienten) beziehungsweise Admin-Code (Mitarbeiter) erhalten haben. Codes sind persönlich und dürfen nicht weitergegeben, verkauft oder veröffentlicht werden.</p>
+        <h4>2. Dein Konto</h4>
+        <p>Registriere dich mit deinem echten Vor- und Nachnamen und – als Patient – deiner Briefkastennummer. Du bist für alles verantwortlich, was mit deinem Konto geschieht. Halte dein Passwort geheim. Wenn du glaubst, dass jemand dein Konto benutzt, melde dich sofort unter info@ringgengo.de.</p>
+        <h4>3. Verhalten in Chat und Postfach</h4>
+        <ul>
+          <li>Respektvoller Umgang mit allen – keine Beleidigungen, Drohungen oder Belästigung.</li>
+          <li>Keine Substanzen anbieten, verkaufen oder vermitteln – auch nicht andeutungsweise.</li>
+          <li>Keine medizinischen Ratschläge an andere Patienten; dafür ist das Behandlungsteam da.</li>
+          <li>Keine persönlichen Daten von Mitpatienten weitergeben (Namen, Zimmer, Geschichten anderer).</li>
+          <li>Keine Inhalte, die gegen die Hausregeln der Klinik oder gegen Gesetze verstoßen.</li>
+        </ul>
+        <p>Das Team (Admins) kann Nachrichten löschen und Konten sperren, wenn gegen diese Regeln verstoßen wird. Schwere Verstöße können der Klinik gemeldet werden.</p>
+        <h4>4. Inhalte und Verantwortung</h4>
+        <p>Du bist für die Inhalte verantwortlich, die du in Chat und Postfach schreibst. RinggenGO! ersetzt keine medizinische Beratung und keine Therapie. Bei Krisen gelten die Notfallnummern auf der Startseite (Fachklinik 07503 920162, Tages-/Nachtdienst 0151 18236788, Telefonseelsorge 0800 111 0 111, Notruf 112).</p>
+        <h4>5. Verfügbarkeit</h4>
+        <p>RinggenGO! wird mit Sorgfalt betrieben, kann aber zeitweise nicht erreichbar sein (zum Beispiel bei Wartung). Ein Anspruch auf ständige Verfügbarkeit besteht nicht. Wichtige Termine und Informationen der Klinik gelten auch ohne RinggenGO! – im Zweifel frag dein Behandlungsteam.</p>
+        <h4>6. Ende der Nutzung</h4>
+        <p>Bei Entlassung wird dein Konto gelöscht (siehe Datenschutz Punkt 8). Du kannst dein Konto jederzeit löschen lassen (E-Mail an datenschutz@ringgengo.de). Der Betreiber kann Konten bei Regelverstößen sperren oder löschen.</p>
+        <h4>7. Änderungen</h4>
+        <p>Datenschutz und Nutzungsbedingungen können angepasst werden, wenn sich Funktionen oder rechtliche Vorgaben ändern. Über wesentliche Änderungen wirst du in RinggenGO! informiert.</p>
+        <p>Stand: Dezember 2026.</p>
+      </div>
+</section>
 
     <footer class="app-foot">
       Kontakt: <a href="mailto:info@ringgengo.de">info@ringgengo.de</a>
@@ -7266,6 +7311,21 @@
   var authTabs = document.getElementById("auth-tabs");
   var loginForm = document.getElementById("login-form");
   var registerForm = document.getElementById("register-form");
+  (function () {
+    var consent = document.getElementById("register-consent");
+    var submit = document.getElementById("register-submit");
+    function fillConsentTexts() {
+      var cards = document.querySelectorAll(".privacy-card");
+      var priv = document.getElementById("consent-privacy-text");
+      var terms = document.getElementById("consent-terms-text");
+      if (cards[0] && priv) priv.innerHTML = cards[0].innerHTML;
+      if (cards[1] && terms) terms.innerHTML = cards[1].innerHTML;
+    }
+    fillConsentTexts();
+    if (consent && submit) {
+      consent.addEventListener("change", function () { submit.disabled = !consent.checked; });
+    }
+  })();
   var forgotForm = document.getElementById("forgot-form");
   var resetForm = document.getElementById("reset-form");
   /* Passwort zurücksetzen über Supabase Auth: Statt eines temporären
@@ -7394,6 +7454,8 @@
     if (!password || password.length < 6) { authStatus("Bitte ein Passwort mit mindestens 6 Zeichen wählen.", "error"); return; }
     var passwordRepeat = document.getElementById("register-password-repeat").value;
     if (passwordRepeat !== password) { authStatus("Die beiden Passwörter stimmen nicht überein. Bitte prüfe deine Eingabe.", "error"); document.getElementById("register-password-repeat").focus(); return; }
+    var consentBox = document.getElementById("register-consent");
+    if (!consentBox || !consentBox.checked) { authStatus("Bitte kreuze an, dass du Datenschutz und Nutzungsbedingungen gelesen hast und ihnen zustimmst.", "error"); if (consentBox) consentBox.focus(); return; }
     var button = document.getElementById("register-submit");
     setBusy(button, true, "Registrierung läuft …", "Registrieren und anmelden");
     authStatus("", "info");
@@ -7403,7 +7465,7 @@
        Zugang widerrufen und die Daten gelöscht werden können. Bei einer
        Admin-Registrierung (Code beginnt mit „ADM-“) gibt es keine
        Briefkastennummer; die Rolle setzt der Server aus dem Code. */
-    var registerData = { display_name: name, invite_code: inviteCode };
+    var registerData = { display_name: name, invite_code: inviteCode, consent_at: new Date().toISOString(), consent_version: "2026-12" };
     if (!isAdminCode) registerData.briefkastennummer = briefkastennummer;
     client.auth.signUp({
       email: email,
