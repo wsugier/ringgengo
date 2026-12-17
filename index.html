@@ -2346,6 +2346,18 @@
         </section>
 
         <section class="card konsole-box" aria-label="Veröffentlichte Beiträge und Hinweise">
+          <h3>Abwesenheiten (Laufschrift)</h3>
+          <p class="view-sub">Namen der Mitarbeiter, die heute nicht im Haus sind – sie erscheinen in der Laufschrift unter „Aktuelles“. Namen mit Komma trennen. Für morgen kannst du die Namen schon heute eintragen, sie erscheinen erst morgen.</p>
+          <label for="abwesenheit-datum">Tag</label>
+          <input type="date" id="abwesenheit-datum">
+          <label for="abwesenheit-namen">Namen (mit Komma trennen)</label>
+          <input type="text" id="abwesenheit-namen" placeholder="z. B. Frau Klein, Herr Maier" autocomplete="off">
+          <div class="konsole-actions">
+            <button type="button" class="btn" id="abwesenheit-speichern">Laufschrift speichern</button>
+            <button type="button" class="btn ghost" id="abwesenheit-niemand">Niemand abwesend</button>
+          </div>
+          <p class="status" id="abwesenheit-status" role="status" aria-live="polite"></p>
+          <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
           <h3>Entlassung melden</h3>
           <p class="view-sub">Patient wird entlassen? Trage Nachname und Briefkastennummer ein. Das Konto wird am Entlassungstag gelöscht, die Briefkastennummer wird frei. Bestätigung kommt per E-Mail an info@ringgengo.de und als System-Nachricht in dein Postfach. Alternativ: E-Mail an info@ringgengo.de mit Betreff „Entlassungen“ und Nachname + Briefkastennummer im Text.</p>
           <label for="entlassung-nachname">Nachname des Patienten</label>
@@ -3909,7 +3921,9 @@
     var ticker = document.getElementById("absence-ticker");
     var track = document.getElementById("absence-ticker-track");
     if (!ticker || !track) return;
-    var names = ABSENCES_BY_DATE[today.key];
+    var names = (absencesCache && absencesCache[today.key] !== undefined)
+      ? absencesCache[today.key]
+      : ABSENCES_BY_DATE[today.key];
     if (names && names.length) {
       var text = "Heute nicht im Haus: " + names.join(", ");
       track.innerHTML = "";
@@ -3924,6 +3938,30 @@
       track.innerHTML = "";
       ticker.hidden = true;
     }
+  }
+  var absencesCache = null;
+  function loadAbsences() {
+    if (!client || !currentUser) return;
+    var today = berlinToday().key;
+    var d = new Date(today + "T12:00:00Z");
+    d.setUTCDate(d.getUTCDate() + 1);
+    var tomorrow = d.toISOString().slice(0, 10);
+    client.from("absences").select("*").in("absence_date", [today, tomorrow]).then(function (res) {
+      var rows = (res && res.data) || [];
+      absencesCache = {};
+      rows.forEach(function (r) {
+        absencesCache[r.absence_date] = r.names ? r.names.split(",").map(function (n) { return n.trim(); }).filter(Boolean) : [];
+      });
+      renderAbsenceBanner();
+      fillAbsenceForm();
+    }).catch(function () {});
+  }
+  function fillAbsenceForm() {
+    var dateInput = document.getElementById("abwesenheit-datum");
+    var namesInput = document.getElementById("abwesenheit-namen");
+    if (!dateInput || !namesInput || !absencesCache) return;
+    var key = dateInput.value || berlinToday().key;
+    if (absencesCache[key] !== undefined) namesInput.value = absencesCache[key].join(", ");
   }
   renderAbsenceBanner();
   /* Falls die App über Mitternacht offen bleibt: Datum und Banner laufend prüfen */
@@ -4940,6 +4978,31 @@
       });
     }).catch(function () {});
   }
+  var abwDatum = document.getElementById("abwesenheit-datum");
+  if (abwDatum) {
+    abwDatum.value = berlinToday().key;
+    abwDatum.addEventListener("change", fillAbsenceForm);
+  }
+  function saveAbsences(names) {
+    var st = document.getElementById("abwesenheit-status");
+    var datum = (document.getElementById("abwesenheit-datum").value || berlinToday().key);
+    st.textContent = "Wird gespeichert …";
+    client.rpc("set_absences", { p_date: datum, p_names: names }).then(function (res) {
+      if (res.error) { st.textContent = "Fehler: " + res.error.message; return; }
+      st.textContent = res.data || "Gespeichert.";
+      loadAbsences();
+    }).catch(function () { st.textContent = "Verbindung fehlgeschlagen. Bitte erneut versuchen."; });
+  }
+  var abwSave = document.getElementById("abwesenheit-speichern");
+  if (abwSave) abwSave.addEventListener("click", function () {
+    saveAbsences(document.getElementById("abwesenheit-namen").value.trim());
+  });
+  var abwNone = document.getElementById("abwesenheit-niemand");
+  if (abwNone) abwNone.addEventListener("click", function () {
+    document.getElementById("abwesenheit-namen").value = "";
+    saveAbsences("");
+  });
+
   var entlassungBtn = document.getElementById("entlassung-senden");
   if (entlassungBtn) entlassungBtn.addEventListener("click", function () {
     var st = document.getElementById("entlassung-status");
@@ -5677,6 +5740,7 @@
   function refreshAll() {
     if (!client || !currentUser) return;
     loadDynamicContent();
+    loadAbsences();
     renderAbsenceBanner();
     if (currentView === "chat") loadChat();
     loadPostfach(currentView === "mein" && !document.getElementById("mein-postfach").hidden && postfachTab === "eingang");
@@ -5703,6 +5767,7 @@
         })
         .on("postgres_changes", { event: "*", schema: "public", table: "posts" }, function () { loadDynamicContent(); })
         .on("postgres_changes", { event: "*", schema: "public", table: "notices" }, function () { loadDynamicContent(); })
+        .on("postgres_changes", { event: "*", schema: "public", table: "absences" }, function () { loadAbsences(); })
         .subscribe();
     } catch (e) { /* Echtzeit ist Zusatz; der 2-Minuten-Refresh läuft weiter */ }
   }
@@ -7144,6 +7209,7 @@
     currentRole = roleOf(user);
     updateKonsoleTile();
     renderKonto();
+    loadAbsences();
     setupRealtime();
     loadDynamicContent();
     if (postfachFor && postfachFor !== user.id) resetPostfach();
