@@ -2776,10 +2776,24 @@
     if (text) node.textContent = text;
     return node;
   }
+  /* Vorname als Initiale anzeigen: „Wojciech Sugier“ -> „W. Sugier“ */
+  function kurzName(name) {
+    var n = String(name || "").trim();
+    if (!n || n.indexOf("@") !== -1) return n;
+    var prefix = "";
+    var dr = n.match(/^(Dr\.\s+)/);
+    if (dr) { prefix = "Dr. "; n = n.slice(dr[0].length); }
+    var parts = n.split(/\s+/).filter(Boolean);
+    if (parts.length < 2) return prefix + n;
+    var first = parts[0];
+    if (/^[A-Za-zÄÖÜäöü]\.$/.test(first)) return prefix + n;
+    var initial = first.split("-").map(function (p) { return p.charAt(0).toUpperCase() + "."; }).join("-");
+    return prefix + initial + " " + parts.slice(1).join(" ");
+  }
   function displayNameOf(user) {
     if (!user) return "";
     var meta = user.user_metadata || {};
-    return meta.display_name || meta.full_name || meta.name || user.email || "";
+    return kurzName(meta.display_name || meta.full_name || meta.name || user.email || "");
   }
   function setStatusBox(box, message, type) {
     if (!box) return;
@@ -3339,7 +3353,7 @@
           var people = el("ul", "dept-people");
           group[1].forEach(function (person) {
             var li = el("li");
-            li.appendChild(el("span", "person", person[0]));
+            li.appendChild(el("span", "person", kurzName(person[0])));
             var info = person[1] || "";
             if (info.indexOf("Tel. (") === -1 && STAFF_PHONES[person[0]]) {
               info = info ? info + " · Tel. (" + STAFF_PHONES[person[0]] + ")" : "Tel. (" + STAFF_PHONES[person[0]] + ")";
@@ -3406,7 +3420,7 @@
       var li = el("li");
       var btn = el("button", "staff-hit-btn");
       btn.type = "button";
-      btn.setAttribute("aria-label", hit.name + ", " + hit.role + ", " + hit.department +
+      btn.setAttribute("aria-label", kurzName(hit.name) + ", " + hit.role + ", " + hit.department +
         (hit.place ? ", " + hit.place : "") + " – Abteilung öffnen");
       var initials = hit.name.replace(/^Dr\.\s*/, "").split(" ")
         .map(function (part) { return part.charAt(0); }).slice(0, 2).join("");
@@ -3414,7 +3428,7 @@
       avatar.setAttribute("aria-hidden", "true");
       btn.appendChild(avatar);
       var text = el("span");
-      text.appendChild(el("b", "", hit.name));
+      text.appendChild(el("b", "", kurzName(hit.name)));
       text.appendChild(el("small", "", hit.role + " · " + hit.department));
       var place = el("span", "staff-place");
       place.innerHTML = ICON_PIN;
@@ -4098,11 +4112,11 @@
     }
   }
   function messageSender(row) {
-    return row.sender_name || row.sender_display_name || row.from_name ||
-      row.absender_name || row.admin_name || row.sender || "Absender";
+    return kurzName(row.sender_name || row.sender_display_name || row.from_name ||
+      row.absender_name || row.admin_name || row.sender || "Absender");
   }
   function messageRecipient(row) {
-    return row.recipient_name || "";
+    return kurzName(row.recipient_name || "");
   }
   function messageBody(row) {
     return row.body || row.message || row.text || row.content || "";
@@ -4372,7 +4386,7 @@
         var btn = el("button", "postfach-vorschlag");
         btn.type = "button";
         btn.setAttribute("role", "option");
-        btn.appendChild(el("b", "", hit.name));
+        btn.appendChild(el("b", "", kurzName(hit.name)));
         btn.appendChild(el("small", "", hit.department));
         btn.addEventListener("click", function () {
           selectedMitarbeiter = hit;
@@ -4477,7 +4491,7 @@
         var btn = el("button", "postfach-vorschlag");
         btn.type = "button";
         btn.setAttribute("role", "option");
-        btn.appendChild(el("b", "", patient.name));
+        btn.appendChild(el("b", "", kurzName(patient.name)));
         if (patient.briefkasten) {
           btn.appendChild(el("small", "", "Briefkastennummer " + patient.briefkasten));
         }
@@ -4857,7 +4871,7 @@
       }
       var ul = el("ul");
       list.forEach(function (s) {
-        var label = s.display_name || "Patient";
+        var label = kurzName(s.display_name || "Patient");
         if (s.detail) label += " · " + s.detail;
         if (currentUser && s.user_id === currentUser.id) label += " (du)";
         ul.appendChild(el("li", null, label));
@@ -5214,7 +5228,7 @@
       var head = el("div", "kl-head");
       head.appendChild(el("b", "", item.kind === "post" ? item.row.title : (NOTICE_AREAS[item.row.area] || "Hinweis") + ": " + item.row.text));
       head.appendChild(el("time", "", fmtDateTime(item.row.created_at)));
-      if (item.row.author_name) head.appendChild(el("span", "", "von " + item.row.author_name));
+      if (item.row.author_name) head.appendChild(el("span", "", "von " + kurzName(item.row.author_name)));
       var del = el("button", "btn ghost small-btn konsole-del", "Löschen");
       del.type = "button";
       del.addEventListener("click", function () {
@@ -5776,7 +5790,7 @@
           var isTeam = m.sender_role === "admin";
           var row = el("div", "msg" + (own ? " own" : "") + (isTeam ? " admin" : ""));
           var bubble = el("div", "bubble");
-          var head = el("p", "msg-head", m.display_name || "Patient");
+          var head = el("p", "msg-head", kurzName(m.display_name || "Patient"));
           if (m.created_at) {
             var d = new Date(m.created_at);
             if (!isNaN(d.getTime())) {
@@ -5795,9 +5809,9 @@
             report.href = "mailto:info@ringgengo.de?subject=" +
               encodeURIComponent("RinggenGO!: Chatnachricht melden") + "&body=" +
               encodeURIComponent("Hallo Moderation,\n\nich möchte eine Nachricht im Kanal „" +
-                CHANNELS[currentChannel] + "“ von " + (m.display_name || "Patient") +
+                CHANNELS[currentChannel] + "“ von " + kurzName(m.display_name || "Patient") +
                 " melden:\n„" + (m.body || "") + "“\n\nGrund: \n\nViele Grüße");
-            report.setAttribute("aria-label", "Nachricht von " + (m.display_name || "Patient") + " melden");
+            report.setAttribute("aria-label", "Nachricht von " + kurzName(m.display_name || "Patient") + " melden");
             actions.appendChild(report);
             bubble.appendChild(actions);
           }
