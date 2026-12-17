@@ -1037,9 +1037,17 @@
   .msg.own{justify-content:flex-end}
   .bubble{
     background:#fff;border:0;border-radius:10px;border-top-left-radius:0;
-    padding:7px 9px 6px;max-width:82%;overflow-wrap:anywhere;box-shadow:0 1px 1px rgba(0,0,0,.13);
-    color:#111;
+    padding:5px 26px 4px 8px;max-width:82%;overflow-wrap:anywhere;box-shadow:0 1px 1px rgba(0,0,0,.13);
+    color:#111;font-size:15px;line-height:1.35;
   }
+  .msg-report-icon{
+    position:absolute;top:1px;right:3px;width:21px;height:21px;border-radius:50%;
+    color:#c62828;font-weight:800;font-size:13px;line-height:1;display:grid;place-items:center;
+    text-decoration:none;opacity:.8;
+  }
+  .msg-report-icon:hover,.msg-report-icon:focus-visible{opacity:1;background:rgba(198,40,40,.12)}
+  .msg.admin .msg-report-icon{color:#FFC400}
+  .msg.admin .msg-report-icon:hover{background:rgba(255,255,255,.18)}
   html[data-theme="dark"] .bubble{background:#2a313b;color:#f2f2f2}
   .msg.own .bubble{background:#FFE3B3;border-top-left-radius:10px;border-top-right-radius:0;color:#111}
   html[data-theme="dark"] .msg.own .bubble{background:#8a5a1d;color:#fff}
@@ -1082,7 +1090,7 @@
   .tab-btn{position:relative}
   .chat-dot{position:absolute;top:6px;right:calc(50% - 20px);width:10px;height:10px;border-radius:50%;background:#d33;border:2px solid var(--surface)}
   .msg-body.deleted{color:var(--dim);font-style:italic}
-  .msg-admin-del{position:absolute;top:4px;right:6px;width:26px;height:26px;border:none;border-radius:50%;background:transparent;color:var(--dim);font-size:17px;line-height:1;cursor:pointer}
+  .msg-admin-del{position:absolute;top:1px;right:25px;width:24px;height:24px;border:none;border-radius:50%;background:transparent;color:var(--dim);font-size:16px;line-height:1;cursor:pointer}
   .msg-admin-del:hover,.msg-admin-del:focus-visible{background:#fdecea;color:#c62828}
   .msg .bubble{position:relative}
   .konto-daten{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}
@@ -6062,17 +6070,15 @@
             bubble.appendChild(adminDel);
           }
           if (!own && !m.deleted_by_admin) {
-            var actions = el("p", "msg-actions");
-            var report = el("a", "msg-report");
-            report.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg> Melden';
+            var report = el("a", "msg-report-icon", "!");
             report.href = "mailto:info@ringgengo.de?subject=" +
               encodeURIComponent("RinggenGO!: Chatnachricht melden") + "&body=" +
               encodeURIComponent("Hallo Moderation,\n\nich möchte eine Nachricht im „" +
                 "Chat“ von " + kurzName(m.display_name || "Patient") +
                 " melden:\n„" + (m.body || "") + "“\n\nGrund: \n\nViele Grüße");
+            report.title = "Nachricht melden";
             report.setAttribute("aria-label", "Nachricht von " + kurzName(m.display_name || "Patient") + " melden");
-            actions.appendChild(report);
-            bubble.appendChild(actions);
+            bubble.appendChild(report);
           }
           if (own && m.id !== null && m.id !== undefined) {
             var deleteBtn = el("button", "msg-delete", "×");
