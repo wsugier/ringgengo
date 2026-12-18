@@ -4393,6 +4393,16 @@
       }
     ];
     var adaptionRendered = false;
+    /* HTML-Sonderzeichen entschärfen (wird von renderAdaption und den
+       Karten-Popups gebraucht; fehlte anfangs, dadurch blieb die Liste leer). */
+    function escapeHtml(value) {
+      return String(value == null ? "" : value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
     function adaptionRow(label, text) {
       return "<p class=\"adaption-row\"><b>" + label + ":</b> " + escapeHtml(text) + "</p>";
     }
