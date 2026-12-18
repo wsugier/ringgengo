@@ -1,6 +1,6 @@
 /* RinggenGO! Service Worker: macht die App installierbar und zeigt Push-Meldungen.
    Strategie: Seite immer frisch vom Netz (network-first), Bilder/Symbole aus dem Cache. */
-var CACHE = "ringgengo-v2";
+var CACHE = "ringgengo-v3";
 var CORE = ["/", "/manifest.webmanifest", "/assets/icon-192.png", "/assets/icon-512.png", "/assets/apple-touch-icon.png"];
 
 self.addEventListener("install", function (event) {
@@ -35,6 +35,45 @@ self.addEventListener("fetch", function (event) {
   }));
 });
 
+/* Rote Zahl am App-Symbol: Der Service Worker zählt Push-Meldungen in einer
+   kleinen IndexedDB mit und setzt die Zahl; die geöffnete App korrigiert sie
+   auf den echten Ungelesen-Stand und löscht sie beim Lesen. */
+function badgeCountDb() {
+  return new Promise(function (resolve) {
+    var req = indexedDB.open("ringgengo-badge", 1);
+    req.onupgradeneeded = function () { req.result.createObjectStore("kv"); };
+    req.onsuccess = function () { resolve(req.result); };
+    req.onerror = function () { resolve(null); };
+  });
+}
+function badgeBump() {
+  if (!("setAppBadge" in self.navigator)) return Promise.resolve();
+  return badgeCountDb().then(function (db) {
+    if (!db) return self.navigator.setAppBadge(1).catch(function () {});
+    return new Promise(function (resolve) {
+      var tx = db.transaction("kv", "readwrite");
+      var store = tx.objectStore("kv");
+      var get = store.get("count");
+      get.onsuccess = function () {
+        var next = (get.result || 0) + 1;
+        store.put(next, "count");
+        tx.oncomplete = function () { self.navigator.setAppBadge(next).then(resolve, resolve); };
+        tx.onerror = function () { resolve(); };
+      };
+      get.onerror = function () { resolve(); };
+    });
+  }).catch(function () {});
+}
+function badgeReset() {
+  if (!("clearAppBadge" in self.navigator)) return;
+  self.navigator.clearAppBadge().catch(function () {});
+  badgeCountDb().then(function (db) {
+    if (!db) return;
+    var tx = db.transaction("kv", "readwrite");
+    tx.objectStore("kv").put(0, "count");
+  }).catch(function () {});
+}
+
 /* Push-Meldung anzeigen */
 self.addEventListener("push", function (event) {
   var data = {};
@@ -47,12 +86,13 @@ self.addEventListener("push", function (event) {
     tag: data.tag || "ringgengo",
     data: { url: data.url || "/" }
   };
-  event.waitUntil(self.registration.showNotification(title, options));
+  event.waitUntil(Promise.all([self.registration.showNotification(title, options), badgeBump()]));
 });
 
 /* Tipp auf die Meldung öffnet RinggenGO! */
 self.addEventListener("notificationclick", function (event) {
   event.notification.close();
+  badgeReset();
   var target = (event.notification.data && event.notification.data.url) || "/";
   event.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
     for (var i = 0; i < list.length; i++) {
