@@ -2310,6 +2310,8 @@
           <p>Push-Meldungen aufs Handy, wenn es eine neue Chat- oder Postfach-Nachricht gibt – auch wenn RinggenGO! geschlossen ist. Geht nur, wenn RinggenGO! als App installiert ist (iPhone: über Safari zum Home-Bildschirm).</p>
           <p id="push-status" class="small muted"></p>
           <button type="button" class="btn" id="push-toggle" hidden>Benachrichtigungen einschalten</button>
+          <p id="badge-test-status" class="small muted"></p>
+          <button type="button" class="btn btn-ghost" id="badge-test-btn" hidden>Test: Zahl „3“ ans App-Symbol setzen</button>
         </section>
 <div class="card" id="app-install-card">
           <h3>RinggenGO! als App installieren</h3>
@@ -4879,7 +4881,7 @@
     if (sub === "postfach") loadPostfach(postfachTab === "eingang");
     else if (!sub) loadPostfach(false);
     if (sub === "konsole" || sub === "freizeit") loadDynamicContent();
-    if (sub === "konto") { renderKonto(); refreshPushUI(); }
+    if (sub === "konto") { renderKonto(); refreshPushUI(); refreshBadgeTest(); }
     syncTabs();
   }
   document.querySelectorAll("[data-mein-open]").forEach(function (btn) {
@@ -6292,6 +6294,34 @@
   function pushSupported() {
     return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
   }
+  /* Selbst-Test für die rote Zahl am App-Symbol: zeigt, ob dieses Gerät die
+     Badging-Funktion überhaupt anbietet, und setzt auf Knopfdruck die Zahl 3. */
+  function refreshBadgeTest() {
+    var st = document.getElementById("badge-test-status");
+    var btn = document.getElementById("badge-test-btn");
+    if (!st || !btn) return;
+    var has = "setAppBadge" in navigator;
+    st.textContent = has
+      ? "Zahl am App-Symbol: wird von diesem Gerät unterstützt."
+      : "Zahl am App-Symbol: wird von diesem Gerät/dieser Ansicht NICHT unterstützt (geht nur in der installierten App auf dem Home-Bildschirm, nicht im Browser-Tab).";
+    btn.hidden = !has;
+  }
+  var badgeTestBtn = document.getElementById("badge-test-btn");
+  if (badgeTestBtn) badgeTestBtn.addEventListener("click", function () {
+    var st = document.getElementById("badge-test-status");
+    try {
+      var r = navigator.setAppBadge(3);
+      if (r && r.then) r.then(function () {
+        if (st) st.textContent = "Zahl 3 wurde gesetzt. Schließe jetzt die App und schau aufs Symbol.";
+      }, function () {
+        if (st) st.textContent = "Das Setzen der Zahl wurde vom Gerät abgelehnt.";
+      });
+      else if (st) st.textContent = "Zahl 3 wurde gesetzt. Schließe jetzt die App und schau aufs Symbol.";
+    } catch (e) {
+      if (st) st.textContent = "Das Setzen der Zahl ist fehlgeschlagen.";
+    }
+  });
+
   function refreshPushUI() {
     var btn = document.getElementById("push-toggle");
     var status = document.getElementById("push-status");
