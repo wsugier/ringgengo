@@ -2364,8 +2364,8 @@
           <p>Alle Angaben sind freiwillig – aber sie helfen dir, deine Abstinenz zu verfolgen: Der Kompass zählt deine abstinente Zeit, zeigt dir dein erspartes Geld und unterstützt dich jeden Tag mit einem Spruch. <strong>Nur für dich sichtbar:</strong> Niemand sonst sieht diese Angaben, auch keine Admins. Du kannst sie jederzeit ändern oder löschen.</p>
           <form id="compass-form" novalidate>
             <div class="field">
-              <label for="compass-start">Seit wann bist du abstinent? (Datum und Uhrzeit)</label>
-              <input id="compass-start" type="datetime-local" required>
+              <label for="compass-start">Seit wann bist du abstinent? (Datum)</label>
+              <input id="compass-start" type="date" required>
             </div>
             <div class="field">
               <label for="compass-age">Wie alt bist du? (Jahre)</label>
@@ -5099,8 +5099,7 @@
       setup.hidden = true; dash.hidden = false;
       var start = new Date(compassData.start_at);
       var since = document.getElementById("compass-since");
-      if (since) since.textContent = "Start: " + start.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }) +
-        ", " + start.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr";
+      if (since) since.textContent = "Start: " + start.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
       var freeof = document.getElementById("compass-freeof");
       if (freeof) freeof.textContent = (compassData.substances && compassData.substances.length)
         ? "Frei von: " + compassData.substances.join(", ") : "";
@@ -5133,7 +5132,7 @@
     ev.preventDefault();
     var status = document.getElementById("compass-status");
     var startVal = document.getElementById("compass-start").value;
-    if (!startVal) { setStatusBox(status, "Bitte gib Datum und Uhrzeit deines Abstinenz-Starts an.", "error"); return; }
+    if (!startVal) { setStatusBox(status, "Bitte gib das Datum deines Abstinenz-Starts an.", "error"); return; }
     var start = new Date(startVal);
     if (isNaN(start.getTime()) || start > new Date()) { setStatusBox(status, "Das Startdatum darf nicht in der Zukunft liegen.", "error"); return; }
     var subs = [];
@@ -5165,8 +5164,7 @@
     var start = new Date(compassData.start_at);
     var pad = function (n) { return String(n).padStart(2, "0"); };
     document.getElementById("compass-start").value =
-      start.getFullYear() + "-" + pad(start.getMonth() + 1) + "-" + pad(start.getDate()) +
-      "T" + pad(start.getHours()) + ":" + pad(start.getMinutes());
+      start.getFullYear() + "-" + pad(start.getMonth() + 1) + "-" + pad(start.getDate());
     document.getElementById("compass-age").value = compassData.age || "";
     document.getElementById("compass-cost").value = compassData.daily_cost || "";
     compassForm.querySelectorAll("input[name='compass-substance']").forEach(function (c) {
