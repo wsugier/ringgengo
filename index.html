@@ -4296,6 +4296,18 @@
       if (total > 0) { var r = navigator.setAppBadge(total); if (r && r.catch) r.catch(function () {}); }
       else if ("clearAppBadge" in navigator) { var c = navigator.clearAppBadge(); if (c && c.catch) c.catch(function () {}); }
     } catch (e) { /* Badging nicht verfügbar */ }
+    /* Zählerstand des Hintergrund-Dienstes angleichen, damit der nächste
+       Push von der echten Zahl weiterzählt (gleiche IndexedDB wie sw.js). */
+    try {
+      var rq = indexedDB.open("ringgengo-badge", 1);
+      rq.onupgradeneeded = function () { rq.result.createObjectStore("kv"); };
+      rq.onsuccess = function () {
+        var db = rq.result;
+        var tx = db.transaction("kv", "readwrite");
+        tx.objectStore("kv").put(total, "count");
+        tx.oncomplete = function () { db.close(); };
+      };
+    } catch (e) { /* egal */ }
   }
   function updateUnreadBadge() {
     var badge = document.getElementById("mein-tab-badge");
