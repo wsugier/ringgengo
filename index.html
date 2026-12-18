@@ -3915,42 +3915,42 @@
 
   /* ---------- Patientenbeauftragte und Ämter ---------- */
   var FITNESS_OFFICERS = [
-    { day: 0, label: "Montag", name: "Weiß, Brian", house: "Saar 441" },
-    { day: 1, label: "Dienstag", name: "Mago, Mike", house: "Baden 112" },
-    { day: 2, label: "Mittwoch", name: "Laubengeiger, Pascal", house: "Saar 432" },
-    { day: 3, label: "Donnerstag", name: "Zatezic, Daniel", house: "Württemberg 221" },
-    { day: 4, label: "Freitag Nachmittag", name: "Lang, Christian", house: "Schwaben 715" },
-    { day: 4, label: "Freitag Abend", name: "Ochmann, Marius", house: "Mainau 12228" },
-    { day: 5, label: "Samstag Nachmittag", name: "Fries, Jan-Luca", house: "Franken 627" },
-    { day: 5, label: "Samstag Abend", name: "Simion, Christian", house: "Mainau 12123" },
-    { day: 6, label: "Sonntag Nachmittag", name: "Eckel, Manuel", house: "Baden 124" },
-    { day: 6, label: "Sonntag Abend", name: "Strunck, Henry", house: "Mainau 12227" },
-    { day: -1, label: "Springer", name: "Gense, Alexander", house: "Saar 423" },
-    { day: -1, label: "Springer", name: "Herbert, Marcel", house: "Pfalz 321" }
+    { day: 0, label: "Montag", name: "W., B.", house: "Saar 441" },
+    { day: 1, label: "Dienstag", name: "M., M.", house: "Baden 112" },
+    { day: 2, label: "Mittwoch", name: "L., P.", house: "Saar 432" },
+    { day: 3, label: "Donnerstag", name: "Z., D.", house: "Württemberg 221" },
+    { day: 4, label: "Freitag Nachmittag", name: "L., C.", house: "Schwaben 715" },
+    { day: 4, label: "Freitag Abend", name: "O., M.", house: "Mainau 12228" },
+    { day: 5, label: "Samstag Nachmittag", name: "F., J.-L.", house: "Franken 627" },
+    { day: 5, label: "Samstag Abend", name: "S., C.", house: "Mainau 12123" },
+    { day: 6, label: "Sonntag Nachmittag", name: "E., M.", house: "Baden 124" },
+    { day: 6, label: "Sonntag Abend", name: "S., H.", house: "Mainau 12227" },
+    { day: -1, label: "Springer", name: "G., A.", house: "Saar 423" },
+    { day: -1, label: "Springer", name: "H., M.", house: "Pfalz 321" }
   ];
   var PATIENT_OFFICES = [
-    { role: "Spiele-Amt", people: ["Herr Schwenk (Hs. Saar)", "Herr Römpp (Hs. Pfalz)"] },
-    { role: "Patientenbibliothek", people: ["Herr Simion (Hs. Breisgau)", "Herr Wergowsky (Hs. Baden)"] },
+    { role: "Spiele-Amt", people: ["Herr S. (Hs. Saar)", "Herr R. (Hs. Pfalz)"] },
+    { role: "Patientenbibliothek", people: ["Herr S. (Hs. Breisgau)", "Herr W. (Hs. Baden)"] },
     { role: "Kultur", people: [] },
-    { role: "Kegelbahn", people: ["Herr Delker (Hs. Franken)", "Herr Hafner (Hs. Schwaben)"] },
-    { role: "Patientencafeteria", people: ["Herr Balija (Hs. Baden)", "Herr Vokshi (Hs. Hegau)"] },
+    { role: "Kegelbahn", people: ["Herr D. (Hs. Franken)", "Herr H. (Hs. Schwaben)"] },
+    { role: "Patientencafeteria", people: ["Herr B. (Hs. Baden)", "Herr V. (Hs. Hegau)"] },
     { role: "Offenes Atelier", people: [] },
-    { role: "Sauna", people: ["Herr Yarbas (Hs. Baden)", "Herr Werner (Hs. Pfalz)", "Herr Forstner (Hs. Saar)", "Herr Machold (Hs. Saar)"] },
+    { role: "Sauna", people: ["Herr Y. (Hs. Baden)", "Herr W. (Hs. Pfalz)", "Herr F. (Hs. Saar)", "Herr M. (Hs. Saar)"] },
     { role: "Musikraum", people: [] },
     { role: "Bandbeauftragter", people: [] },
-    { role: "Sporthalle", people: ["Herr Putz"] },
+    { role: "Sporthalle", people: ["Herr P."] },
     { role: "Fahrradbeauftragter", people: [] },
     { role: "Schirme-Amt", people: [] },
     { role: "Abteilungssprecher Alkohol und Spielsucht", people: [] }
   ];
   var HOUSE_SPEAKERS = [
-    ["Haus Breisgau", "Herr Goll"], ["Haus Württemberg", "Herr Stäbler"],
-    ["Haus Baden", "Herr Balija"], ["Haus Pfalz", "Herr Werner"],
-    ["Haus Saar neu", "Herr Kreider"], ["Haus Saar alt", "Herr Schwenk"],
-    ["Haus Allgäu", "Herr Boger"], ["Haus Schwarzwald", "Herr Mekonen"],
-    ["Riedweiler", "Herr Hellmann"], ["Haus Schwaben", "Herr Hellmann"],
-    ["Haus Franken", "Herr Hellie"], ["Haus Linzgau/Hegau", "Herr Schmidt"],
-    ["Haus Mainau", "Herr Simion"]
+    ["Haus Breisgau", "Herr G."], ["Haus Württemberg", "Herr S."],
+    ["Haus Baden", "Herr B."], ["Haus Pfalz", "Herr W."],
+    ["Haus Saar neu", "Herr K."], ["Haus Saar alt", "Herr S."],
+    ["Haus Allgäu", "Herr B."], ["Haus Schwarzwald", "Herr M."],
+    ["Riedweiler", "Herr H."], ["Haus Schwaben", "Herr H."],
+    ["Haus Franken", "Herr H."], ["Haus Linzgau/Hegau", "Herr S."],
+    ["Haus Mainau", "Herr S."]
   ];
   function renderPatientOffices() {
     var wrap = document.getElementById("patient-offices");
