@@ -1,6 +1,6 @@
 /* RinggenGO! Service Worker: macht die App installierbar und zeigt Push-Meldungen.
    Strategie: Seite immer frisch vom Netz (network-first), Bilder/Symbole aus dem Cache. */
-var CACHE = "ringgengo-v3";
+var CACHE = "ringgengo-v4";
 var CORE = ["/", "/manifest.webmanifest", "/assets/icon-192.png", "/assets/icon-512.png", "/assets/apple-touch-icon.png"];
 
 self.addEventListener("install", function (event) {
@@ -48,8 +48,10 @@ function badgeCountDb() {
 }
 function badgeBump() {
   if (!("setAppBadge" in self.navigator)) return Promise.resolve();
-  return badgeCountDb().then(function (db) {
-    if (!db) return self.navigator.setAppBadge(1).catch(function () {});
+  /* Zahl sofort setzen, sobald der Zählerstand da ist; IndexedDB mit
+     Zeitlimit, sonst einfach 1 (die App korrigiert beim Öffnen exakt). */
+  var counted = badgeCountDb().then(function (db) {
+    if (!db) return null;
     return new Promise(function (resolve) {
       var tx = db.transaction("kv", "readwrite");
       var store = tx.objectStore("kv");
@@ -57,11 +59,15 @@ function badgeBump() {
       get.onsuccess = function () {
         var next = (get.result || 0) + 1;
         store.put(next, "count");
-        tx.oncomplete = function () { self.navigator.setAppBadge(next).then(resolve, resolve); };
-        tx.onerror = function () { resolve(); };
+        tx.oncomplete = function () { resolve(next); };
+        tx.onerror = function () { resolve(null); };
       };
-      get.onerror = function () { resolve(); };
+      get.onerror = function () { resolve(null); };
     });
+  }).catch(function () { return null; });
+  var timeout = new Promise(function (resolve) { setTimeout(function () { resolve(null); }, 800); });
+  return Promise.race([counted, timeout]).then(function (n) {
+    return self.navigator.setAppBadge(n && n > 0 ? n : 1);
   }).catch(function () {});
 }
 function badgeReset() {
