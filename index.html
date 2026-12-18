@@ -4187,6 +4187,18 @@
   function newMessagesText(count) {
     return count === 1 ? "1 Neue Nachricht" : count + " Neue Nachrichten";
   }
+  /* Rote Zahl am App-Symbol (Home-Bildschirm): Summe aus ungelesenem Chat
+     und Postfach. Web-Apps müssen sie selbst setzen (Badging API). */
+  function updateAppBadge() {
+    if (!("setAppBadge" in navigator)) return;
+    var chat = (typeof chatUnread === "number" && isFinite(chatUnread)) ? chatUnread : 0;
+    var post = (typeof unreadPostfach === "number" && isFinite(unreadPostfach)) ? unreadPostfach : 0;
+    var total = chat + post;
+    try {
+      if (total > 0) { var r = navigator.setAppBadge(total); if (r && r.catch) r.catch(function () {}); }
+      else if ("clearAppBadge" in navigator) { var c = navigator.clearAppBadge(); if (c && c.catch) c.catch(function () {}); }
+    } catch (e) { /* Badging nicht verfügbar */ }
+  }
   function updateUnreadBadge() {
     var badge = document.getElementById("mein-tab-badge");
     var show = unreadPostfach > 0;
@@ -4208,6 +4220,7 @@
       count.hidden = !show;
       count.textContent = unreadPostfach > 99 ? "99+" : String(unreadPostfach);
     }
+    updateAppBadge();
   }
   function messageSender(row) {
     return kurzName(row.sender_name || row.sender_display_name || row.from_name ||
@@ -4772,6 +4785,7 @@
     if (!badge) return;
     badge.hidden = chatUnread <= 0;
     badge.textContent = chatUnread > 99 ? "99+" : String(chatUnread);
+    updateAppBadge();
   }
   function countUnreadChat() {
     if (!client || !currentUser) return;
