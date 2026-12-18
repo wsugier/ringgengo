@@ -15,6 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="RinggenGO!" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <title>RinggenGO! – Fachklinik Ringgenhof</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   /* ===== RinggenGO! Designsystem – 1:1 wie in der App (Space patienten-app-prototyp) =====
      Farbwelt nach dem Klinik-Schild: kräftiges Orange, Dunkelblau, Gelb als
@@ -481,6 +482,19 @@
   .dining-details[open] .when-closed{display:none}
   .dining-details-body{margin-top:10px}
   @media (prefers-reduced-motion:reduce){.dining-toggle svg{transition:none}}
+
+  /* Adaption */
+  .adaption-map{height:340px;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:4px 0 16px;box-shadow:var(--shadow-sm);z-index:0}
+  .adaption-pin{background:var(--blue);color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+  .adaption-card{border:1px solid var(--border);border-radius:14px;background:var(--surface);box-shadow:var(--shadow-sm);padding:14px;margin:0 0 14px;scroll-margin-top:14px}
+  .adaption-name{display:flex;align-items:center;gap:9px;font-size:17px;margin:0 0 2px;color:var(--ink)}
+  .adaption-num{background:var(--blue);color:#fff;border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+  .adaption-place{margin:0 0 10px;color:var(--dim);font-size:14px}
+  .adaption-row{margin:0 0 7px;font-size:15px;line-height:1.45}
+  .adaption-row b{color:var(--ink)}
+  .adaption-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .adaption-links a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--blue);color:var(--blue);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;text-decoration:none}
+  .adaption-links a:active{background:var(--blue-soft)}
   @media (max-width:380px){
     .dining-poster{padding:20px 11px 16px}
     .card.dining-poster h3{font-size:22px}
@@ -1944,6 +1958,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
           <span>Telefonnummern</span>
         </button>
+        <button type="button" class="clinic-tab" id="clinic-tab-adaption" role="tab" aria-selected="false" aria-controls="clinic-panel-adaption" data-clinic-tab="adaption" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <span>Adaption</span>
+        </button>
       </div>
 
       <!-- 1. Lageplan -->
@@ -2131,6 +2149,20 @@
           </a>
         </div>
         <p class="clinic-phone-note">Wenn es dir akut schlecht geht: Wende dich an das Team vor Ort, den Tages-/Nachtdienst oder die Telefonseelsorge. Bei akuter Gefahr immer <strong>112</strong> wählen.</p>
+      </section>
+
+      <!-- 6. Adaption -->
+      <section class="clinic-block" id="clinic-panel-adaption" role="tabpanel" aria-labelledby="clinic-tab-adaption" data-clinic-panel="adaption" tabindex="0" hidden>
+        <div class="title-row">
+          <h3 class="clinic-section-title">Adaption</h3>
+          <button type="button" class="info-btn" id="klinik-adaption-info-btn" aria-expanded="false" aria-controls="klinik-adaption-info-panel" aria-label="Informationen zur Adaption anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
+        </div>
+        <div class="info-panel" id="klinik-adaption-info-panel" hidden>
+          <p>Adaption ist die Phase nach der Entwöhnung: In einer Adaptionseinrichtung übst du den Alltag ohne Suchtmittel – mit Wohnen, Therapie und Hilfe bei Arbeit und Wohnungssuche. Tippe auf eine Zahl auf der Karte oder scrolle durch die Einrichtungen. Alle Angaben sind kurz zusammengefasst von den Webseiten der Einrichtungen (Stand: Dezember 2026) – verbindlich sind die Angaben der Einrichtung selbst.</p>
+          <button type="button" class="close-info" id="klinik-adaption-info-close">× Schließen</button>
+        </div>
+        <div id="adaption-map" class="adaption-map" role="application" aria-label="Interaktive Karte der Adaptionseinrichtungen in Deutschland"></div>
+        <div id="adaption-list"></div>
       </section>
 
       <details class="card crisis-card crisis-details" aria-label="Hilfe in Krisen">
@@ -2918,6 +2950,7 @@
   </nav>
 </div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script>
 (function () {
@@ -3111,7 +3144,8 @@
    ["klinik-abteilungen-info-btn", "klinik-abteilungen-info-panel", "klinik-abteilungen-info-close", "den Abteilungen & Ansprechpartnern"],
    ["klinik-oeffnungszeiten-info-btn", "klinik-oeffnungszeiten-info-panel", "klinik-oeffnungszeiten-info-close", "den Öffnungszeiten"],
    ["klinik-patientenaemter-info-btn", "klinik-patientenaemter-info-panel", "klinik-patientenaemter-info-close", "den Patientenbeauftragten und Ämtern"],
-   ["klinik-telefonnummern-info-btn", "klinik-telefonnummern-info-panel", "klinik-telefonnummern-info-close", "den Telefonnummern"]].forEach(function (cfg) {
+   ["klinik-telefonnummern-info-btn", "klinik-telefonnummern-info-panel", "klinik-telefonnummern-info-close", "den Telefonnummern"],
+   ["klinik-adaption-info-btn", "klinik-adaption-info-panel", "klinik-adaption-info-close", "der Adaption"]].forEach(function (cfg) {
     var btn = document.getElementById(cfg[0]);
     var panel = document.getElementById(cfg[1]);
     var close = document.getElementById(cfg[2]);
@@ -4143,6 +4177,173 @@
       });
     }
     /* Unter-Navigation: Antippen zeigt nur den gewählten Bereich */
+
+    // ===== Adaption: Einrichtungen (Daten von den Webseiten der Einrichtungen, Stand Dezember 2026) =====
+    var ADAPTION_FACILITIES = [
+      {
+        name: "Adaptionszentrum Fellbach",
+        traeger: "mevesta e. V.",
+        ort: "Fellbach · Baden-Württemberg",
+        info: "Begleitet Menschen nach der Entwöhnung zurück in Beruf und Gesellschaft. Schwerpunkt ist die berufliche Orientierung mit betreutem Praktikum (4–12 Wochen) in Betrieben der Umgebung. 30 Plätze, Dauer 12–16 Wochen, barrierefrei, sehr gute Verkehrsanbindung im Großraum Stuttgart.",
+        fuerwen: "Frauen und Männer direkt nach einer abgeschlossenen stationären Entwöhnung – bei Alkohol, illegalen Drogen, Cannabis, Amphetaminen, Medikamenten oder Spielsucht; auch Schwangere und Paare.",
+        zimmer: "Moderne Apartments mit Kochnische, Dusche und WC, fast ausschließlich Einzelzimmer. Dazu Gemeinschaftsküche, Wohnzimmer, PC-Nutzung mit Internet und freies WLAN.",
+        aufnahme: "Voraussetzung ist die unmittelbar vorher abgeschlossene stationäre Entwöhnung. Anmeldung mit dem Anmeldebogen über die Aufnahme des Hauses; Planung und Antragstellung laufen meist schon während der Entwöhnung, der Sozialdienst und die Suchtberatung helfen. Eine Kostenzusage des Leistungsträgers ist nötig.",
+        kontakt: "Aufnahme: Frau Pehlivan und Frau Iozzi, Tel. 07031 2181-400 · Leitung: Frau Kiene · E-Mail: adaptionszentrum@mevesta.de",
+        adresse: "Ringstraße 20–22, 70736 Fellbach",
+        lat: 48.8086, lng: 9.2797,
+        links: [
+          { label: "Webseite", url: "https://www.mevesta.de/seite/549641" },
+          { label: "Bildergalerie", url: "https://www.mevesta.de/galerie/35392/adaptionszentrum-fellbach.html" }
+        ],
+        flyerNote: "Kein eigener Flyer online – alle Infos auf der Webseite."
+      },
+      {
+        name: "Lebenszentrum Ebhausen",
+        traeger: "Lebenszentrum Ebhausen e. V.",
+        ort: "Ebhausen · Baden-Württemberg",
+        info: "Stationäre Adaption im Naturpark Nordschwarzwald bei Nagold: 24 Plätze in drei Wohngruppen plus eine separate Wohneinheit für Patienten mit Haustieren. Neben Therapie gibt es Arbeitstraining (Montage- und Holzwerkstatt) und Hilfe bei Arbeit, Wohnen, Behörden und Schulden.",
+        fuerwen: "Suchtmittelabhängige Frauen und Männer nach regulär abgeschlossener Entwöhnung (Alkohol, Drogen, Medikamente, auch problematisches Spiel- oder Medienverhalten) – besonders, wenn Arbeitssituation oder Wohnperspektive noch ungeklärt sind.",
+        zimmer: "Einzelzimmer mit Dusche/WC, Fernsehanschluss und WLAN, zum Teil mit Küchenzeile. Pro Wohngruppe ein Gemeinschaftsraum mit Küche und Essbereich, Balkon oder Terrasse. Großer Garten, Sport- und Fitnessräume, Computerraum; barrierefreie Wohneinheit.",
+        aufnahme: "Zuerst Motivationsschreiben mit Lebenslauf und Suchtverlauf schicken, danach Vorstellungsgespräch. Voraussetzungen: Nachweis der regulär abgeschlossenen Entwöhnungsbehandlung und Kostenzusage des Leistungsträgers.",
+        kontakt: "Aufnahme: Laura Müller (Soziale Arbeit B.A.), Tel. 07458 999218, E-Mail l.mueller@lz-ebhausen.de · Zentrale: Tel. 07458 9992-0, E-Mail info@lz-ebhausen.de",
+        adresse: "Carl-Schickhardt-Straße 27, 72224 Ebhausen",
+        lat: 48.5933, lng: 8.6806,
+        links: [
+          { label: "Webseite", url: "https://www.lebenszentrum-ebhausen.de/lebenszentrum-ebhausen" },
+          { label: "Flyer (PDF)", url: "https://www.lebenszentrum-ebhausen.de/fileadmin/downloads/LZE_Flyer_2026_v3.pdf" }
+        ]
+      },
+      {
+        name: "Adaption \u201eAn der Bergstraße\u201c",
+        traeger: "Caritasverband Darmstadt e. V.",
+        ort: "Heppenheim · Hessen",
+        info: "Kleine Adaptionseinrichtung der Caritas in Heppenheim an der Bergstraße mit 12–14 Plätzen. Multiprofessionelles Team aus Psychotherapie, Sozialarbeit, Medizin und Arbeitstherapie; die Praktikumsphase läuft bei Firmen in der Umgebung. Behandlungszeit bis 12–16 Wochen.",
+        fuerwen: "Frauen und Männer mit Alkohol-, Drogen- oder Medikamentenabhängigkeit, die über ausreichend stationäre Therapieerfahrung und Abstinenzstabilität verfügen.",
+        zimmer: "Zimmerdetails sind auf der Webseite nicht veröffentlicht – bitte direkt bei der Einrichtung erfragen, z. B. in der offenen Sprechstunde (montags 9–11 Uhr).",
+        aufnahme: "Kontaktaufnahme, z. B. über die offene Sprechstunde montags 9–11 Uhr. Voraussetzungen: stationäre Therapieerfahrung und Abstinenzstabilität sowie eine Kostenzusage des Leistungsträgers.",
+        kontakt: "Tel. 06252 93240 · E-Mail: adaption.heppenheim@caritas-darmstadt.de",
+        adresse: "Kalterer Straße 3a, 64646 Heppenheim",
+        lat: 49.6418, lng: 8.6448,
+        links: [
+          { label: "Webseite", url: "https://www.caritas-darmstadt.de/caritasvorort/bergstrasse/heppenheim/adaptionseinrichtung/adaptionseinrichtung" },
+          { label: "Eigene Webseite", url: "https://www.adaption-heppenheim.de" }
+        ],
+        flyerNote: "Kein Flyer online gefunden – Infos auf der Webseite."
+      },
+      {
+        name: "Johannesbad Adaption Dortmund",
+        traeger: "Johannesbad Kliniken Fredeburg GmbH",
+        ort: "Dortmund · Nordrhein-Westfalen",
+        info: "Mit 40 Plätzen eine der größten Adaptionseinrichtungen Deutschlands, auf dem Gelände des Berufsförderungswerks (BFW) Dortmund-Hacheney. Schwerpunkt: berufliche Teilhabe, mit Praktika und Trainingsmöglichkeiten im BFW. Dauer in der Regel 12–16 Wochen.",
+        fuerwen: "Erwachsene Frauen und Männer mit Alkohol-, Medikamenten- oder Drogenabhängigkeit bzw. Mehrfachabhängigkeit (auch begleitendes pathologisches Glücksspiel) nach regulär abgeschlossener Entwöhnung (Phase 1). Hinweis: keine Substitutionsbehandlung; für Rollstuhlfahrer nicht geeignet.",
+        zimmer: "40 renovierte Einzelzimmer bzw. Einzelapartments mit eigenem Bad und Balkon, TV- und Internetanschluss, freies WLAN. Acht Gemeinschaftsküchen, Gemeinschaftsräume je Wohneinheit; Fitnessstudio und Mehrzweckhalle des BFW können mitgenutzt werden.",
+        aufnahme: "Anmeldung aus der Entwöhnungsklinik ca. 4–6 Wochen vor Beginn mit dem ausgefüllten Aufnahmefragebogen (der Sozialdienst hilft dabei), danach Erstgespräch – auf Wunsch mit Hausbesichtigung. Voraussetzungen: abgeschlossene Entwöhnung, Kostenzusage, Volljährigkeit und Freiwilligkeit.",
+        kontakt: "Therapeutische Leitung: Jenö Sahintürk, Tel. 0231 7109-5588, Mobil 0151 68835995 · Aufnahmeplanung: Peggy Küthe, Tel. 02974 72-3705 · E-Mail: info.dost@johannesbad.com",
+        adresse: "Hacheneyer Straße 180, 44265 Dortmund",
+        lat: 51.4766, lng: 7.4703,
+        links: [
+          { label: "Webseite", url: "https://www.johannesbad-medizin.com/adaption-dortmund" },
+          { label: "Zimmer & Fotos", url: "https://www.johannesbad-medizin.com/dortmund-adaption/adaption/zimmer-ausstattung" },
+          { label: "Hausordnung (PDF)", url: "https://www.johannesbad-medizin.com/fileadmin/assets_standorte/dortmund/downloads/Adaption_Hausordnung_8S_DinLang_2025_03_komprimiert.pdf" }
+        ]
+      },
+      {
+        name: "Adaption Hannover",
+        traeger: "Paritätische Suchthilfe Niedersachsen",
+        ort: "Hannover · Niedersachsen",
+        info: "Medizinisch-berufliche Rehabilitation im Anschluss an die Fachklinik – Wohnen, Therapie und Hilfe beim Neuanfang mitten in Hannover (Südstadt). Unterstützung bei Wohnungssuche, Haushaltsführung und Arbeitsplatzsuche; gut vernetzt mit Jobcentern, Arbeitgebern und Wohnungsbaugesellschaften. Dauer 10–16 Wochen, die Behandlung ist für die Patienten kostenlos.",
+        fuerwen: "Menschen mit Suchterfahrung (Alkohol, Medikamente, illegalisierte Drogen, Glücksspiel) nach der fachklinischen Behandlung, die Hilfe bei der beruflichen und sozialen Integration brauchen.",
+        zimmer: "12 geräumige, möblierte und abschließbare Einzelzimmer auf zwei Etagen in einem sanierten Altbau. Große Gemeinschaftsküche (gemeinsam einkaufen und kochen) und Gemeinschaftsraum mit Fernseher; Selbstversorgung im Haus.",
+        aufnahme: "Bewerbung für eine Adaptionsbehandlung über die Webseite; ein Fragebogen prüft, ob die Adaption die passende Einrichtungsform ist. Ein Kennenlerngespräch vorab ist möglich. Die vorbehandelnde Klinik beantragt die Kostenübernahme (vorrangig Deutsche Rentenversicherung Braunschweig-Hannover).",
+        kontakt: "Tel. 0511 45000760 · E-Mail: adaption@ps-nds.de",
+        adresse: "Walter-Gieseking-Straße 5, 30159 Hannover",
+        lat: 52.3666, lng: 9.7420,
+        links: [
+          { label: "Webseite", url: "https://paritaetische-suchthilfe-nds.de/einrichtungen/therapie-und-behandlung/adaption-hannover/" },
+          { label: "Flyer (PDF)", url: "https://paritaetische-suchthilfe-nds.de/wp-content/uploads/2024/09/Flyer-Adaption-Hannover.pdf" }
+        ]
+      },
+      {
+        name: "Adaptionshaus Berlin",
+        traeger: "Tannenhof Berlin-Brandenburg gGmbH",
+        ort: "Berlin · Berlin",
+        info: "Stationäre Adaption in zwei benachbarten Mietshäusern mit gemeinsamem Garten in Berlin-Buckow: Wohnen im eigenen Apartment, Selbstversorgung und Rückkehr in die Arbeitswelt über ein Praktikum – mit therapeutischer Begleitung, rund um die Uhr ist jemand vor Ort. 38 Plätze. Dauer: 12 Wochen bei Alkoholabhängigkeit, bis 16 Wochen bei Drogenabhängigkeit.",
+        fuerwen: "Menschen mit hohem Rückfallrisiko nach einer Suchttherapie – bei Abhängigkeit von Alkohol, Medikamenten und/oder Drogen. Die Aufnahme erfolgt direkt im Anschluss an die Suchttherapie; Wohnen ist auch mit Kindern möglich.",
+        zimmer: "Möblierte 1-Zimmer-Wohnungen (Einzelapartments) mit eigener Küche, eigenem Bad und Balkon. Dazu Sportraum mit Trainingsgeräten, PC-Raum, Spielraum für Kinder, Billard und Tischtennis sowie der gemeinsame Garten.",
+        aufnahme: "Möglichst früh während der stationären Therapie Kontakt aufnehmen. Bewerbungsfragebogen gemeinsam mit dem behandelnden Arzt ausfüllen und einsenden; schriftliche Anmeldung und Antrag auf Kostenübernahme sollen sechs Wochen vor dem Ende der Entwöhnung vorliegen (der Sozialdienst der Klinik hilft). Besichtigung mittwochs um 13 Uhr nach telefonischer Anmeldung.",
+        kontakt: "Aufnahme: Daniel Hackenberg, Tel. 030 536750-42, E-Mail aufnahme.adaptionberlin@tannenhof.de · Zentrale: Tel. 030 536750-0, E-Mail adaption.berlin@tannenhof.de",
+        adresse: "Dröpkeweg 10, 12353 Berlin (Buckow)",
+        lat: 52.4319, lng: 13.4340,
+        links: [
+          { label: "Webseite", url: "https://www.tannenhof.de/suchttherapie/alle-einrichtungen/adaptionshaus-berlin/" },
+          { label: "Flyer (PDF)", url: "https://www.tannenhof.de/fileadmin/user_upload/facilities/06_adaptionshaus_berlin/Adaptionshaus_Berlin_Falzflyer_12-2025.pdf" }
+        ]
+      }
+    ];
+    var adaptionRendered = false;
+    function adaptionRow(label, text) {
+      return "<p class=\"adaption-row\"><b>" + label + ":</b> " + escapeHtml(text) + "</p>";
+    }
+    function renderAdaption() {
+      if (adaptionRendered) return;
+      adaptionRendered = true;
+      var list = document.getElementById("adaption-list");
+      if (!list) return;
+      var html = "";
+      ADAPTION_FACILITIES.forEach(function (f, i) {
+        var n = i + 1;
+        html += "<article class=\"adaption-card\" id=\"adaption-card-" + n + "\">"
+          + "<h4 class=\"adaption-name\"><span class=\"adaption-num\">" + n + "</span>" + escapeHtml(f.name) + "</h4>"
+          + "<p class=\"adaption-place\">" + escapeHtml(f.ort) + " · " + escapeHtml(f.traeger) + "</p>"
+          + adaptionRow("Allgemeine Info", f.info)
+          + adaptionRow("Für wen", f.fuerwen)
+          + adaptionRow("Zimmer", f.zimmer)
+          + adaptionRow("Aufnahmeverfahren", f.aufnahme)
+          + adaptionRow("Ansprechpersonen & Kontakt", f.kontakt)
+          + adaptionRow("Adresse", f.adresse);
+        html += "<div class=\"adaption-links\">";
+        f.links.forEach(function (l) {
+          html += "<a href=\"" + l.url + "\" target=\"_blank\" rel=\"noopener\">" + escapeHtml(l.label) + "</a>";
+        });
+        html += "</div>";
+        if (f.flyerNote) html += "<p class=\"adaption-row\" style=\"margin-top:8px\"><b>Flyer/Prospekt:</b> " + escapeHtml(f.flyerNote) + "</p>";
+        html += "</article>";
+      });
+      list.innerHTML = html;
+    }
+    var adaptionMap = null;
+    function initAdaptionMap() {
+      var el = document.getElementById("adaption-map");
+      if (!el || typeof L === "undefined") return;
+      if (adaptionMap) { adaptionMap.invalidateSize(); return; }
+      adaptionMap = L.map("adaption-map", { scrollWheelZoom: false }).setView([51.1, 10.4], 6);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 18,
+        attribution: "&copy; OpenStreetMap-Mitwirkende"
+      }).addTo(adaptionMap);
+      ADAPTION_FACILITIES.forEach(function (f, i) {
+        var n = i + 1;
+        var icon = L.divIcon({
+          className: "",
+          html: "<div class=\"adaption-pin\">" + n + "</div>",
+          iconSize: [28, 28],
+          iconAnchor: [14, 14]
+        });
+        var marker = L.marker([f.lat, f.lng], { icon: icon }).addTo(adaptionMap);
+        marker.bindPopup("<b>" + n + ". " + escapeHtml(f.name) + "</b><br>" + escapeHtml(f.ort) + "<br><a href=\"#\" class=\"adaption-goto\" data-n=\"" + n + "\">Details ansehen</a>");
+      });
+      adaptionMap.on("popupopen", function (e) {
+        var link = e.popup.getElement() ? e.popup.getElement().querySelector(".adaption-goto") : null;
+        if (link) link.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          var card = document.getElementById("adaption-card-" + link.getAttribute("data-n"));
+          if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+          adaptionMap.closePopup();
+        });
+      });
+      setTimeout(function () { if (adaptionMap) adaptionMap.invalidateSize(); }, 120);
+    }
+
     var clinicTabs = Array.prototype.slice.call(document.querySelectorAll("[data-clinic-tab]"));
     function selectClinicTab(name, focusTab) {
       clinicTabs.forEach(function (tab) {
@@ -4155,6 +4356,7 @@
         panel.hidden = panel.getAttribute("data-clinic-panel") !== name;
       });
       if (name === "oeffnungszeiten") renderOpeningHours();
+      if (name === "adaption") { renderAdaption(); setTimeout(initAdaptionMap, 60); }
     }
     clinicTabs.forEach(function (tab, index) {
       tab.addEventListener("click", function () {
