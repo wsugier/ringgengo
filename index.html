@@ -209,6 +209,8 @@
   }
   .info-btn:hover{background:var(--surface-alt)}
   .info-btn svg{width:21px;height:21px}
+  .info-btn.small{width:30px;height:30px;min-height:30px}
+  .info-btn.small svg{width:17px;height:17px}
   .card-head{display:flex;align-items:center;gap:4px}
   .card-head h3{margin-bottom:0}
   .info-panel{background:var(--surface-alt);border-radius:12px;padding:14px 15px;margin:10px 0 4px;font-size:16px}
@@ -2191,21 +2193,20 @@
     <section id="view-mein" data-view="mein" aria-label="Mein RinggenGO!" hidden>
 
       <div id="mein-home">
-        <div class="title-row">
-          <button type="button" class="info-btn" id="mein-home-info-btn" aria-expanded="false" aria-controls="mein-home-info-panel" aria-label="Informationen zu Mein RinggenGO! anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
+
+        <div class="account-strip">
+          <p id="mein-user-line">Angemeldet</p>
+          <button type="button" class="info-btn small" id="mein-home-info-btn" aria-expanded="false" aria-controls="mein-home-info-panel" aria-label="Informationen zu Mein RinggenGO! anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
+          <button type="button" class="logout-link" id="logout-btn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+            Abmelden
+          </button>
         </div>
         <div class="info-panel title-info-panel" id="mein-home-info-panel" hidden>
             <p>Dein persönlicher Bereich: deine Anmeldungen, Küche und Freizeit an einem Ort. Unter „Meine Anmeldungen“ stehen nur Termine, für die du dich selbst angemeldet hast – sie bleiben bis zum Termin sichtbar und verschwinden danach automatisch.</p>
             <p><strong>Gut zu wissen:</strong> Du bist angemeldet – Aktuelles, Klinik, Chat, Magazin und Regeln sind für dich offen.</p>
             <button type="button" class="close-info" id="mein-home-info-close">× Schließen</button>
           </div>
-        <div class="account-strip">
-          <p id="mein-user-line">Angemeldet</p>
-          <button type="button" class="logout-link" id="logout-btn">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
-            Abmelden
-          </button>
-        </div>
 
         <section class="card" id="my-signups" aria-label="Meine Anmeldungen">
           <div class="my-signups-head">
