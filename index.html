@@ -3300,6 +3300,11 @@
     var meta = user.user_metadata || {};
     return kurzName(meta.display_name || meta.full_name || meta.name || user.email || "");
   }
+  function fullNameOf(user) {
+    if (!user) return "";
+    var meta = user.user_metadata || {};
+    return String(meta.display_name || meta.full_name || meta.name || user.email || "").trim();
+  }
   function setStatusBox(box, message, type) {
     if (!box) return;
     box.textContent = message || "";
@@ -7890,7 +7895,7 @@
     var payload = {
       user_id: currentUser.id,
       channel: currentChannel,
-      display_name: displayNameOf(currentUser),
+      display_name: fullNameOf(currentUser),
       body: body,
       sender_role: currentRole === "admin" ? "admin" : "patient"
     };
@@ -7922,7 +7927,7 @@
       if (fileEl) fileEl.value = "";
       chatStatus("Gespeichert ✓ Nachricht gesendet.", "ok");
       loadChat();
-      notifyPush({ kind: "chat", channel_label: CHANNELS[currentChannel] || "Chat", sender_name: chatDisplayName(displayNameOf(currentUser) || "Patient", []) });
+      notifyPush({ kind: "chat", channel_label: CHANNELS[currentChannel] || "Chat", sender_name: chatDisplayName(fullNameOf(currentUser) || "Patient", []) });
     }).catch(function (error) {
       setBusy(button, false, "", "Senden");
       chatStatus(saveErrorMessage("Die Nachricht", error), "error");
