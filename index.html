@@ -303,6 +303,8 @@
   .num-tile .num{font-size:26px;font-weight:700;letter-spacing:.02em;color:var(--heading);text-decoration:underline;margin-top:2px}
 
   /* ---------- Aktuelles ---------- */
+  html{overscroll-behavior-y:none}
+  #ptr-indicator{position:fixed;top:0;left:50%;transform:translate(-50%,-56px);z-index:300;background:var(--accent);color:#fff;border-radius:999px;padding:9px 16px;font-size:.85rem;font-weight:700;box-shadow:var(--shadow-md);transition:transform .18s ease;pointer-events:none;white-space:nowrap}
   .silvester-banner{display:block;position:relative;border-radius:14px;overflow:hidden;margin:10px 0 14px;box-shadow:var(--shadow-sm);text-decoration:none}
   .silvester-banner-img{display:block;width:100%;height:190px;object-fit:cover}
   .silvester-banner-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:14px;background:linear-gradient(to top, rgba(10,20,40,.80) 0%, rgba(10,20,40,.28) 55%, rgba(10,20,40,0) 100%)}
@@ -1544,6 +1546,7 @@
   </header>
 
   <main id="main">
+    <div id="ptr-indicator" aria-hidden="true"><span id="ptr-label">Aktualisieren</span></div>
 
     <!-- ===== Startansicht: Anmeldung ===== -->
     <section id="view-auth" aria-label="Anmeldung">
@@ -2610,13 +2613,9 @@
               </div>
               <div id="postfach-patient-fields">
                 <div class="field">
-                  <label for="postfach-nachname">Nachname des Patienten</label>
-                  <input id="postfach-nachname" name="nachname" type="text" autocomplete="off" placeholder="z. B. Mustermann" aria-autocomplete="list" aria-expanded="false" aria-controls="postfach-patient-vorschlaege" required />
-                  <small id="postfach-patient-hint" hidden>Tippe einen Namen ein und wähle den Patienten aus der Liste – Nachname und Briefkastennummer werden automatisch ausgefüllt.</small>
-                </div>
-                <div class="field">
-                  <label for="postfach-briefkasten">Briefkastennummer</label>
-                  <input id="postfach-briefkasten" name="briefkastennummer" type="text" autocomplete="off" spellcheck="false" placeholder="z. B. 42" aria-autocomplete="list" aria-expanded="false" aria-controls="postfach-patient-vorschlaege" required />
+                  <label for="postfach-nachname">Name des Patienten</label>
+                  <input id="postfach-nachname" name="nachname" type="text" autocomplete="off" placeholder="Vor- oder Nachname eingeben und auswählen" aria-autocomplete="list" aria-expanded="false" aria-controls="postfach-patient-vorschlaege" required />
+                  <small>Tippe einen Teil des Vor- oder Nachnamens ein und wähle den Patienten aus der Liste. Eine Briefkastennummer ist nicht nötig.</small>
                 </div>
                 <div class="postfach-vorschlaege" id="postfach-patient-vorschlaege" role="listbox" aria-label="Patienten-Vorschläge" hidden></div>
               </div>
@@ -3005,8 +3004,8 @@
   var postfachTab = "eingang"; /* "eingang", "gesendet" oder "neu" */
   var postfachEmpfaenger = "patient"; /* "patient" oder "mitarbeiter" */
   var selectedMitarbeiter = null; /* aus den Vorschlägen gewählter Mitarbeiter */
-  var patientenListe = null;   /* Patienten für die Admin-Suche (list_patients_for_admin) */
-  var patientenListeFor = null; /* Nutzer-ID, für die die Liste geladen wurde */
+  var selectedPatient = null;  /* Aus der Empfänger-Suche gewählter Patient (Name + Nummer) */
+  var patientenSuchTimer = null; /* Verzögerung für die Empfänger-Suche */
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -4039,6 +4038,68 @@
     });
   }
   /* ---------- PWA: als App installierbar ---------- */
+  /* ---------- Pull-to-Refresh ----------
+     Am oberen Rand nach unten ziehen aktualisiert die aktuelle
+     Ansicht. Ein innerer Scrollbereich (z. B. Chat-Verlauf), der
+     nicht ganz oben ist, blockiert die Geste. */
+  var ptrStartY = null;
+  var ptrPull = 0;
+  var ptrIndicator = document.getElementById("ptr-indicator");
+  var ptrLabel = document.getElementById("ptr-label");
+  function ptrVonScrollerBlockiert(node) {
+    while (node && node !== document.body) {
+      if (node.scrollHeight > node.clientHeight + 4) {
+        var st = window.getComputedStyle(node);
+        if ((st.overflowY === "auto" || st.overflowY === "scroll") && node.scrollTop > 0) return true;
+      }
+      node = node.parentElement;
+    }
+    return false;
+  }
+  function ptrAnsichtAktualisieren() {
+    if (!currentUser) { location.reload(); return; }
+    if (currentView === "aktuelles") { loadDynamicContent(); renderAbsenceBanner(); }
+    else if (currentView === "chat") { loadChat(); }
+    else if (currentView === "mein") { loadPostfach(false); }
+    else { switchView(currentView); }
+  }
+  document.addEventListener("touchstart", function (event) {
+    if (event.touches.length === 1 && window.scrollY <= 0 &&
+        !ptrVonScrollerBlockiert(event.target)) {
+      ptrStartY = event.touches[0].clientY;
+      ptrPull = 0;
+    } else {
+      ptrStartY = null;
+    }
+  }, { passive: true });
+  document.addEventListener("touchmove", function (event) {
+    if (ptrStartY === null) return;
+    var dy = event.touches[0].clientY - ptrStartY;
+    if (dy > 0 && window.scrollY <= 0) {
+      ptrPull = Math.min(dy * 0.5, 90);
+      ptrIndicator.style.transform = "translate(-50%, " + (ptrPull - 56) + "px)";
+      ptrLabel.textContent = ptrPull > 55 ? "Loslassen zum Aktualisieren" : "Aktualisieren";
+    }
+  }, { passive: true });
+  document.addEventListener("touchend", function () {
+    if (ptrStartY === null) return;
+    var ausloesen = ptrPull > 55;
+    ptrStartY = null;
+    ptrPull = 0;
+    if (ausloesen) {
+      ptrLabel.textContent = "Wird aktualisiert …";
+      ptrIndicator.style.transform = "translate(-50%, 14px)";
+      ptrAnsichtAktualisieren();
+      setTimeout(function () {
+        ptrIndicator.style.transform = "translate(-50%, -56px)";
+        ptrLabel.textContent = "Aktualisieren";
+      }, 900);
+    } else {
+      ptrIndicator.style.transform = "translate(-50%, -56px)";
+      ptrLabel.textContent = "Aktualisieren";
+    }
+  });
+
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("/sw.js").catch(function () {});
@@ -5185,7 +5246,7 @@
   function hideVorschlaege() {
     document.getElementById("postfach-vorschlaege").hidden = true;
     document.getElementById("postfach-patient-vorschlaege").hidden = true;
-    ["postfach-mitarbeiter", "postfach-nachname", "postfach-briefkasten"].forEach(function (id) {
+    ["postfach-mitarbeiter", "postfach-nachname"].forEach(function (id) {
       document.getElementById(id).setAttribute("aria-expanded", "false");
     });
   }
@@ -5195,13 +5256,11 @@
     postfachFor = null;
     unreadPostfach = 0;
     selectedMitarbeiter = null;
-    patientenListe = null;
-    patientenListeFor = null;
+    selectedPatient = null;
     document.getElementById("postfach-neu-banner").hidden = true;
-    document.getElementById("postfach-patient-hint").hidden = true;
     setStatusBox(document.getElementById("postfach-status"), "");
     setStatusBox(document.getElementById("postfach-send-status"), "");
-    ["postfach-nachname", "postfach-briefkasten", "postfach-mitarbeiter", "postfach-body"]
+    ["postfach-nachname", "postfach-mitarbeiter", "postfach-body"]
       .forEach(function (id) { document.getElementById(id).value = ""; });
     switchPostfachTab("eingang", true);
     setPostfachEmpfaenger("patient", false);
@@ -5300,7 +5359,6 @@
     if (skipLoad) return;
     if (tab === "eingang") loadPostfach(true);
     else if (tab === "gesendet") loadPostfach(false);
-    else ensurePatientenListe();
   }
   document.querySelectorAll("[data-postfach-tab]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -5319,7 +5377,6 @@
     document.getElementById("postfach-mitarbeiter-fields").hidden = kind !== "mitarbeiter";
     hideVorschlaege();
     setStatusBox(document.getElementById("postfach-send-status"), "");
-    if (kind === "patient") ensurePatientenListe();
     if (focus) {
       document.getElementById(kind === "patient"
         ? "postfach-nachname" : "postfach-mitarbeiter").focus();
@@ -5426,83 +5483,60 @@
     if (event.key === "Escape") hideVorschlaege();
   });
 
-  /* Suchvorschläge für Patienten (nur für Admins): Die RPC
-     list_patients_for_admin liefert display_name und
-     briefkastennummer. Bei Patienten schlägt der Aufruf fehl – dann
-     gibt es keine Vorschläge und die manuelle Eingabe bleibt. Die
-     Auswahl füllt Nachname und Briefkastennummer automatisch aus. */
-  function ensurePatientenListe() {
-    if (!client || !currentUser) return;
-    if (patientenListeFor === currentUser.id) return;
-    var userId = currentUser.id;
-    patientenListeFor = userId;
-    client.rpc("list_patients_for_admin", {}).then(function (result) {
-      if (!currentUser || currentUser.id !== userId) return;
-      if (result.error || !Array.isArray(result.data)) {
-        patientenListe = [];
-        return;
-      }
-      patientenListe = result.data.map(function (row) {
-        if (!row || typeof row !== "object") return null;
-        var name = row.display_name || row.name || row.full_name || "";
-        var briefkasten = row.briefkastennummer;
-        if (briefkasten === null || briefkasten === undefined) {
-          briefkasten = row.briefkasten;
-        }
-        if (!name) return null;
-        return {
-          name: String(name),
-          briefkasten: (briefkasten === null || briefkasten === undefined)
-            ? "" : String(briefkasten)
-        };
-      }).filter(Boolean);
-      document.getElementById("postfach-patient-hint").hidden = !patientenListe.length;
-      var nachnameInput = document.getElementById("postfach-nachname");
-      if (document.activeElement === nachnameInput && nachnameInput.value.trim()) {
-        renderPatientenVorschlaege(nachnameInput.value.trim());
-      }
-    }).catch(function () {
-      if (currentUser && currentUser.id === userId) patientenListe = [];
-    });
-  }
-  function renderPatientenVorschlaege(query) {
+  /* Empfänger-Suche für Patienten: Wer eine Nachricht an einen
+     Patienten schreibt, tippt einen Teil des Vor- oder Nachnamens
+     und wählt den Empfänger aus den Vorschlägen der RPC
+     search_patients. Sie liefert den Namen und – nur intern für den
+     Versand – die Briefkastennummer; ein eigenes Nummernfeld gibt
+     es nicht mehr. Ohne Auswahl aus der Liste wird nicht gesendet. */
+  function suchePatienten(query) {
     var box = document.getElementById("postfach-patient-vorschlaege");
-    box.innerHTML = "";
-    if (!query || !patientenListe || !patientenListe.length) {
+    if (!client || !currentUser || !query || query.trim().length < 2) {
       box.hidden = true;
       document.getElementById("postfach-nachname").setAttribute("aria-expanded", "false");
-      document.getElementById("postfach-briefkasten").setAttribute("aria-expanded", "false");
       return;
     }
-    var q = clinicNormalize(query, true);
-    var hits = patientenListe.filter(function (patient) {
-      return clinicIncludes(patient.name + " " + patient.briefkasten, query);
-    }).sort(function (a, b) {
-      function rank(patient) {
-        var nachname = clinicNormalize(nachnameOf(patient.name), true);
-        if (nachname.indexOf(q) === 0) return 0;
-        if (nachname.indexOf(q) !== -1) return 1;
-        if (clinicNormalize(patient.name, true).indexOf(q) === 0) return 2;
-        return 3;
+    var q = query.trim();
+    client.rpc("search_patients", { p_query: q }).then(function (result) {
+      var input = document.getElementById("postfach-nachname");
+      if (input.value.trim() !== q) return; /* Eingabe hat sich geändert */
+      if (result.error || !Array.isArray(result.data)) {
+        renderPatientenVorschlaege([]);
+        return;
       }
-      if (rank(a) !== rank(b)) return rank(a) - rank(b);
-      return a.name.localeCompare(b.name, "de");
-    }).slice(0, 8);
-    if (!hits.length) {
+      var rows = result.data.map(function (row) {
+        if (!row || typeof row !== "object") return null;
+        var name = row.display_name || "";
+        var bk = row.briefkastennummer;
+        if (!name) return null;
+        return { name: String(name),
+                 briefkasten: (bk === null || bk === undefined) ? "" : String(bk) };
+      }).filter(Boolean);
+      renderPatientenVorschlaege(rows);
+    }).catch(function () { renderPatientenVorschlaege([]); });
+  }
+  function renderPatientenVorschlaege(rows) {
+    var box = document.getElementById("postfach-patient-vorschlaege");
+    box.innerHTML = "";
+    var nameCounts = {};
+    rows.forEach(function (p) { nameCounts[p.name] = (nameCounts[p.name] || 0) + 1; });
+    if (!rows.length) {
       box.appendChild(el("p", "postfach-vorschlag-empty",
         "Kein Patient mit diesem Namen gefunden."));
     } else {
-      hits.forEach(function (patient) {
+      rows.forEach(function (patient) {
         var btn = el("button", "postfach-vorschlag");
         btn.type = "button";
         btn.setAttribute("role", "option");
         btn.appendChild(el("b", "", kurzName(patient.name)));
-        if (patient.briefkasten) {
+        /* Nur bei Namensgleichheit die Nummer zeigen, damit die
+           Nachricht nicht an den Falschen geht. */
+        if (nameCounts[patient.name] > 1 && patient.briefkasten) {
           btn.appendChild(el("small", "", "Briefkastennummer " + patient.briefkasten));
         }
         btn.addEventListener("click", function () {
-          document.getElementById("postfach-nachname").value = nachnameOf(patient.name);
-          document.getElementById("postfach-briefkasten").value = patient.briefkasten;
+          selectedPatient = patient;
+          document.getElementById("postfach-nachname").value = patient.name;
           hideVorschlaege();
           document.getElementById("postfach-body").focus();
         });
@@ -5511,29 +5545,27 @@
     }
     box.hidden = false;
     document.getElementById("postfach-nachname").setAttribute("aria-expanded", "true");
-    document.getElementById("postfach-briefkasten").setAttribute("aria-expanded", "true");
   }
-  ["postfach-nachname", "postfach-briefkasten"].forEach(function (id) {
-    var input = document.getElementById(id);
-    input.addEventListener("input", function () {
-      ensurePatientenListe();
-      renderPatientenVorschlaege(input.value.trim());
-    });
-    input.addEventListener("focus", function () {
-      ensurePatientenListe();
-      if (input.value.trim()) renderPatientenVorschlaege(input.value.trim());
-    });
-    input.addEventListener("blur", function () {
-      setTimeout(function () {
-        var active = document.activeElement;
-        if (active && (active.id === "postfach-nachname" ||
-            active.id === "postfach-briefkasten")) return;
-        hideVorschlaege();
-      }, 200);
-    });
-    input.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") hideVorschlaege();
-    });
+  var patientenNameInput = document.getElementById("postfach-nachname");
+  patientenNameInput.addEventListener("input", function () {
+    selectedPatient = null;
+    var q = patientenNameInput.value.trim();
+    if (patientenSuchTimer) clearTimeout(patientenSuchTimer);
+    if (q.length < 2) {
+      document.getElementById("postfach-patient-vorschlaege").hidden = true;
+      patientenNameInput.setAttribute("aria-expanded", "false");
+      return;
+    }
+    patientenSuchTimer = setTimeout(function () { suchePatienten(q); }, 250);
+  });
+  patientenNameInput.addEventListener("blur", function () {
+    setTimeout(function () {
+      if (document.activeElement === patientenNameInput) return;
+      hideVorschlaege();
+    }, 200);
+  });
+  patientenNameInput.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") hideVorschlaege();
   });
 
   /* Neue Nachricht senden über die RPC send_message. Die Rückmeldung
@@ -5584,20 +5616,13 @@
     var nachname = "";
     var briefkasten = "";
     if (postfachEmpfaenger === "patient") {
-      var nachnameInput = document.getElementById("postfach-nachname");
-      var briefkastenInput = document.getElementById("postfach-briefkasten");
-      nachname = nachnameInput.value.trim();
-      briefkasten = briefkastenInput.value.trim();
-      if (!nachname) {
-        setStatusBox(statusBox, "Bitte den Nachnamen des Patienten eingeben.", "error");
-        nachnameInput.focus();
+      if (!selectedPatient) {
+        setStatusBox(statusBox, "Bitte den Patienten aus der Liste auswählen.", "error");
+        document.getElementById("postfach-nachname").focus();
         return;
       }
-      if (!briefkasten) {
-        setStatusBox(statusBox, "Bitte die Briefkastennummer des Patienten eingeben.", "error");
-        briefkastenInput.focus();
-        return;
-      }
+      nachname = nachnameOf(selectedPatient.name);
+      briefkasten = selectedPatient.briefkasten;
     } else {
       var nameInput = document.getElementById("postfach-mitarbeiter");
       var mitarbeiterName = nameInput.value.trim();
@@ -5641,6 +5666,8 @@
       setStatusBox(statusBox, parsed.text, parsed.ok ? "ok" : "error");
       if (parsed.ok) {
         bodyInput.value = "";
+        document.getElementById("postfach-nachname").value = "";
+        selectedPatient = null;
         loadPostfach(false);
         notifyPush({ kind: "postfach", nachname: nachname, briefkasten: briefkasten, sender_name: kurzName(displayNameOf(currentUser) || "Patient") });
       }
