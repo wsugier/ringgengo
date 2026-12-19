@@ -1028,6 +1028,9 @@
   .chat-motto{font-size:27px;font-style:italic;font-weight:700;line-height:1.15}
   .chat-motto-row .info-btn{margin-left:2px}
   .chat-motto-row{justify-content:flex-end}
+  #view-chat .chat-motto-row{position:sticky;top:76px;z-index:20;background:var(--bg);padding:6px 0}
+  .info-btn.chat-head-btn{width:auto;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;gap:5px}
+  .chat-head-label{font-size:13px;font-weight:700}
   .chat-mute-state{font-size:11px;color:var(--dim);font-weight:600;white-space:nowrap}
   #view-chat .title-info-panel{margin-top:0}
   .info-btn[aria-expanded="true"]{background:var(--surface-alt)}
@@ -2250,8 +2253,8 @@
           <svg id="chat-mute-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><line x1="3" y1="3" x2="21" y2="21"/></svg>
         </button>
         <span class="chat-mute-state" id="chat-mute-state">Stummmodus Aus</span>
-        <button type="button" class="info-btn" id="chat-info-btn" aria-expanded="false" aria-controls="chat-info-panel" aria-label="Informationen zum Chat anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
-        <button type="button" class="info-btn" id="chat-rules-btn" aria-expanded="false" aria-controls="chat-rules-panel" aria-label="Regeln für den Chat anzeigen" title="Regeln für den Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
+        <button type="button" class="info-btn chat-head-btn" id="chat-rules-btn" aria-expanded="false" aria-controls="chat-rules-panel" aria-label="Regeln für den Chat anzeigen" title="Regeln für den Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="chat-head-label">Chatregeln</span></button>
+        <button type="button" class="info-btn chat-head-btn" id="chat-info-btn" aria-expanded="false" aria-controls="chat-info-panel" aria-label="Informationen zum Chat anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span class="chat-head-label">Info</span></button>
       </div>
       <div class="info-panel title-info-panel" id="chat-info-panel" hidden>
         <p>Du schreibst mit deinem Namen aus der Registrierung. Dunkelblaue Nachrichten sind vom Team Ringgenhof, deine eigenen stehen rechts in Orange. Bitte respektvoll bleiben, die Hausregeln gelten auch hier.</p>
