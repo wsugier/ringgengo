@@ -1048,18 +1048,18 @@
   .tile{padding:16px 18px}
   .tile-row{display:flex;align-items:center;gap:6px}
   .tile-open{
-    flex:1;min-width:0;display:flex;align-items:center;gap:14px;text-align:left;
-    border:0;background:none;color:var(--text);padding:0;min-height:56px;
+    flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;
+    border:0;background:none;color:var(--text);padding:0;min-height:48px;
   }
   .tile-open .tile-icon{
-    width:52px;height:52px;border-radius:16px;flex:none;display:grid;place-items:center;
+    width:44px;height:44px;border-radius:13px;flex:none;display:grid;place-items:center;
     background:var(--accent-bright);color:var(--on-accent-bright);
   }
-  .tile-open .tile-icon svg{width:28px;height:28px}
+  .tile-open .tile-icon svg{width:24px;height:24px}
   .tile-open-text{flex:1;min-width:0}
   .tile-open-text b{
     display:block;font-family:"Iowan Old Style",Palatino,Georgia,serif;color:var(--heading);
-    font-size:22px;line-height:1.2;
+    font-size:20px;line-height:1.2;
   }
   .tile-open .tile-badge{margin-top:6px}
   .tile .info-panel{margin-top:12px}
@@ -1224,22 +1224,22 @@
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
   /* ---------- Mein RinggenGO!: Kacheln wie in der App ---------- */
-  .tile-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:20px}
+  .tile-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:20px}
   .tile{
     display:block;width:100%;min-width:0;text-align:left;background:var(--surface);
     border:1px solid var(--border);border-radius:var(--radius);
-    padding:20px;box-shadow:var(--shadow-sm);color:var(--text);
+    padding:14px 16px;box-shadow:var(--shadow-sm);color:var(--text);
     transition:border-color .15s ease;
   }
   .tile:hover{border-color:var(--accent)}
   .tile-top{display:flex;align-items:center;gap:14px}
   .tile .tile-icon{
-    width:56px;height:56px;border-radius:16px;flex:none;display:grid;place-items:center;
+    width:46px;height:46px;border-radius:13px;flex:none;display:grid;place-items:center;
     background:var(--accent-bright);color:var(--on-accent-bright);
   }
-  .tile .tile-icon svg{width:30px;height:30px}
-  .tile b{font-size:23px;flex:1;min-width:0}
-  .tile .chev{color:var(--dim);font-size:28px;line-height:1;flex:none}
+  .tile .tile-icon svg{width:25px;height:25px}
+  .tile b{font-size:20px;flex:1;min-width:0}
+  .tile .chev{color:var(--dim);font-size:24px;line-height:1;flex:none}
   /* Abstinenzkompass */
   .tile-alert{display:none;width:22px;height:22px;border-radius:50%;background:#c62828;color:#fff;
     font-weight:800;font-size:15px;line-height:22px;text-align:center;flex:none}
@@ -1254,7 +1254,7 @@
   .substance-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 4px}
   .substance-chip{display:flex;align-items:center;gap:6px;background:var(--surface-alt);border-radius:8px;padding:6px 8px;font-size:14px;cursor:pointer}
   .substance-chip input{width:16px;height:16px;flex:none}
-  .tile small{color:var(--dim);font-size:17px;display:block;margin-top:12px;line-height:1.5}
+  .tile small{color:var(--dim);font-size:15px;display:block;margin-top:8px;line-height:1.5}
   .tile .tile-badge{
     display:inline-block;margin-top:8px;background:var(--surface-alt);color:var(--heading);
     border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600;
@@ -2479,6 +2479,18 @@
             <button type="button" class="close-info" id="tile-freizeit-info-close">× Schließen</button>
           </div>
           </div>
+          <div class="tile" id="tile-notfallkoffer">
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-mein-open="notfallkoffer" aria-label="Mein Notfallkoffer öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M12 11v6M9 14h6"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Mein Notfallkoffer</b>
+                  <span class="tile-badge">In Bearbeitung</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
           <div class="tile" id="tile-konto">
             <div class="tile-row">
               <button type="button" class="tile-open" data-mein-open="konto" aria-label="Mein Konto öffnen">
@@ -2966,6 +2978,14 @@
           </div>
         </div>
         <p class="status" id="postfach-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- Mein Notfallkoffer -->
+      <div id="mein-notfallkoffer" hidden>
+        <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
+        <section class="card" aria-label="Mein Notfallkoffer">
+          <p>in Bearbeitung</p>
+        </section>
       </div>
 
       <!-- Meine Küche -->
@@ -6916,7 +6936,7 @@
   function openMein(sub) {
     if (!sub) setStatusBox(document.getElementById("my-signups-status"), "");
     document.getElementById("mein-home").hidden = !!sub;
-    ["kueche", "freizeit", "postfach", "konsole", "konto", "kompass", "nachsorge", "beratung", "wohnen", "adaption"].forEach(function (key) {
+    ["kueche", "freizeit", "postfach", "konsole", "konto", "kompass", "nachsorge", "beratung", "wohnen", "adaption", "notfallkoffer"].forEach(function (key) {
       document.getElementById("mein-" + key).hidden = key !== sub;
     });
     window.scrollTo(0, 0);
