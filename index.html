@@ -1563,6 +1563,13 @@
   .pf-lock{font-size:22px}
   .pf-security-chev{margin-left:auto;color:var(--dim)}
   .pf-security-body{padding:0 14px 12px}
+  .info-acc{padding:0;overflow:hidden}
+  .info-acc>summary{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;list-style:none;font-size:1.02rem;color:var(--text)}
+  .info-acc>summary::-webkit-details-marker{display:none}
+  .info-acc-chev{margin-left:auto;color:var(--dim);transition:transform .2s}
+  .info-acc[open ] .info-acc-chev{transform:rotate(180deg)}
+  .info-acc-body{padding:0 16px 14px}
+  .info-acc-body .rule-list{margin-top:0}
   .pf-security-body p{margin:6px 0;font-size:.92rem}
   .pf-write{margin:12px 0 10px;font-size:1rem}
   .pf-list{display:flex;flex-direction:column;gap:8px}
@@ -2405,7 +2412,7 @@
         </div>
         <div class="info-panel title-info-panel" id="mein-home-info-panel" hidden>
             <p>Dein persönlicher Bereich: deine Anmeldungen, Küche und Freizeit an einem Ort. Unter „Meine Anmeldungen“ stehen nur Termine, für die du dich selbst angemeldet hast – sie bleiben bis zum Termin sichtbar und verschwinden danach automatisch.</p>
-            <p><strong>Gut zu wissen:</strong> Du bist angemeldet – Aktuelles, Klinik, Chat, Magazin und der Bereich Infos und Datenschutz sind für dich offen.</p>
+            <p><strong>Gut zu wissen:</strong> Du bist angemeldet – Aktuelles, Klinik, Chat, Magazin und der Bereich Info ist für dich offen.</p>
             <button type="button" class="close-info" id="mein-home-info-close">× Schließen</button>
           </div>
 
@@ -3154,39 +3161,80 @@
     </section>
 
     <!-- ===== Regeln ===== -->
-    <section id="view-regeln" data-view="regeln" aria-label="Infos und Datenschutz" hidden>
-      <p class="view-sub">Diese Regeln gelten in RinggenGO! – besonders im Chat.</p>
+    <section id="view-regeln" data-view="regeln" aria-label="Info" hidden>
+      <p class="view-sub">Alles Wichtige zu RinggenGO! auf einen Blick. Tippe auf ein Thema, um es zu öffnen.</p>
 
-      <div class="card">
-        <ul class="rule-list">
-          <li><b>Respektvoll miteinander</b>Behandle Mitpatienten so, wie du selbst behandelt werden möchtest. Keine Beleidigungen, keine Drohungen, kein Ausgrenzen.</li>
-          <li><b>Keine Substanzen</b>In RinggenGO! wird nichts über Beschaffung, Preise oder Konsumorte von Alkohol, Drogen oder Medikamenten geschrieben – auch nicht als Scherz.</li>
-          <li><b>Keine medizinischen Ratschläge</b>Teile gern deine eigenen Erfahrungen, aber gib anderen keine Empfehlungen zu Medikamenten, Dosierungen oder Behandlungen. Dafür ist das Behandlungsteam da.</li>
-          <li><b>Privatsphäre schützen</b>Was andere im Chat oder in der Therapie erzählen, bleibt in der Klinik. Keine Namen, Fotos oder Geschichten von Mitpatienten nach außen tragen.</li>
-          <li><b>Krisen gehören nicht in den Chat</b>Wenn es dir akut schlecht geht, wende dich an das Team vor Ort oder an die Telefonseelsorge (0800 111 0 111). Der Chat wird nicht rund um die Uhr gelesen.</li>
-          <li><b>Melden statt streiten</b>Siehst du einen Beitrag, der gegen diese Regeln verstößt, melde ihn. Die Moderation schaut sich das an und kann Beiträge entfernen.</li>
-        </ul>
-      </div>
+      <details class="card info-acc">
+        <summary><b>Regeln</b><span class="info-acc-chev" aria-hidden="true">▾</span></summary>
+        <div class="info-acc-body">
+          <ul class="rule-list">
+            <li><b>Respektvoll miteinander</b>Behandle Mitpatienten so, wie du selbst behandelt werden möchtest. Keine Beleidigungen, keine Drohungen, kein Ausgrenzen.</li>
+            <li><b>Keine Substanzen</b>In RinggenGO! wird nichts über Beschaffung, Preise oder Konsumorte von Alkohol, Drogen oder Medikamenten geschrieben – auch nicht als Scherz.</li>
+            <li><b>Keine medizinischen Ratschläge</b>Teile gern deine eigenen Erfahrungen, aber gib anderen keine Empfehlungen zu Medikamenten, Dosierungen oder Behandlungen. Dafür ist das Behandlungsteam da.</li>
+            <li><b>Privatsphäre schützen</b>Was andere im Chat oder in der Therapie erzählen, bleibt in der Klinik. Keine Namen, Fotos oder Geschichten von Mitpatienten nach außen tragen.</li>
+            <li><b>Krisen gehören nicht in den Chat</b>Wenn es dir akut schlecht geht, wende dich an das Team vor Ort oder an die Telefonseelsorge (0800 111 0 111). Der Chat wird nicht rund um die Uhr gelesen.</li>
+            <li><b>Melden statt streiten</b>Siehst du einen Beitrag, der gegen diese Regeln verstößt, melde ihn. Die Moderation schaut sich das an und kann Beiträge entfernen.</li>
+          </ul>
+          <h4>Verstoß melden</h4>
+          <p>Im Chat kannst du jede Nachricht anderer über „Melden“ melden (Nachricht lange drücken). Alternativ schreibst du direkt an die Moderation – bitte mit Kanal und kurzer Beschreibung, was passiert ist.</p>
+          <a class="btn" href="mailto:info@ringgengo.de?subject=RinggenGO!%3A%20Meldung%20an%20die%20Moderation&amp;body=Hallo%20Moderation%2C%0A%0Aich%20m%C3%B6chte%20einen%20Versto%C3%9F%20gegen%20die%20Hausregeln%20melden.%0AKanal%3A%20%0AWas%20ist%20passiert%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Meldung per E-Mail senden</a>
+        </div>
+      </details>
 
-      <div class="card">
-        <h3>Verstoß melden</h3>
-        <p>Im Chat kannst du jede Nachricht anderer über „Melden“ melden. Alternativ schreibst du direkt an die Moderation – bitte mit Kanal und kurzer Beschreibung, was passiert ist.</p>
-        <a class="btn" href="mailto:info@ringgengo.de?subject=RinggenGO!%3A%20Meldung%20an%20die%20Moderation&amp;body=Hallo%20Moderation%2C%0A%0Aich%20m%C3%B6chte%20einen%20Versto%C3%9F%20gegen%20die%20Hausregeln%20melden.%0AKanal%3A%20%0AWas%20ist%20passiert%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Meldung per E-Mail senden</a>
-      </div>
+      <details class="card info-acc">
+        <summary><b>Ziel der App</b><span class="info-acc-chev" aria-hidden="true">▾</span></summary>
+        <div class="info-acc-body">
+          <p>RinggenGO! bringt die Informationen der Klinik auf dein Handy – an einem Ort, schnell und sicher. Statt Papierstücken an den Wänden und dem Laufen von Tür zu Tür erreicht dich alles direkt hier.</p>
+          <h4>Vorteile für Patienten</h4>
+          <ul class="check-list">
+            <li><b>Alles sofort erfahren:</b> Aktuelles, Abwesenheiten, Speiseplan und Termine – ohne Zettel suchen zu müssen.</li>
+            <li><b>Miteinander in Kontakt:</b> Im Chat austauschen, im Postfach persönlich schreiben – auch mit Mitarbeitern.</li>
+            <li><b>Gemeinsam aktiv:</b> Sport, Wanderungen und Veranstaltungen finden, sich eintragen und zusammenkommen.</li>
+            <li><b>Die Zeit hier besser organisieren:</b> Anmeldungen und Pläne immer griffbereit auf dem eigenen Handy.</li>
+            <li><b>Persönliches bleibt persönlich:</b> Private Telefonnummern und Adressen werden nirgends öffentlich gezeigt.</li>
+          </ul>
+          <h4>Vorteile für Mitarbeiter</h4>
+          <ul class="check-list">
+            <li><b>Alle auf einmal erreichen:</b> Hinweise und Änderungen sind in Sekunden bei allen Patienten – ohne Ausdrucken und Aufhängen.</li>
+            <li><b>Weniger Wege, weniger Zettel:</b> Abwesenheiten, Tages-Hinweise und Beiträge pflegt das Team direkt in der App.</li>
+            <li><b>Anmeldungen im Blick:</b> Teilnehmerlisten für Sport und Veranstaltungen entstehen automatisch.</li>
+            <li><b>Sicherer als Papier:</b> Zugang nur für Patienten und Mitarbeiter der Klinik – keine Aushänge, die jeder lesen kann.</li>
+          </ul>
+          <p>Sensible Gesundheitsdaten gehören nicht in Chat oder Postfach – dafür ist dein Behandlungsteam da.</p>
+        </div>
+      </details>
 
-      <div class="card">
-        <h3>Zugang</h3>
-        <ul class="check-list">
-          <li>RinggenGO! ist nur für Patienten der Fachklinik Ringgenhof</li>
-          <li>Ohne Anmeldung sind nur die Startansicht und die Krisennummern sichtbar</li>
-          <li>Im Chat und auf Teilnehmerlisten erscheint dein Name aus der Registrierung</li>
-          <li>Zugangsdaten nicht an andere weitergeben</li>
-        </ul>
-      </div>
+      <details class="card info-acc">
+        <summary><b>Zugang</b><span class="info-acc-chev" aria-hidden="true">▾</span></summary>
+        <div class="info-acc-body">
+          <ul class="check-list">
+            <li>RinggenGO! ist nur für Patienten und Mitarbeiter der Fachklinik Ringgenhof</li>
+            <li>Registrierung nur mit persönlichem Einmalcode und – als Patient – deiner Briefkastennummer</li>
+            <li>Ohne Anmeldung sind nur die Startansicht und die Krisennummern sichtbar</li>
+            <li>Im Chat und auf Teilnehmerlisten erscheint dein Name aus der Registrierung</li>
+            <li>Zugangsdaten und Code nicht an andere weitergeben</li>
+            <li>Bei Entlassung wird dein Konto gelöscht und der Zugang geschlossen</li>
+          </ul>
+        </div>
+      </details>
 
-      <div class="card privacy-card" aria-label="Datenschutz">
-        <h3>Datenschutz</h3>
-        <p><strong>RinggenGO! ist ein geschlossener, interner Bereich nur für Patienten und Mitarbeiter der Fachklinik Ringgenhof.</strong> Zugang gibt es ausschließlich mit einem persönlichen Einmalcode (Patienten) oder Admin-Code (Mitarbeiter) und nur nach Registrierung. Ohne Anmeldung sind nur die Startansicht und die Krisennummern sichtbar. RinggenGO! ist keine öffentliche Webseite und kein soziales Netzwerk.</p>
+      <details class="card info-acc">
+        <summary><b>Postfach-Sicherheit</b><span class="info-acc-chev" aria-hidden="true">▾</span></summary>
+        <div class="info-acc-body">
+          <p>Nachrichten im Postfach sind <strong>Ende-zu-Ende-verschlüsselt</strong>: Sie werden auf deinem Gerät verschlüsselt und erst auf dem Gerät der anderen Person wieder lesbar. Auf dem Server liegen nur unlesbare Daten – auch Admins und der Betreiber können sie nicht lesen.</p>
+          <ul class="check-list">
+            <li>Dein Schlüssel bleibt nach dem ersten Entsperren auf deinem Gerät gespeichert – wie bei WhatsApp</li>
+            <li>Die Übertragung läuft verschlüsselt (HTTPS), die Server stehen in Frankfurt</li>
+            <li>Nachrichten werden nach 90 Tagen automatisch gelöscht</li>
+            <li>Wichtig: Setzt du dein Passwort per E-Mail-Link zurück, kommst du auf einem neuen Gerät nicht mehr an deine alten Nachrichten</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="card info-acc">
+        <summary><b>Datenschutz</b><span class="info-acc-chev" aria-hidden="true">▾</span></summary>
+        <div class="info-acc-body">
+<p><strong>RinggenGO! ist ein geschlossener, interner Bereich nur für Patienten und Mitarbeiter der Fachklinik Ringgenhof.</strong> Zugang gibt es ausschließlich mit einem persönlichen Einmalcode (Patienten) oder Admin-Code (Mitarbeiter) und nur nach Registrierung. Ohne Anmeldung sind nur die Startansicht und die Krisennummern sichtbar. RinggenGO! ist keine öffentliche Webseite und kein soziales Netzwerk.</p>
         <p>Hier steht in klarer Sprache, welche Daten entstehen, wofür sie gebraucht werden und welche Rechte du hast. <strong>Kurz gesagt:</strong> Deine Daten werden nur intern für den Klinikalltag verwendet – für Chat, Postfach und Anmeldungen. Es gibt keine Werbung, keinen Verkauf von Daten, keine Auswertung für fremde Zwecke und keine Weitergabe an Dritte zu Werbe- oder sonstigen fremden Zwecken.</p>
 
         <h4>1. Wer ist verantwortlich?</h4>
@@ -3250,11 +3298,13 @@
         <p>RinggenGO! ist ein geschlossener Bereich: Zugang nur mit persönlichem Einmalcode und Anmeldung, Datenübertragung verschlüsselt (HTTPS), Passwörter nur als Hash, Server in der EU (Frankfurt). Bitte gib deine Zugangsdaten und deinen Code nicht an andere weiter und melde dich ab, wenn du ein fremdes Gerät benutzt hast. Wenn dir etwas auffällt (zum Beispiel ein fremder Zugriff), melde dich bitte sofort unter <a href="mailto:info@ringgengo.de">info@ringgengo.de</a>.</p>
 
         <p class="privacy-contact"><a class="btn ghost small-btn" href="mailto:datenschutz@ringgengo.de?subject=RinggenGO!%3A%20Frage%20zum%20Datenschutz">Frage zum Datenschutz per E-Mail</a></p>
-      </div>
+        </div>
+      </details>
 
-      <div class="card privacy-card" aria-label="Nutzungsbedingungen">
-        <h3>Nutzungsbedingungen</h3>
-        <p>Diese Bedingungen gelten für alle, die RinggenGO! nutzen. Mit der Registrierung und dem Ankreuzen bei der Anmeldung stimmst du ihnen zu.</p>
+      <details class="card info-acc">
+        <summary><b>Nutzungsbedingungen</b><span class="info-acc-chev" aria-hidden="true">▾</span></summary>
+        <div class="info-acc-body">
+<p>Diese Bedingungen gelten für alle, die RinggenGO! nutzen. Mit der Registrierung und dem Ankreuzen bei der Anmeldung stimmst du ihnen zu.</p>
         <h4>1. Wer darf RinggenGO! nutzen?</h4>
         <p>Nur aktuelle Patienten und Mitarbeiter der Fachklinik Ringgenhof, die einen persönlichen Einmalcode (Patienten) beziehungsweise Admin-Code (Mitarbeiter) erhalten haben. Codes sind persönlich und dürfen nicht weitergegeben, verkauft oder veröffentlicht werden.</p>
         <h4>2. Dein Konto</h4>
@@ -3277,9 +3327,20 @@
         <h4>7. Änderungen</h4>
         <p>Datenschutz und Nutzungsbedingungen können angepasst werden, wenn sich Funktionen oder rechtliche Vorgaben ändern. Über wesentliche Änderungen wirst du in RinggenGO! informiert.</p>
         <p>Stand: Dezember 2026.</p>
-        <p class="created-by">Created by Wojciech Sugier</p>
-        <p class="created-by">v2.0</p>
-      </div>
+        </div>
+      </details>
+
+      <details class="card info-acc">
+        <summary><b>Betreiber &amp; Kontakt</b><span class="info-acc-chev" aria-hidden="true">▾</span></summary>
+        <div class="info-acc-body">
+          <p><strong>Entwickelt und betrieben von Wojciech Sugier</strong> – selbst Patient der Fachklinik Ringgenhof. Er hat RinggenGO! gebaut, damit Informationen in der Klinik schneller und sicherer bei allen ankommen.</p>
+          <p>Der Einsatz für Patienten und Mitarbeiter erfolgt in Abstimmung mit der Fachklinik Ringgenhof; die Klinik entscheidet über die Freigabe.</p>
+          <p>Kontakt: <a href="mailto:info@ringgengo.de">info@ringgengo.de</a><br>Datenschutz: <a href="mailto:datenschutz@ringgengo.de">datenschutz@ringgengo.de</a></p>
+        </div>
+      </details>
+
+      <p class="created-by">Created by Wojciech Sugier</p>
+      <p class="created-by">v2.0</p>
 </section>
 
     <footer class="app-foot">
@@ -3314,8 +3375,8 @@
       <span class="tab-label">Magazin</span>
     </button>
     <button type="button" class="tab-btn" data-tab="regeln">
-      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h12M8 17h12M8 13h12M8 9h12M8 5h12M4 5h.01M4 9h.01M4 13h.01M4 17h.01M4 21h.01"/></svg></span>
-      <span class="tab-label">Infos &amp; Datenschutz</span>
+      <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>
+      <span class="tab-label">Info</span>
     </button>
   </nav>
 </div>
