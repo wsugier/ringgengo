@@ -1100,7 +1100,7 @@
   .chat-menu button{border:0;background:none;text-align:left;font-size:16px;padding:11px 12px;border-radius:9px;cursor:pointer;color:var(--text)}
   .chat-menu button:active{background:var(--surface-alt)}
   #chat-menu-delete{color:#c0392b;font-weight:600}
-  .msg-name{font-size:11px;font-weight:700;color:#54656f;max-width:64px;overflow-wrap:break-word;line-height:1.3;padding-top:5px;text-align:right}
+  .msg-name{font-size:11px;font-weight:700;color:#54656f;max-width:96px;overflow-wrap:break-word;line-height:1.3;padding-top:5px;text-align:right}
   .msg.own .msg-name{text-align:left;color:#8a6d3b}
   html[data-theme="dark"] .msg-name{color:#aebac1}
   .msg-name .team-badge{margin-left:0;margin-top:2px}
@@ -3268,6 +3268,32 @@
     if (/^[A-Za-zÄÖÜäöü]\.$/.test(first)) return prefix + n;
     var initial = first.split("-").map(function (p) { return p.charAt(0).toUpperCase() + "."; }).join("-");
     return prefix + initial + " " + parts.slice(1).join(" ");
+  }
+
+  /* Chat-Anzeige: Vorname lang, Nachname gekuerzt. Bei Kollision (gleicher
+     Vorname und gleicher Nachnamen-Anfangsbuchstabe) zwei Buchstaben. */
+  function chatNameParts(name) {
+    var n = String(name || "").trim();
+    if (!n || n.indexOf("@") !== -1) return null;
+    var prefix = "";
+    var dr = n.match(/^(Dr\.\s+)/);
+    if (dr) { prefix = "Dr. "; n = n.slice(dr[0].length); }
+    var parts = n.split(/\s+/).filter(Boolean);
+    if (parts.length < 2) return null;
+    return { first: prefix + parts[0], last: parts[parts.length - 1], full: prefix + n };
+  }
+  function chatDisplayName(name, allNames) {
+    var me = chatNameParts(name);
+    if (!me) return String(name || "");
+    var letters = 1;
+    (allNames || []).forEach(function (other) {
+      if (other === name) return;
+      var o = chatNameParts(other);
+      if (!o) return;
+      if (o.first === me.first &&
+          o.last.charAt(0).toUpperCase() === me.last.charAt(0).toUpperCase()) letters = 2;
+    });
+    return me.first + " " + me.last.slice(0, letters) + ".";
   }
   function displayNameOf(user) {
     if (!user) return "";
@@ -7575,6 +7601,7 @@
           return;
         }
         var lastDay = "";
+        var authorNames = messages.map(function (x) { return x.display_name || "Patient"; });
         messages.forEach(function (m) {
           var own = currentUser && m.user_id === currentUser.id;
           var isTeam = m.sender_role === "admin";
@@ -7592,7 +7619,7 @@
           var row = el("div", "msg" + (own ? " own" : "") + (isTeam ? " admin" : ""));
           var bubble = el("div", "bubble");
           var myConfirmBox = null;
-          var nameEl = el("span", "msg-name", kurzName(m.display_name || "Patient"));
+          var nameEl = el("span", "msg-name", chatDisplayName(m.display_name || "Patient", authorNames));
           if (isTeam) nameEl.appendChild(el("span", "team-badge", "Team"));
           if (m.deleted_by_admin) {
             bubble.appendChild(el("p", "msg-body deleted", "Diese Nachricht wurde durch einen Moderator/Admin gelöscht."));
@@ -7895,7 +7922,7 @@
       if (fileEl) fileEl.value = "";
       chatStatus("Gespeichert ✓ Nachricht gesendet.", "ok");
       loadChat();
-      notifyPush({ kind: "chat", channel_label: "Chat", sender_name: kurzName(displayNameOf(currentUser) || "Patient") });
+      notifyPush({ kind: "chat", channel_label: CHANNELS[currentChannel] || "Chat", sender_name: chatDisplayName(displayNameOf(currentUser) || "Patient", []) });
     }).catch(function (error) {
       setBusy(button, false, "", "Senden");
       chatStatus(saveErrorMessage("Die Nachricht", error), "error");
