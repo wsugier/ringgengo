@@ -6657,8 +6657,6 @@
     var items = [];
     (posts || []).forEach(function (p) { items.push({ kind: "post", row: p }); });
     (notices || []).forEach(function (n) { items.push({ kind: "notice", row: n }); });
-    var signupsSection = document.getElementById("my-signups");
-    if (signupsSection) signupsSection.hidden = !(signupsLoaded && items.length > 0);
     items.sort(function (a, b) { return String(b.row.created_at).localeCompare(String(a.row.created_at)); });
     if (!items.length) {
       list.appendChild(el("li", "", "Noch nichts veröffentlicht."));
@@ -7065,6 +7063,8 @@
     ].join("::");
     if (signature === mySignupsSignature && box.children.length) return;
     mySignupsSignature = signature;
+    var signupsSection = document.getElementById("my-signups");
+    if (signupsSection) signupsSection.hidden = !(signupsLoaded && items.length > 0);
     if (count) {
       count.hidden = !items.length;
       count.textContent = items.length +
