@@ -5705,7 +5705,12 @@
     e2eeTryInit();
   }
   function e2eeTryInit() {
-    if (!client || !currentUser || e2ee.state === "ready") { e2eeRefreshLockUI(); return; }
+    if (e2ee.state === "ready") { e2eeRefreshLockUI(); return; }
+    if (!client || !currentUser) {
+      e2ee.tries++;
+      if (e2ee.tries < 12) setTimeout(e2eeTryInit, 600);
+      return;
+    }
     if (!e2ee.sessionPw) { e2eeFetchState(); return; }
     var pw = e2ee.sessionPw;
     client.from("user_public_keys").select("user_id").eq("user_id", currentUser.id).maybeSingle()
@@ -5727,6 +5732,7 @@
     client.from("user_public_keys").select("user_id").eq("user_id", currentUser.id).maybeSingle()
       .then(function (res) {
         e2ee.state = res.data ? "locked" : "none";
+        if (e2ee.sessionPw) { e2eeTryInit(); return; }
         e2eeRefreshLockUI();
       }).catch(function () { e2eeRefreshLockUI(); });
   }
@@ -5922,6 +5928,7 @@
       if (!eingangResult.error) postfachEingang = sortMessages(eingangResult.data);
       if (!gesendetResult.error) postfachGesendet = sortMessages(gesendetResult.data);
       postfachFor = userId;
+      if (e2ee.sessionPw && e2ee.state !== "ready") e2eeTryInit();
       var unread = postfachEingang.filter(function (row) { return !row.read_at && !row.recipient_deleted && !row.recipient_archived; });
       unreadPostfach = unread.length;
       e2eeRefreshLockUI();
@@ -6659,7 +6666,8 @@
             sender_id: currentUser.id,
             recipient_id: recipient.userId,
             recipient_name: recipient.name || "",
-            message: "",
+            sender_name: displayNameOf(currentUser),
+            body: "",
             cipher: cipherText,
             key_recipient: encRec.key,
             key_sender: encSelf.key,
