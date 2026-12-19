@@ -1417,6 +1417,19 @@
   @supports (backdrop-filter:blur(8px)){
     nav.bottom-nav{background:color-mix(in srgb,var(--surface) 95%,transparent);backdrop-filter:blur(8px)}
   }
+
+  /* ---------- PC-Ansicht im Browser: breiter (Handy und installierte App unveraendert) ---------- */
+  @media (min-width:1024px) and (display-mode:browser){
+    .app{max-width:1120px}
+    nav.bottom-nav{width:min(1120px,100%)}
+    main{padding-left:28px;padding-right:28px}
+    .tile-grid{grid-template-columns:1fr 1fr}
+    #view-aktuelles:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+    #view-aktuelles>*{min-width:0}
+    #view-aktuelles>:not(article){grid-column:1/-1}
+    #view-aktuelles>#dynamic-posts{display:contents}
+    #view-aktuelles article.card{margin:0}
+  }
   .tab-btn{
     display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;
     border:0;background:none;color:var(--dim);font-weight:600;font-size:11px;line-height:1.15;
