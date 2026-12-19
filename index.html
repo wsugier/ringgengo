@@ -1550,6 +1550,40 @@
   .admin-message.unread{border:2px solid #c62828;background:#fdf3f2}
   html[data-theme="dark"] .admin-message.unread{background:#2c1714}
   /* Reiter im Postfach und Empfänger-Auswahl */
+  /* Postfach neu: Ordner, Leseansicht, Editor, Sicherheit */
+  .pf-security{padding:0;overflow:hidden}
+  .pf-security-head{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:12px 14px;text-align:left;color:inherit;cursor:pointer}
+  .pf-security-head small{color:var(--dim)}
+  .pf-lock{font-size:22px}
+  .pf-security-chev{margin-left:auto;color:var(--dim)}
+  .pf-security-body{padding:0 14px 12px}
+  .pf-security-body p{margin:6px 0;font-size:.92rem}
+  .pf-write{margin:12px 0 10px;font-size:1rem}
+  .pf-list{display:flex;flex-direction:column;gap:8px}
+  .pf-item{position:relative;display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 12px;cursor:pointer;color:inherit}
+  .pf-item.unread{border-left:4px solid var(--accent)}
+  .pf-item-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .pf-item-name{font-size:.98rem}
+  .pf-item-date{font-size:.78rem;color:var(--dim);flex:none}
+  .pf-item-subject{font-weight:600;margin-top:2px}
+  .pf-item-snippet{color:var(--dim);font-size:.88rem;margin-top:1px}
+  .pf-item-clip{font-size:.8rem;color:var(--dim)}
+  .pf-item .admin-message-new{position:absolute;top:10px;right:12px}
+  .pf-read-meta{color:var(--dim);font-size:.88rem;margin:0 0 4px}
+  .pf-read-subject{margin:0 0 10px}
+  .pf-read-text{white-space:pre-wrap}
+  .pf-read-image{max-width:100%;border-radius:12px;margin-top:10px}
+  .pf-read-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .pf-danger{color:#cf352b}
+  .pf-toolbar{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+  .pf-tool{width:36px;height:36px;border:1px solid var(--border);background:var(--surface);border-radius:10px;color:inherit;cursor:pointer;font-size:.95rem}
+  .pf-color{width:24px;height:24px;border-radius:999px;border:2px solid var(--border);cursor:pointer;padding:0}
+  .pf-tool-sep{width:1px;height:22px;background:var(--border);margin:0 2px}
+  .pf-editor{min-height:130px;border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--surface);color:inherit}
+  .pf-editor:empty:before{content:attr(data-placeholder);color:var(--dim)}
+  .pf-attach-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pf-attach-btn{cursor:pointer}
+  .pf-attach-preview{max-height:150px;border-radius:12px;margin-top:8px}
   .postfach-tabs{display:flex;gap:8px;margin-bottom:16px}
   .postfach-tab{
     flex:1 1 0;border:1px solid var(--border);background:var(--surface);border-radius:999px;
@@ -2816,10 +2850,40 @@
       <div id="mein-postfach" hidden>
         <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
         <p class="nachrichten-neu" id="postfach-neu-banner" role="status" hidden><span class="dot" aria-hidden="true"></span><span id="postfach-neu-banner-text"></span></p>
-        <div class="postfach-tabs" role="group" aria-label="Postfach-Bereiche">
-          <button type="button" class="postfach-tab" data-postfach-tab="eingang" aria-pressed="true">Eingang<span class="postfach-tab-count" id="postfach-eingang-count" hidden>0</span></button>
-          <button type="button" class="postfach-tab" data-postfach-tab="gesendet" aria-pressed="false">Gesendet</button>
-          <button type="button" class="postfach-tab" data-postfach-tab="neu" aria-pressed="false">Neue Nachricht</button>
+
+        <div class="card pf-security">
+          <button type="button" class="pf-security-head" id="pf-security-toggle" aria-expanded="false">
+            <span class="pf-lock" aria-hidden="true">🔒</span>
+            <span><b>Sicher &amp; verschlüsselt</b><br><small>So sind deine Nachrichten geschützt</small></span>
+            <span class="pf-security-chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="pf-security-body" id="pf-security-body" hidden>
+            <p><strong>Ende-zu-Ende-verschlüsselt:</strong> Deine Nachrichten werden auf deinem Gerät verschlüsselt und erst auf dem Gerät der anderen Person wieder lesbar. Auf dem Server liegen nur unlesbare Daten – niemand sonst kann sie lesen, auch keine Admins und nicht der Betreiber.</p>
+            <p>Sichtbar bleibt nur, wer wem wann geschrieben hat. Die Übertragung läuft verschlüsselt (HTTPS), die Daten liegen auf Servern in Frankfurt. Nachrichten werden nach <strong>90 Tagen automatisch gelöscht</strong>.</p>
+            <p><strong>Wichtig:</strong> Wenn du dein Passwort per E-Mail-Link zurücksetzt, ohne das alte einzugeben, können alte Nachrichten nicht mehr entschlüsselt werden.</p>
+          </div>
+        </div>
+
+        <div class="card pf-lock-card" id="postfach-lock" hidden>
+          <h3 id="postfach-lock-title">Postfach entsperren</h3>
+          <p id="postfach-lock-text" class="small"></p>
+          <form id="postfach-unlock-form" novalidate>
+            <div class="field">
+              <label for="postfach-lock-password">Dein RinggenGO!-Passwort</label>
+              <input id="postfach-lock-password" type="password" autocomplete="current-password" />
+            </div>
+            <button type="submit" class="btn block" id="postfach-lock-btn">Postfach entsperren</button>
+          </form>
+          <p class="status" id="postfach-lock-status" role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn-ghost block" id="postfach-lock-reset">Neuen Schlüssel erstellen (alte Nachrichten gehen verloren)</button>
+        </div>
+
+        <button type="button" class="btn block pf-write" id="postfach-write-btn">✉️ Nachricht schreiben</button>
+
+        <div class="postfach-tabs" role="group" aria-label="Postfach-Bereiche" id="postfach-tabs-row">
+          <button type="button" class="postfach-tab" data-postfach-tab="eingang" aria-pressed="true">Posteingang<span class="postfach-tab-count" id="postfach-eingang-count" hidden>0</span></button>
+          <button type="button" class="postfach-tab" data-postfach-tab="gesendet" aria-pressed="false">Postausgang</button>
+          <button type="button" class="postfach-tab" data-postfach-tab="archiv" aria-pressed="false">Archiv</button>
         </div>
 
         <div id="postfach-eingang">
@@ -2831,6 +2895,27 @@
         <div id="postfach-gesendet" hidden>
           <div id="postfach-gesendet-box" aria-live="polite">
             <p class="nachrichten-empty">Deine gesendeten Nachrichten werden geladen …</p>
+          </div>
+        </div>
+
+        <div id="postfach-archiv" hidden>
+          <div id="postfach-archiv-box" aria-live="polite">
+            <p class="nachrichten-empty">Dein Archiv wird geladen …</p>
+          </div>
+        </div>
+
+        <div id="postfach-lesen" hidden>
+          <button type="button" class="back-btn" id="pf-read-back">← Zurück zur Liste</button>
+          <div class="card pf-read-card">
+            <p class="pf-read-meta" id="pf-read-meta"></p>
+            <h3 class="pf-read-subject" id="pf-read-subject"></h3>
+            <div class="pf-read-body" id="pf-read-body"></div>
+            <img id="pf-read-image" class="pf-read-image" alt="Bildanhang" hidden />
+            <div class="pf-read-actions">
+              <button type="button" class="btn" id="pf-read-reply">Antworten</button>
+              <button type="button" class="btn btn-ghost" id="pf-read-archive">Archivieren</button>
+              <button type="button" class="btn btn-ghost pf-danger" id="pf-read-delete">Löschen</button>
+            </div>
           </div>
         </div>
 
@@ -2858,8 +2943,33 @@
                 <div class="postfach-vorschlaege" id="postfach-vorschlaege" role="listbox" aria-label="Mitarbeiter-Vorschläge" hidden></div>
               </div>
               <div class="field">
+                <label for="postfach-subject">Betreff</label>
+                <input id="postfach-subject" type="text" autocomplete="off" placeholder="Betreff" maxlength="120" />
+              </div>
+              <div class="field">
                 <label for="postfach-body">Nachricht schreiben</label>
-                <textarea id="postfach-body" name="nachricht" rows="5" placeholder="Nachricht schreiben" required></textarea>
+                <div class="pf-toolbar" role="group" aria-label="Formatierung">
+                  <button type="button" class="pf-tool" data-pf-cmd="bold" aria-label="Fett"><b>F</b></button>
+                  <button type="button" class="pf-tool" data-pf-cmd="italic" aria-label="Kursiv"><i>K</i></button>
+                  <button type="button" class="pf-tool" data-pf-cmd="underline" aria-label="Unterstrichen"><u>U</u></button>
+                  <span class="pf-tool-sep" aria-hidden="true"></span>
+                  <button type="button" class="pf-color" data-pf-cmd="foreColor" data-pf-color="#20242a" style="background:#20242a" aria-label="Farbe Schwarz"></button>
+                  <button type="button" class="pf-color" data-pf-cmd="foreColor" data-pf-color="#1F4E9C" style="background:#1F4E9C" aria-label="Farbe Blau"></button>
+                  <button type="button" class="pf-color" data-pf-cmd="foreColor" data-pf-color="#dd6f00" style="background:#dd6f00" aria-label="Farbe Orange"></button>
+                  <button type="button" class="pf-color" data-pf-cmd="foreColor" data-pf-color="#1e9e57" style="background:#1e9e57" aria-label="Farbe Grün"></button>
+                  <button type="button" class="pf-color" data-pf-cmd="foreColor" data-pf-color="#cf352b" style="background:#cf352b" aria-label="Farbe Rot"></button>
+                </div>
+                <div id="postfach-body" class="pf-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Nachricht schreiben" data-placeholder="Nachricht schreiben …"></div>
+              </div>
+              <div class="field">
+                <label>Bild anhängen (wird mit verschlüsselt)</label>
+                <div class="pf-attach-row">
+                  <label class="btn btn-ghost pf-attach-btn" for="postfach-image">📎 Bild wählen</label>
+                  <input id="postfach-image" type="file" accept="image/*" hidden />
+                  <span class="small" id="postfach-image-name"></span>
+                  <button type="button" class="btn btn-ghost" id="postfach-image-remove">Entfernen</button>
+                </div>
+                <img id="postfach-image-preview" class="pf-attach-preview" alt="Vorschau des Anhangs" hidden />
               </div>
               <button type="submit" class="btn block" id="postfach-submit">Nachricht senden</button>
             </form>
@@ -5407,15 +5517,20 @@
   setInterval(renderAbsenceBanner, 60000);
 
 
-  /* ---------- Postfach ----------
-     Beide Kontoarten (Patient und Admin) haben ein Postfach mit Eingang,
-     Gesendet und Neue Nachricht. Die Nachrichten stehen in der Tabelle
-     admin_messages: empfangene über recipient_id, gesendete über
-     sender_id, jeweils die eigene Nutzer-ID. Gesendet wird über die
-     RPC send_message: an einen Patienten mit Nachname +
-     Briefkastennummer, an einen Mitarbeiter (Admin) nur mit dem
-     Nachnamen (Briefkastennummer leer). Nur Absender und Empfänger
-     sehen eine Nachricht. */
+  /* ---------- Postfach (Ende-zu-Ende-verschlüsselt) ----------
+     Aufbau wie eine E-Mail-App: Eingang, Gesendet, Archiv, eine
+     Leseansicht und ein Schreib-Formular mit Betreff, Formatierung
+     (fett/kursiv/unterstrichen, Farben) und Bildanhang.
+     Verschlüsselung: Jede Nachricht wird auf dem Gerät des Absenders
+     mit einem zufälligen AES-Schlüssel verschlüsselt; der Schlüssel
+     wird mit den öffentlichen RSA-Schlüsseln von Empfänger und
+     Absender verpackt. Auf dem Server (Tabelle admin_messages, Spalten
+     cipher/key_recipient/key_sender) liegen nur unlesbare Daten.
+     Der private Schlüssel liegt nur mit dem Konto-Passwort
+     verschlüsselt auf dem Server (user_private_keys) und wird im
+     Browser entsperrt. Sichtbar bleiben nur Metadaten (wer, wem,
+     wann). Nachrichten löscht der Server nach 90 Tagen automatisch
+     (pg_cron „postfach-auto-loeschen“). */
   function roleOf(user) {
     var meta = (user && user.user_metadata) || {};
     return meta.role === "admin" ? "admin" : "patient";
@@ -5435,8 +5550,6 @@
       if (total > 0) { var r = navigator.setAppBadge(total); if (r && r.catch) r.catch(function () {}); }
       else if ("clearAppBadge" in navigator) { var c = navigator.clearAppBadge(); if (c && c.catch) c.catch(function () {}); }
     } catch (e) { /* Badging nicht verfügbar */ }
-    /* Zählerstand des Hintergrund-Dienstes angleichen, damit der nächste
-       Push von der echten Zahl weiterzählt (gleiche IndexedDB wie sw.js). */
     try {
       var rq = indexedDB.open("ringgengo-badge", 1);
       rq.onupgradeneeded = function () { rq.result.createObjectStore("kv"); };
@@ -5492,81 +5605,289 @@
       return (db ? db.getTime() : 0) - (da ? da.getTime() : 0);
     });
   }
-  function renderMessageList(box, rows, kind) {
-    box.innerHTML = "";
-    if (!rows.length) {
-      var empty = el("div", "nachrichten-empty");
-      if (kind === "eingang") {
-        empty.appendChild(el("b", "", "Noch keine Nachrichten"));
-        empty.appendChild(el("span", "", "Empfangene Nachrichten erscheinen hier."));
-      } else {
-        empty.appendChild(el("b", "", "Noch keine gesendeten Nachrichten"));
-        empty.appendChild(el("span", "", "Nachrichten, die du geschrieben hast, erscheinen hier."));
-      }
-      box.appendChild(empty);
+
+  /* ----- Ende-zu-Ende-Verschlüsselung (WebCrypto) ----- */
+  var e2ee = { priv: null, pubJwk: null, state: "unknown", sessionPw: null, cache: {}, tries: 0 };
+  function b64FromBuf(buf) {
+    var bytes = new Uint8Array(buf), bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function bufFromB64(text) {
+    var bin = atob(String(text || "")), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes.buffer;
+  }
+  function e2eeDeriveWrapKey(password, saltBuf) {
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveKey"])
+      .then(function (base) {
+        return crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt: saltBuf, iterations: 250000, hash: "SHA-256" },
+          base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+      });
+  }
+  function e2eeSaveKeys(pubJwkText, privPkcs8Buf, password) {
+    var salt = crypto.getRandomValues(new Uint8Array(16));
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    return e2eeDeriveWrapKey(password, salt).then(function (wrapKey) {
+      return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, wrapKey, privPkcs8Buf);
+    }).then(function (cipher) {
+      var uid = currentUser.id;
+      return client.from("user_public_keys").upsert({ user_id: uid, public_key: pubJwkText })
+        .then(function (r1) {
+          if (r1.error) throw r1.error;
+          return client.from("user_private_keys").upsert({
+            user_id: uid, private_key_enc: b64FromBuf(cipher),
+            private_key_iv: b64FromBuf(iv), kdf_salt: b64FromBuf(salt)
+          });
+        }).then(function (r2) { if (r2.error) throw r2.error; });
+    });
+  }
+  function e2eeSetup(password) {
+    return crypto.subtle.generateKey(
+      { name: "RSA-OAEP", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" },
+      true, ["encrypt", "decrypt"])
+      .then(function (pair) {
+        e2ee.priv = pair.privateKey;
+        return crypto.subtle.exportKey("jwk", pair.publicKey).then(function (jwk) {
+          e2ee.pubJwk = JSON.stringify(jwk);
+          return crypto.subtle.exportKey("pkcs8", pair.privateKey);
+        }).then(function (pkcs8) {
+          return e2eeSaveKeys(e2ee.pubJwk, pkcs8, password);
+        });
+      }).then(function () { e2ee.state = "ready"; e2eeRefreshLockUI(); });
+  }
+  function e2eeUnlock(password) {
+    var uid = currentUser.id;
+    return client.from("user_private_keys").select("*").eq("user_id", uid).maybeSingle()
+      .then(function (res) {
+        if (res.error || !res.data) throw new Error("kein Schluessel");
+        var row = res.data;
+        return e2eeDeriveWrapKey(password, bufFromB64(row.kdf_salt)).then(function (wrapKey) {
+          return crypto.subtle.decrypt(
+            { name: "AES-GCM", iv: new Uint8Array(bufFromB64(row.private_key_iv)) },
+            wrapKey, bufFromB64(row.private_key_enc));
+        });
+      }).then(function (pkcs8) {
+        return crypto.subtle.importKey("pkcs8", pkcs8,
+          { name: "RSA-OAEP", hash: "SHA-256" }, true, ["decrypt"]);
+      }).then(function (priv) {
+        e2ee.priv = priv;
+        return client.from("user_public_keys").select("public_key").eq("user_id", uid).maybeSingle();
+      }).then(function (res) {
+        if (res.data) e2ee.pubJwk = res.data.public_key;
+        e2ee.state = "ready";
+        e2eeRefreshLockUI();
+        renderPostfach();
+      });
+  }
+  /* Nach Anmeldung/Registrierung: Schlüssel entsperren oder neu anlegen.
+     Ohne Passwort (Sitzung wurde wiederhergestellt) bleibt das Postfach
+     gesperrt, bis das Passwort im Postfach eingegeben wird. */
+  function e2eeOnLogin(password) {
+    if (password) e2ee.sessionPw = password;
+    e2ee.tries = 0;
+    e2eeTryInit();
+  }
+  function e2eeTryInit() {
+    if (!client || !currentUser || e2ee.state === "ready") { e2eeRefreshLockUI(); return; }
+    if (!e2ee.sessionPw) { e2eeFetchState(); return; }
+    var pw = e2ee.sessionPw;
+    client.from("user_public_keys").select("user_id").eq("user_id", currentUser.id).maybeSingle()
+      .then(function (res) {
+        if (res.data) {
+          e2ee.state = "locked";
+          return e2eeUnlock(pw).catch(function () { e2ee.state = "locked"; e2eeRefreshLockUI(); });
+        }
+        return e2eeSetup(pw);
+      }).then(function () { e2eeRefreshLockUI(); renderPostfach(); })
+      .catch(function () {
+        e2ee.tries++;
+        if (e2ee.tries < 6) setTimeout(e2eeTryInit, 700);
+        e2eeRefreshLockUI();
+      });
+  }
+  function e2eeFetchState() {
+    if (!client || !currentUser || e2ee.state === "ready") { e2eeRefreshLockUI(); return; }
+    client.from("user_public_keys").select("user_id").eq("user_id", currentUser.id).maybeSingle()
+      .then(function (res) {
+        e2ee.state = res.data ? "locked" : "none";
+        e2eeRefreshLockUI();
+      }).catch(function () { e2eeRefreshLockUI(); });
+  }
+  /* Passwort wurde in „Mein Konto“ geändert: privaten Schlüssel mit dem
+     neuen Passwort neu verpacken (nur möglich, wenn er entsperrt ist). */
+  function e2eeOnPasswordChanged(newPassword) {
+    e2ee.sessionPw = newPassword;
+    if (!e2ee.priv || !e2ee.pubJwk) return;
+    crypto.subtle.exportKey("pkcs8", e2ee.priv).then(function (pkcs8) {
+      return e2eeSaveKeys(e2ee.pubJwk, pkcs8, newPassword);
+    }).catch(function () {});
+  }
+  function e2eeEncryptFor(pubJwkText, payload) {
+    var aesKey;
+    return crypto.subtle.importKey("jwk", JSON.parse(pubJwkText),
+      { name: "RSA-OAEP", hash: "SHA-256" }, false, ["encrypt"])
+      .then(function (pub) {
+        return crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, true, ["encrypt"])
+          .then(function (key) {
+            aesKey = key;
+            var iv = crypto.getRandomValues(new Uint8Array(12));
+            var out = { iv: b64FromBuf(iv) };
+            return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, aesKey,
+              new TextEncoder().encode(JSON.stringify(payload)))
+              .then(function (cipher) {
+                out.data = b64FromBuf(cipher);
+                return out;
+              })
+              .then(function (o) {
+                return crypto.subtle.exportKey("raw", aesKey).then(function (raw) {
+                  return crypto.subtle.encrypt({ name: "RSA-OAEP" }, pub, raw)
+                    .then(function (wrapped) { o.key = b64FromBuf(wrapped); return o; });
+                });
+              });
+          });
+      });
+  }
+  function e2eeDecryptRow(row) {
+    if (e2ee.cache[row.id]) return Promise.resolve(e2ee.cache[row.id]);
+    if (!e2ee.priv) return Promise.reject(new Error("gesperrt"));
+    var wrapped = row.sender_id === currentUser.id ? row.key_sender : row.key_recipient;
+    if (!wrapped || !row.cipher) return Promise.reject(new Error("kein Schluessel"));
+    var pack;
+    try { pack = JSON.parse(row.cipher); } catch (e) { return Promise.reject(e); }
+    return crypto.subtle.decrypt({ name: "RSA-OAEP" }, e2ee.priv, bufFromB64(wrapped))
+      .then(function (raw) {
+        return crypto.subtle.importKey("raw", raw, { name: "AES-GCM" }, false, ["decrypt"]);
+      }).then(function (aesKey) {
+        return crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: new Uint8Array(bufFromB64(pack.iv)) }, aesKey, bufFromB64(pack.data))
+          .then(function (plain) {
+            var payload = JSON.parse(new TextDecoder().decode(plain));
+            var result = { payload: payload, aesKey: aesKey, pack: pack };
+            e2ee.cache[row.id] = result;
+            return result;
+          });
+      });
+  }
+  function e2eeDecryptImage(row, dec) {
+    if (!dec.payload.imgKey) return Promise.reject(new Error("kein Bildschluessel"));
+    return crypto.subtle.importKey("raw", bufFromB64(dec.payload.imgKey),
+      { name: "AES-GCM" }, false, ["decrypt"])
+      .then(function (imgKey) {
+        return client.storage.from("postfach-images").download(row.image_url)
+          .then(function (res) {
+            if (res.error || !res.data) throw res.error || new Error("Bild fehlt");
+            return res.data.arrayBuffer();
+          }).then(function (buf) {
+            return crypto.subtle.decrypt(
+              { name: "AES-GCM", iv: new Uint8Array(bufFromB64(row.image_iv)) }, imgKey, buf);
+          });
+      }).then(function (plain) {
+        return URL.createObjectURL(new Blob([plain], { type: "image/jpeg" }));
+      });
+  }
+
+  /* ----- Ordner und Zeilen-Logik ----- */
+  function pfSide(row) { return row.sender_id === currentUser.id ? "out" : "in"; }
+  function pfArchived(row) { return pfSide(row) === "in" ? row.recipient_archived : row.sender_archived; }
+  function pfDeleted(row) { return pfSide(row) === "in" ? row.recipient_deleted : row.sender_deleted; }
+  function pfFolders() {
+    var all = postfachEingang.concat(postfachGesendet);
+    var f = { eingang: [], gesendet: [], archiv: [] };
+    all.forEach(function (row) {
+      if (pfDeleted(row)) return;
+      if (pfArchived(row)) { f.archiv.push(row); return; }
+      if (pfSide(row) === "in") f.eingang.push(row); else f.gesendet.push(row);
+    });
+    f.eingang = sortMessages(f.eingang);
+    f.gesendet = sortMessages(f.gesendet);
+    f.archiv = sortMessages(f.archiv);
+    return f;
+  }
+  function pfOtherName(row) {
+    if (pfSide(row) === "in") {
+      var dec = e2ee.cache[row.id];
+      if (dec && dec.payload && dec.payload.from) return kurzName(dec.payload.from);
+      if (row.cipher) return "Verschlüsselte Nachricht";
+      return messageSender(row);
+    }
+    return row.recipient_name ? kurzName(row.recipient_name) : "Empfänger";
+  }
+
+  /* ----- Sperr-Anzeige über dem Postfach ----- */
+  function e2eeRefreshLockUI() {
+    var card = document.getElementById("postfach-lock");
+    if (!card) return;
+    if (!currentUser) { card.hidden = true; return; }
+    if (e2ee.state === "ready") { card.hidden = true; return; }
+    if (e2ee.state === "unknown") { e2eeFetchState(); return; }
+    card.hidden = false;
+    var title = document.getElementById("postfach-lock-title");
+    var text = document.getElementById("postfach-lock-text");
+    var btn = document.getElementById("postfach-lock-btn");
+    if (e2ee.state === "none") {
+      title.textContent = "Sicheres Postfach einrichten";
+      text.textContent = "Für die Ende-zu-Ende-Verschlüsselung wird einmal ein Schlüssel auf diesem Gerät erstellt. Bitte gib dazu dein RinggenGO!-Passwort ein.";
+      btn.textContent = "Sicheres Postfach einrichten";
+    } else {
+      title.textContent = "Postfach ist gesperrt";
+      text.textContent = "Deine Nachrichten sind verschlüsselt. Gib dein RinggenGO!-Passwort ein, um sie auf diesem Gerät zu entsperren.";
+      btn.textContent = "Postfach entsperren";
+    }
+  }
+  document.getElementById("postfach-unlock-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var pwInput = document.getElementById("postfach-lock-password");
+    var status = document.getElementById("postfach-lock-status");
+    var pw = pwInput.value;
+    if (!pw || !client || !currentUser) return;
+    var btn = document.getElementById("postfach-lock-btn");
+    setBusy(btn, true, "Bitte warten …", btn.textContent);
+    /* Passwort zuerst prüfen (Anmeldung mit denselben Daten), damit der
+       Schlüssel nicht mit einem falsch getippten Passwort verpackt wird. */
+    client.auth.signInWithPassword({ email: currentUser.email, password: pw })
+      .then(function (res) {
+        if (res.error) throw new Error("passwort falsch");
+        e2ee.sessionPw = pw;
+        if (e2ee.state === "none") return e2eeSetup(pw);
+        return e2eeUnlock(pw);
+      }).then(function () {
+        setBusy(btn, false, "", "Postfach entsperren");
+        pwInput.value = "";
+        setStatusBox(status, "");
+        e2eeRefreshLockUI();
+        renderPostfach();
+      }).catch(function () {
+        setBusy(btn, false, "", "Postfach entsperren");
+        setStatusBox(status, "Das Passwort stimmt nicht oder der Schlüssel passt nicht dazu. Wenn du dein Passwort per E-Mail-Link zurückgesetzt hast, können alte Nachrichten leider nicht mehr entschlüsselt werden.", "error");
+      });
+  });
+  document.getElementById("postfach-lock-reset").addEventListener("click", function () {
+    var status = document.getElementById("postfach-lock-status");
+    if (!window.confirm("Neuen Schlüssel erstellen? Deine bisherigen Nachrichten können danach nicht mehr gelesen werden.")) return;
+    var pw = document.getElementById("postfach-lock-password").value;
+    if (!pw) {
+      setStatusBox(status, "Bitte zuerst dein aktuelles Passwort oben eingeben.", "error");
       return;
     }
-    var list = el("div", "admin-message-list");
-    rows.forEach(function (row) {
-      var unread = kind === "eingang" && (row._wasUnread || !row.read_at);
-      var item = el("article", "admin-message" + (unread ? " unread" : ""));
-      var head = el("div", "admin-message-head");
-      if (kind === "eingang") {
-        head.appendChild(el("b", "", messageSender(row)));
-      } else if (messageRecipient(row)) {
-        head.appendChild(el("b", "", "An " + messageRecipient(row)));
-      }
-      var date = messageDate(row);
-      if (date) {
-        var time = el("time", "", date.toLocaleString("de-DE", {
-          day: "2-digit", month: "2-digit", year: "numeric",
-          hour: "2-digit", minute: "2-digit"
-        }) + " Uhr");
-        time.setAttribute("datetime", date.toISOString());
-        head.appendChild(time);
-      }
-      if (unread) {
-        head.appendChild(el("span", "admin-message-new", "Neu"));
-      }
-      item.appendChild(head);
-      item.appendChild(el("p", "admin-message-body", messageBody(row)));
-      list.appendChild(item);
-    });
-    box.appendChild(list);
-  }
-  function renderPostfach() {
-    renderMessageList(document.getElementById("postfach-eingang-box"), postfachEingang, "eingang");
-    renderMessageList(document.getElementById("postfach-gesendet-box"), postfachGesendet, "gesendet");
-  }
-  function hideVorschlaege() {
-    document.getElementById("postfach-vorschlaege").hidden = true;
-    document.getElementById("postfach-patient-vorschlaege").hidden = true;
-    ["postfach-mitarbeiter", "postfach-nachname"].forEach(function (id) {
-      document.getElementById(id).setAttribute("aria-expanded", "false");
-    });
-  }
-  function resetPostfach() {
-    postfachEingang = [];
-    postfachGesendet = [];
-    postfachFor = null;
-    unreadPostfach = 0;
-    selectedMitarbeiter = null;
-    selectedPatient = null;
-    document.getElementById("postfach-neu-banner").hidden = true;
-    setStatusBox(document.getElementById("postfach-status"), "");
-    setStatusBox(document.getElementById("postfach-send-status"), "");
-    ["postfach-nachname", "postfach-mitarbeiter", "postfach-body"]
-      .forEach(function (id) { document.getElementById(id).value = ""; });
-    switchPostfachTab("eingang", true);
-    setPostfachEmpfaenger("patient", false);
-    renderPostfach();
-    updateUnreadBadge();
-  }
-  /* Postfach laden: empfangene Nachrichten (recipient_id = eigene ID)
-     und gesendete (sender_id = eigene ID). Mit markRead=true (Eingang
-     geöffnet) werden ungelesene als gelesen markiert (read_at setzen)
-     und die rote Zahl verschwindet. Der Hinweis „1 Neue Nachricht“
-     bleibt für diese Ansicht stehen, damit klar ist, was neu war. */
+    client.auth.signInWithPassword({ email: currentUser.email, password: pw })
+      .then(function (res) {
+        if (res.error) throw new Error("passwort falsch");
+        e2ee.sessionPw = pw;
+        return e2eeSetup(pw);
+      }).then(function () {
+        e2ee.cache = {};
+        setStatusBox(status, "");
+        e2eeRefreshLockUI();
+        renderPostfach();
+      }).catch(function () {
+        setStatusBox(status, "Das Passwort stimmt nicht. Bitte prüfe es und versuche es noch einmal.", "error");
+      });
+  });
+
+  /* ----- Laden ----- */
   function loadPostfach(markRead) {
     if (!client || !currentUser) return;
     var userId = currentUser.id;
@@ -5587,8 +5908,9 @@
       if (!eingangResult.error) postfachEingang = sortMessages(eingangResult.data);
       if (!gesendetResult.error) postfachGesendet = sortMessages(gesendetResult.data);
       postfachFor = userId;
-      var unread = postfachEingang.filter(function (row) { return !row.read_at; });
+      var unread = postfachEingang.filter(function (row) { return !row.read_at && !row.recipient_deleted && !row.recipient_archived; });
       unreadPostfach = unread.length;
+      e2eeRefreshLockUI();
       var banner = document.getElementById("postfach-neu-banner");
       if (markRead && unread.length) {
         document.getElementById("postfach-neu-banner-text").textContent =
@@ -5639,29 +5961,295 @@
     countUnreadChat();
   }, 60000);
 
-  /* Reiter im Postfach: Eingang, Gesendet, Neue Nachricht */
+  /* ----- Listen ----- */
+  function pfSnippet(text, n) {
+    var t = String(text || "").replace(/\s+/g, " ").trim();
+    return t.length > n ? t.slice(0, n - 1) + "…" : t;
+  }
+  function renderPfList(box, rows, kind) {
+    box.innerHTML = "";
+    if (!rows.length) {
+      var empty = el("div", "nachrichten-empty");
+      if (kind === "eingang") {
+        empty.appendChild(el("b", "", "Noch keine Nachrichten"));
+        empty.appendChild(el("span", "", "Empfangene Nachrichten erscheinen hier."));
+      } else if (kind === "gesendet") {
+        empty.appendChild(el("b", "", "Noch keine gesendeten Nachrichten"));
+        empty.appendChild(el("span", "", "Nachrichten, die du geschrieben hast, erscheinen hier."));
+      } else {
+        empty.appendChild(el("b", "", "Archiv ist leer"));
+        empty.appendChild(el("span", "", "Nachrichten, die du archivierst, landen hier."));
+      }
+      box.appendChild(empty);
+      return;
+    }
+    var list = el("div", "pf-list");
+    rows.forEach(function (row) {
+      var unread = kind === "eingang" && (row._wasUnread || !row.read_at);
+      var item = el("button", "pf-item" + (unread ? " unread" : ""));
+      item.type = "button";
+      var top = el("div", "pf-item-top");
+      top.appendChild(el("b", "pf-item-name", pfOtherName(row)));
+      var date = messageDate(row);
+      if (date) {
+        top.appendChild(el("span", "pf-item-date", date.toLocaleString("de-DE", {
+          day: "2-digit", month: "2-digit", year: "numeric",
+          hour: "2-digit", minute: "2-digit"
+        }) + " Uhr"));
+      }
+      item.appendChild(top);
+      var subj = el("div", "pf-item-subject", "");
+      var snip = el("div", "pf-item-snippet", "");
+      if (row.cipher) {
+        if (e2ee.state === "ready" && e2ee.priv) {
+          subj.textContent = "Wird entschlüsselt …";
+          e2eeDecryptRow(row).then(function (dec) {
+            subj.textContent = dec.payload.subject || "(kein Betreff)";
+            snip.textContent = pfSnippet(dec.payload.text, 90);
+            var nameEl = item.querySelector(".pf-item-name");
+            if (nameEl && pfSide(row) === "in" && dec.payload.from) {
+              nameEl.textContent = kurzName(dec.payload.from);
+            }
+          }).catch(function () { subj.textContent = "🔒 Verschlüsselte Nachricht"; });
+        } else {
+          subj.textContent = "🔒 Verschlüsselte Nachricht";
+          snip.textContent = "Zum Lesen bitte oben entsperren.";
+        }
+      } else {
+        subj.textContent = row.subject || "(kein Betreff)";
+        snip.textContent = pfSnippet(messageBody(row), 90);
+      }
+      item.appendChild(subj);
+      item.appendChild(snip);
+      if (row.image_url) item.appendChild(el("span", "pf-item-clip", "📎 Bildanhang"));
+      if (unread) item.appendChild(el("span", "admin-message-new", "Neu"));
+      item.addEventListener("click", function () { pfOpenMessage(row, kind); });
+      list.appendChild(item);
+    });
+    box.appendChild(list);
+  }
+  function renderPostfach() {
+    var f = pfFolders();
+    renderPfList(document.getElementById("postfach-eingang-box"), f.eingang, "eingang");
+    renderPfList(document.getElementById("postfach-gesendet-box"), f.gesendet, "gesendet");
+    renderPfList(document.getElementById("postfach-archiv-box"), f.archiv, "archiv");
+  }
+
+  /* ----- Leseansicht ----- */
+  var pfCurrent = null;
+  var pfCurrentFolder = "eingang";
+  function pfShowReader() {
+    document.getElementById("postfach-eingang").hidden = true;
+    document.getElementById("postfach-gesendet").hidden = true;
+    document.getElementById("postfach-archiv").hidden = true;
+    document.getElementById("postfach-neu").hidden = true;
+    document.getElementById("postfach-lesen").hidden = false;
+    document.getElementById("postfach-tabs-row").hidden = true;
+    document.getElementById("postfach-write-btn").hidden = true;
+  }
+  function pfOpenMessage(row, kind) {
+    pfCurrent = row;
+    pfCurrentFolder = kind;
+    postfachTab = "lesen";
+    pfShowReader();
+    window.scrollTo(0, 0);
+    var meta = document.getElementById("pf-read-meta");
+    var date = messageDate(row);
+    meta.textContent = (pfSide(row) === "in" ? "Von " : "An ") + pfOtherName(row) +
+      (date ? " · " + date.toLocaleString("de-DE", {
+        day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      }) + " Uhr" : "");
+    document.getElementById("pf-read-subject").textContent = "…";
+    var body = document.getElementById("pf-read-body");
+    body.innerHTML = "";
+    body.appendChild(el("p", "muted", "Wird geladen …"));
+    var img = document.getElementById("pf-read-image");
+    img.hidden = true; img.removeAttribute("src");
+    document.getElementById("pf-read-reply").hidden = !(pfSide(row) === "in" && !!row.cipher);
+    document.getElementById("pf-read-archive").textContent =
+      pfArchived(row) ? "Wiederherstellen" : "Archivieren";
+    pfDeleteReset();
+    if (row.cipher) {
+      if (!e2ee.priv) {
+        document.getElementById("pf-read-subject").textContent = "🔒 Verschlüsselte Nachricht";
+        body.innerHTML = "";
+        body.appendChild(el("p", "", "Diese Nachricht ist Ende-zu-Ende-verschlüsselt. Bitte entsperre dein Postfach oben mit deinem Passwort, um sie zu lesen."));
+        return;
+      }
+      e2eeDecryptRow(row).then(function (dec) {
+        if (pfCurrent !== row) return;
+        document.getElementById("pf-read-subject").textContent = dec.payload.subject || "(kein Betreff)";
+        body.innerHTML = "";
+        if (dec.payload.html) {
+          var div = el("div", "pf-read-html");
+          div.innerHTML = pfSanitize(dec.payload.html);
+          body.appendChild(div);
+        } else {
+          body.appendChild(el("p", "pf-read-text", dec.payload.text || ""));
+        }
+        if (row.image_url) {
+          e2eeDecryptImage(row, dec).then(function (url) {
+            if (pfCurrent !== row) return;
+            img.src = url; img.hidden = false;
+          }).catch(function () {});
+        }
+        if (pfSide(row) === "in" && dec.payload.from) {
+          meta.textContent = "Von " + kurzName(dec.payload.from) +
+            (date ? " · " + date.toLocaleString("de-DE", {
+              day: "2-digit", month: "2-digit", year: "numeric",
+              hour: "2-digit", minute: "2-digit"
+            }) + " Uhr" : "");
+        }
+      }).catch(function () {
+        if (pfCurrent !== row) return;
+        document.getElementById("pf-read-subject").textContent = "🔒 Nachricht";
+        body.innerHTML = "";
+        body.appendChild(el("p", "", "Diese Nachricht kann mit deinem Schlüssel nicht entschlüsselt werden."));
+      });
+    } else {
+      document.getElementById("pf-read-subject").textContent = row.subject || "(kein Betreff)";
+      body.innerHTML = "";
+      if (row.body_html) {
+        var div2 = el("div", "pf-read-html");
+        div2.innerHTML = pfSanitize(row.body_html);
+        body.appendChild(div2);
+      } else {
+        body.appendChild(el("p", "pf-read-text", messageBody(row)));
+      }
+      if (row.image_url) {
+        img.src = row.image_url; img.hidden = false;
+      }
+    }
+  }
+  function pfSetFlag(patch) {
+    if (!pfCurrent) return;
+    var row = pfCurrent;
+    client.from("admin_messages").update(patch).eq("id", row.id).then(function (res) {
+      if (res.error) {
+        setStatusBox(document.getElementById("postfach-status"),
+          "Das hat nicht geklappt. Bitte prüfe deine Internetverbindung.", "error");
+        return;
+      }
+      Object.keys(patch).forEach(function (k) { row[k] = patch[k]; });
+      renderPostfach();
+      switchPostfachTab(pfCurrentFolder, true);
+      loadPostfach(false);
+    });
+  }
+  function pfDeleteReset() {
+    var btn = document.getElementById("pf-read-delete");
+    btn.textContent = "Löschen";
+    btn.removeAttribute("data-confirm");
+  }
+  document.getElementById("pf-read-back").addEventListener("click", function () {
+    switchPostfachTab(pfCurrentFolder, true);
+  });
+  document.getElementById("pf-read-archive").addEventListener("click", function () {
+    if (!pfCurrent) return;
+    var patch = {};
+    if (pfSide(pfCurrent) === "in") patch.recipient_archived = !pfCurrent.recipient_archived;
+    else patch.sender_archived = !pfCurrent.sender_archived;
+    pfSetFlag(patch);
+  });
+  document.getElementById("pf-read-delete").addEventListener("click", function () {
+    if (!pfCurrent) return;
+    var btn = document.getElementById("pf-read-delete");
+    if (!btn.getAttribute("data-confirm")) {
+      btn.setAttribute("data-confirm", "1");
+      btn.textContent = "Wirklich löschen? Antippen zum Bestätigen";
+      return;
+    }
+    var patch = {};
+    if (pfSide(pfCurrent) === "in") patch.recipient_deleted = true;
+    else patch.sender_deleted = true;
+    pfSetFlag(patch);
+  });
+  document.getElementById("pf-read-reply").addEventListener("click", function () {
+    if (!pfCurrent || !pfCurrent.cipher) return;
+    var row = pfCurrent;
+    e2eeDecryptRow(row).then(function (dec) {
+      switchPostfachTab("neu", true);
+      setPostfachEmpfaenger("patient", false);
+      var otherId = row.sender_id;
+      client.from("user_public_keys").select("public_key").eq("user_id", otherId).maybeSingle()
+        .then(function (res) {
+          selectedPatient = {
+            name: dec.payload.from || "Absender",
+            briefkasten: dec.payload.fromBk || "",
+            userId: otherId,
+            publicKey: res.data ? res.data.public_key : null
+          };
+          document.getElementById("postfach-nachname").value = dec.payload.from || "";
+          document.getElementById("postfach-subject").value =
+            "Re: " + (dec.payload.subject || "");
+          document.getElementById("postfach-body").focus();
+        });
+    }).catch(function () {});
+  });
+
+  /* ----- Reiter ----- */
   function switchPostfachTab(tab, skipLoad) {
     postfachTab = tab;
     document.querySelectorAll("[data-postfach-tab]").forEach(function (btn) {
       btn.setAttribute("aria-pressed",
         btn.getAttribute("data-postfach-tab") === tab ? "true" : "false");
     });
+    document.getElementById("postfach-tabs-row").hidden = tab === "lesen";
+    document.getElementById("postfach-write-btn").hidden = tab === "lesen" || tab === "neu";
     document.getElementById("postfach-eingang").hidden = tab !== "eingang";
     document.getElementById("postfach-gesendet").hidden = tab !== "gesendet";
+    document.getElementById("postfach-archiv").hidden = tab !== "archiv";
     document.getElementById("postfach-neu").hidden = tab !== "neu";
+    document.getElementById("postfach-lesen").hidden = tab !== "lesen";
     if (tab !== "eingang") document.getElementById("postfach-neu-banner").hidden = true;
     hideVorschlaege();
     if (skipLoad) return;
     if (tab === "eingang") loadPostfach(true);
-    else if (tab === "gesendet") loadPostfach(false);
+    else if (tab === "gesendet" || tab === "archiv") loadPostfach(false);
   }
   document.querySelectorAll("[data-postfach-tab]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       switchPostfachTab(btn.getAttribute("data-postfach-tab"), false);
     });
   });
+  document.getElementById("postfach-write-btn").addEventListener("click", function () {
+    switchPostfachTab("neu", true);
+    document.getElementById("postfach-nachname").focus();
+  });
 
-  /* Empfänger-Auswahl bei „Neue Nachricht“ */
+  function hideVorschlaege() {
+    document.getElementById("postfach-vorschlaege").hidden = true;
+    document.getElementById("postfach-patient-vorschlaege").hidden = true;
+    ["postfach-mitarbeiter", "postfach-nachname"].forEach(function (id) {
+      document.getElementById(id).setAttribute("aria-expanded", "false");
+    });
+  }
+  function resetPostfach() {
+    postfachEingang = [];
+    postfachGesendet = [];
+    postfachFor = null;
+    unreadPostfach = 0;
+    selectedMitarbeiter = null;
+    selectedPatient = null;
+    pfCurrent = null;
+    pfImageFile = null;
+    e2ee.priv = null; e2ee.pubJwk = null; e2ee.state = "unknown";
+    e2ee.sessionPw = null; e2ee.cache = {};
+    document.getElementById("postfach-neu-banner").hidden = true;
+    setStatusBox(document.getElementById("postfach-status"), "");
+    setStatusBox(document.getElementById("postfach-send-status"), "");
+    ["postfach-nachname", "postfach-mitarbeiter", "postfach-subject", "postfach-lock-password"]
+      .forEach(function (id) { document.getElementById(id).value = ""; });
+    document.getElementById("postfach-body").innerHTML = "";
+    pfClearImage();
+    switchPostfachTab("eingang", true);
+    setPostfachEmpfaenger("patient", false);
+    renderPostfach();
+    updateUnreadBadge();
+  }
+
+  /* ----- Schreiben: Empfänger-Auswahl ----- */
   function setPostfachEmpfaenger(kind, focus) {
     postfachEmpfaenger = kind;
     document.querySelectorAll("[data-postfach-empfaenger]").forEach(function (btn) {
@@ -5683,10 +6271,9 @@
     });
   });
 
-  /* Suchvorschläge für Mitarbeiter: Therapeuten und Mitarbeiter aus
-     „Klinik“ (Abteilungen & Ansprechpartner, DEPARTMENTS). Nach der
-     Auswahl wird der Nachname verwendet; eine Briefkastennummer ist
-     bei Mitarbeitern nicht nötig. */
+  /* Mitarbeiter-Verzeichnis aus „Klinik“ (DEPARTMENTS); der Versand
+     braucht zusätzlich das Konto und den öffentlichen Schlüssel des
+     Mitarbeiters (RPC staff_key über den Nachnamen). */
   function cleanStaffName(name) {
     return String(name || "").replace(/\s*\([^)]*\)\s*$/, "").trim();
   }
@@ -5750,7 +6337,14 @@
           input.value = hit.name;
           box.hidden = true;
           input.setAttribute("aria-expanded", "false");
-          document.getElementById("postfach-body").focus();
+          client.rpc("staff_key", { p_nachname: hit.nachname }).then(function (res) {
+            var row = res.data && res.data[0];
+            if (row) {
+              selectedMitarbeiter.userId = row.user_id;
+              selectedMitarbeiter.publicKey = row.public_key;
+            }
+          }).catch(function () {});
+          document.getElementById("postfach-subject").focus();
         });
         box.appendChild(btn);
       });
@@ -5778,12 +6372,9 @@
     if (event.key === "Escape") hideVorschlaege();
   });
 
-  /* Empfänger-Suche für Patienten: Wer eine Nachricht an einen
-     Patienten schreibt, tippt einen Teil des Vor- oder Nachnamens
-     und wählt den Empfänger aus den Vorschlägen der RPC
-     search_patients. Sie liefert den Namen und – nur intern für den
-     Versand – die Briefkastennummer; ein eigenes Nummernfeld gibt
-     es nicht mehr. Ohne Auswahl aus der Liste wird nicht gesendet. */
+  /* Patienten-Suche über die RPC search_patients: liefert Name,
+     Briefkastennummer (nur intern) und neu die Nutzer-ID samt
+     öffentlichem Schlüssel für die Verschlüsselung. */
   function suchePatienten(query) {
     var box = document.getElementById("postfach-patient-vorschlaege");
     if (!client || !currentUser || !query || query.trim().length < 2) {
@@ -5794,7 +6385,7 @@
     var q = query.trim();
     client.rpc("search_patients", { p_query: q }).then(function (result) {
       var input = document.getElementById("postfach-nachname");
-      if (input.value.trim() !== q) return; /* Eingabe hat sich geändert */
+      if (input.value.trim() !== q) return;
       if (result.error || !Array.isArray(result.data)) {
         renderPatientenVorschlaege([]);
         return;
@@ -5802,10 +6393,11 @@
       var rows = result.data.map(function (row) {
         if (!row || typeof row !== "object") return null;
         var name = row.display_name || "";
-        var bk = row.briefkastennummer;
         if (!name) return null;
         return { name: String(name),
-                 briefkasten: (bk === null || bk === undefined) ? "" : String(bk) };
+                 briefkasten: row.briefkastennummer ? String(row.briefkastennummer) : "",
+                 userId: row.user_id || null,
+                 publicKey: row.public_key || null };
       }).filter(Boolean);
       renderPatientenVorschlaege(rows);
     }).catch(function () { renderPatientenVorschlaege([]); });
@@ -5824,16 +6416,17 @@
         btn.type = "button";
         btn.setAttribute("role", "option");
         btn.appendChild(el("b", "", kurzName(patient.name)));
-        /* Nur bei Namensgleichheit die Nummer zeigen, damit die
-           Nachricht nicht an den Falschen geht. */
         if (nameCounts[patient.name] > 1 && patient.briefkasten) {
           btn.appendChild(el("small", "", "Briefkastennummer " + patient.briefkasten));
+        }
+        if (!patient.publicKey) {
+          btn.appendChild(el("small", "", "Sicheres Postfach noch nicht eingerichtet"));
         }
         btn.addEventListener("click", function () {
           selectedPatient = patient;
           document.getElementById("postfach-nachname").value = patient.name;
           hideVorschlaege();
-          document.getElementById("postfach-body").focus();
+          document.getElementById("postfach-subject").focus();
         });
         box.appendChild(btn);
       });
@@ -5863,42 +6456,108 @@
     if (event.key === "Escape") hideVorschlaege();
   });
 
-  /* Neue Nachricht senden über die RPC send_message. Die Rückmeldung
-     der RPC wird angezeigt („Nachricht gesendet an …“, „Daten stimmen
-     nicht überein.“ usw.); nach erfolgreichem Senden werden Eingang
-     und Gesendet neu geladen. */
-  function parseSendResult(data) {
-    if (data === true) return { ok: true, text: "Nachricht gesendet." };
-    if (typeof data === "string") {
-      var text = data.trim();
-      if (!text) return { ok: false, text: "Daten stimmen nicht überein." };
-      var lower = text.toLowerCase();
-      if (lower === "ok" || lower === "true" || lower === "sent" ||
-          /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(lower)) {
-        return { ok: true, text: "Nachricht gesendet." };
+  /* ----- Editor: Formatierung und sichere HTML-Bereinigung ----- */
+  document.querySelectorAll("[data-pf-cmd]").forEach(function (btn) {
+    btn.addEventListener("mousedown", function (event) { event.preventDefault(); });
+    btn.addEventListener("click", function () {
+      var cmd = btn.getAttribute("data-pf-cmd");
+      var editor = document.getElementById("postfach-body");
+      editor.focus();
+      try { document.execCommand("styleWithCSS", false, true); } catch (e) {}
+      if (cmd === "foreColor") document.execCommand("foreColor", false, btn.getAttribute("data-pf-color"));
+      else document.execCommand(cmd, false, null);
+    });
+  });
+  function pfSanitize(html) {
+    var allowed = { B: 1, STRONG: 1, I: 1, EM: 1, U: 1, BR: 1, DIV: 1, P: 1, SPAN: 1, FONT: 1, UL: 1, OL: 1, LI: 1 };
+    var kill = { SCRIPT: 1, STYLE: 1, IFRAME: 1, OBJECT: 1, EMBED: 1, LINK: 1, META: 1, IMG: 1, A: 1, TABLE: 1, FORM: 1, INPUT: 1, BUTTON: 1 };
+    var tpl = document.createElement("template");
+    tpl.innerHTML = String(html || "");
+    function walk(node) {
+      var child = node.firstChild;
+      while (child) {
+        var next = child.nextSibling;
+        if (child.nodeType === 1) {
+          var tag = child.tagName;
+          if (kill[tag]) { node.removeChild(child); child = next; continue; }
+          if (!allowed[tag]) {
+            walk(child);
+            while (child.firstChild) node.insertBefore(child.firstChild, child);
+            node.removeChild(child);
+            child = next; continue;
+          }
+          var keepColor = null;
+          if (tag === "FONT") {
+            var c = child.getAttribute("color") || "";
+            if (/^#[0-9a-f]{6}$/i.test(c)) keepColor = c;
+          }
+          if (tag === "SPAN") {
+            var st = child.getAttribute("style") || "";
+            var m = st.match(/color:\s*(#[0-9a-f]{3,6}|rgb\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*\))/i);
+            if (m) keepColor = m[1];
+          }
+          var attrs = Array.prototype.slice.call(child.attributes || []);
+          attrs.forEach(function (a) { child.removeAttribute(a.name); });
+          if (keepColor) {
+            if (tag === "FONT") child.setAttribute("color", keepColor);
+            else if (tag === "SPAN") child.setAttribute("style", "color:" + keepColor);
+          }
+          walk(child);
+        } else if (child.nodeType !== 3) {
+          node.removeChild(child);
+        }
+        child = next;
       }
-      if (lower.indexOf("gesendet") !== -1) return { ok: true, text: text };
-      return { ok: false, text: text };
     }
-    if (Array.isArray(data)) {
-      return data.length ? parseSendResult(data[0])
-        : { ok: false, text: "Daten stimmen nicht überein." };
-    }
-    if (data && typeof data === "object") {
-      var message = data.message || data.text || data.status || data.result;
-      if (typeof message === "string" && message.trim()) {
-        var parsed = parseSendResult(message);
-        if (data.ok === false || data.success === false) parsed.ok = false;
-        if (data.ok === true || data.success === true || data.sent === true) parsed.ok = true;
-        return parsed;
-      }
-      if (data.ok === true || data.success === true || data.sent === true || data.id) {
-        return { ok: true, text: "Nachricht gesendet." };
-      }
-      return { ok: false, text: "Daten stimmen nicht überein." };
-    }
-    return { ok: false, text: "Daten stimmen nicht überein." };
+    walk(tpl.content);
+    return tpl.innerHTML;
   }
+
+  /* ----- Bildanhang ----- */
+  var pfImageFile = null;
+  function pfClearImage() {
+    pfImageFile = null;
+    var prev = document.getElementById("postfach-image-preview");
+    prev.hidden = true; prev.removeAttribute("src");
+    document.getElementById("postfach-image-name").textContent = "";
+    document.getElementById("postfach-image").value = "";
+  }
+  document.getElementById("postfach-image").addEventListener("change", function (event) {
+    var file = event.target.files && event.target.files[0];
+    if (!file) { pfClearImage(); return; }
+    pfImageFile = file;
+    document.getElementById("postfach-image-name").textContent = file.name;
+    var prev = document.getElementById("postfach-image-preview");
+    prev.src = URL.createObjectURL(file);
+    prev.hidden = false;
+  });
+  document.getElementById("postfach-image-remove").addEventListener("click", function () {
+    pfClearImage();
+  });
+  function pfResizeImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var scale = Math.min(1, 1280 / Math.max(img.width, img.height));
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          canvas.toBlob(function (blob) {
+            URL.revokeObjectURL(url);
+            if (!blob) { reject(new Error("Bildfehler")); return; }
+            blob.arrayBuffer().then(resolve, reject);
+          }, "image/jpeg", 0.82);
+        } catch (e) { reject(e); }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("Bildfehler")); };
+      img.src = url;
+    });
+  }
+
+  /* ----- Senden (verschlüsselt) ----- */
   document.getElementById("postfach-form").addEventListener("submit", function (event) {
     event.preventDefault();
     var statusBox = document.getElementById("postfach-send-status");
@@ -5906,70 +6565,134 @@
       setStatusBox(statusBox, "Die Verbindung zur Datenbank konnte nicht aufgebaut werden. Bitte lade die Seite neu.", "error");
       return;
     }
-    var bodyInput = document.getElementById("postfach-body");
-    var body = bodyInput.value.trim();
-    var nachname = "";
-    var briefkasten = "";
+    if (e2ee.state !== "ready" || !e2ee.priv || !e2ee.pubJwk) {
+      setStatusBox(statusBox, "Bitte entsperre zuerst dein Postfach oben mit deinem Passwort.", "error");
+      window.scrollTo(0, 0);
+      return;
+    }
+    var recipient = null;
+    var nachname = "", briefkasten = "";
     if (postfachEmpfaenger === "patient") {
       if (!selectedPatient) {
         setStatusBox(statusBox, "Bitte den Patienten aus der Liste auswählen.", "error");
         document.getElementById("postfach-nachname").focus();
         return;
       }
+      recipient = selectedPatient;
       nachname = nachnameOf(selectedPatient.name);
-      briefkasten = selectedPatient.briefkasten;
+      briefkasten = selectedPatient.briefkasten || "";
     } else {
       var nameInput = document.getElementById("postfach-mitarbeiter");
-      var mitarbeiterName = nameInput.value.trim();
-      if (!mitarbeiterName) {
-        setStatusBox(statusBox, "Bitte den Namen des Mitarbeiters eingeben und aus der Liste auswählen.", "error");
-        nameInput.focus();
+      if (!selectedMitarbeiter || !selectedMitarbeiter.userId) {
+        if (!nameInput.value.trim()) {
+          setStatusBox(statusBox, "Bitte den Namen des Mitarbeiters eingeben und aus der Liste auswählen.", "error");
+          nameInput.focus();
+          return;
+        }
+        setStatusBox(statusBox, "Einen Moment – die Daten des Mitarbeiters werden noch geladen. Bitte gleich noch einmal senden.", "error");
         return;
       }
-      nachname = selectedMitarbeiter ? selectedMitarbeiter.nachname
-        : nachnameOf(mitarbeiterName);
+      recipient = selectedMitarbeiter;
+      nachname = selectedMitarbeiter.nachname;
       briefkasten = "";
     }
-    if (!body) {
+    if (!recipient.userId || !recipient.publicKey) {
+      setStatusBox(statusBox, "Diese Person hat das sichere Postfach noch nicht eingerichtet. Sie muss sich einmal anmelden – danach kannst du ihr verschlüsselt schreiben.", "error");
+      return;
+    }
+    if (recipient.userId === currentUser.id) {
+      setStatusBox(statusBox, "Du kannst dir selbst keine Nachricht schreiben.", "error");
+      return;
+    }
+    var subject = document.getElementById("postfach-subject").value.trim();
+    var editor = document.getElementById("postfach-body");
+    var text = (editor.innerText || "").trim();
+    var html = pfSanitize(editor.innerHTML);
+    if (!text && !pfImageFile) {
       setStatusBox(statusBox, "Bitte eine Nachricht schreiben.", "error");
-      bodyInput.focus();
+      editor.focus();
       return;
     }
     var button = document.getElementById("postfach-submit");
-    setBusy(button, true, "Nachricht wird gesendet …", "Nachricht senden");
+    setBusy(button, true, "Wird verschlüsselt und gesendet …", "Nachricht senden");
     setStatusBox(statusBox, "");
     hideVorschlaege();
-    client.rpc("send_message", {
-      p_nachname: nachname,
-      p_briefkasten: briefkasten,
-      p_body: body
-    }).then(function (result) {
+    var myName = displayNameOf(currentUser) || "";
+    var myBk = (currentUser.user_metadata || {}).briefkastennummer || "";
+    var payload = {
+      v: 1, subject: subject, text: text, html: text ? html : "",
+      from: myName, fromBk: String(myBk), image: !!pfImageFile
+    };
+    var prepPromise = Promise.resolve(null);
+    if (pfImageFile) {
+      prepPromise = pfResizeImage(pfImageFile).then(function (buf) {
+        var raw = crypto.getRandomValues(new Uint8Array(32));
+        var iv2 = crypto.getRandomValues(new Uint8Array(12));
+        return crypto.subtle.importKey("raw", raw, { name: "AES-GCM" }, false, ["encrypt"])
+          .then(function (k) {
+            return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv2 }, k, buf);
+          }).then(function (imgCipher) {
+            payload.imgKey = b64FromBuf(raw);
+            return { imgCipher: imgCipher, imgIv: b64FromBuf(iv2) };
+          });
+      });
+    }
+    prepPromise.then(function (prepped) {
+      return e2eeEncryptFor(recipient.publicKey, payload).then(function (encRec) {
+        return e2eeEncryptFor(e2ee.pubJwk, payload).then(function (encSelf) {
+          var cipherText = JSON.stringify({ v: 1, iv: encRec.iv, data: encRec.data });
+          var rowData = {
+            sender_id: currentUser.id,
+            recipient_id: recipient.userId,
+            recipient_name: recipient.name || "",
+            message: "",
+            cipher: cipherText,
+            key_recipient: encRec.key,
+            key_sender: encSelf.key,
+            image_url: null,
+            image_iv: prepped ? prepped.imgIv : null
+          };
+          var uploadPromise = Promise.resolve(null);
+          if (prepped && prepped.imgCipher) {
+            var path = currentUser.id + "/" + Date.now() + "-" +
+              Math.random().toString(36).slice(2, 8) + ".bin";
+            rowData.image_url = path;
+            uploadPromise = client.storage.from("postfach-images")
+              .upload(path, new Blob([prepped.imgCipher], { type: "application/octet-stream" }),
+                { contentType: "application/octet-stream", upsert: false })
+              .then(function (up) { if (up.error) throw up.error; return path; });
+          }
+          return uploadPromise.then(function () {
+            return client.from("admin_messages").insert(rowData).then(function (ins) {
+              if (ins.error) throw ins.error;
+              return true;
+            });
+          });
+        });
+      });
+    }).then(function () {
       setBusy(button, false, "", "Nachricht senden");
-      if (result.error) {
-        var msg = String(result.error.message || "").toLowerCase();
-        if (msg.indexOf("stimmen nicht") !== -1 || msg.indexOf("not found") !== -1 ||
-            msg.indexOf("nicht gefunden") !== -1 || msg.indexOf("kein patient") !== -1 ||
-            msg.indexOf("patient nicht") !== -1 || msg.indexOf("kein mitarbeiter") !== -1 ||
-            msg.indexOf("mitarbeiter nicht") !== -1 || msg.indexOf("kein admin") !== -1) {
-          setStatusBox(statusBox, "Daten stimmen nicht überein.", "error");
-        } else {
-          setStatusBox(statusBox, "Die Nachricht konnte nicht gesendet werden. Bitte prüfe deine Internetverbindung und versuche es noch einmal.", "error");
-        }
-        return;
-      }
-      var parsed = parseSendResult(result.data);
-      setStatusBox(statusBox, parsed.text, parsed.ok ? "ok" : "error");
-      if (parsed.ok) {
-        bodyInput.value = "";
-        document.getElementById("postfach-nachname").value = "";
-        selectedPatient = null;
-        loadPostfach(false);
-        notifyPush({ kind: "postfach", nachname: nachname, briefkasten: briefkasten, sender_name: kurzName(displayNameOf(currentUser) || "Patient") });
-      }
+      setStatusBox(statusBox, "Nachricht verschlüsselt gesendet an " + kurzName(recipient.name || "") + ".", "ok");
+      editor.innerHTML = "";
+      document.getElementById("postfach-subject").value = "";
+      document.getElementById("postfach-nachname").value = "";
+      document.getElementById("postfach-mitarbeiter").value = "";
+      selectedPatient = null;
+      selectedMitarbeiter = null;
+      pfClearImage();
+      loadPostfach(false);
+      notifyPush({ kind: "postfach", nachname: nachname, briefkasten: briefkasten, sender_name: kurzName(displayNameOf(currentUser) || "Patient") });
     }).catch(function () {
       setBusy(button, false, "", "Nachricht senden");
       setStatusBox(statusBox, "Die Nachricht konnte nicht gesendet werden. Bitte prüfe deine Internetverbindung und versuche es noch einmal.", "error");
     });
+  });
+
+  document.getElementById("pf-security-toggle").addEventListener("click", function () {
+    var body = document.getElementById("pf-security-body");
+    var open = body.hidden;
+    body.hidden = !open;
+    this.setAttribute("aria-expanded", open ? "true" : "false");
   });
 
   /* ---------- Untere Navigationsleiste ---------- */
@@ -8364,6 +9087,7 @@
     client.auth.signInWithPassword({ email: email, password: password }).then(function (result) {
       setBusy(button, false, "", "Anmelden");
       if (result.error) { authStatus(germanError(result.error), "error"); return; }
+      e2eeOnLogin(password);
       document.getElementById("login-password").value = "";
     }).catch(function (error) {
       setBusy(button, false, "", "Anmelden");
@@ -8414,6 +9138,7 @@
         showAuthTab("login");
         return;
       }
+      if (result.data && result.data.session) e2eeOnLogin(password);
       document.getElementById("register-password").value = "";
       document.getElementById("register-password-repeat").value = "";
       if (!(result.data && result.data.session)) {
@@ -8512,6 +9237,7 @@
     client.auth.updateUser({ password: p1 }).then(function (result) {
       setBusy(btn, false, "", "Passwort speichern");
       if (result.error) { setStatusBox(status, germanError(result.error), "error"); return; }
+      e2eeOnPasswordChanged(p1);
       document.getElementById("new-password").value = "";
       document.getElementById("new-password-repeat").value = "";
       setStatusBox(status, "Gespeichert ✓ Dein Passwort wurde geändert.", "ok");
