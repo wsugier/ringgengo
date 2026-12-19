@@ -303,6 +303,12 @@
   .num-tile .num{font-size:26px;font-weight:700;letter-spacing:.02em;color:var(--heading);text-decoration:underline;margin-top:2px}
 
   /* ---------- Aktuelles ---------- */
+  .silvester-banner{display:block;position:relative;border-radius:14px;overflow:hidden;margin:10px 0 14px;box-shadow:var(--shadow-sm);text-decoration:none}
+  .silvester-banner-img{display:block;width:100%;height:190px;object-fit:cover}
+  .silvester-banner-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:14px;background:linear-gradient(to top, rgba(10,20,40,.80) 0%, rgba(10,20,40,.28) 55%, rgba(10,20,40,0) 100%)}
+  .silvester-banner-title{color:#fff;font-size:1.35rem;font-weight:800;line-height:1.15}
+  .silvester-banner-sub{color:#FFE082;font-size:.98rem;font-weight:700}
+  .silvester-banner-btn{align-self:flex-start;margin-top:8px;background:#FFC400;color:#1F2A44;border-radius:999px;padding:7px 16px;font-size:.9rem;font-weight:800}
   /* Abwesenheits-Banner als Laufschrift: weiße Karte, blaue Schrift (wie in der App) */
   .ticker{
     background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
@@ -1699,6 +1705,15 @@
 
       <div class="poster-strip" id="poster-strip" aria-label="Übersicht: Beiträge in Aktuelles"></div>
         <p class="poster-hint">← wischen zum Blättern →</p>
+      <a class="silvester-banner" id="silvester-banner" href="https://wsugier.github.io/ringgenhof-silvester/" target="_blank" rel="noopener" aria-label="Silvester am Ringgenhof – letzte Plätze frei, zur Anmeldung">
+        <img class="silvester-banner-img" src="/assets/silvester-ringgenhof.webp" alt="Festlich beleuchtetes Haus im Schnee mit Feuerwerk">
+        <span class="silvester-banner-overlay">
+          <span class="silvester-banner-title">Silvester am Ringgenhof</span>
+          <span class="silvester-banner-sub">Letzte Plätze frei – melde dich jetzt an!</span>
+          <span class="silvester-banner-btn">Zur Anmeldung</span>
+        </span>
+      </a>
+      <script>if (new Date() >= new Date(2026, 11, 28)) { var sb = document.getElementById("silvester-banner"); if (sb) sb.style.display = "none"; }</script>
 
       <article class="card weather-card" data-weather-card aria-label="Wetter in Wilhelmsdorf">
         <div class="skeleton weather-skeleton" data-weather-skeleton role="status" aria-label="Wetter für Wilhelmsdorf wird geladen"></div>
