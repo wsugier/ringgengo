@@ -1285,7 +1285,16 @@
     padding:13px 16px 9px;box-shadow:var(--shadow-sm);
   }
   .sport-day.today{border:2px solid var(--accent-bright)}
-  .sport-day-head{display:flex;align-items:center;gap:9px;margin-bottom:2px}
+  .sport-day-head{display:flex;align-items:center;gap:9px;margin-bottom:2px;width:100%;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+  .sport-day-summary{color:var(--dim);font-size:14.5px;font-weight:600;flex:1;min-width:0}
+  .sport-more{display:inline-flex;align-items:center;gap:6px;flex:none;background:var(--blue);color:#fff;border-radius:999px;padding:7px 12px;font-size:.82rem;font-weight:700}
+  .sport-chev{display:inline-block;transition:transform .2s ease;font-size:.8rem}
+  .sport-day.open .sport-chev{transform:rotate(180deg)}
+  .sport-day-body{display:none}
+  .sport-day.open .sport-day-body{display:block}
+  .sport-slot-foot{display:flex;align-items:center;gap:10px;margin-top:6px}
+  .sport-slot-foot [data-participants]{flex:1;min-width:0}
+  .sport-slot-foot .sport-join{flex:none}
   .sport-day-head b{font-family:"Iowan Old Style",Palatino,Georgia,serif;color:var(--heading);font-size:20px}
   .today-pill{
     font-size:13px;font-weight:700;background:var(--accent);color:var(--on-accent);
@@ -2374,7 +2383,7 @@
                 <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.7 21.5a2 2 0 1 1-2.8-2.8l-1.8 1.7a2 2 0 1 1-2.8-2.8l6.3-6.4a2 2 0 1 1 2.8 2.8l1.8-1.7a2 2 0 1 1 2.8 2.8z"/><path d="m21.5 21.5-1.4-1.4M3.9 3.9 2.5 2.5"/><path d="M6.4 12.8a2 2 0 1 1-2.8-2.8l1.7-1.8a2 2 0 1 1-2.8-2.8l2.8-2.8a2 2 0 1 1 2.8 2.8l1.8-1.7a2 2 0 1 1 2.8 2.8z"/></svg></span>
                 <span class="tile-open-text">
                   <b>Mein Sport & Freizeit</b>
-                  <span class="tile-badge">Mit „Bin dabei“ anmelden</span>
+                  <span class="tile-badge">Mit „Ich mache mit!“ anmelden</span>
                 </span>
                 <span class="chev" aria-hidden="true">›</span>
               </button>
@@ -2832,7 +2841,7 @@
           <button type="button" class="info-btn" id="sport-info-btn" aria-expanded="false" aria-controls="sport-info-panel" aria-label="Informationen zu Sport in der Sporthalle anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
         </div>
         <div class="info-panel title-info-panel" id="sport-info-panel" hidden>
-            <p>Sport für heute steht ganz oben, darunter die Veranstaltungen und die übrige Woche. Sport ist jeden Tag von 18:00 bis 20:00 Uhr – auch am Wochenende. Sportart und Wunschzeit (18:00, 18:30, 19:00, 19:30 oder 20:00 Uhr) wählen, dann „Bin dabei“.</p>
+            <p>Sport für heute steht ganz oben, darunter die Veranstaltungen und die übrige Woche. Sport ist jeden Tag von 18:00 bis 20:00 Uhr – auch am Wochenende. Sportart und Wunschzeit (18:00, 18:30, 19:00, 19:30 oder 20:00 Uhr) wählen, dann „Ich mache mit!“. Die Sporttage sind zugeklappt – über „Details“ kannst du einen Tag öffnen.</p>
             <button type="button" class="close-info" id="sport-info-close">× Schließen</button>
           </div>
         <div class="sport-week sport-today-week" id="sport-today-list"></div>
@@ -7233,13 +7242,30 @@
         return aEvening - bEvening;
       });
       var dayCard = el("div", "sport-day" + (day === todayName ? " today" : ""));
-      var head = el("div", "sport-day-head");
+      var head = el("button", "sport-day-head");
+      head.type = "button";
+      head.setAttribute("aria-expanded", "false");
       head.appendChild(el("b", null, day));
       if (day === todayName) {
         head.appendChild(el("span", "today-pill", "Heute"));
         head.appendChild(el("span", "sport-today-date",
           now.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" })));
       }
+      var summaryText = slots.map(function (s) {
+        return s.time.replace(" Uhr", "") + " · " + s.what.replace(/ \/ /g, " · ");
+      }).join(" · ");
+      head.appendChild(el("span", "sport-day-summary", summaryText));
+      var morePill = el("span", "sport-more");
+      var moreLabel = el("span", "sport-more-label", "Details");
+      morePill.appendChild(moreLabel);
+      morePill.appendChild(el("span", "sport-chev", "▾"));
+      head.appendChild(morePill);
+      var dayBody = el("div", "sport-day-body");
+      head.addEventListener("click", function () {
+        var open = dayCard.classList.toggle("open");
+        head.setAttribute("aria-expanded", open ? "true" : "false");
+        moreLabel.textContent = open ? "Weniger" : "Details";
+      });
       dayCard.appendChild(head);
 
       slots.forEach(function (s) {
@@ -7249,12 +7275,12 @@
         var top = el("div", "sport-slot-top");
         top.appendChild(el("span", "sport-time", s.time.replace(" Uhr", "")));
         top.appendChild(el("span", "sport-what", s.what.replace(/ \/ /g, " · ")));
-        var btn = el("button", "btn sport-join", "Bin dabei");
+        slot.appendChild(top);
+        var btn = el("button", "btn sport-join", "Ich mache mit!");
         btn.type = "button";
         btn.setAttribute("data-signup-btn", s.key);
+        btn.setAttribute("data-signup-label", "Ich mache mit!");
         btn.setAttribute("aria-pressed", "false");
-        top.appendChild(btn);
-        slot.appendChild(top);
 
         var controls = el("div", "sport-controls");
         if (s.sports.length > 1) {
@@ -7298,13 +7324,17 @@
         controls.appendChild(note);
         slot.appendChild(controls);
 
+        var foot = el("div", "sport-slot-foot");
         var participants = el("div");
         participants.setAttribute("data-participants", s.key);
         participants.setAttribute("data-participants-compact", "");
-        slot.appendChild(participants);
+        foot.appendChild(participants);
+        foot.appendChild(btn);
+        slot.appendChild(foot);
 
-        dayCard.appendChild(slot);
+        dayBody.appendChild(slot);
       });
+      dayCard.appendChild(dayBody);
       if (day === todayName && todayBox) todayBox.appendChild(dayCard);
       else box.appendChild(dayCard);
     });
