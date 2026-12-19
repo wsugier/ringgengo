@@ -1202,6 +1202,12 @@
   .setting-text b{display:block;font-size:15.5px}
   .setting-text small{display:block;color:var(--dim);font-size:13px;line-height:1.4;margin-top:2px}
   .setting-btn{flex:none;white-space:nowrap}
+  .setting-row{display:block;padding:10px 0}
+  .setting-text small{font-size:12.5px;line-height:1.35}
+  .setting-side{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px;text-align:left}
+  .setting-side p{margin:0}
+  .setting-btn{white-space:normal;max-width:100%}
+  .konto-daten{gap:5px 12px;font-size:.94rem}
   .setting-side{text-align:right;flex:none}
   .setting-side p{margin:0 0 6px}
   .stay-row{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;margin:2px 0 12px;cursor:pointer}
@@ -2607,32 +2613,36 @@
       <!-- Admin-Konsole: nur für Admin-Konten -->
       <div id="mein-konto" hidden>
         <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
+        <section class="card" aria-label="Meine Daten">
+          <h3>Meine Daten</h3>
+          <dl class="konto-daten" id="konto-daten"></dl>
+        </section>
         <section class="card" id="settings-card" aria-label="Einstellungen">
           <h3>Einstellungen</h3>
           <div class="setting-row">
-            <div class="setting-text"><b>Chat stummschalten</b><small>Keine Push-Meldungen für neue Chat-Nachrichten. Die roten Zahlen mit den ungelesenen Nachrichten bleiben.</small></div>
+            <div class="setting-text"><b>Chat stummschalten</b><small>Keine Push-Meldungen für neue Chat-Nachrichten.</small></div>
             <button type="button" class="btn setting-btn" id="konto-chat-mute">Stumm: Aus</button>
           </div>
           <div class="setting-row">
-            <div class="setting-text"><b>Postfach stummschalten</b><small>Keine Push-Meldungen für neue Postfach-Nachrichten. <strong>Wichtig: am besten an lassen</strong>, damit du keine Nachricht verpasst.</small></div>
+            <div class="setting-text"><b>Postfach stummschalten</b><small>Keine Push-Meldungen für neue Postfach-Nachrichten. <strong>Wichtig: am besten an lassen.</strong></small></div>
             <button type="button" class="btn setting-btn" id="konto-postfach-mute">Stumm: Aus</button>
           </div>
           <div class="setting-row">
-            <div class="setting-text"><b>Push-Benachrichtigungen</b><small>Push-Meldungen aufs Handy, wenn es eine neue Chat- oder Postfach-Nachricht gibt – auch wenn RinggenGO! geschlossen ist. Geht nur, wenn RinggenGO! als App installiert ist (iPhone: über Safari zum Home-Bildschirm).</small></div>
+            <div class="setting-text"><b>Push-Benachrichtigungen</b><small>Meldungen bei neuen Nachrichten, auch wenn die App geschlossen ist. Geht nur als installierte App.</small></div>
             <div class="setting-side">
               <p id="push-status" class="small muted"></p>
               <button type="button" class="btn setting-btn" id="push-toggle" hidden>Benachrichtigungen einschalten</button>
             </div>
           </div>
           <div class="setting-row">
-            <div class="setting-text"><b>Zahl am App-Symbol testen</b><small>Setzt testweise die Zahl „3“ ans App-Symbol, damit du siehst, wie neue Nachrichten angezeigt werden.</small></div>
+            <div class="setting-text"><b>Zahl am App-Symbol testen</b><small>Setzt testweise die Zahl „3“ ans App-Symbol.</small></div>
             <div class="setting-side">
               <p id="badge-test-status" class="small muted"></p>
               <button type="button" class="btn btn-ghost setting-btn" id="badge-test-btn" hidden>Test: Zahl „3“ setzen</button>
             </div>
           </div>
           <div class="setting-row">
-            <div class="setting-text"><b>App installieren</b><small>RinggenGO! auf den Startbildschirm legen – dann startet die App wie eine richtige App, mit eigenem Symbol.</small></div>
+            <div class="setting-text"><b>App installieren</b><small>RinggenGO! auf den Startbildschirm legen.</small></div>
             <div class="setting-side">
               <p id="app-install-status" class="small muted"></p>
               <button type="button" class="btn setting-btn" id="app-install-btn" hidden>App installieren</button>
@@ -2645,10 +2655,7 @@
             </div>
             <p class="small muted" id="biolock-status" style="margin:8px 2px 0"></p>
                     </section>
-        <section class="card" aria-label="Meine Daten">
-          <h3>Meine Daten</h3>
-          <dl class="konto-daten" id="konto-daten"></dl>
-        </section>
+        
         <section class="card" id="password-card" aria-label="Passwort ändern">
           <h3>Passwort ändern</h3>
           <form id="password-form" novalidate>
