@@ -1028,6 +1028,15 @@
   .chat-motto{font-size:27px;font-style:italic;font-weight:700;line-height:1.15}
   .chat-motto-row .info-btn{margin-left:2px}
   .chat-motto-row{justify-content:flex-end}
+  .chat-rooms{position:sticky;top:131px;z-index:19;background:var(--bg);display:flex;gap:6px;flex-wrap:wrap;padding:2px 0 8px}
+  .chat-room{border:1.5px solid var(--room-c,#1F4E9C);color:var(--room-c,#1F4E9C);background:none;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+  .chat-room.active{background:var(--room-c,#1F4E9C);color:#fff}
+  .room-allgemein{--room-c:#1F4E9C}
+  .room-sport{--room-c:#1e9e57}
+  .room-freizeit{--room-c:#dd6f00}
+  .room-wichtig{--room-c:#cf352b}
+  .room-badge{background:#cf352b;color:#fff;border-radius:999px;font-size:10px;font-weight:800;min-width:17px;height:17px;display:inline-grid;place-items:center;padding:0 4px}
+  .chat-room.active .room-badge{background:#fff;color:#cf352b}
   #view-chat .chat-motto-row{position:sticky;top:76px;z-index:20;background:var(--bg);padding:6px 0}
   .info-btn.chat-head-btn{width:auto;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;gap:5px}
   .chat-head-label{font-size:13px;font-weight:700}
@@ -1184,6 +1193,14 @@
   .chat-form textarea{resize:none;min-height:26px;max-height:120px;border:0;background:transparent;padding:6px 4px}
   .chat-form textarea:focus{border:0;box-shadow:none}
   .chat-rules{color:var(--dim);font-size:12.5px;line-height:1.45;margin:8px 2px 0}
+  .stay-row{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;margin:2px 0 12px;cursor:pointer}
+  .stay-row input{width:19px;height:19px;accent-color:var(--accent);flex:none}
+  #lock-screen{position:fixed;inset:0;z-index:500;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:22px}
+  #lock-screen[hidden]{display:none}
+  .lock-card{max-width:340px;width:100%;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:26px 22px;box-shadow:var(--shadow-md)}
+  .lock-card h3{margin:10px 0 6px}
+  .lock-card p{color:var(--dim);font-size:14.5px;line-height:1.45}
+  .lock-status{min-height:20px;color:var(--accent);font-weight:700}
   .chat-rules-hint{display:block;width:100%;margin:10px 0 0;background:none;border:0;color:var(--accent);font-size:15.5px;font-weight:800;text-align:center;cursor:pointer;padding:6px}
   .chat-rules button{border:0;background:none;color:var(--accent);font-weight:600;font-size:12.5px;text-decoration:underline;padding:4px 2px;min-height:32px}
   .chat-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
@@ -1628,6 +1645,10 @@
             <label for="login-password">Passwort</label>
             <input id="login-password" name="password" type="password" autocomplete="current-password" required />
           </div>
+          <label class="stay-row" for="login-stay">
+            <input type="checkbox" id="login-stay" checked />
+            <span>Angemeldet bleiben</span>
+          </label>
           <button type="submit" class="btn block" id="login-submit">Anmelden</button>
           <button type="button" class="forgot-link" id="forgot-link">Passwort vergessen?</button>
         </form>
@@ -2250,8 +2271,14 @@
         <button type="button" class="info-btn chat-head-btn" id="chat-rules-btn" aria-expanded="false" aria-controls="chat-rules-panel" aria-label="Regeln für den Chat anzeigen" title="Regeln für den Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="chat-head-label">Chatregeln</span></button>
         <button type="button" class="info-btn chat-head-btn" id="chat-info-btn" aria-expanded="false" aria-controls="chat-info-panel" aria-label="Informationen zum Chat anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span class="chat-head-label">Info</span></button>
       </div>
+        <div class="chat-rooms" id="chat-rooms" role="tablist" aria-label="Chaträume">
+          <button type="button" class="chat-room room-allgemein active" data-channel="allgemein" role="tab" aria-selected="true">Allgemein<span class="room-badge" hidden></span></button>
+          <button type="button" class="chat-room room-sport" data-channel="sport" role="tab" aria-selected="false">Sport<span class="room-badge" hidden></span></button>
+          <button type="button" class="chat-room room-freizeit" data-channel="freizeit" role="tab" aria-selected="false">Freizeit<span class="room-badge" hidden></span></button>
+          <button type="button" class="chat-room room-wichtig" data-channel="wichtig" role="tab" aria-selected="false">Wichtig<span class="room-badge" hidden></span></button>
+        </div>
       <div class="info-panel title-info-panel" id="chat-info-panel" hidden>
-        <p>Du schreibst mit deinem Namen aus der Registrierung. Dunkelblaue Nachrichten sind vom Team Ringgenhof, deine eigenen stehen rechts in Orange. Bitte respektvoll bleiben, die Hausregeln gelten auch hier.</p>
+        <p>Du schreibst mit deinem Namen aus der Registrierung. Dunkelblaue Nachrichten sind vom Team Ringgenhof, deine eigenen stehen rechts in Orange. Bitte respektvoll bleiben, die Hausregeln gelten auch hier. Dies ist hauptsächlich ein Patientenchat – hier schreiben vor allem Patienten miteinander, das Team ist nur ab und zu dabei. Oben kannst du zwischen den Chaträumen wechseln: Allgemein, Sport, Freizeit und Wichtig.</p>
         <p>Nachricht melden oder löschen: Tippe eine Nachricht an und halte den Finger kurz darauf – dann erscheinen „Melden" und „Löschen". Löschen kannst du nur deine eigenen Nachrichten; Admins können auch andere löschen.</p>
         <p>Mit der Glocke oben kannst du den Chat stummschalten: Dann kommen keine Push-Meldungen mehr, wenn jemand schreibt. Die roten Zahlen mit den ungelesenen Nachrichten bleiben an, und Meldungen aus dem Postfach kommen immer.</p>
         <button type="button" class="close-info" id="chat-info-close">× Schließen</button>
@@ -2263,7 +2290,6 @@
           <li><b>Keine Substanzen</b>In RinggenGO! wird nichts über Beschaffung, Preise oder Konsumorte von Alkohol, Drogen oder Medikamenten geschrieben – auch nicht als Scherz.</li>
           <li><b>Keine medizinischen Ratschläge</b>Teile gern deine eigenen Erfahrungen, aber gib anderen keine Empfehlungen zu Medikamenten, Dosierungen oder Behandlungen. Dafür ist das Behandlungsteam da.</li>
           <li><b>Privatsphäre schützen</b>Was andere im Chat oder in der Therapie erzählen, bleibt in der Klinik. Keine Namen, Fotos oder Geschichten von Mitpatienten nach außen tragen.</li>
-          <li><b>Krisen gehören nicht in den Chat</b>Wenn es dir akut schlecht geht, wende dich an das Team vor Ort oder an die Telefonseelsorge (0800 111 0 111). Der Chat wird nicht rund um die Uhr gelesen.</li>
           <li><b>Melden statt streiten</b>Siehst du einen Beitrag, der gegen diese Regeln verstößt, melde ihn. Die Moderation schaut sich das an und kann Beiträge entfernen.</li>
         </ul>
         <button type="button" class="close-info" id="chat-rules-close">× Schließen</button>
@@ -2535,6 +2561,12 @@
         <section class="card" aria-label="Meine Daten">
           <h3>Meine Daten</h3>
           <dl class="konto-daten" id="konto-daten"></dl>
+        </section>
+        <section class="card" id="biolock-card" aria-label="App-Sperre" hidden>
+          <h3>App-Sperre</h3>
+          <p>Wenn du RinggenGO! öffnest und noch angemeldet bist, musst du die App zuerst mit Face ID, Touch ID oder Fingerabdruck entsperren. Die Sperre gilt nur auf diesem Gerät.</p>
+          <p id="biolock-status" class="small muted"></p>
+          <button type="button" class="btn" id="biolock-toggle">App-Sperre einschalten</button>
         </section>
         <section class="card" id="password-card" aria-label="Passwort ändern">
           <h3>Passwort ändern</h3>
@@ -3127,6 +3159,16 @@
   </nav>
 </div>
 
+<div id="lock-screen" hidden role="dialog" aria-modal="true" aria-label="App ist gesperrt">
+    <div class="lock-card">
+      <span class="logo-tile" aria-hidden="true" style="margin:0 auto"><svg><use href="#ringgengo-logo"/></svg></span>
+      <h3>RinggenGO! ist gesperrt</h3>
+      <p>Entsperre die App mit Face ID, Touch ID oder Fingerabdruck.</p>
+      <p class="lock-status" id="lock-status"></p>
+      <button type="button" class="btn block" id="lock-unlock">Entsperren</button>
+      <button type="button" class="btn block secondary" id="lock-password" style="margin-top:9px">Mit Passwort anmelden</button>
+    </div>
+  </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script>
 (function () {
@@ -3139,10 +3181,11 @@
   var WEEKDAYS_SHORT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
   var CHANNELS = {
     "allgemein": "Allgemein",
-    "haeuser": "Häuser",
-    "sport-freizeit": "Sport & Freizeit",
-    "fragen-hilfe": "Fragen & Hilfe"
+    "sport": "Sport",
+    "freizeit": "Freizeit",
+    "wichtig": "Wichtig"
   };
+  var roomUnread = {};
 
   var client = null;
   var currentUser = null;
@@ -5903,8 +5946,11 @@
         .eq("channel", ch).neq("user_id", currentUser.id);
       if (seen[ch]) q = q.gt("created_at", seen[ch]);
       q.then(function (res) {
-        if (!res.error && typeof res.count === "number") total += res.count;
+        var c = (!res.error && typeof res.count === "number") ? res.count : 0;
+        roomUnread[ch] = c;
+        total += c;
         pending--;
+        renderRoomBadges();
         if (pending === 0) { chatUnread = total; renderChatBadge(); }
       });
     });
@@ -5985,7 +6031,7 @@
     if (sub === "postfach") loadPostfach(postfachTab === "eingang");
     else if (!sub) { loadPostfach(false); loadCompass(); }
     if (sub === "konsole" || sub === "freizeit") loadDynamicContent();
-    if (sub === "konto") { renderKonto(); refreshPushUI(); refreshBadgeTest(); }
+    if (sub === "konto") { renderKonto(); refreshPushUI(); refreshBadgeTest(); refreshBiolockUI(); }
     if (sub === "kueche") { selectedMenuDay = menuTodayIndex(); renderKitchen(); }
     if (sub === "kompass") loadCompass();
     if (sub !== "kompass") stopCompassTicker();
@@ -7407,6 +7453,28 @@
       if (row) row.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   })();
+  function renderRoomBadges() {
+    document.querySelectorAll(".chat-room").forEach(function (btn) {
+      var badge = btn.querySelector(".room-badge");
+      if (!badge) return;
+      var n = roomUnread[btn.getAttribute("data-channel")] || 0;
+      badge.hidden = !(n > 0);
+      badge.textContent = n > 99 ? "99+" : String(n);
+    });
+  }
+  function setChannel(ch) {
+    if (!CHANNELS[ch]) ch = "allgemein";
+    currentChannel = ch;
+    document.querySelectorAll(".chat-room").forEach(function (btn) {
+      var active = btn.getAttribute("data-channel") === ch;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    loadChat();
+  }
+  document.querySelectorAll(".chat-room").forEach(function (btn) {
+    btn.addEventListener("click", function () { setChannel(btn.getAttribute("data-channel")); });
+  });
   var chatMenuState = null;
   function openChatMenu(m, own, confirmBox) {
     var menu = document.getElementById("chat-menu");
@@ -7462,6 +7530,7 @@
     }
     client.from("chat_messages")
       .select("*")
+      .eq("channel", currentChannel)
       .order("created_at", { ascending: true })
       .limit(300)
       .then(function (result) {
@@ -7471,7 +7540,7 @@
           return;
         }
         var messages = result.data || [];
-        Object.keys(CHANNELS).forEach(function (ch) { markChatSeen(ch); });
+        markChatSeen(currentChannel);
         countUnreadChat();
         if (!messages.length) {
           box.appendChild(el("p", "chat-empty", "Noch keine Nachrichten. Schreib gern die erste!"));
@@ -8195,6 +8264,16 @@
     var button = document.getElementById("login-submit");
     setBusy(button, true, "Anmelden läuft …", "Anmelden");
     authStatus("", "info");
+    try {
+      var stayBox = document.getElementById("login-stay");
+      if (stayBox && !stayBox.checked) {
+        window.sessionStorage.setItem("rg-ephemeral", "1");
+        Object.keys(window.localStorage).filter(function (k) { return k.indexOf("sb-") === 0; })
+          .forEach(function (k) { window.localStorage.removeItem(k); });
+      } else {
+        window.sessionStorage.removeItem("rg-ephemeral");
+      }
+    } catch (e) {}
     client.auth.signInWithPassword({ email: email, password: password }).then(function (result) {
       setBusy(button, false, "", "Anmelden");
       if (result.error) { authStatus(germanError(result.error), "error"); return; }
@@ -8421,10 +8500,147 @@
     loadPostfach(eingangOpen);
   }
 
+  /* „Angemeldet bleiben": Standard ist der dauerhafte Speicher (localStorage).
+     Ohne Haken liegt die Sitzung nur im sessionStorage und endet, sobald die
+     App bzw. der Tab geschlossen wird. */
+  function rgAuthStorage() {
+    function ephemeral() {
+      try { return window.sessionStorage.getItem("rg-ephemeral") === "1"; } catch (e) { return false; }
+    }
+    function store() { return ephemeral() ? window.sessionStorage : window.localStorage; }
+    return {
+      getItem: function (key) { try { return store().getItem(key); } catch (e) { return null; } },
+      setItem: function (key, value) { try { store().setItem(key, value); } catch (e) {} },
+      removeItem: function (key) {
+        try { window.localStorage.removeItem(key); } catch (e) {}
+        try { window.sessionStorage.removeItem(key); } catch (e) {}
+      }
+    };
+  }
+
+  /* ---------- App-Sperre mit Face ID / Fingerabdruck (nur dieses Geraet) ---------- */
+  var BIOLOCK_KEY = "rg-biolock";
+  function biolockSupported() {
+    return !!(window.PublicKeyCredential && navigator.credentials &&
+      typeof navigator.credentials.create === "function" &&
+      typeof navigator.credentials.get === "function");
+  }
+  function b64urlFromBuffer(buf) {
+    var bytes = new Uint8Array(buf), bin = "";
+    bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function bufferFromB64url(text) {
+    var b64 = String(text).replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    var bin = atob(b64), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes.buffer;
+  }
+  function biolockCredId() {
+    try { return window.localStorage.getItem(BIOLOCK_KEY); } catch (e) { return null; }
+  }
+  function refreshBiolockUI() {
+    var card = document.getElementById("biolock-card");
+    if (!card) return;
+    if (!biolockSupported()) { card.hidden = true; return; }
+    card.hidden = false;
+    var on = !!biolockCredId();
+    var status = document.getElementById("biolock-status");
+    var btn = document.getElementById("biolock-toggle");
+    if (status) status.textContent = on ? "Die App-Sperre ist eingeschaltet." : "Die App-Sperre ist aus.";
+    if (btn) btn.textContent = on ? "App-Sperre ausschalten" : "App-Sperre einschalten";
+  }
+  function biolockEnable() {
+    if (!currentUser) return;
+    var challenge = new Uint8Array(32);
+    window.crypto.getRandomValues(challenge);
+    navigator.credentials.create({
+      publicKey: {
+        challenge: challenge,
+        rp: { name: "RinggenGO!", id: window.location.hostname },
+        user: {
+          id: new TextEncoder().encode(currentUser.id),
+          name: currentUser.email || "patient",
+          displayName: "RinggenGO!"
+        },
+        pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+        authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required", residentKey: "preferred" },
+        timeout: 60000
+      }
+    }).then(function (cred) {
+      if (!cred) return;
+      try { window.localStorage.setItem(BIOLOCK_KEY, b64urlFromBuffer(cred.rawId)); } catch (e) {}
+      refreshBiolockUI();
+    }).catch(function () { refreshBiolockUI(); });
+  }
+  function biolockDisable() {
+    try { window.localStorage.removeItem(BIOLOCK_KEY); } catch (e) {}
+    refreshBiolockUI();
+  }
+  function showLockScreen() {
+    var scr = document.getElementById("lock-screen");
+    if (scr) scr.hidden = false;
+  }
+  function hideLockScreen() {
+    var scr = document.getElementById("lock-screen");
+    if (scr) scr.hidden = true;
+  }
+  function biolockUnlock() {
+    var status = document.getElementById("lock-status");
+    var credId = biolockCredId();
+    if (!credId || !biolockSupported()) {
+      if (status) status.textContent = "Biometrie ist hier gerade nicht verfügbar – bitte mit Passwort anmelden.";
+      return;
+    }
+    var challenge = new Uint8Array(32);
+    window.crypto.getRandomValues(challenge);
+    navigator.credentials.get({
+      publicKey: {
+        challenge: challenge,
+        allowCredentials: [{ type: "public-key", id: bufferFromB64url(credId), transports: ["internal"] }],
+        userVerification: "required",
+        timeout: 60000
+      }
+    }).then(function () {
+      if (status) status.textContent = "";
+      hideLockScreen();
+    }).catch(function () {
+      if (status) status.textContent = "Nicht erkannt. Bitte noch einmal versuchen oder mit Passwort anmelden.";
+    });
+  }
+  (function wireBiolock() {
+    var toggle = document.getElementById("biolock-toggle");
+    if (toggle) toggle.addEventListener("click", function () {
+      if (biolockCredId()) biolockDisable(); else biolockEnable();
+    });
+    var unlock = document.getElementById("lock-unlock");
+    if (unlock) unlock.addEventListener("click", biolockUnlock);
+    var pw = document.getElementById("lock-password");
+    if (pw) pw.addEventListener("click", function () {
+      hideLockScreen();
+      if (client) client.auth.signOut();
+    });
+    /* Sperre nur scharf schalten, wenn eine gespeicherte Sitzung vorliegt
+       (frische Anmeldung mit Passwort loest sie nicht aus). */
+    try {
+      if (biolockCredId()) {
+        var hasSession = false;
+        [window.localStorage, window.sessionStorage].forEach(function (st) {
+          for (var i = 0; i < st.length; i++) {
+            var k = st.key(i);
+            if (k && k.indexOf("sb-") === 0 && /auth-token$/.test(k)) hasSession = true;
+          }
+        });
+        if (hasSession) showLockScreen();
+      }
+    } catch (e) {}
+  })();
+
   /* ---------- Start: Sitzung wiederherstellen ---------- */
   if (window.supabase && window.supabase.createClient) {
     client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: rgAuthStorage() }
     });
     client.auth.onAuthStateChange(function (event, session) {
       /* Recovery-Link: erst neues Passwort wählen lassen, nicht direkt
