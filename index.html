@@ -108,6 +108,9 @@
   .brand-text small{display:none;color:var(--dim);font-size:14px;margin-top:3px}
   @media (min-width:560px){.brand-text small{display:block}}
   /* Hell/Dunkel-Schalter: Pille mit Sonne und Mond wie in der App */
+  .top-actions{display:flex;align-items:center;gap:8px;flex:none}
+  .konto-shortcut{width:52px;height:52px;border:1px solid var(--border);background:var(--surface);border-radius:999px;color:var(--dim);display:grid;place-items:center;padding:0;cursor:pointer}
+  .konto-shortcut svg{width:24px;height:24px}
   .theme-switch{
     flex:none;display:flex;gap:2px;border:1px solid var(--border);background:var(--surface);
     border-radius:999px;padding:4px;
@@ -1610,13 +1613,16 @@
         <small id="brand-sub">Gemeinsam durch den Klinikalltag</small>
       </span>
     </div>
-    <div class="theme-switch" role="group" aria-label="Darstellung: Hell oder Dunkel">
+    <div class="top-actions">
+      <button type="button" class="konto-shortcut" id="konto-shortcut" aria-label="Mein Konto öffnen" title="Mein Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></button>
+      <div class="theme-switch" role="group" aria-label="Darstellung: Hell oder Dunkel">
       <button type="button" id="theme-light" aria-pressed="true" aria-label="Heller Modus" title="Hell">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
       <button type="button" id="theme-dark" aria-pressed="false" aria-label="Dunkler Modus" title="Dunkel">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
       </button>
+    </div>
     </div>
   </header>
 
@@ -2599,16 +2605,15 @@
               <p id="app-install-ios" class="small" hidden>So geht es auf dem iPhone/iPad: Tippe unten auf <strong>Teilen</strong> (Quadrat mit Pfeil) und dann auf <strong>„Zum Home-Bildschirm“</strong>.</p>
             </div>
           </div>
-        </section>
+<div class="setting-row" id="biolock-row" hidden>
+              <div class="setting-text"><b>App-Sperre</b><small>Mit Face ID oder Fingerabdruck entsperren, wenn du die App öffnest – gilt nur auf diesem Gerät.</small></div>
+              <button type="button" class="btn setting-btn" id="biolock-toggle">Sperre: Aus</button>
+            </div>
+            <p class="small muted" id="biolock-status" style="margin:8px 2px 0"></p>
+                    </section>
         <section class="card" aria-label="Meine Daten">
           <h3>Meine Daten</h3>
           <dl class="konto-daten" id="konto-daten"></dl>
-        </section>
-        <section class="card" id="biolock-card" aria-label="App-Sperre" hidden>
-          <h3>App-Sperre</h3>
-          <p>Wenn du RinggenGO! öffnest und noch angemeldet bist, musst du die App zuerst mit Face ID, Touch ID oder Fingerabdruck entsperren. Die Sperre gilt nur auf diesem Gerät.</p>
-          <p id="biolock-status" class="small muted"></p>
-          <button type="button" class="btn" id="biolock-toggle">App-Sperre einschalten</button>
         </section>
         <section class="card" id="password-card" aria-label="Passwort ändern">
           <h3>Passwort ändern</h3>
@@ -8623,15 +8628,15 @@
     try { return window.localStorage.getItem(BIOLOCK_KEY); } catch (e) { return null; }
   }
   function refreshBiolockUI() {
-    var card = document.getElementById("biolock-card");
-    if (!card) return;
-    if (!biolockSupported()) { card.hidden = true; return; }
-    card.hidden = false;
+    var row = document.getElementById("biolock-row");
+    if (!row) return;
+    if (!biolockSupported()) { row.hidden = true; return; }
+    row.hidden = false;
     var on = !!biolockCredId();
     var status = document.getElementById("biolock-status");
     var btn = document.getElementById("biolock-toggle");
     if (status) status.textContent = on ? "Die App-Sperre ist eingeschaltet." : "Die App-Sperre ist aus.";
-    if (btn) btn.textContent = on ? "App-Sperre ausschalten" : "App-Sperre einschalten";
+    if (btn) btn.textContent = on ? "Sperre: Ein" : "Sperre: Aus";
   }
   function biolockEnable() {
     if (!currentUser) return;
@@ -8691,6 +8696,13 @@
       if (status) status.textContent = "Nicht erkannt. Bitte noch einmal versuchen oder mit Passwort anmelden.";
     });
   }
+  (function wireKontoShortcut() {
+    var ks = document.getElementById("konto-shortcut");
+    if (ks) ks.addEventListener("click", function () {
+      switchView("mein");
+      if (currentUser) openMein("konto"); else openMein(null);
+    });
+  })();
   (function wireBiolock() {
     var toggle = document.getElementById("biolock-toggle");
     if (toggle) toggle.addEventListener("click", function () {
