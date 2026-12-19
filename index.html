@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <script>document.documentElement.setAttribute("data-theme","light");</script>
-<meta name="description" content="RinggenGO! – Patienten-App der Fachklinik Ringgenhof: Aktuelles, Klinik, Chat, Meine Küche und Mein Freizeit. Zugang nur nach Anmeldung." />
+<meta name="description" content="RinggenGO! – Patienten-App der Fachklinik Ringgenhof: Aktuelles, Klinik, Chat, Meine Küche und Mein Sport & Freizeit. Zugang nur nach Anmeldung." />
 <link rel="icon" href="assets/icon-192.png" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#1f4e9c" />
@@ -1196,8 +1196,8 @@
   .substance-chip input{width:16px;height:16px;flex:none}
   .tile small{color:var(--dim);font-size:17px;display:block;margin-top:12px;line-height:1.5}
   .tile .tile-badge{
-    display:inline-block;margin-top:12px;background:var(--surface-alt);color:var(--heading);
-    border-radius:999px;padding:4px 13px;font-size:15px;font-weight:700;
+    display:inline-block;margin-top:8px;background:var(--surface-alt);color:var(--heading);
+    border-radius:999px;padding:2px 9px;font-size:11px;font-weight:600;
   }
   .info-strip{background:var(--surface-alt);border-radius:var(--radius);padding:16px;font-size:15px;margin-bottom:20px}
   .info-strip p{margin:0}
@@ -1299,7 +1299,7 @@
   .participants-compact li{background:var(--surface-alt);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:600}
   .participants-compact .none{color:var(--dim);margin:2px 0 8px}
   .therapy-line{background:var(--surface-alt);border-radius:12px;padding:13px 15px;font-size:15px;margin:0}
-  /* Mein Freizeit: Sport für heute oben, Veranstaltungen kompakt zum Aufklappen */
+  /* Mein Sport & Freizeit: Sport für heute oben, Veranstaltungen kompakt zum Aufklappen */
   .sport-today-week{margin-bottom:22px}
   .freizeit-section-title{margin-top:2px}
   .event-details{padding:0;overflow:hidden;margin-bottom:22px}
@@ -2339,15 +2339,15 @@
           </div>
           <div class="tile">
             <div class="tile-row">
-              <button type="button" class="tile-open" data-mein-open="freizeit" aria-label="Mein Freizeit öffnen">
+              <button type="button" class="tile-open" data-mein-open="freizeit" aria-label="Mein Sport & Freizeit öffnen">
                 <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.7 21.5a2 2 0 1 1-2.8-2.8l-1.8 1.7a2 2 0 1 1-2.8-2.8l6.3-6.4a2 2 0 1 1 2.8 2.8l1.8-1.7a2 2 0 1 1 2.8 2.8z"/><path d="m21.5 21.5-1.4-1.4M3.9 3.9 2.5 2.5"/><path d="M6.4 12.8a2 2 0 1 1-2.8-2.8l1.7-1.8a2 2 0 1 1-2.8-2.8l2.8-2.8a2 2 0 1 1 2.8 2.8l1.8-1.7a2 2 0 1 1 2.8 2.8z"/></svg></span>
                 <span class="tile-open-text">
-                  <b>Mein Freizeit</b>
+                  <b>Mein Sport & Freizeit</b>
                   <span class="tile-badge">Mit „Bin dabei“ anmelden</span>
                 </span>
                 <span class="chev" aria-hidden="true">›</span>
               </button>
-              <button type="button" class="info-btn" id="tile-freizeit-info-btn" aria-expanded="false" aria-controls="tile-freizeit-info-panel" aria-label="Informationen zu Mein Freizeit anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
+              <button type="button" class="info-btn" id="tile-freizeit-info-btn" aria-expanded="false" aria-controls="tile-freizeit-info-panel" aria-label="Informationen zu Mein Sport & Freizeit anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
             </div>
             <div class="info-panel" id="tile-freizeit-info-panel" hidden>
             <p>Aktivitäten mit Foto und der Sporthallen-Wochenplan: Tischtennis, Badminton, Spikeball und Volleyball – einfach mit Namen anmelden.</p>
@@ -2602,7 +2602,7 @@
           <label for="konsole-bereich">Bereich</label>
           <select id="konsole-bereich">
             <option value="allgemein">Allgemein (Aktuelles)</option>
-            <option value="sport">Sport (Aktuelles + Mein Freizeit)</option>
+            <option value="sport">Sport (Aktuelles + Mein Sport & Freizeit)</option>
             <option value="kueche">Küche / Speisesaal</option>
             <option value="klinik">Klinik</option>
           </select>
@@ -2777,11 +2777,11 @@
         </div>
       </div>
 
-      <!-- Mein Freizeit -->
+      <!-- Mein Sport & Freizeit -->
       <div id="mein-freizeit" hidden>
         <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
         <div class="title-row">
-          <button type="button" class="info-btn" id="freizeit-info-btn" aria-expanded="false" aria-controls="freizeit-info-panel" aria-label="Informationen zu Mein Freizeit anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
+          <button type="button" class="info-btn" id="freizeit-info-btn" aria-expanded="false" aria-controls="freizeit-info-panel" aria-label="Informationen zu Mein Sport & Freizeit anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
         </div>
         <div class="info-panel title-info-panel" id="freizeit-info-panel" hidden>
             <p>Sport für heute steht ganz oben. Veranstaltungen antippen, um Foto, Beschreibung und Anmeldung zu sehen. Abmelden geht jederzeit.</p>
@@ -3238,9 +3238,9 @@
    ["kitchen-info-btn", "kitchen-info-panel", "kitchen-info-close", "Meine Küche"],
    ["mein-home-info-btn", "mein-home-info-panel", "mein-home-info-close", "Mein RinggenGO!"],
    ["tile-kueche-info-btn", "tile-kueche-info-panel", "tile-kueche-info-close", "Meine Küche"],
-   ["tile-freizeit-info-btn", "tile-freizeit-info-panel", "tile-freizeit-info-close", "Mein Freizeit"],
+   ["tile-freizeit-info-btn", "tile-freizeit-info-panel", "tile-freizeit-info-close", "Mein Sport & Freizeit"],
    ["tile-postfach-info-btn", "tile-postfach-info-panel", "tile-postfach-info-close", "Postfach"],
-   ["freizeit-info-btn", "freizeit-info-panel", "freizeit-info-close", "Mein Freizeit"],
+   ["freizeit-info-btn", "freizeit-info-panel", "freizeit-info-close", "Mein Sport & Freizeit"],
    ["sport-info-btn", "sport-info-panel", "sport-info-close", "Sport in der Sporthalle"],
    ["chat-info-btn", "chat-info-panel", "chat-info-close", "dem Chat"],
    ["tile-kompass-info-btn", "tile-kompass-info-panel", "tile-kompass-info-close", "Mein Abstinenzkompass"],
@@ -7163,7 +7163,7 @@
     box.innerHTML = "";
     var now = new Date();
     var todayName = WEEKDAYS[(now.getDay() + 6) % 7];
-    /* Sport für heute ganz oben in „Mein Freizeit“, übrige Woche darunter
+    /* Sport für heute ganz oben in „Mein Sport & Freizeit“, übrige Woche darunter
        (nach den Veranstaltungen) in gewohnter Reihenfolge */
     var orderedDays = [todayName].concat(WEEKDAYS.filter(function (day) { return day !== todayName; }));
     orderedDays.forEach(function (day) {
@@ -8198,7 +8198,7 @@
       text: "Feste Schlafenszeiten helfen dem Körper, zur Ruhe zu kommen. Handy eine halbe Stunde vor dem Schlafen weglegen, das Zimmer abdunkeln und abends auf schwere Mahlzeiten verzichten kann den Schlaf verbessern. Anhaltende Schlafprobleme solltest du mit dem Behandlungsteam besprechen.",
       source: "Gesundheitsinformation.de (IQWiG)", url: "https://www.gesundheitsinformation.de/psychische-probleme-wo-gibt-es-hilfe.inc.html" },
     { theme: "Depression", title: "Bewegung gegen Stimmungstiefs",
-      text: "Regelmäßige Bewegung an der frischen Luft kann die Stimmung stabilisieren und den Schlaf fördern – auch ein Spaziergang im Ried zählt. Wichtig ist nicht die Leistung, sondern die Regelmäßigkeit in kleinen Schritten. Die Sportzeiten stehen unter „Mein Freizeit“.",
+      text: "Regelmäßige Bewegung an der frischen Luft kann die Stimmung stabilisieren und den Schlaf fördern – auch ein Spaziergang im Ried zählt. Wichtig ist nicht die Leistung, sondern die Regelmäßigkeit in kleinen Schritten. Die Sportzeiten stehen unter „Mein Sport & Freizeit“.",
       source: "Stiftung Deutsche Depressionshilfe", url: "https://www.deutsche-depressionshilfe.de/" },
     { theme: "Psychose", title: "Frühwarnzeichen einer Psychose erkennen",
       text: "Eine Psychose kündigt sich oft Wochen vorher an, zum Beispiel durch Schlafstörungen, Unruhe, Misstrauen oder Konzentrationsprobleme. Wer seine persönlichen Frühwarnzeichen kennt, kann früher Hilfe holen und gegensteuern. Sprich Veränderungen früh mit dem Behandlungsteam an – das ist ein Zeichen von Stärke, nicht von Schwäche.",
