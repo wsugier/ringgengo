@@ -1,6 +1,6 @@
 /* RinggenGO! Service Worker: macht die App installierbar und zeigt Push-Meldungen.
    Strategie: Seite immer frisch vom Netz (network-first), Bilder/Symbole aus dem Cache. */
-var CACHE = "ringgengo-v44";
+var CACHE = "ringgengo-v45";
 var CORE = ["/", "/manifest.webmanifest", "/assets/icon-192.png", "/assets/icon-512.png", "/assets/apple-touch-icon.png"];
 
 self.addEventListener("install", function (event) {
