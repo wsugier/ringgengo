@@ -1708,15 +1708,6 @@
 
       <div class="poster-strip" id="poster-strip" aria-label="Übersicht: Beiträge in Aktuelles"></div>
         <p class="poster-hint">← wischen zum Blättern →</p>
-      <a class="silvester-banner" id="silvester-banner" href="https://wsugier.github.io/ringgenhof-silvester/" target="_blank" rel="noopener" aria-label="Silvester am Ringgenhof – letzte Plätze frei, zur Anmeldung">
-        <img class="silvester-banner-img" src="/assets/silvester-ringgenhof.webp" alt="Festlich beleuchtetes Haus im Schnee mit Feuerwerk">
-        <span class="silvester-banner-overlay">
-          <span class="silvester-banner-title">Silvester am Ringgenhof</span>
-          <span class="silvester-banner-sub">Letzte Plätze frei – melde dich jetzt an!</span>
-          <span class="silvester-banner-btn">Zur Anmeldung</span>
-        </span>
-      </a>
-      <script>if (new Date() >= new Date(2026, 11, 28)) { var sb = document.getElementById("silvester-banner"); if (sb) sb.style.display = "none"; }</script>
 
       <article class="card weather-card" data-weather-card aria-label="Wetter in Wilhelmsdorf">
         <div class="skeleton weather-skeleton" data-weather-skeleton role="status" aria-label="Wetter für Wilhelmsdorf wird geladen"></div>
@@ -1879,13 +1870,13 @@
         </div>
       </article>
 
-      <article class="card" id="akt-maennergruppe" data-poster-title="Männer* und Sucht" data-poster-img="assets/maennergruppe-poster.jpg">
+      <article class="card" id="akt-maennergruppe" data-poster-title="Männer* und Sucht" data-poster-img="assets/maennergruppe-poster-v2.jpg">
         <p class="ried-meta">
           <span class="pill">Gruppe</span>
           <span class="when">freitags 15:00–16:00 Uhr</span>
         </p>
         <h3>Gruppe (Echte?!) Männer* und Sucht</h3>
-        <img class="post-img" src="assets/maennergruppe-poster.jpg" alt="Plakat: Gruppe (Echte?!) Männer und Sucht – freitags 15 bis 16 Uhr, Dipl. Psych. K. Friedrich, Haus Schwarzwald Gruppenraum">
+        <img class="post-img" src="assets/maennergruppe-poster-v2.jpg" alt="Plakat: Gruppe (Echte?!) Männer und Sucht – freitags 15 bis 16 Uhr, Dipl. Psych. K. Friedrich, Haus Schwarzwald Gruppenraum">
         <p>Was heißt es, ein „echter“ Mann zu sein – und was hat Sucht damit zu tun? In dieser Gruppe sprechen wir offen darüber: über Druck, Rollenbilder, Stärke und Schwäche – und darüber, wie ein Leben ohne Sucht aussehen kann.</p>
         <p><strong>Termin:</strong> freitags, 15:00–16:00 Uhr<br>
         <strong>Leitung:</strong> Dipl. Psych. K. Friedrich<br>
@@ -2257,7 +2248,7 @@
             <button type="button" class="close-info" id="mein-home-info-close">× Schließen</button>
           </div>
 
-        <section class="card" id="my-signups" aria-label="Meine Anmeldungen">
+        <section class="card" id="my-signups" aria-label="Meine Anmeldungen" hidden>
           <div class="my-signups-head">
             <h3>Meine Anmeldungen</h3>
             <span class="my-signups-count" id="my-signups-count" hidden></span>
@@ -2269,18 +2260,6 @@
         </section>
 
         <div class="tile-grid">
-          <div class="tile" id="tile-konto">
-            <div class="tile-row">
-              <button type="button" class="tile-open" data-mein-open="konto" aria-label="Mein Konto öffnen">
-                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>
-                <span class="tile-open-text">
-                  <b>Mein Konto</b>
-                  <span class="tile-badge" id="tile-konto-badge">Deine Daten und Passwort</span>
-                </span>
-                <span class="chev" aria-hidden="true">›</span>
-              </button>
-            </div>
-          </div>
           <div class="tile" id="tile-kompass">
             <div class="tile-row">
               <button type="button" class="tile-open" data-mein-open="kompass" aria-label="Mein Abstinenzkompass öffnen">
@@ -2324,7 +2303,7 @@
               <button type="button" class="info-btn" id="tile-postfach-info-btn" aria-expanded="false" aria-controls="tile-postfach-info-panel" aria-label="Informationen zu Postfach anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
             </div>
             <div class="info-panel" id="tile-postfach-info-panel" hidden>
-            <p>Dein Postfach: Nachrichten empfangen und schreiben – an einen Patienten (Nachname und Briefkastennummer) oder an einen Mitarbeiter (Name suchen und auswählen). Nur Absender und Empfänger sehen eine Nachricht.</p>
+            <p>Dein Postfach: Nachrichten empfangen und schreiben – an einen Patienten oder einen Mitarbeiter (einfach Name eingeben und aus der Liste auswählen). Nur Absender und Empfänger sehen eine Nachricht.</p>
             <button type="button" class="close-info" id="tile-postfach-info-close">× Schließen</button>
           </div>
           </div>
@@ -2362,7 +2341,108 @@
             <button type="button" class="close-info" id="tile-freizeit-info-close">× Schließen</button>
           </div>
           </div>
+          <div class="tile" id="tile-nachsorge">
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-mein-open="nachsorge" aria-label="Meine Nachsorge öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M12 17.5s-3-2.1-3-4.3A1.8 1.8 0 0 1 12 12a1.8 1.8 0 0 1 3 1.2c0 2.2-3 4.3-3 4.3z"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Meine Nachsorge</b>
+                  <span class="tile-badge">Adaption, Beratung und Wohnen nach der Klinik</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+          <div class="tile" id="tile-konto">
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-mein-open="konto" aria-label="Mein Konto öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Mein Konto</b>
+                  <span class="tile-badge" id="tile-konto-badge">Deine Daten und Passwort</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
         </div>
+      </div>
+
+      <div id="mein-nachsorge" hidden>
+        <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
+        <section class="card" aria-label="Meine Nachsorge">
+          <h3>Meine Nachsorge</h3>
+          <p>Nach der Klinik geht es weiter: Hier findest du die nächsten Schritte für die Zeit danach – eine Adaption, eine Suchtberatungsstelle in deiner Nähe und betreutes Wohnen.</p>
+        </section>
+        <div class="tile-grid">
+          <div class="tile">
+            <div class="tile-row">
+              <button type="button" class="tile-open" id="nachsorge-adaption-btn" aria-label="Adaptionseinrichtungen öffnen">
+                <span class="tile-open-text">
+                  <b>Adaption</b>
+                  <span class="tile-badge">Einrichtungen in ganz Deutschland, mit Karte</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-mein-open="beratung" aria-label="Suchtberatungsstellen öffnen">
+                <span class="tile-open-text">
+                  <b>Suchtberatungsstelle</b>
+                  <span class="tile-badge">Beratung in der Region – kostenlos und auf Wunsch anonym</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-mein-open="wohnen" aria-label="Betreutes Wohnen öffnen">
+                <span class="tile-open-text">
+                  <b>Betreutes Wohnen</b>
+                  <span class="tile-badge">Wohnen mit Unterstützung nach der Therapie</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="mein-beratung" hidden>
+        <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
+        <section class="card" aria-label="Suchtberatungsstellen">
+          <h3>Suchtberatungsstellen</h3>
+          <p>Eine Suchtberatungsstelle hilft dir auch nach der Klinik weiter – bei Rückfallgefahr, Krisen, Fragen zu weiteren Hilfen und für Angehörige. Die Beratung ist kostenlos, vertraulich und auf Wunsch anonym. Tippe auf „Details" bei einer Stelle für mehr Informationen.</p>
+        </section>
+        <div id="beratung-liste">
+        <article class="adaption-card" id="beratung-card-1"><button type="button" class="adaption-head" aria-expanded="false"><span class="adaption-headtext"><span class="adaption-name"><span class="adaption-num">1</span>Caritas Suchthilfen Ravensburg</span><span class="adaption-place">Ravensburg · Caritas Bodensee-Oberschwaben</span></span><span class="adaption-more"><span class="adaption-more-label">Details</span><span class="adaption-chev">▾</span></span></button><div class="adaption-body"><p class="adaption-row"><b>Angebot:</b> Suchtberatung für Betroffene und Angehörige bei Alkohol, Medikamenten, illegalen Drogen und verhaltensbezogenen Süchten – kostenlos und unter Schweigepflicht, mit Vermittlung in Behandlung und ambulanter Rehabilitation Sucht (ARS) vor Ort.</p><p class="adaption-row"><b>Kontakt:</b> Tel. 0751 36256-80 · <a href="https://www.caritas-bodensee-oberschwaben.de/hilfeundberatung/sucht/information-und-beratung/information-und-beratung" target="_blank" rel="noopener">www.caritas-bodensee-oberschwaben.de/hilfeundberatung/sucht/information-und-beratung/information-und-beratung</a></p></div></article>
+        <article class="adaption-card" id="beratung-card-2"><button type="button" class="adaption-head" aria-expanded="false"><span class="adaption-headtext"><span class="adaption-name"><span class="adaption-num">2</span>Caritas Suchthilfen Wangen</span><span class="adaption-place">Wangen im Allgäu · Caritas Bodensee-Oberschwaben</span></span><span class="adaption-more"><span class="adaption-more-label">Details</span><span class="adaption-chev">▾</span></span></button><div class="adaption-body"><p class="adaption-row"><b>Angebot:</b> Suchtberatungsstelle der Caritas in Wangen (Buchweg 8) mit Beratung, Rehabilitation und Prävention sowie Info- und Motivationsgruppe und Frühstückstreff für Suchtkranke.</p><p class="adaption-row"><b>Kontakt:</b> Tel. 07522 70751-0 · <a href="https://www.caritas-bodensee-oberschwaben.de/hilfeundberatung/sucht/information-und-beratung/information-und-beratung" target="_blank" rel="noopener">www.caritas-bodensee-oberschwaben.de/hilfeundberatung/sucht/information-und-beratung/information-und-beratung</a></p></div></article>
+        <article class="adaption-card" id="beratung-card-3"><button type="button" class="adaption-head" aria-expanded="false"><span class="adaption-headtext"><span class="adaption-name"><span class="adaption-num">3</span>Caritas Suchthilfen – Außensprechstunde Bad Waldsee</span><span class="adaption-place">Bad Waldsee · Caritas Bodensee-Oberschwaben</span></span><span class="adaption-more"><span class="adaption-more-label">Details</span><span class="adaption-chev">▾</span></span></button><div class="adaption-body"><p class="adaption-row"><b>Angebot:</b> Außensprechstunde der Caritas Suchthilfen in Bad Waldsee (Robert-Koch-Straße 52, neben dem Krankenhaus); Anmeldung über die Caritas Suchthilfen Ravensburg.</p><p class="adaption-row"><b>Kontakt:</b> Tel. 0751 36256-80 · <a href="https://www.caritas-bodensee-oberschwaben.de/hilfeundberatung/sucht/information-und-beratung/information-und-beratung" target="_blank" rel="noopener">www.caritas-bodensee-oberschwaben.de/hilfeundberatung/sucht/information-und-beratung/information-und-beratung</a></p></div></article>
+        <article class="adaption-card" id="beratung-card-4"><button type="button" class="adaption-head" aria-expanded="false"><span class="adaption-headtext"><span class="adaption-name"><span class="adaption-num">4</span>Caritas Suchthilfen – Außensprechstunde Leutkirch</span><span class="adaption-place">Leutkirch im Allgäu · Caritas Bodensee-Oberschwaben</span></span><span class="adaption-more"><span class="adaption-more-label">Details</span><span class="adaption-chev">▾</span></span></button><div class="adaption-body"><p class="adaption-row"><b>Angebot:</b> Außensprechstunde der Caritas Suchthilfen in Leutkirch (Marienplatz 11) für Beratung, Prävention und Rehabilitation bei Suchtproblemen; Anmeldung über die Caritas Suchthilfen Wangen.</p><p class="adaption-row"><b>Kontakt:</b> Tel. 07522 70751-0 · <a href="https://www.caritas-bodensee-oberschwaben.de/hilfeundberatung/sucht/information-und-beratung/information-und-beratung" target="_blank" rel="noopener">www.caritas-bodensee-oberschwaben.de/hilfeundberatung/sucht/information-und-beratung/information-und-beratung</a></p></div></article>
+        <article class="adaption-card" id="beratung-card-5"><button type="button" class="adaption-head" aria-expanded="false"><span class="adaption-headtext"><span class="adaption-name"><span class="adaption-num">5</span>Psychosoziale Beratungs- und ambulante Behandlungsstelle für Suchtkranke und Suchtgefährdete (PSB) Friedrichshafen</span><span class="adaption-place">Friedrichshafen · Diakonisches Werk Oberschwaben Allgäu Bodensee (Diakonie)</span></span><span class="adaption-more"><span class="adaption-more-label">Details</span><span class="adaption-chev">▾</span></span></button><div class="adaption-body"><p class="adaption-row"><b>Angebot:</b> Suchtberatung der Diakonie für den Bodenseekreis zu Alkohol, Medikamenten, illegalen Drogen und nichtstoffgebundenen Süchten – kostenfrei und unter Schweigepflicht, zusätzlich mit Außenstelle in Überlingen.</p><p class="adaption-row"><b>Kontakt:</b> Tel. 07541 95018-0 · <a href="https://www.diakonie-oab.de/suchthilfe-praevention/adressen-und-kontakte" target="_blank" rel="noopener">www.diakonie-oab.de/suchthilfe-praevention/adressen-und-kontakte</a></p></div></article>
+        <article class="adaption-card" id="beratung-card-6"><button type="button" class="adaption-head" aria-expanded="false"><span class="adaption-headtext"><span class="adaption-name"><span class="adaption-num">6</span>Caritas Online-Beratung Sucht</span><span class="adaption-place">Online (bundesweit) · Deutscher Caritasverband</span></span><span class="adaption-more"><span class="adaption-more-label">Details</span><span class="adaption-chev">▾</span></span></button><div class="adaption-body"><p class="adaption-row"><b>Angebot:</b> Kostenlose und anonyme Online-Suchtberatung der Caritas: verschlüsselt Fragen stellen, Antwort durch Fachleute in der Regel innerhalb von zwei Werktagen.</p><p class="adaption-row"><b>Kontakt:</b> <a href="https://www.caritas.de/hilfeundberatung/onlineberatung/suchtberatung/" target="_blank" rel="noopener">www.caritas.de/hilfeundberatung/onlineberatung/suchtberatung</a></p></div></article>
+        <article class="adaption-card" id="beratung-card-7"><button type="button" class="adaption-head" aria-expanded="false"><span class="adaption-headtext"><span class="adaption-name"><span class="adaption-num">7</span>Suchthilfeverzeichnis</span><span class="adaption-place">Online (bundesweit) · Deutsche Hauptstelle für Suchtfragen (DHS)</span></span><span class="adaption-more"><span class="adaption-more-label">Details</span><span class="adaption-chev">▾</span></span></button><div class="adaption-body"><p class="adaption-row"><b>Angebot:</b> Bundesweites Verzeichnis der Suchtberatungsstellen und Suchthilfeeinrichtungen mit Umkreissuche – der Verweis, den auch die BZgA in ihren Materialien zur Suche nach Beratung vor Ort nennt.</p><p class="adaption-row"><b>Kontakt:</b> <a href="https://www.suchthilfeverzeichnis.de" target="_blank" rel="noopener">www.suchthilfeverzeichnis.de</a></p></div></article>
+      </div>
+      </div>
+
+      <div id="mein-wohnen" hidden>
+        <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
+        <section class="card" aria-label="Betreutes Wohnen">
+          <h3>Betreutes Wohnen</h3>
+          <p>Betreutes Wohnen verbindet eine eigene Wohnung oder ein Zimmer in einer Wohngemeinschaft mit fester Unterstützung im Alltag – ein sicherer Übergang nach der Therapie. Tippe auf „Details" bei einem Angebot für mehr Informationen.</p>
+        </section>
+        <div id="wohnen-liste">
+        <article class="adaption-card" id="wohnen-card-1"><button type="button" class="adaption-head" aria-expanded="false"><span class="adaption-headtext"><span class="adaption-name"><span class="adaption-num">1</span>Anode – Stationär Betreutes Wohnen für suchtkranke Menschen</span><span class="adaption-place">Ravensburg (weitere Standorte: Friedrichshafen, Wangen, Weingarten) · ZfP Südwürttemberg</span></span><span class="adaption-more"><span class="adaption-more-label">Details</span><span class="adaption-chev">▾</span></span></button><div class="adaption-body"><p class="adaption-row"><b>Angebot:</b> Stationär betreutes Wohnen (besondere Wohnform der Eingliederungshilfe) für suchtkranke Menschen mit hohem Unterstützungsbedarf, häufig mit zusätzlichen psychiatrischen Erkrankungen; Ziel ist der Übergang in ein ambulantes Setting.</p><p class="adaption-row"><b>Kontakt:</b> Tel. 0751 7601-2573 · <a href="https://www.zfp-web.de/gemeindepsychiatrie/wohnen-und-assistenz/ravensburg/besondere-wohnform/" target="_blank" rel="noopener">www.zfp-web.de/gemeindepsychiatrie/wohnen-und-assistenz/ravensburg/besondere-wohnform</a></p></div></article>
+        <article class="adaption-card" id="wohnen-card-2"><button type="button" class="adaption-head" aria-expanded="false"><span class="adaption-headtext"><span class="adaption-name"><span class="adaption-num">2</span>PlanC | Betreutes Wohnen</span><span class="adaption-place">Ravensburg / Landkreis Ravensburg · Caritas Bodensee-Oberschwaben (Caritas Suchthilfen)</span></span><span class="adaption-more"><span class="adaption-more-label">Details</span><span class="adaption-chev">▾</span></span></button><div class="adaption-body"><p class="adaption-row"><b>Angebot:</b> Ambulant betreutes Wohnen im eigenen Wohnraum: teilhabe- und abstinenzorientierte Begleitung für volljährige Menschen mit Abhängigkeitserkrankung durch den Fachdienst der Caritas-Suchthilfen, mit Schwerpunkt Wohnen, Arbeit, Freizeit und Abstinenzstabilisierung.</p><p class="adaption-row"><b>Kontakt:</b> Tel. 0751 36256-80 · <a href="https://www.caritas-bodensee-oberschwaben.de/hilfeundberatung/sucht/planc-betreutes-wohnen/planc-betreutes-wohnen" target="_blank" rel="noopener">www.caritas-bodensee-oberschwaben.de/hilfeundberatung/sucht/planc-betreutes-wohnen/planc-betreutes-wohnen</a></p></div></article>
+        <article class="adaption-card" id="wohnen-card-3"><button type="button" class="adaption-head" aria-expanded="false"><span class="adaption-headtext"><span class="adaption-name"><span class="adaption-num">3</span>Ambulant betreutes Wohnen – Nachsorge (Nachsorge-Wohngemeinschaften)</span><span class="adaption-place">Stuttgart · Caritasverband für Stuttgart e. V.</span></span><span class="adaption-more"><span class="adaption-more-label">Details</span><span class="adaption-chev">▾</span></span></button><div class="adaption-body"><p class="adaption-row"><b>Angebot:</b> Rund 50 Plätze in mehreren Nachsorge-Wohngemeinschaften für Erwachsene mit Alkohol-, Drogen- oder Medikamentenabhängigkeit nach Therapie oder Adaption, mit Einzel- und Gruppengesprächen, Krisenunterstützung und Rückfallprophylaxe.</p><p class="adaption-row"><b>Kontakt:</b> Tel. 0711 9604660 · <a href="https://www.caritas-stuttgart.de/hilfe-beratung/sucht/wohnen/haus-im-sueden-nachsorge/haus-im-sueden-nachsorge" target="_blank" rel="noopener">www.caritas-stuttgart.de/hilfe-beratung/sucht/wohnen/haus-im-sueden-nachsorge/haus-im-sueden-nachsorge</a></p></div></article>
+        <article class="adaption-card" id="wohnen-card-4"><button type="button" class="adaption-head" aria-expanded="false"><span class="adaption-headtext"><span class="adaption-name"><span class="adaption-num">4</span>Suchtnachsorge-WG der eva</span><span class="adaption-place">Stuttgart · Evangelische Gesellschaft Stuttgart e. V. (eva)</span></span><span class="adaption-more"><span class="adaption-more-label">Details</span><span class="adaption-chev">▾</span></span></button><div class="adaption-body"><p class="adaption-row"><b>Angebot:</b> Ambulant betreute Nachsorge-Wohngemeinschaft mit 14 Plätzen für suchterkrankte Menschen, die nach einer Therapie nicht in ihr gewohntes Umfeld zurückkehren können; suchttherapeutische Gespräche und Begleitung bis zu einem Jahr.</p><p class="adaption-row"><b>Kontakt:</b> Tel. 0711 2054393 · <a href="https://www.eva-stuttgart.de/unsere-angebote/angebot/suchtnachsorge-wg" target="_blank" rel="noopener">www.eva-stuttgart.de/unsere-angebote/angebot/suchtnachsorge-wg</a></p></div></article>
+        <article class="adaption-card" id="wohnen-card-5"><button type="button" class="adaption-head" aria-expanded="false"><span class="adaption-headtext"><span class="adaption-name"><span class="adaption-num">5</span>Betreute Wohngemeinschaft Fischer-Haus (Nachsorge / Betreutes Wohnen)</span><span class="adaption-place">Rastatt · Fischer-Haus e. V.</span></span><span class="adaption-more"><span class="adaption-more-label">Details</span><span class="adaption-chev">▾</span></span></button><div class="adaption-body"><p class="adaption-row"><b>Angebot:</b> Betreute Wohngemeinschaft der Fachklinik Fischer-Haus mit 15 Einzelzimmern für abstinent lebende Suchtkranke nach der Therapie; sozialtherapeutisches Angebot mit Ziel Verselbständigung, Dauer in der Regel 6 bis 12 Monate.</p><p class="adaption-row"><b>Kontakt:</b> Tel. 07222 150974 · <a href="https://www.fischer-haus.de/seite/234011/nachsorge-betreutes-wohnen-rastatt.html" target="_blank" rel="noopener">www.fischer-haus.de/seite/234011/nachsorge-betreutes-wohnen-rastatt.html</a></p></div></article>
+        <article class="adaption-card" id="wohnen-card-6"><button type="button" class="adaption-head" aria-expanded="false"><span class="adaption-headtext"><span class="adaption-name"><span class="adaption-num">6</span>Therapeutische Wohngemeinschaft Backnang</span><span class="adaption-place">Backnang (weitere Wohngemeinschaft in Murrhardt) · Erlacher Höhe (Diakonie)</span></span><span class="adaption-more"><span class="adaption-more-label">Details</span><span class="adaption-chev">▾</span></span></button><div class="adaption-body"><p class="adaption-row"><b>Angebot:</b> Suchtmittelfreie therapeutische Wohngemeinschaft nach der Therapie mit eigenem Zimmer und eigener Nasszelle – 5 Plätze für Frauen und 14 Plätze für Männer in Backnang, mit sozialarbeiterischer Begleitung, wöchentlichen Einzelgesprächen und Tagesstruktur.</p><p class="adaption-row"><b>Kontakt:</b> <a href="https://erlacher-hoehe.de/angebote/therapeutische-wohngemeinschaft-backnang" target="_blank" rel="noopener">erlacher-hoehe.de/angebote/therapeutische-wohngemeinschaft-backnang</a></p></div></article>
+        <article class="adaption-card" id="wohnen-card-7"><button type="button" class="adaption-head" aria-expanded="false"><span class="adaption-headtext"><span class="adaption-name"><span class="adaption-num">7</span>Nachsorge-Wohngruppen für ehemals Suchtkranke</span><span class="adaption-place">Mannheim · Caritasverband Mannheim e. V.</span></span><span class="adaption-more"><span class="adaption-more-label">Details</span><span class="adaption-chev">▾</span></span></button><div class="adaption-body"><p class="adaption-row"><b>Angebot:</b> Ambulant betreutes Wohnen in zwei Wohngruppen mit insgesamt elf Plätzen im Anschluss an die Entwöhnungsbehandlung; Unterstützung bei der sozialen und beruflichen Wiedereingliederung und beim dauerhaft abstinenten Leben.</p><p class="adaption-row"><b>Kontakt:</b> Tel. 0621 43 07 36 09 · <a href="https://www.caritas-mannheim.de/hilfe-und-beratung/sucht/nachsorge-wohngruppe/nachsorge-wohngruppe" target="_blank" rel="noopener">www.caritas-mannheim.de/hilfe-und-beratung/sucht/nachsorge-wohngruppe/nachsorge-wohngruppe</a></p></div></article>
+      </div>
       </div>
 
       <!-- Admin-Konsole: nur für Admin-Konten -->
@@ -4964,15 +5044,14 @@
       var label = card.querySelector(".adaption-more-label");
       if (label) label.textContent = open ? "Schließen" : "Details";
     }
-    var adaptionListEl = document.getElementById("adaption-list");
-    if (adaptionListEl) {
-      adaptionListEl.addEventListener("click", function (event) {
-        var head = event.target.closest(".adaption-head");
-        if (!head) return;
-        var card = head.closest(".adaption-card");
-        adaptionSetOpen(card, !card.classList.contains("open"));
-      });
-    }
+    /* Gilt fuer alle Karten dieser Bauart auf der Seite (Adaption in
+       der Klinik und die Nachsorge-Listen Beratung/Wohnen). */
+    document.addEventListener("click", function (event) {
+      var head = event.target.closest(".adaption-head");
+      if (!head) return;
+      var card = head.closest(".adaption-card");
+      if (card) adaptionSetOpen(card, !card.classList.contains("open"));
+    });
     /* Tippen auf einen Karten-Pin klappt die passende Karte mit auf */
     document.querySelectorAll(".adaption-pinlink").forEach(function (link) {
       link.addEventListener("click", function () {
@@ -5790,7 +5869,7 @@
   function openMein(sub) {
     if (!sub) setStatusBox(document.getElementById("my-signups-status"), "");
     document.getElementById("mein-home").hidden = !!sub;
-    ["kueche", "freizeit", "postfach", "konsole", "konto", "kompass"].forEach(function (key) {
+    ["kueche", "freizeit", "postfach", "konsole", "konto", "kompass", "nachsorge", "beratung", "wohnen"].forEach(function (key) {
       document.getElementById("mein-" + key).hidden = key !== sub;
     });
     window.scrollTo(0, 0);
@@ -5810,6 +5889,15 @@
   document.querySelectorAll("[data-mein-back]").forEach(function (btn) {
     btn.addEventListener("click", function () { openMein(null); });
   });
+  var nachsorgeAdaptionBtn = document.getElementById("nachsorge-adaption-btn");
+  if (nachsorgeAdaptionBtn) {
+    nachsorgeAdaptionBtn.addEventListener("click", function () {
+      switchView("klinik");
+      var tab = document.getElementById("clinic-tab-adaption");
+      if (tab) tab.click();
+      window.scrollTo(0, 0);
+    });
+  }
 
   /* ---------- Mein Abstinenzkompass ---------- */
   var COMPASS_SUBSTANCES = ["Alkohol", "Nikotin", "Amphetamine", "Kokain", "Benzos",
@@ -6277,7 +6365,8 @@
     var targets = [];
     document.querySelectorAll("#dynamic-posts .dyn-post").forEach(function (card) {
       var t = card.querySelector("h3");
-      targets.push({ id: card.id, title: t ? t.textContent.trim() : "Beitrag", img: "", wichtig: card.classList.contains("dyn-post-wichtig") });
+      var pim = card.querySelector("img.post-photo");
+      targets.push({ id: card.id, title: t ? t.textContent.trim() : "Beitrag", img: pim ? pim.getAttribute("src") : "", wichtig: card.classList.contains("dyn-post-wichtig") });
     });
     document.querySelectorAll("#view-aktuelles [data-poster-title]").forEach(function (card) {
       targets.push({ id: card.id, title: card.getAttribute("data-poster-title"), img: card.getAttribute("data-poster-img") || "", info: card.getAttribute("data-poster-info") === "1" });
@@ -6314,6 +6403,23 @@
       track.appendChild(btn);
     });
 
+  }
+
+  /* URLs in einem Text als klickbare Links einsetzen (Rest bleibt Text) */
+  function linkifyInto(node, text) {
+    var parts = String(text).split(/(https?:\/\/[^\s<]+)/g);
+    parts.forEach(function (part) {
+      if (/^https?:\/\//.test(part)) {
+        var a = document.createElement("a");
+        a.href = part;
+        a.textContent = part;
+        a.target = "_blank";
+        a.rel = "noopener";
+        node.appendChild(a);
+      } else if (part) {
+        node.appendChild(document.createTextNode(part));
+      }
+    });
   }
 
   function renderDynamicContent(posts, notices) {
@@ -6364,8 +6470,9 @@
         }
         card.appendChild(el("h3", "", post.title));
         if (post.body) {
-          var body = el("p", "", post.body);
+          var body = el("p", "");
           body.style.whiteSpace = "pre-wrap";
+          linkifyInto(body, post.body);
           card.appendChild(body);
         }
         pWrap.appendChild(card);
@@ -6550,6 +6657,8 @@
     var items = [];
     (posts || []).forEach(function (p) { items.push({ kind: "post", row: p }); });
     (notices || []).forEach(function (n) { items.push({ kind: "notice", row: n }); });
+    var signupsSection = document.getElementById("my-signups");
+    if (signupsSection) signupsSection.hidden = !(signupsLoaded && items.length > 0);
     items.sort(function (a, b) { return String(b.row.created_at).localeCompare(String(a.row.created_at)); });
     if (!items.length) {
       list.appendChild(el("li", "", "Noch nichts veröffentlicht."));
@@ -6978,13 +7087,7 @@
         "Deine Anmeldungen werden geladen …"));
       return;
     }
-    if (!items.length) {
-      box.appendChild(el("p", "my-signups-empty",
-        "Du bist noch nirgends angemeldet. Sobald du dich z. B. beim Sport " +
-        "am Abend, bei der Patientenband oder mit „Ich helfe mit“ " +
-        "anmeldest, steht der Termin hier – bis er vorbei ist."));
-      return;
-    }
+    if (!items.length) return;
     var todayParts = berlinParts(now);
     var todayUtc = Date.UTC(todayParts.year, todayParts.month - 1, todayParts.day);
     var list = el("ul", "my-signups-list");
