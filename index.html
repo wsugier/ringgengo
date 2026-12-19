@@ -1027,6 +1027,8 @@
   #view-chat .title-row{margin-bottom:12px}
   .chat-motto{font-size:27px;font-style:italic;font-weight:700;line-height:1.15}
   .chat-motto-row .info-btn{margin-left:2px}
+  .chat-motto-row{justify-content:flex-end}
+  .chat-mute-state{font-size:11px;color:var(--dim);font-weight:600;white-space:nowrap}
   #view-chat .title-info-panel{margin-top:0}
   .info-btn[aria-expanded="true"]{background:var(--surface-alt)}
   .tile{padding:16px 18px}
@@ -2239,18 +2241,31 @@
     <!-- ===== Chat ===== -->
     <section id="view-chat" data-view="chat" aria-label="Chat" hidden>
       <div class="title-row chat-motto-row">
-        <span class="font-display chat-motto">Was geht ab? 😁</span>
         <button type="button" class="info-btn" id="chat-mute-btn" aria-pressed="false" aria-label="Chat-Benachrichtigungen stummschalten" title="Chat stummschalten: keine Push-Meldungen für den Chat">
           <svg id="chat-mute-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
           <svg id="chat-mute-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><line x1="3" y1="3" x2="21" y2="21"/></svg>
         </button>
+        <span class="chat-mute-state" id="chat-mute-state">Stummmodus Aus</span>
         <button type="button" class="info-btn" id="chat-info-btn" aria-expanded="false" aria-controls="chat-info-panel" aria-label="Informationen zum Chat anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
+        <button type="button" class="info-btn" id="chat-rules-btn" aria-expanded="false" aria-controls="chat-rules-panel" aria-label="Regeln für den Chat anzeigen" title="Regeln für den Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
       </div>
       <div class="info-panel title-info-panel" id="chat-info-panel" hidden>
         <p>Du schreibst mit deinem Namen aus der Registrierung. Dunkelblaue Nachrichten sind vom Team Ringgenhof, deine eigenen stehen rechts in Orange. Bitte respektvoll bleiben, die Hausregeln gelten auch hier.</p>
         <p>Nachricht melden oder löschen: Tippe eine Nachricht an und halte den Finger kurz darauf – dann erscheinen „Melden" und „Löschen". Löschen kannst du nur deine eigenen Nachrichten; Admins können auch andere löschen.</p>
         <p>Mit der Glocke oben kannst du den Chat stummschalten: Dann kommen keine Push-Meldungen mehr, wenn jemand schreibt. Die roten Zahlen mit den ungelesenen Nachrichten bleiben an, und Meldungen aus dem Postfach kommen immer.</p>
         <button type="button" class="close-info" id="chat-info-close">× Schließen</button>
+      </div>
+      <div class="info-panel title-info-panel" id="chat-rules-panel" hidden>
+        <p><b>Regeln für den Chat</b> – sie gelten in ganz RinggenGO!, besonders im Chat:</p>
+        <ul class="rule-list">
+          <li><b>Respektvoll miteinander</b>Behandle Mitpatienten so, wie du selbst behandelt werden möchtest. Keine Beleidigungen, keine Drohungen, kein Ausgrenzen.</li>
+          <li><b>Keine Substanzen</b>In RinggenGO! wird nichts über Beschaffung, Preise oder Konsumorte von Alkohol, Drogen oder Medikamenten geschrieben – auch nicht als Scherz.</li>
+          <li><b>Keine medizinischen Ratschläge</b>Teile gern deine eigenen Erfahrungen, aber gib anderen keine Empfehlungen zu Medikamenten, Dosierungen oder Behandlungen. Dafür ist das Behandlungsteam da.</li>
+          <li><b>Privatsphäre schützen</b>Was andere im Chat oder in der Therapie erzählen, bleibt in der Klinik. Keine Namen, Fotos oder Geschichten von Mitpatienten nach außen tragen.</li>
+          <li><b>Krisen gehören nicht in den Chat</b>Wenn es dir akut schlecht geht, wende dich an das Team vor Ort oder an die Telefonseelsorge (0800 111 0 111). Der Chat wird nicht rund um die Uhr gelesen.</li>
+          <li><b>Melden statt streiten</b>Siehst du einen Beitrag, der gegen diese Regeln verstößt, melde ihn. Die Moderation schaut sich das an und kann Beiträge entfernen.</li>
+        </ul>
+        <button type="button" class="close-info" id="chat-rules-close">× Schließen</button>
       </div>
 
       <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
@@ -3296,6 +3311,7 @@
    ["freizeit-info-btn", "freizeit-info-panel", "freizeit-info-close", "Mein Sport & Freizeit"],
    ["sport-info-btn", "sport-info-panel", "sport-info-close", "Sport in der Sporthalle"],
    ["chat-info-btn", "chat-info-panel", "chat-info-close", "dem Chat"],
+   ["chat-rules-btn", "chat-rules-panel", "chat-rules-close", "den Chat-Regeln"],
    ["tile-kompass-info-btn", "tile-kompass-info-panel", "tile-kompass-info-close", "Mein Abstinenzkompass"],
    ["tips-daily-info-btn", "tips-daily-info-panel", "tips-daily-info-close", "Heute für dich"],
    ["klinik-lageplan-info-btn", "klinik-lageplan-info-panel", "klinik-lageplan-info-close", "dem Lageplan"],
@@ -7607,6 +7623,8 @@
     btn.title = chatMuted ? "Chat ist stumm – antippen für Push-Meldungen" : "Chat stummschalten: keine Push-Meldungen für den Chat";
     if (on) on.hidden = chatMuted;
     if (off) off.hidden = !chatMuted;
+    var st = document.getElementById("chat-mute-state");
+    if (st) st.textContent = chatMuted ? "Stummmodus Ein" : "Stummmodus Aus";
   }
   function loadChatMute() {
     if (chatMuteLoaded || !client || !currentUser) return;
