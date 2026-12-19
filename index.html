@@ -2874,7 +2874,8 @@
           <div class="pf-security-body" id="pf-security-body" hidden>
             <p><strong>Ende-zu-Ende-verschlüsselt:</strong> Deine Nachrichten werden auf deinem Gerät verschlüsselt und erst auf dem Gerät der anderen Person wieder lesbar. Auf dem Server liegen nur unlesbare Daten – niemand sonst kann sie lesen, auch keine Admins und nicht der Betreiber.</p>
             <p>Sichtbar bleibt nur, wer wem wann geschrieben hat. Die Übertragung läuft verschlüsselt (HTTPS), die Daten liegen auf Servern in Frankfurt. Nachrichten werden nach <strong>90 Tagen automatisch gelöscht</strong>.</p>
-            <p><strong>Wichtig:</strong> Wenn du dein Passwort per E-Mail-Link zurücksetzt, ohne das alte einzugeben, können alte Nachrichten nicht mehr entschlüsselt werden.</p>
+            <p>Nach dem ersten Entsperren bleibt dein Schlüssel auf diesem Gerät gespeichert, damit du ihn nicht jedes Mal eingeben musst – wie bei WhatsApp. Beim Abmelden wird er von diesem Gerät gelöscht.</p>
+            <p><strong>Wichtig:</strong> Wenn du dein Passwort per E-Mail-Link zurücksetzt, kommst du auf einem neuen Gerät nicht mehr an deine alten Nachrichten.</p>
           </div>
         </div>
 
@@ -5622,6 +5623,40 @@
 
   /* ----- Ende-zu-Ende-Verschlüsselung (WebCrypto) ----- */
   var e2ee = { priv: null, pubJwk: null, state: "unknown", sessionPw: null, cache: {}, tries: 0 };
+  function e2eeLocalName() { return currentUser ? "rg-e2ee-key-" + currentUser.id : null; }
+  function e2eePersistLocal() {
+    try {
+      if (!e2ee.priv || !currentUser) return;
+      crypto.subtle.exportKey("jwk", e2ee.priv).then(function (jwk) {
+        try {
+          localStorage.setItem(e2eeLocalName(),
+            JSON.stringify({ priv: jwk, pub: e2ee.pubJwk }));
+        } catch (e) {}
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function e2eeTryLocal() {
+    if (!currentUser || e2ee.state === "ready") return Promise.resolve(false);
+    var raw = null;
+    try { raw = localStorage.getItem(e2eeLocalName()); } catch (e) {}
+    if (!raw) return Promise.resolve(false);
+    var data = null;
+    try { data = JSON.parse(raw); } catch (e) { return Promise.resolve(false); }
+    if (!data || !data.priv) return Promise.resolve(false);
+    return crypto.subtle.importKey("jwk", data.priv,
+      { name: "RSA-OAEP", hash: "SHA-256" }, true, ["decrypt"])
+      .then(function (priv) {
+        e2ee.priv = priv;
+        if (data.pub) e2ee.pubJwk = data.pub;
+        e2ee.state = "ready";
+        e2eeRefreshLockUI();
+        renderPostfach();
+        return true;
+      }).catch(function () { return false; });
+  }
+  function e2eeClearLocal(userId) {
+    try { if (userId) localStorage.removeItem("rg-e2ee-key-" + userId); } catch (e) {}
+  }
   function b64FromBuf(buf) {
     var bytes = new Uint8Array(buf), bin = "";
     for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
@@ -5670,7 +5705,7 @@
         }).then(function (pkcs8) {
           return e2eeSaveKeys(e2ee.pubJwk, pkcs8, password);
         });
-      }).then(function () { e2ee.state = "ready"; e2eeRefreshLockUI(); });
+      }).then(function () { e2ee.state = "ready"; e2eePersistLocal(); e2eeRefreshLockUI(); });
   }
   function e2eeUnlock(password) {
     var uid = currentUser.id;
@@ -5692,6 +5727,7 @@
       }).then(function (res) {
         if (res.data) e2ee.pubJwk = res.data.public_key;
         e2ee.state = "ready";
+        e2eePersistLocal();
         e2eeRefreshLockUI();
         renderPostfach();
       });
@@ -5711,8 +5747,10 @@
       if (e2ee.tries < 12) setTimeout(e2eeTryInit, 600);
       return;
     }
-    if (!e2ee.sessionPw) { e2eeFetchState(); return; }
-    var pw = e2ee.sessionPw;
+    e2eeTryLocal().then(function (ok) {
+      if (ok || e2ee.state === "ready") return;
+      if (!e2ee.sessionPw) { e2eeFetchState(); return; }
+      var pw = e2ee.sessionPw;
     client.from("user_public_keys").select("user_id").eq("user_id", currentUser.id).maybeSingle()
       .then(function (res) {
         if (res.data) {
@@ -5726,6 +5764,7 @@
         if (e2ee.tries < 6) setTimeout(e2eeTryInit, 700);
         e2eeRefreshLockUI();
       });
+    });
   }
   function e2eeFetchState() {
     if (!client || !currentUser || e2ee.state === "ready") { e2eeRefreshLockUI(); return; }
@@ -5928,7 +5967,7 @@
       if (!eingangResult.error) postfachEingang = sortMessages(eingangResult.data);
       if (!gesendetResult.error) postfachGesendet = sortMessages(gesendetResult.data);
       postfachFor = userId;
-      if (e2ee.sessionPw && e2ee.state !== "ready") e2eeTryInit();
+      if (e2ee.state !== "ready") e2eeTryInit();
       var unread = postfachEingang.filter(function (row) { return !row.read_at && !row.recipient_deleted && !row.recipient_archived; });
       unreadPostfach = unread.length;
       e2eeRefreshLockUI();
@@ -6249,6 +6288,7 @@
   function resetPostfach() {
     postfachEingang = [];
     postfachGesendet = [];
+    e2eeClearLocal(postfachFor);
     postfachFor = null;
     unreadPostfach = 0;
     selectedMitarbeiter = null;
@@ -9238,6 +9278,7 @@
 
   function doLogout() {
     if (!client) return;
+    e2eeClearLocal(currentUser && currentUser.id);
     teardownRealtime();
     client.auth.signOut().then(function (result) {
       if (result && result.error) { authStatus(germanError(result.error), "error"); return; }
