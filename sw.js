@@ -107,3 +107,5 @@ self.addEventListener("notificationclick", function (event) {
     if (clients.openWindow) return clients.openWindow(target);
   }));
 });
+
+// Chat-Umbau v19: Namen neben Blasen, Bild-Anhang, Stumm-Glocke
