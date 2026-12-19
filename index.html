@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <script>document.documentElement.setAttribute("data-theme","light");</script>
-<meta name="description" content="RinggenGO! – Patienten-App der Fachklinik Ringgenhof: Aktuelles, Klinik, Chat, Meine Küche und Mein Sport & Freizeit. Zugang nur nach Anmeldung." />
+<meta name="description" content="RinggenGO! – Patienten-App der Fachklinik Ringgenhof: Aktuelles, Klinik, Chat, Mein Speiseplan und Mein Sport & Freizeit. Zugang nur nach Anmeldung." />
 <link rel="icon" href="assets/icon-192.png" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#1f4e9c" />
@@ -2013,55 +2013,57 @@
           <div class="clinic-map-zoom" id="clinic-map-zoom">
             <svg viewBox="0 0 780 620" role="group" aria-label="Schematischer Lageplan des Klinikgeländes mit nummerierten Gebäuden">
               <rect x="0" y="0" width="780" height="620" fill="var(--map-land)"/>
-              <ellipse cx="180" cy="150" rx="230" ry="150" fill="var(--map-meadow)"/>
-              <ellipse cx="640" cy="330" rx="220" ry="150" fill="var(--map-meadow)"/>
-              <ellipse cx="420" cy="560" rx="300" ry="90" fill="var(--map-meadow)"/>
+              <ellipse cx="170" cy="110" rx="200" ry="120" fill="var(--map-meadow)"/>
+              <ellipse cx="470" cy="320" rx="200" ry="125" fill="var(--map-meadow)"/>
+              <ellipse cx="690" cy="440" rx="150" ry="110" fill="var(--map-meadow)"/>
+              <ellipse cx="120" cy="470" rx="130" ry="95" fill="var(--map-meadow)"/>
               <g fill="none" stroke="var(--map-path)" stroke-linecap="round">
-                <path d="M120 600 C 260 520, 330 470, 430 455 C 540 440, 640 450, 770 430" stroke-width="16"/>
-                <path d="M445 470 C 450 380, 470 300, 540 250 C 600 208, 660 190, 740 185" stroke-width="13"/>
-                <path d="M430 455 C 380 400, 350 380, 300 375 C 255 370, 235 400, 240 450" stroke-width="12"/>
-                <path d="M540 250 C 545 190, 540 140, 560 95" stroke-width="11"/>
-                <path d="M365 370 C 360 300, 380 220, 405 160" stroke-width="11"/>
-                <path d="M240 450 C 230 500, 245 540, 275 565" stroke-width="10"/>
+                <path d="M232 616 C 226 566, 230 522, 242 488 C 250 466, 246 452, 238 430" stroke-width="13"/>
+                <path d="M238 430 C 222 396, 208 372, 204 330 C 200 292, 204 262, 212 232 C 220 200, 244 172, 272 156" stroke-width="10"/>
+                <path d="M300 448 C 306 386, 318 322, 342 268 C 360 228, 378 192, 398 162" stroke-width="10"/>
+                <path d="M236 292 C 340 302, 470 296, 586 302 C 656 306, 716 322, 758 348" stroke-width="10"/>
+                <path d="M398 158 C 470 138, 560 122, 660 112 C 706 108, 744 106, 772 104" stroke-width="9"/>
+                <path d="M610 150 C 612 166, 610 176, 608 186" stroke-width="8"/>
+                <path d="M560 156 C 566 176, 574 190, 584 200" stroke-width="8"/>
+                <path d="M646 414 C 650 356, 646 292, 642 238 C 640 214, 642 196, 648 182" stroke-width="9"/>
+                <path d="M312 486 C 380 476, 452 486, 520 478 C 580 471, 636 462, 690 452" stroke-width="10"/>
               </g>
-              <ellipse cx="622" cy="198" rx="74" ry="17" transform="rotate(-7 622 198)" fill="var(--map-water)"/>
               <g fill="var(--map-tree)" opacity="0.75">
-                <circle cx="90" cy="90" r="15"/><circle cx="140" cy="60" r="11"/><circle cx="210" cy="110" r="11"/>
-                <circle cx="120" cy="210" r="15"/><circle cx="70" cy="300" r="11"/><circle cx="150" cy="330" r="11"/>
-                <circle cx="90" cy="420" r="15"/><circle cx="520" cy="330" r="11"/><circle cx="480" cy="150" r="11"/>
-                <circle cx="300" cy="80" r="15"/><circle cx="430" cy="70" r="11"/><circle cx="700" cy="320" r="11"/>
-                <circle cx="740" cy="520" r="15"/><circle cx="660" cy="560" r="11"/><circle cx="140" cy="560" r="11"/>
-                <circle cx="520" cy="160" r="15"/><circle cx="255" cy="250" r="11"/><circle cx="355" cy="420" r="11"/>
+                <circle cx="400" cy="95" r="13"/><circle cx="428" cy="78" r="10"/><circle cx="455" cy="100" r="11"/>
+                <circle cx="370" cy="230" r="14"/><circle cx="405" cy="255" r="11"/><circle cx="350" cy="275" r="10"/>
+                <circle cx="430" cy="215" r="10"/><circle cx="60" cy="300" r="12"/><circle cx="95" cy="250" r="10"/>
+                <circle cx="55" cy="180" r="13"/><circle cx="655" cy="330" r="11"/><circle cx="668" cy="380" r="13"/>
+                <circle cx="640" cy="288" r="10"/><circle cx="150" cy="455" r="11"/><circle cx="520" cy="352" r="10"/>
+                <circle cx="700" cy="520" r="13"/><circle cx="745" cy="250" r="11"/><circle cx="250" cy="88" r="12"/>
+                <circle cx="120" cy="120" r="10"/>
               </g>
               <g>
-                <rect x="292" y="150" width="50" height="118" rx="6" fill="var(--map-court)" stroke="var(--map-building-stroke)" stroke-width="2"/>
+                <rect x="185" y="222" width="50" height="84" rx="6" fill="var(--map-court)" stroke="var(--map-building-stroke)" stroke-width="2"/>
                 <g stroke="#ffffff" stroke-width="2" opacity="0.85">
-                  <rect x="300" y="160" width="34" height="98" fill="none"/>
-                  <line x1="292" y1="209" x2="342" y2="209"/>
-                  <line x1="317" y1="183" x2="317" y2="235"/>
+                  <rect x="193" y="232" width="34" height="64" fill="none"/>
+                  <line x1="185" y1="264" x2="235" y2="264"/>
+                  <line x1="210" y1="243" x2="210" y2="285"/>
                 </g>
-                <text x="282" y="209" transform="rotate(-90 282 209)" text-anchor="middle" font-size="17" font-weight="600" fill="var(--map-label)">Tennisplatz</text>
+                <text x="175" y="264" transform="rotate(-90 175 264)" text-anchor="middle" font-size="17" font-weight="600" fill="var(--map-label)">Tennisplatz</text>
               </g>
               <g aria-label="Parkplatz">
                 <title>Parkplatz</title>
-                <rect x="262" y="278" width="158" height="52" rx="7" fill="var(--map-parking)" stroke="var(--map-building-stroke)" stroke-width="2"/>
+                <rect x="141" y="312" width="100" height="50" rx="7" fill="var(--map-parking)" stroke="var(--map-building-stroke)" stroke-width="2"/>
                 <g stroke="#ffffff" stroke-width="2.5" opacity="0.65">
-                  <line x1="342" y1="278" x2="342" y2="296"/>
-                  <line x1="374" y1="278" x2="374" y2="296"/>
-                  <line x1="406" y1="278" x2="406" y2="296"/>
-                  <line x1="342" y1="312" x2="342" y2="330"/>
-                  <line x1="374" y1="312" x2="374" y2="330"/>
-                  <line x1="406" y1="312" x2="406" y2="330"/>
+                  <line x1="196" y1="312" x2="196" y2="326"/>
+                  <line x1="218" y1="312" x2="218" y2="326"/>
+                  <line x1="196" y1="348" x2="196" y2="362"/>
+                  <line x1="218" y1="348" x2="218" y2="362"/>
                 </g>
-                <rect x="273" y="289" width="30" height="30" rx="5" fill="#1d5fb8"/>
-                <text x="288" y="312" text-anchor="middle" font-size="22" font-weight="800" fill="#ffffff">P</text>
-                <text x="313" y="311" font-size="19" font-weight="700" fill="var(--map-label)">Parkplatz</text>
+                <rect x="150" y="322" width="30" height="30" rx="5" fill="#1d5fb8"/>
+                <text x="165" y="345" text-anchor="middle" font-size="22" font-weight="800" fill="#ffffff">P</text>
+                <text x="188" y="344" font-size="17" font-weight="700" fill="var(--map-label)">Parkplatz</text>
               </g>
-              <text x="578" y="30" text-anchor="middle" font-size="19" font-weight="700" fill="var(--map-label)">Hofgut Riedweiler</text>
+              <text x="605" y="24" text-anchor="middle" font-size="19" font-weight="700" fill="var(--map-label)">Hofgut Riedweiler</text>
               <g id="clinic-buildings"></g>
-              <path d="M0 602 C 220 585, 520 590, 780 578" fill="none" stroke="var(--map-road)" stroke-width="17"/>
-              <path d="M0 602 C 220 585, 520 590, 780 578" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="16 12" opacity="0.8"/>
-              <text x="612" y="612" text-anchor="middle" font-size="16" font-weight="600" fill="var(--map-label)">Riedhauser Straße</text>
+              <path d="M205 620 C 400 606, 620 540, 780 458" fill="none" stroke="var(--map-road)" stroke-width="24"/>
+              <path d="M205 620 C 400 606, 620 540, 780 458" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="16 12" opacity="0.8"/>
+              <text x="592" y="580" text-anchor="middle" font-size="16" font-weight="600" fill="var(--map-label)" transform="rotate(-14 592 580)">Riedhauser Straße</text>
             </svg>
           </div>
           <div class="clinic-map-controls">
@@ -2344,15 +2346,15 @@
           </div>
           <div class="tile">
             <div class="tile-row">
-              <button type="button" class="tile-open" data-mein-open="kueche" aria-label="Meine Küche öffnen">
+              <button type="button" class="tile-open" data-mein-open="kueche" aria-label="Mein Speiseplan öffnen">
                 <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V2M7 2v20M20 15V2a5 5 0 0 0-3 5v6a2 2 0 0 0 2 2h1Zm0 0v7"/></svg></span>
                 <span class="tile-open-text">
-                  <b>Meine Küche</b>
+                  <b>Mein Speiseplan</b>
                   <span class="tile-badge">Speiseplan der Woche ansehen</span>
                 </span>
                 <span class="chev" aria-hidden="true">›</span>
               </button>
-              <button type="button" class="info-btn" id="tile-kueche-info-btn" aria-expanded="false" aria-controls="tile-kueche-info-panel" aria-label="Informationen zu Meine Küche anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
+              <button type="button" class="info-btn" id="tile-kueche-info-btn" aria-expanded="false" aria-controls="tile-kueche-info-panel" aria-label="Informationen zu Mein Speiseplan anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
             </div>
             <div class="info-panel" id="tile-kueche-info-panel" hidden>
             <p>Speiseplan der Woche: Was es zum Mittag- und Abendessen gibt und die Öffnungszeiten des Speisesaals.</p>
@@ -2758,7 +2760,7 @@
       <div id="mein-kueche" hidden>
         <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
         <div class="card-head" style="align-items:flex-start">
-          <button type="button" class="info-btn" id="kitchen-info-btn" aria-expanded="false" aria-controls="kitchen-info-panel" aria-label="Informationen zu Meine Küche anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
+          <button type="button" class="info-btn" id="kitchen-info-btn" aria-expanded="false" aria-controls="kitchen-info-panel" aria-label="Informationen zu Mein Speiseplan anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
         </div>
         <div class="info-panel" id="kitchen-info-panel" hidden style="margin-bottom:16px">
           <p>Hier siehst du den Speiseplan der Woche: die Gerichte zum Mittagessen, das Abendessen und die Öffnungszeiten des Speisesaals.</p>
@@ -3107,6 +3109,13 @@
   var signupsLoaded = false;
   var signupsLoadError = "";
   var selectedMenuDay = 0;
+  function menuTodayIndex() {
+    var now = new Date();
+    var iso = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+    for (var i = 0; i < MENU.length; i++) if (MENU[i].iso === iso) return i;
+    var wd = (now.getDay() + 6) % 7;
+    return Math.min(wd, MENU.length - 1);
+  }
   var currentRole = "patient"; /* aus user_metadata.role: "patient" oder "admin" */
   function updateKonsoleTile() {
     var tile = document.getElementById("tile-konsole");
@@ -3257,9 +3266,9 @@
 
   /* ---------- „i“-Erklärungen aufklappen (wie in der App) ---------- */
   [["welcome-info-btn", "welcome-info-panel", "welcome-info-close", "RinggenGO!"],
-   ["kitchen-info-btn", "kitchen-info-panel", "kitchen-info-close", "Meine Küche"],
+   ["kitchen-info-btn", "kitchen-info-panel", "kitchen-info-close", "Mein Speiseplan"],
    ["mein-home-info-btn", "mein-home-info-panel", "mein-home-info-close", "Mein RinggenGO!"],
-   ["tile-kueche-info-btn", "tile-kueche-info-panel", "tile-kueche-info-close", "Meine Küche"],
+   ["tile-kueche-info-btn", "tile-kueche-info-panel", "tile-kueche-info-close", "Mein Speiseplan"],
    ["tile-freizeit-info-btn", "tile-freizeit-info-panel", "tile-freizeit-info-close", "Mein Sport & Freizeit"],
    ["tile-postfach-info-btn", "tile-postfach-info-panel", "tile-postfach-info-close", "Postfach"],
    ["freizeit-info-btn", "freizeit-info-panel", "freizeit-info-close", "Mein Sport & Freizeit"],
@@ -3319,46 +3328,48 @@
     versorgung: "Versorgung & Gemeinschaft"
   };
   var BUILDINGS = [
-    { nr: "1", name: "Haus Baden", category: "haeuser", x: 570, y: 398, w: 60, h: 54,
+    { nr: "1", name: "Haus Baden", category: "haeuser", x: 361, y: 369, w: 58, h: 50,
       info: "Wohnhaus. Hier sitzt die Fachabteilung Sucht und Psychose (Leitung im Obergeschoss).", },
-    { nr: "2", name: "Haus Württemberg", category: "haeuser", x: 528, y: 498, w: 60, h: 50,
+    { nr: "2", name: "Haus Württemberg", category: "haeuser", x: 460, y: 472, w: 62, h: 48,
       info: "Wohnhaus. Leitung der Fachabteilung Alkohol und Spielsucht im Obergeschoss.", },
-    { nr: "3", name: "Haus Pfalz", category: "haeuser", x: 612, y: 476, w: 54, h: 50,
+    { nr: "3", name: "Haus Pfalz", category: "haeuser", x: 424, y: 385, w: 56, h: 48,
       info: "Wohnhaus. Sporttherapie im Erdgeschoss.", },
-    { nr: "4", name: "Haus Saar / Saarland", category: "wohntherapie", x: 670, y: 392, w: 78, h: 62,
+    { nr: "4", name: "Haus Saar / Saarland", category: "wohntherapie", x: 552, y: 411, w: 74, h: 58,
       info: "Wohn- und Therapiehaus. Fachabteilung Drogen: Leitung im Obergeschoss, Bezugstherapeuten im Erdgeschoss.", },
-    { nr: "5", name: "Haus Allgäu", category: "wohntherapie", x: 232, y: 352, w: 64, h: 60,
+    { nr: "5", name: "Haus Allgäu", category: "wohntherapie", x: 43, y: 367, w: 62, h: 48,
       info: "Wohn- und Therapiehaus: Medizinische Abteilung, Arbeits- und Ergotherapie, Sport- und Physiotherapie, Kunsttherapie und Sozialberatung.", },
-    { nr: "6", name: "Haus Franken", category: "haeuser", x: 566, y: 232, w: 60, h: 44,
+    { nr: "6", name: "Haus Franken", category: "haeuser", x: 516, y: 112, w: 60, h: 42,
       info: "Wohnhaus. Bezugstherapie und Arbeitstherapie im Erdgeschoss.", },
-    { nr: "7", name: "Haus Schwaben", category: "haeuser", x: 640, y: 222, w: 60, h: 44,
+    { nr: "7", name: "Haus Schwaben", category: "haeuser", x: 578, y: 181, w: 60, h: 42,
       info: "Wohnhaus. Bezugstherapeuten der Fachabteilungen Alkohol/Spielsucht und Drogen im Erdgeschoss.", },
-    { nr: "8", name: "Haus Breisgau", category: "haeuser", x: 118, y: 518, w: 62, h: 36,
+    { nr: "8", name: "Haus Breisgau", category: "haeuser", x: 369, y: 473, w: 58, h: 46,
       info: "Wohnhaus am südlichen Rand des Geländes, nahe der Riedhauser Straße." },
-    { nr: "9", name: "Haus Schwarzwald", category: "wohntherapie", x: 188, y: 472, w: 50, h: 62,
+    { nr: "9", name: "Haus Schwarzwald", category: "wohntherapie", x: 92, y: 534, w: 58, h: 48,
       info: "Wohn- und Therapiehaus. Bezugstherapie im Erdgeschoss, dazu Ernährungsberatung und Kochschulung.", },
-    { nr: "10", name: "Zentrale", category: "versorgung", x: 354, y: 438, w: 98, h: 80,
+    { nr: "10", name: "Zentrale", category: "versorgung", x: 214, y: 445, w: 95, h: 70,
       info: "Das Herz der Klinik: Speisesaal und Turnhalle, Verwaltung, Hauswirtschaft und Ausgabeküche.", },
-    { nr: "11", name: "Haus Hegau / Linzgau", category: "haeuser", x: 716, y: 202, w: 44, h: 44,
+    { nr: "11", name: "Haus Hegau / Linzgau", category: "haeuser", x: 660, y: 164, w: 46, h: 44,
       info: "Wohnhaus am östlichen Rand des Geländes." },
-    { nr: "12", name: "Gemeinschaftshaus Riedweiler – Haus Mainau", mapLabel: "Haus Mainau", category: "versorgung", x: 606, y: 132, w: 82, h: 54, rotate: -3,
+    { nr: "12", name: "Gemeinschaftshaus Riedweiler – Haus Mainau", mapLabel: "Haus Mainau", category: "versorgung", x: 577, y: 97, w: 78, h: 48, rotate: -3,
       info: "Gemeinschaftshaus beim Hofgut Riedweiler. Arbeitstherapie in Riedweiler.", },
-    { nr: "13", name: "Grüne Werkstatt", category: "therapie", x: 352, y: 118, w: 112, h: 54, rotate: -4,
+    { nr: "13", name: "Grüne Werkstatt", category: "therapie", x: 263, y: 130, w: 98, h: 50, rotate: -4,
       info: "Arbeitstherapie in der Grünen Werkstatt.", },
-    { nr: "14", name: "Schreinerei und Hausmeisterei", category: "therapie", x: 306, y: 338, w: 124, h: 64,
+    { nr: "14", name: "Schreinerei und Hausmeisterei", category: "therapie", x: 148, y: 368, w: 100, h: 46,
       info: "Schreinerei der Arbeitstherapie und Hausmeisterei.", },
-    { nr: "15", name: "Haus Bodensee", category: "haeuser", x: 168, y: 416, w: 70, h: 46,
+    { nr: "15", name: "Haus Bodensee", category: "haeuser", x: 309, y: 384, w: 60, h: 44,
       info: "Wohnhaus. Arztsekretariat und Bezugstherapie im Obergeschoss.", },
-    { nr: "16", name: "Werkstatt Landwirtschaft und Schlosserei", category: "therapie", x: 724, y: 108, w: 40, h: 82, rotate: 3,
+    { nr: "16", name: "Werkstatt Landwirtschaft und Schlosserei", category: "therapie", x: 684, y: 34, w: 38, h: 76, rotate: 3,
       info: "Werkstatt für Landwirtschaft und Schlosserei beim Hofgut Riedweiler." },
-    { nr: "17", name: "Schafstall und Bergehalle", category: "therapie", x: 676, y: 48, w: 84, h: 46, rotate: -4,
+    { nr: "17", name: "Schafstall und Bergehalle", category: "therapie", x: 592, y: 42, w: 86, h: 44, rotate: -4,
       info: "Schafstall und Bergehalle der Landwirtschaft." },
-    { nr: "18", name: "Maschinenhalle Landwirtschaft", category: "therapie", x: 572, y: 52, w: 88, h: 50, rotate: -5,
+    { nr: "18", name: "Maschinenhalle Landwirtschaft", category: "therapie", x: 505, y: 42, w: 84, h: 46, rotate: -5,
       info: "Maschinenhalle der Landwirtschaft beim Hofgut Riedweiler." },
-    { nr: "19", name: "Hühnerstall", category: "therapie", x: 512, y: 58, w: 46, h: 66, rotate: -7,
+    { nr: "19", name: "Hühnerstall", category: "therapie", x: 458, y: 43, w: 44, h: 56, rotate: -7,
       info: "Hühnerstall der Landwirtschaft." },
-    { nr: "105", name: "Kirche am Weg", category: "versorgung", x: 330, y: 532, w: 52, h: 36,
-      info: "Die Kirche am Weg, direkt südlich der Zentrale an der Riedhauser Straße." }
+    { nr: "105", name: "Kirche am Weg", category: "versorgung", x: 247, y: 532, w: 84, h: 52,
+      info: "Die Kirche am Weg, direkt südlich der Zentrale an der Riedhauser Straße." },
+    { nr: "20", name: "Cafeteria", category: "versorgung", x: 85, y: 370, w: 56, h: 42,
+      info: "Cafeteria der Klinik, neben der Medizin im Haus Allgäu." }
   ];
 
   /* 2. Abteilungen & Ansprechpartner (Stand April 2024) */
@@ -5926,6 +5937,7 @@
     else if (!sub) { loadPostfach(false); loadCompass(); }
     if (sub === "konsole" || sub === "freizeit") loadDynamicContent();
     if (sub === "konto") { renderKonto(); refreshPushUI(); refreshBadgeTest(); }
+    if (sub === "kueche") { selectedMenuDay = menuTodayIndex(); renderKitchen(); }
     if (sub === "kompass") loadCompass();
     if (sub !== "kompass") stopCompassTicker();
     syncTabs();
@@ -7943,6 +7955,7 @@
     });
     renderMenuDay(selectedMenuDay);
   }
+  selectedMenuDay = menuTodayIndex();
   renderKitchen();
 
   /* ---------- Anmeldung ---------- */
