@@ -4194,8 +4194,20 @@
   });
 
   if ("serviceWorker" in navigator) {
+    /* Neue App-Version automatisch uebernehmen: Sobald ein neuer Service
+       Worker die Steuerung uebernimmt, laedt die Seite einmal neu – so
+       kommen Aenderungen auch an, wenn die App lange offen bleibt. */
+    var swHadController = !!navigator.serviceWorker.controller;
+    var swReloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!swHadController || swReloaded) return;
+      swReloaded = true;
+      window.location.reload();
+    });
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("/sw.js").catch(function () {});
+      navigator.serviceWorker.register("/sw.js").then(function (reg) {
+        if (reg && reg.update) reg.update().catch(function () {});
+      }).catch(function () {});
     });
   }
   var deferredInstallPrompt = null;
