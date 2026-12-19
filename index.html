@@ -1861,12 +1861,6 @@
             <span class="weather-temp"><span data-weather-temp>–°</span><span class="deg">C</span></span>
             <span class="weather-cond"><b data-weather-label></b><span data-weather-feels></span></span>
           </div>
-          <dl class="weather-grid">
-            <div class="weather-cell"><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg> Regen</dt><dd data-weather-rain>–</dd></div>
-            <div class="weather-cell"><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2m10.6 11.4A2 2 0 1 0 14 16H2"/></svg> Wind</dt><dd data-weather-wind>–</dd></div>
-            <div class="weather-cell"><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9V3M8.5 6.5 12 3l3.5 3.5M5 21a7 7 0 0 1 14 0M2 21h20"/></svg> Sonnenaufgang</dt><dd data-weather-sunrise>–</dd></div>
-            <div class="weather-cell"><dt><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v6M8.5 5.5 12 9l3.5-3.5M5 21a7 7 0 0 1 14 0M2 21h20"/></svg> Sonnenuntergang</dt><dd data-weather-sunset>–</dd></div>
-          </dl>
           <div class="weather-days" data-weather-days aria-label="Wetter der nächsten vier Tage"></div>
         </div>
       </article>
@@ -7193,14 +7187,6 @@
         q("[data-weather-label]").textContent = kind.label;
         q("[data-weather-feels]").textContent = typeof cur.apparent_temperature === "number"
           ? "Fühlt sich an wie " + Math.round(cur.apparent_temperature) + "°" : "";
-        q("[data-weather-rain]").textContent = typeof cur.precipitation === "number"
-          ? fmtDecimal(cur.precipitation) + " mm" : "–";
-        q("[data-weather-wind]").textContent = typeof cur.wind_speed_10m === "number"
-          ? fmtDecimal(cur.wind_speed_10m) + " km/h" : "–";
-        var sunrise = daily.sunrise && daily.sunrise[0] ? String(daily.sunrise[0]).slice(11, 16) : "";
-        var sunset = daily.sunset && daily.sunset[0] ? String(daily.sunset[0]).slice(11, 16) : "";
-        q("[data-weather-sunrise]").textContent = sunrise ? sunrise + " Uhr" : "–";
-        q("[data-weather-sunset]").textContent = sunset ? sunset + " Uhr" : "–";
         var daysBox = q("[data-weather-days]");
         daysBox.innerHTML = "";
         var times = daily.time || [];
