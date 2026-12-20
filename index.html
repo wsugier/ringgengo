@@ -105,8 +105,8 @@
   .brand-text{min-width:0;line-height:1.15}
   .brand-text b{font-size:22px;font-style:italic;white-space:nowrap}
   .brand-text b .go{color:var(--accent)}
-  .brand-text small{display:none;color:var(--dim);font-size:14px;margin-top:3px}
-  @media (min-width:560px){.brand-text small{display:block}}
+  .brand-text small{display:block;color:var(--dim);font-size:14px;margin-top:3px}
+  
   /* Hell/Dunkel-Schalter: Pille mit Sonne und Mond wie in der App */
   .top-actions{display:flex;align-items:center;gap:8px;flex:none}
   .konto-shortcut{width:52px;height:52px;border:1px solid var(--border);background:var(--surface);border-radius:999px;color:var(--dim);display:grid;place-items:center;padding:0;cursor:pointer}
@@ -1672,6 +1672,15 @@
   .tab-btn .tab-label .nowrap{white-space:nowrap;font-size:10px;letter-spacing:-.02em}
 .post-photo{width:100%;border-radius:12px;display:block;margin:0 0 10px}
 .zuordnung-meta{font-size:13px;color:#5a6478}
+
+  /* v96: Admin-Konsole wie „Mein RinggenGO!" (Kachel-Stil, Serifen-Titel) */
+  .konsole-box{padding:14px 16px}
+  .konsole-box .konsole-ico{width:46px;height:46px;border-radius:13px;background:var(--accent-bright);color:var(--on-accent-bright);font-size:23px;margin-right:10px;vertical-align:middle;flex:none}
+  .konsole-box h3,.konsole-box .konsole-toggle{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:20px;line-height:1.2;color:var(--heading)}
+  .konsole-box .konsole-info{font-size:15px;line-height:1.5}
+  .konsole-box label{font-size:15px}
+  .konsole-box input,.konsole-box select,.konsole-box textarea{font-size:16px;padding:11px 14px;border-radius:12px}
+  .konsole-box input[type="text"],.konsole-box input[type="datetime-local"]{padding:11px 14px}
 </style>
 </head>
 <body>
@@ -2764,7 +2773,7 @@
 
       <div id="mein-konsole" hidden>
         <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
-        <p class="view-sub">Hier veröffentlichst du Beiträge für „Aktuelles“ und Tages-Hinweise – direkt, ohne Freigabe. Die Konsole ändert nur Inhalte, nie den Aufbau oder die Funktionen von RinggenGO!.</p>
+        
 
         <section class="card konsole-box" aria-label="Neuer Beitrag für Aktuelles">
           <h3><span class="konsole-ico" aria-hidden="true">📝</span>Neuer Beitrag für „Aktuelles“</h3>
