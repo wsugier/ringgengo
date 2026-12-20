@@ -106,6 +106,7 @@
   .brand-text b{font-size:22px;font-style:italic;white-space:nowrap}
   .brand-text b .go{color:var(--accent)}
   .brand-text small{display:block;color:var(--dim);font-size:14px;margin-top:3px}
+  #brand-home{cursor:pointer}
   
   /* Hell/Dunkel-Schalter: Pille mit Sonne und Mond wie in der App */
   .top-actions{display:flex;align-items:center;gap:8px;flex:none}
@@ -1712,7 +1713,7 @@
 
 <div class="app">
   <header class="top">
-    <div class="brand">
+    <div class="brand" id="brand-home" role="button" tabindex="0" aria-label="Zur Startseite (Aktuelles)" title="Zur Startseite (Aktuelles)">
       <span class="logo-tile" aria-hidden="true"><svg><use href="#ringgengo-logo"/></svg></span>
       <span class="brand-text">
         <b>Ringgen<span class="go">GO!</span></b>
@@ -7132,6 +7133,11 @@
     window.scrollTo(0, 0);
     if (name === "chat" && currentUser) { loadChat(); }
     if (name === "aktuelles") { loadDynamicContent(); renderAbsenceBanner(); }
+  }
+  var brandHome = document.getElementById("brand-home");
+  if (brandHome) {
+    brandHome.addEventListener("click", function () { switchView("aktuelles"); });
+    brandHome.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); switchView("aktuelles"); } });
   }
   /* Rote Zahl am Chat-Icon: ungelesene Chat-Nachrichten (Echtzeit) */
   var chatUnread = 0;
