@@ -1507,11 +1507,14 @@
     nav.bottom-nav{width:min(1120px,100%)}
     main{padding-left:28px;padding-right:28px}
     .tile-grid{grid-template-columns:1fr 1fr}
-    #view-aktuelles:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+    #view-aktuelles:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
     #view-aktuelles>*{min-width:0}
     #view-aktuelles>:not(article){grid-column:1/-1}
     #view-aktuelles>#dynamic-posts{display:contents}
     #view-aktuelles article.card{margin:0}
+    #view-aktuelles .post-img,#view-aktuelles .post-photo{height:300px;object-fit:cover}
+    .daily-list{cursor:grab}
+    .daily-list.dragging{cursor:grabbing;scroll-snap-type:none}
   }
   .tab-btn{
     display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;
@@ -9762,6 +9765,7 @@
 
   /* --- Heute für dich: Auswahl wechselt täglich (datumsbasiert) --- */
   var dailyBox = document.getElementById("tips-daily");
+  var renderDailyFn = null;
   var dateBox = document.getElementById("tips-today-date");
   if (dailyBox) {
     var now = new Date();
@@ -9773,26 +9777,76 @@
       }
     }
     var dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
-    function pick(list, offset, step) {
-      var idx = ((dayNumber * step + offset) % list.length + list.length) % list.length;
+    function pick(list, offset, step, day) {
+      var d = (typeof day === "number") ? day : dayNumber;
+      var idx = ((d * step + offset) % list.length + list.length) % list.length;
       return list[idx];
     }
     /* "Info des Tages" nur aus Sucht, Suchtdruck und Craving oder Abstinenz */
     var dailyInfos = INFOS.filter(function (item) {
       return item.theme === "Sucht" || item.theme === "Suchtdruck und Craving" || item.theme === "Abstinenz";
     });
-    var todays = [
-      { type: "info", item: pick(dailyInfos.length ? dailyInfos : INFOS, 0, 1) },
-      { type: "video", item: pick(VIDEOS, 1, 2) },
-      { type: "podcast", item: pick(PODCASTS, 2, 3) }
-    ];
-    todays.forEach(function (entry) {
-      var item = entry.item;
-      dailyBox.appendChild(card(
-        { type: entry.type, theme: item.theme, title: item.title, text: item.text, source: item.source, url: item.url },
-        "h3", true
-      ));
-    });
+    function dailyEntry(type, day) {
+      if (type === "info") return { type: "info", item: pick(dailyInfos.length ? dailyInfos : INFOS, 0, 1, day) };
+      if (type === "video") return { type: "video", item: pick(VIDEOS, 1, 2, day) };
+      return { type: "podcast", item: pick(PODCASTS, 2, 3, day) };
+    }
+    renderDailyFn = function () {
+      var type = (typeof activeType === "string" && activeType) ? activeType : "alle";
+      dailyBox.innerHTML = "";
+      var entries = [];
+      if (type === "alle") {
+        entries = [dailyEntry("info", dayNumber), dailyEntry("video", dayNumber), dailyEntry("podcast", dayNumber)];
+      } else {
+        /* Bei gewaehltem Typ: heutiges Angebot plus die der letzten Tage,
+           damit die Leiste auch gefiltert wischbar bleibt. */
+        var seen = {};
+        for (var k = 0; k < 14 && entries.length < 7; k++) {
+          var e = dailyEntry(type, dayNumber - k);
+          if (!e.item || seen[e.item.title]) continue;
+          seen[e.item.title] = 1;
+          entries.push(e);
+        }
+      }
+      entries.forEach(function (entry) {
+        var item = entry.item;
+        dailyBox.appendChild(card(
+          { type: entry.type, theme: item.theme, title: item.title, text: item.text, source: item.source, url: item.url },
+          "h3", true
+        ));
+      });
+      dailyBox.scrollLeft = 0;
+    };
+    renderDailyFn();
+    /* Am PC mit der Maus ziehen statt wischen (nur Maus; Touch bleibt nativ). */
+    (function () {
+      var drag = null, suppressClick = false;
+      dailyBox.addEventListener("pointerdown", function (e) {
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        drag = { x: e.clientX, left: dailyBox.scrollLeft, moved: false };
+      });
+      dailyBox.addEventListener("pointermove", function (e) {
+        if (!drag) return;
+        var dx = e.clientX - drag.x;
+        if (Math.abs(dx) > 4) { drag.moved = true; dailyBox.classList.add("dragging"); }
+        if (drag.moved) { dailyBox.scrollLeft = drag.left - dx; e.preventDefault(); }
+      });
+      function endDrag() {
+        if (drag && drag.moved) {
+          suppressClick = true;
+          setTimeout(function () { suppressClick = false; }, 80);
+        }
+        drag = null;
+        dailyBox.classList.remove("dragging");
+      }
+      dailyBox.addEventListener("pointerup", endDrag);
+      dailyBox.addEventListener("pointercancel", endDrag);
+      dailyBox.addEventListener("pointerleave", endDrag);
+      dailyBox.addEventListener("dragstart", function (e) { if (drag) e.preventDefault(); });
+      dailyBox.addEventListener("click", function (e) {
+        if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; }
+      }, true);
+    })();
   }
 
   /* --- Sammlung: Suche + Themenfilter --- */
@@ -9861,11 +9915,7 @@
         typeFiltersBox.querySelectorAll(".filter-btn").forEach(function (other) {
           other.setAttribute("aria-pressed", other === tbtn ? "true" : "false");
         });
-        if (dailyBox) {
-          dailyBox.querySelectorAll(".media-card").forEach(function (c) {
-            c.style.display = (activeType === "alle" || c.getAttribute("data-type") === activeType) ? "" : "none";
-          });
-        }
+        if (renderDailyFn) renderDailyFn();
         render();
       });
       typeFiltersBox.appendChild(tbtn);
