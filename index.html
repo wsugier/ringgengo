@@ -333,6 +333,8 @@
   .install-banner{display:flex;align-items:center;gap:10px;background:#1F4E9C;color:#fff;border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:14px;line-height:1.4}
   .install-banner-text{flex:1}
   .install-banner-btn{background:var(--accent);color:var(--on-accent-bright);border:0;border-radius:10px;padding:8px 12px;font-weight:700;white-space:nowrap}
+  .install-banner-hint{background:var(--accent);color:var(--on-accent-bright)}
+  .install-banner-hint .install-banner-close{color:var(--on-accent-bright)}
   .install-banner-close{background:transparent;border:0;color:#fff;font-size:20px;line-height:1;padding:4px 6px;cursor:pointer}
   .poster-strip{overflow-x:auto;overflow-y:hidden;padding:4px 2px 6px;margin:0 -2px 2px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
   .poster-track{display:flex;gap:10px;width:max-content}
@@ -4671,10 +4673,12 @@
       var btn = document.getElementById(ids[2]);
       if (deferredInstallPrompt) {
         text.textContent = "RinggenGO! gibt es auch als App – mit eigenem Symbol auf deinem Startbildschirm.";
+        banner.classList.remove("install-banner-hint");
         btn.hidden = false;
         banner.hidden = false;
       } else if (isIOS) {
         text.textContent = "RinggenGO! als App: In Safari unten auf „Teilen“ tippen → „Zum Home-Bildschirm“. Auf Android: „App installieren“ antippen.";
+        banner.classList.add("install-banner-hint");
         btn.hidden = true;
         banner.hidden = false;
       } else {
