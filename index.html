@@ -6869,8 +6869,38 @@
   var bottomNav = document.getElementById("bottom-nav");
 
   /* ---------- Ansichten (Tabs) ---------- */
+  /* Beim Bereichswechsel alles Zuklappbare wieder schließen (Wojtek 20.12.) */
+  function resetOpenStates() {
+    document.querySelectorAll("details[open]").forEach(function (d) { d.removeAttribute("open"); });
+    document.querySelectorAll(".adaption-card.open, .dept-item.open, .sport-day.open").forEach(function (c) { c.classList.remove("open"); });
+    document.querySelectorAll(".dept-item .dept-head").forEach(function (h) { h.setAttribute("aria-expanded", "false"); });
+    try { clinicState.openDepartment = null; } catch (e) {}
+    document.querySelectorAll(".konsole-box.open").forEach(function (box) {
+      box.classList.remove("open");
+      var body = box.querySelector(".konsole-body");
+      if (body) body.hidden = true;
+      var h = box.querySelector(".konsole-toggle");
+      if (h) h.setAttribute("aria-expanded", "false");
+    });
+    document.querySelectorAll(".info-panel").forEach(function (p) { p.hidden = true; });
+    document.querySelectorAll(".info-btn").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    var ep = document.getElementById("emoji-panel");
+    if (ep) ep.hidden = true;
+    closeChatMenu();
+  }
+  document.addEventListener("click", function (ev) {
+    var ep = document.getElementById("emoji-panel");
+    if (ep && !ep.hidden) {
+      var tg = document.getElementById("emoji-toggle");
+      if (!ep.contains(ev.target) && !(tg && tg.contains(ev.target))) ep.hidden = true;
+    }
+    var cm = document.getElementById("chat-menu");
+    if (cm && !cm.hidden && !cm.contains(ev.target)) closeChatMenu();
+  });
+
   function switchView(name) {
     currentView = name;
+    resetOpenStates();
     document.querySelectorAll("[data-view]").forEach(function (section) {
       section.hidden = section.getAttribute("data-view") !== name;
     });
@@ -6979,6 +7009,7 @@
   }
 
   function openMein(sub) {
+    resetOpenStates();
     if (!sub) setStatusBox(document.getElementById("my-signups-status"), "");
     document.getElementById("mein-home").hidden = !!sub;
     ["kueche", "freizeit", "postfach", "konsole", "konto", "kompass", "nachsorge", "beratung", "wohnen", "adaption", "notfallkoffer"].forEach(function (key) {
