@@ -2002,11 +2002,11 @@
             <span class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Sonntag, 12:00 Uhr</span>
           </p>
           <h3>Ried-Wanderung</h3>
-          <p>Gemeinsam durchs Ried – frische Luft, Bewegung und gute Gespräche. Einfach mit „Bin dabei“ anmelden.</p>
+          <p>Gemeinsam durchs Ried – frische Luft, Bewegung und gute Gespräche. Einfach mit „Ich mache mit!“ anmelden.</p>
           <p class="ried-place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg> Treffpunkt Haupteingang</p>
           <div class="participants-box" data-participants="ried-wanderung"></div>
           <div class="join-row">
-            <button type="button" class="btn" data-signup-btn="ried-wanderung" aria-pressed="false">Bin dabei</button>
+            <button type="button" class="btn" data-signup-btn="ried-wanderung" aria-pressed="false">Ich mache mit!</button>
             <span class="small muted" data-signup-note="ried-wanderung" role="status"></span>
           </div>
         </div>
@@ -2072,7 +2072,7 @@
           <p class="band-contact">Kontakt: <b>Dieter Maier</b>, Therapeut / Musiker</p>
           <div class="participants-box" data-participants="patientenband"></div>
           <div class="join-row">
-            <button type="button" class="btn" data-signup-btn="patientenband" aria-pressed="false">Bin dabei</button>
+            <button type="button" class="btn" data-signup-btn="patientenband" aria-pressed="false">Ich mache mit!</button>
             <span class="small muted" data-signup-note="patientenband" role="status"></span>
           </div>
         </div>
@@ -6289,7 +6289,7 @@
       var eventKey = btn.getAttribute("data-signup-btn");
       var mine = mySignup(eventKey);
       btn.setAttribute("aria-pressed", mine ? "true" : "false");
-      btn.textContent = mine ? "✓ Angemeldet – abmelden" : (btn.getAttribute("data-signup-label") || "Bin dabei");
+      btn.textContent = mine ? "✓ Angemeldet – abmelden" : (btn.getAttribute("data-signup-label") || "Ich mache mit!");
       btn.classList.toggle("secondary", !!mine);
     });
     document.querySelectorAll("[data-signup-select]").forEach(function (sel) {
@@ -7070,12 +7070,15 @@
       var minute = wish ? Number(wish[2]) : 0;
       var sportName = detail.split("·")[0].trim();
       if (!sportName || /^ab\s/i.test(sportName)) sportName = slot.sports[0];
+      var endMatch = slot.time.match(/(\d{1,2}):(\d{2})\s*Uhr\s*$/);
+      var endHour = endMatch ? Number(endMatch[1]) : 20;
+      var endMinute = endMatch ? Number(endMatch[2]) : 0;
       var sport = signupOccurrence(
-        created, WEEKDAYS.indexOf(slot.day), hour, minute, 20, 0);
+        created, WEEKDAYS.indexOf(slot.day), hour, minute, endHour, endMinute);
       function pad(n) { return (n < 10 ? "0" : "") + n; }
       return {
         key: key, title: sportName + " in der Sporthalle",
-        detail: "Sport am Abend · Sportzeit 18:00–20:00 Uhr",
+        detail: (slot.starts[0] < "12:00" ? "Sport am Tag" : "Sport am Abend") + " · Sportzeit " + slot.time,
         when: sport.when, until: sport.until,
         timeLabel: "ab " + pad(hour) + ":" + pad(minute) + " Uhr"
       };
@@ -7191,15 +7194,16 @@
     box.appendChild(list);
   }
 
-  /* ---------- Sportzeiten (heute oben, jeden Tag 18:00–20:00 Uhr) ---------- */
+  /* ---------- Sportzeiten (heute oben; abends ab 18:00 Uhr, Wochenende auch tagsüber) ---------- */
   var SPORT = [
     { key: "sport-mo-1900", day: "Montag", time: "18:00–20:00 Uhr", what: "Tischtennis / Badminton / Spikeball", sports: ["Tischtennis", "Badminton", "Spikeball"], starts: ["18:00", "18:30", "19:00", "19:30", "20:00"] },
     { key: "sport-di-1900-volleyball", day: "Dienstag", time: "18:00–20:00 Uhr", what: "Volleyball", sports: ["Volleyball"], starts: ["18:00", "18:30", "19:00", "19:30", "20:00"] },
     { key: "sport-mi-1900", day: "Mittwoch", time: "18:00–20:00 Uhr", what: "Tischtennis / Badminton / Spikeball", sports: ["Tischtennis", "Badminton", "Spikeball"], starts: ["18:00", "18:30", "19:00", "19:30", "20:00"] },
     { key: "sport-do-1900-volleyball", day: "Donnerstag", time: "18:00–20:00 Uhr", what: "Volleyball mit V. Merwerth", sports: ["Volleyball"], starts: ["18:00", "18:30", "19:00", "19:30", "20:00"] },
     { key: "sport-fr-1900", day: "Freitag", time: "18:00–20:00 Uhr", what: "Tischtennis / Badminton / Spikeball", sports: ["Tischtennis", "Badminton", "Spikeball"], starts: ["18:00", "18:30", "19:00", "19:30", "20:00"] },
-    { key: "sport-sa-1900", day: "Samstag", time: "18:00–20:00 Uhr", what: "Tischtennis / Badminton / Spikeball", sports: ["Tischtennis", "Badminton", "Spikeball"], starts: ["18:00", "18:30", "19:00", "19:30", "20:00"] },
-    { key: "sport-so-1900-volleyball", day: "Sonntag", time: "18:00–20:00 Uhr", what: "Volleyball", sports: ["Volleyball"], starts: ["18:00", "18:30", "19:00", "19:30", "20:00"] }
+    { key: "sport-sa-1900", day: "Samstag", time: "09:00–21:00 Uhr", what: "Badminton / Tischtennis / Spikeball", sports: ["Badminton", "Tischtennis", "Spikeball"], starts: ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00"] },
+    { key: "sport-so-tag", day: "Sonntag", time: "09:00–18:00 Uhr", what: "Badminton / Tischtennis / Spikeball", sports: ["Badminton", "Tischtennis", "Spikeball"], starts: ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"] },
+    { key: "sport-so-1900-volleyball", day: "Sonntag", time: "18:00–21:00 Uhr", what: "Volleyball", sports: ["Volleyball"], starts: ["18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00"] }
   ];
   function renderSport() {
     var todayBox = document.getElementById("sport-today-list");
@@ -7214,11 +7218,9 @@
     orderedDays.forEach(function (day) {
       var slots = SPORT.filter(function (s) { return s.day === day; });
       if (!slots.length) return;
-      /* Jeden Tag gleich: Sport 18:00–20:00 Uhr, auch am Wochenende */
+      /* Slots eines Tages chronologisch (z. B. Sonntag: tagsüber vor abends) */
       slots.sort(function (a, b) {
-        var aEvening = a.time.indexOf("18:00") === 0 ? 0 : 1;
-        var bEvening = b.time.indexOf("18:00") === 0 ? 0 : 1;
-        return aEvening - bEvening;
+        return a.starts[0] < b.starts[0] ? -1 : (a.starts[0] > b.starts[0] ? 1 : 0);
       });
       var dayCard = el("div", "sport-day" + (day === todayName ? " today" : ""));
       var head = el("button", "sport-day-head");
