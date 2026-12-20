@@ -23,9 +23,9 @@
      --accent-bright ist das leuchtende Schild-Orange für große Flächen. */
   :root{
     color-scheme:light;
-    --bg:#f4edde; --surface:#fbf7ec; --surface-alt:#ede3cc;
-    --text:#1b2a3d; --dim:#5f5643; --border:#dccda9;
-    --accent:#b45309; --accent-bright:#f07d1a;
+    --bg:#ffffff; --surface:#ffffff; --surface-alt:#eef3f9;
+    --text:#1b2a3d; --dim:#5d6b7a; --border:#dde3ec;
+    --accent:#f07d1a; --accent-bright:#f07d1a;
     --on-accent:#ffffff; --on-accent-bright:#221503;
     --heading:#1f4e9c; --highlight:#ffc400; --info:#1f4e9c;
     --warn-bg:#fdf0d5; --warn-text:#7c4a03; --warn-border:#e5c26b;
@@ -39,20 +39,20 @@
     --soft-blue:var(--surface-alt); --soft-orange:#fdeeda; --soft-yellow:var(--warn-bg);
     --crisis-bg:var(--warn-bg); --orange:var(--accent-bright); --orange-dark:var(--accent);
     --blue:var(--heading); --yellow:var(--highlight); --red:var(--danger);
-    --outside:#e9e2d4;
+    --outside:#e8edf3;
   }
   html[data-theme="dark"]{
     color-scheme:dark;
-    --bg:#101a29; --surface:#182636; --surface-alt:#22344d;
-    --text:#eef3fa; --dim:#a9bccd; --border:#2e4258;
-    --accent:#e07b12; --accent-bright:#f07d1a;
+    --bg:#0a1a2c; --surface:#132c48; --surface-alt:#1d3a5c;
+    --text:#eef3fa; --dim:#9db2c6; --border:#2b4a6b;
+    --accent:#f07d1a; --accent-bright:#f07d1a;
     --on-accent:#221503; --on-accent-bright:#221503;
-    --heading:#9dbfef; --highlight:#ffc400; --info:#9dbfef;
+    --heading:#dce9f7; --highlight:#ffc400; --info:#9dbfef;
     --warn-bg:#3a2d10; --warn-text:#f5d78a; --warn-border:#8a6d2a;
     --danger:#f0977c; --green:#7fc98a;
     --shadow-sm:0 1px 3px rgba(0,0,0,.35);
     --shadow-nav:0 -4px 20px rgba(0,0,0,.45);
-    --soft-orange:#3a2a1a; --outside:#070d16;
+    --soft-orange:#3a2a1a; --outside:#06121f;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -204,7 +204,7 @@
     flex:none;width:24px;height:24px;border-radius:50%;background:var(--info);color:#fff;
     font-weight:800;display:grid;place-items:center;font-size:14px;margin-top:1px;
   }
-  html[data-theme="dark"] .note-box .i{color:#101a29}
+  html[data-theme="dark"] .note-box .i{color:#0a1a2c}
   .note-box p{margin:0}
   .info-btn{
     display:inline-grid;place-items:center;width:44px;height:44px;min-height:44px;flex:none;
@@ -841,7 +841,7 @@
     flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
     background:var(--heading);color:#fff;font-weight:800;
   }
-  html[data-theme="dark"] .building-list-nr{color:#101a29}
+  html[data-theme="dark"] .building-list-nr{color:#0a1a2c}
   .building-list-btn[aria-pressed="true"] .building-list-nr{
     background:var(--accent-bright);color:var(--on-accent-bright);
   }
@@ -1074,7 +1074,7 @@
   }
   .channel-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
   .chat-messages{display:grid;gap:3px;margin-bottom:16px;background:#ECE5DD;border-radius:16px;padding:14px 10px}
-  html[data-theme="dark"] .chat-messages{background:#20262e}
+  html[data-theme="dark"] .chat-messages{background:#0e2338}
   .msg{display:flex;justify-content:flex-start;align-items:flex-start;gap:6px;margin-top:2px}
   .msg.own{justify-content:flex-end}
   .bubble{
