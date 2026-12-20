@@ -1618,7 +1618,8 @@
   .pf-tool-sep{width:1px;height:22px;background:var(--border);margin:0 2px}
   .pf-editor{min-height:130px;border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--surface);color:inherit}
   .pf-editor:empty:before{content:attr(data-placeholder);color:var(--dim)}
-  .konsole-ico{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--accent);font-size:16px;margin-right:8px;vertical-align:-7px}
+  .konsole-ico{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--accent);font-size:14px;margin-right:8px;vertical-align:-6px}
+  .konsole-info{margin:2px 0 6px;font-size:.8rem;font-weight:400;color:var(--dim);line-height:1.35}
   .konsole-editor{min-height:120px}
   .txt-gross{font-size:1.22em}
   .txt-klein{font-size:.86em}
@@ -2767,6 +2768,7 @@
 
         <section class="card konsole-box" aria-label="Neuer Beitrag für Aktuelles">
           <h3><span class="konsole-ico" aria-hidden="true">📝</span>Neuer Beitrag für „Aktuelles“</h3>
+          <p class="konsole-info">Erscheint sofort für alle in „Aktuelles“ – auf Wunsch mit Foto und Push an alle.</p>
           <label for="konsole-thema">Worum geht es? (kurz beschreiben)</label>
           <textarea id="konsole-thema" rows="3" placeholder="z. B. Morgen fällt die Ried-Wanderung wegen Regen aus, Ersatztermin nächsten Sonntag"></textarea>
           <label for="konsole-kategorie">Art</label>
@@ -2820,6 +2822,7 @@
 
         <section class="card konsole-box" aria-label="Tages-Hinweis">
           <h3><span class="konsole-ico" aria-hidden="true">📌</span>Tages-Hinweis (gilt nur heute)</h3>
+          <p class="konsole-info">Kurzer Hinweis oben in „Aktuelles“, gilt nur heute.</p>
           <label for="konsole-bereich">Bereich</label>
           <select id="konsole-bereich">
             <option value="allgemein">Allgemein (Aktuelles)</option>
@@ -2838,6 +2841,7 @@
 
         <section class="card konsole-box" aria-label="Speiseplan">
           <h3><span class="konsole-ico" aria-hidden="true">🍽️</span>Speiseplan</h3>
+          <p class="konsole-info">Ein hochgeladenes Foto ersetzt die Anzeige in „Mein Speiseplan“.</p>
           <p class="view-sub">Foto des neuen Wochenplans hochladen – es ersetzt in „Mein Speiseplan“ die eingebaute Tagesliste. Ohne Foto gilt der eingebaute Plan.</p>
           <label for="speiseplan-label">Bezeichnung (z. B. KW 52 · 21.–27.12.2026)</label>
           <input type="text" id="speiseplan-label" placeholder="z. B. KW 52 · 21.–27.12.2026">
@@ -2852,6 +2856,7 @@
 
         <section class="card konsole-box" aria-label="Abwesenheiten">
           <h3><span class="konsole-ico" aria-hidden="true">🚶</span>Abwesenheiten (Laufschrift)</h3>
+          <p class="konsole-info">Die Namen laufen nur am gewählten Tag oben in „Aktuelles“ mit.</p>
           <p class="view-sub">Namen der Mitarbeiter, die heute nicht im Haus sind – sie erscheinen in der Laufschrift unter „Aktuelles“. Namen mit Komma trennen. Für morgen kannst du die Namen schon heute eintragen, sie erscheinen erst morgen.</p>
           <label for="abwesenheit-datum">Tag</label>
           <input type="date" id="abwesenheit-datum">
@@ -2866,6 +2871,7 @@
 
         <section class="card konsole-box" aria-label="Entlassungen">
           <h3><span class="konsole-ico" aria-hidden="true">🚪</span>Entlassungen</h3>
+          <p class="konsole-info">Das Konto wird am Entlassungstag gelöscht – Nachname und Briefkastennummer genügen.</p>
           <h4 style="margin:4px 0 6px">Entlassung melden</h4>
           <p class="view-sub">Patient wird entlassen? Trage Nachname und Briefkastennummer ein. Das Konto wird am Entlassungstag gelöscht, die Briefkastennummer wird frei. Bestätigung kommt per E-Mail an info@ringgengo.de und als System-Nachricht in dein Postfach. Alternativ: E-Mail an info@ringgengo.de mit Betreff „Entlassungen“ und Nachname + Briefkastennummer im Text.</p>
           <label for="entlassung-nachname">Nachname des Patienten</label>
@@ -2884,6 +2890,7 @@
 
         <section class="card konsole-box" aria-label="Code-Zuordnung">
           <h3><span class="konsole-ico" aria-hidden="true">🔑</span>Code-Zuordnung (Patienten)</h3>
+          <p class="konsole-info">Zeigt, welcher Patient sich mit welchem Code registriert hat.</p>
           <p class="view-sub">Welcher Einladungscode gehört zu welchem Patienten – immer aktuell aus der Datenbank. Entlassene Patienten bleiben mit Entlassungsdatum sichtbar.</p>
           <label for="zuordnung-suche">Suchen (Code oder Name)</label>
           <input type="text" id="zuordnung-suche" placeholder="z. B. RG- oder Sugier" autocomplete="off">
@@ -2905,6 +2912,7 @@
 
         <section class="card konsole-box" aria-label="Veröffentlichte Beiträge und Hinweise">
           <h3 id="konsole-liste-titel"><span class="konsole-ico" aria-hidden="true">🗂️</span>Alle Beiträge &amp; Hinweise</h3>
+          <p class="konsole-info">Veröffentlichte Beiträge und Hinweise bearbeiten oder löschen.</p>
           <ul class="konsole-list" id="konsole-liste"></ul>
           <p class="status" id="konsole-liste-status" role="status" aria-live="polite"></p>
         </section>
@@ -7839,7 +7847,7 @@
       var body = el("div", "konsole-body");
       body.hidden = true;
       var node = h.nextSibling;
-      while (node) { var next = node.nextSibling; body.appendChild(node); node = next; }
+      while (node) { var next = node.nextSibling; if (!(node.classList && node.classList.contains("konsole-info"))) body.appendChild(node); node = next; }
       box.appendChild(body);
       h.classList.add("konsole-toggle");
       h.setAttribute("role", "button");
