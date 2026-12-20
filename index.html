@@ -1413,6 +1413,9 @@
   .daily-list::-webkit-scrollbar{display:none}
   .daily-list .media-card{flex:0 0 min(100%,480px);scroll-snap-align:start}
   .swipe-hint{margin:0 0 20px;color:var(--dim);font-size:13.5px;text-align:center}
+  .swipe-arrow{display:inline-block;margin-right:7px;color:var(--accent-bright);font-weight:700;animation:swipe-nudge 1.8s ease-in-out infinite}
+  @keyframes swipe-nudge{0%,55%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}}
+  @media (prefers-reduced-motion:reduce){.swipe-arrow{animation:none}}
   .media-card{margin-bottom:0}
   .media-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
   .media-icon{
@@ -3089,7 +3092,7 @@
       <div class="filter-row tips-type-filter" id="tips-type-filters" role="group" aria-label="Nach Art filtern: Presse, Video oder Podcast"></div>
         <p class="daily-date" id="tips-today-date"></p>
       <div class="daily-list" id="tips-daily" aria-label="Auswahl für heute"></div>
-      <p class="swipe-hint">Nach links wischen, um alle Angebote zu sehen</p>
+      <p class="swipe-hint"><span class="swipe-arrow" aria-hidden="true">←</span>Nach links wischen, um alle Angebote zu sehen</p>
 
       <details class="card crisis-card crisis-details" aria-label="Hilfe in Krisen">
         <summary class="crisis-summary">
