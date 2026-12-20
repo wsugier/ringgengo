@@ -1407,9 +1407,12 @@
     font-family:"Iowan Old Style",Palatino,Georgia,serif;color:var(--heading);
     font-size:28px;line-height:1.15;margin:0;
   }
-  .daily-date{margin:4px 0 0;color:var(--dim);font-weight:600}
+  .daily-date{margin:4px 0 0;color:var(--dim);font-weight:600;font-size:13.5px}
   .daily-note{margin:6px 0 0;color:var(--dim);font-size:15px}
-  .daily-list{display:grid;gap:14px;margin-bottom:20px}
+  .daily-list{display:flex;gap:14px;margin-bottom:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+  .daily-list::-webkit-scrollbar{display:none}
+  .daily-list .media-card{flex:0 0 min(100%,480px);scroll-snap-align:start}
+  .swipe-hint{margin:0 0 20px;color:var(--dim);font-size:13.5px;text-align:center}
   .media-card{margin-bottom:0}
   .media-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
   .media-icon{
@@ -1432,6 +1435,7 @@
   .media-action .btn-ico{display:inline-flex;flex:none}
   .media-action .btn-ico svg{width:21px;height:21px}
   .tips-type-filter{margin:0 0 14px}
+  .tips-type-filter .filter-btn{padding:6px 13px;min-height:36px;font-size:14px}
   .collection-head{margin:26px 0 6px}
   .collection-head h3{
     font-family:"Iowan Old Style",Palatino,Georgia,serif;color:var(--heading);
@@ -3093,9 +3097,9 @@
           <button type="button" class="close-info" id="tips-daily-info-close">× Schließen</button>
         </div>
         <p class="daily-date" id="tips-today-date"></p>
-        <p class="daily-note">Jeden Tag frisch für dich: eine Doku zum Lesen, ein Video zum Schauen und ein Podcast zum Hören. Morgen gibt es die nächste Ausgabe.</p>
       </div>
       <div class="daily-list" id="tips-daily" aria-label="Auswahl für heute"></div>
+      <p class="swipe-hint">Nach links wischen, um alle Angebote zu sehen</p>
 
       <details class="card crisis-card crisis-details" aria-label="Hilfe in Krisen">
         <summary class="crisis-summary">
@@ -9737,9 +9741,9 @@
     var now = new Date();
     if (dateBox) {
       try {
-        dateBox.textContent = now.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        dateBox.textContent = "Ausgabe: " + now.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
       } catch (e) {
-        dateBox.textContent = now.getDate() + "." + (now.getMonth() + 1) + "." + now.getFullYear();
+        dateBox.textContent = "Ausgabe: " + now.getDate() + "." + (now.getMonth() + 1) + "." + now.getFullYear();
       }
     }
     var dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
