@@ -330,6 +330,13 @@
     .ticker-copy[aria-hidden="true"]{display:none}
   }
   /* Wetter-Karte Wilhelmsdorf (kompakt, alle Angaben bleiben) */
+  #boot-splash{position:fixed;inset:0;z-index:3000;background:#0a1a2c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .35s ease}
+  #boot-splash.done{opacity:0;pointer-events:none}
+  .boot-mark{width:84px;height:84px}
+  .boot-logo{font-size:1.9rem;font-weight:800}
+  .boot-logo span{color:#F07D1A}
+  .boot-spinner{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.16);border-top-color:#F07D1A;animation:bootspin .9s linear infinite}
+  @keyframes bootspin{to{transform:rotate(360deg)}}
   .install-banner{display:flex;align-items:center;gap:10px;background:#1F4E9C;color:#fff;border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:14px;line-height:1.4}
   .install-banner-text{flex:1}
   .install-banner-btn{background:var(--accent);color:var(--on-accent-bright);border:0;border-radius:10px;padding:8px 12px;font-weight:700;white-space:nowrap}
@@ -1683,6 +1690,12 @@
     </symbol>
   </defs>
 </svg>
+
+<div id="boot-splash" role="status" aria-label="RinggenGO! lädt">
+  <svg class="boot-mark" aria-hidden="true"><use href="#ringgengo-logo"/></svg>
+  <div class="boot-logo">Ringgen<span>GO!</span></div>
+  <div class="boot-spinner" aria-hidden="true"></div>
+</div>
 
 <div class="app">
   <header class="top">
@@ -3446,6 +3459,23 @@
 
   var client = null;
   var currentUser = null;
+  /* Startbild: bleibt sichtbar, bis die Anmeldung entschieden und die
+     ersten Inhalte geladen sind – gegen das Blinken beim App-Start
+     (Wojtek, 20.12.). Mindestens 1,4 s, Notausgang nach 5 s. */
+  var bootStart = Date.now();
+  var bootDone = false;
+  function hideBootSplash() {
+    if (bootDone) return;
+    bootDone = true;
+    var splash = document.getElementById("boot-splash");
+    if (!splash) return;
+    var wait = Math.max(0, 1400 - (Date.now() - bootStart));
+    setTimeout(function () {
+      splash.classList.add("done");
+      setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 400);
+    }, wait);
+  }
+  setTimeout(hideBootSplash, 5000);
   var currentView = "chat";
   var currentChannel = "allgemein";
   var entriesLoadedFor = null;
@@ -9678,6 +9708,7 @@
     renderSignups();
     renderKitchen();
     if (wasLoggedIn) window.scrollTo(0, 0);
+    hideBootSplash();
   }
   function showLoggedIn(user) {
     var sameUser = currentUser && currentUser.id === user.id;
@@ -9689,7 +9720,8 @@
     renderKonto();
     loadAbsences();
     setupRealtime();
-    loadDynamicContent();
+    var dynPromise = loadDynamicContent();
+    if (document.getElementById("boot-splash")) dynPromise.then(hideBootSplash, hideBootSplash);
     if (postfachFor && postfachFor !== user.id) resetPostfach();
     document.getElementById("view-auth").hidden = true;
     bottomNav.hidden = false;
@@ -9799,6 +9831,7 @@
   function showLockScreen() {
     var scr = document.getElementById("lock-screen");
     if (scr) scr.hidden = false;
+    hideBootSplash();
   }
   function hideLockScreen() {
     var scr = document.getElementById("lock-screen");
