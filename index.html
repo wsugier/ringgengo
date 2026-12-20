@@ -1428,6 +1428,10 @@
   .media-card p{margin:0 0 10px}
   .media-source{color:var(--dim);font-size:15px;margin:0 0 12px}
   .media-source b{color:var(--text)}
+  .media-action{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;padding:13px 18px;margin-top:4px;font-size:17px;font-weight:700;border-radius:12px}
+  .media-action .btn-ico{display:inline-flex;flex:none}
+  .media-action .btn-ico svg{width:21px;height:21px}
+  .tips-type-filter{margin:0 0 14px}
   .collection-head{margin:26px 0 6px}
   .collection-head h3{
     font-family:"Iowan Old Style",Palatino,Georgia,serif;color:var(--heading);
@@ -3078,6 +3082,7 @@
 
     <!-- ===== Tipps ===== -->
     <section id="view-tipps" data-view="tipps" aria-label="Magazin" hidden>
+      <div class="filter-row tips-type-filter" id="tips-type-filters" role="group" aria-label="Nach Art filtern: Presse, Video oder Podcast"></div>
       <div class="daily-head">
         <div class="title-row">
           <h3>Dein Magazin für heute</h3>
@@ -9715,7 +9720,8 @@
     source.appendChild(document.createTextNode("Quelle: "));
     source.appendChild(el("b", "", item.source));
     article.appendChild(source);
-    var link = el("a", "btn ghost small-btn", TYPE_ACTION[item.type] + " \u2197");
+    var link = el("a", "btn ghost media-action");
+    link.innerHTML = '<span class="btn-ico">' + TYPE_ICON[item.type] + "</span>" + TYPE_ACTION[item.type] + " \u2197";
     link.href = item.url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
@@ -9768,6 +9774,7 @@
   if (!collectionBox || !filtersBox) return;
 
   var activeTheme = "Alle";
+  var activeType = "alle";
   var sorted = ALL.slice().sort(function (a, b) {
     var byTheme = THEMES.indexOf(a.theme) - THEMES.indexOf(b.theme);
     if (byTheme !== 0) return byTheme;
@@ -9785,6 +9792,7 @@
     var query = normalize(searchInput ? searchInput.value.trim() : "");
     var hits = sorted.filter(function (item) {
       if (activeTheme !== "Alle" && item.theme !== activeTheme) return false;
+      if (activeType !== "alle" && item.type !== activeType) return false;
       if (!query) return true;
       var haystack = normalize(item.title + " " + item.text + " " + item.theme + " " + item.source + " " +
         (item.type === "info" ? "info artikel lesen" : item.type === "video" ? "video youtube ansehen" : "podcast spotify anhoeren"));
@@ -9812,6 +9820,27 @@
     });
     filtersBox.appendChild(btn);
   });
+  var typeFiltersBox = document.getElementById("tips-type-filters");
+  if (typeFiltersBox) {
+    [["alle", "Alle"], ["info", "Presse"], ["video", "Video"], ["podcast", "Podcast"]].forEach(function (pair) {
+      var tbtn = el("button", "filter-btn", pair[1]);
+      tbtn.type = "button";
+      tbtn.setAttribute("aria-pressed", pair[0] === activeType ? "true" : "false");
+      tbtn.addEventListener("click", function () {
+        activeType = pair[0];
+        typeFiltersBox.querySelectorAll(".filter-btn").forEach(function (other) {
+          other.setAttribute("aria-pressed", other === tbtn ? "true" : "false");
+        });
+        if (dailyBox) {
+          dailyBox.querySelectorAll(".media-card").forEach(function (c) {
+            c.style.display = (activeType === "alle" || c.getAttribute("data-type") === activeType) ? "" : "none";
+          });
+        }
+        render();
+      });
+      typeFiltersBox.appendChild(tbtn);
+    });
+  }
   if (searchInput) searchInput.addEventListener("input", render);
   render();
 })();
