@@ -995,6 +995,7 @@
   .office-name{flex:1;min-width:160px}
   .office-house{color:var(--dim);font-size:13.5px}
   .office-today-tag{color:var(--accent);font-weight:800;font-size:12.5px}
+  .office-notice{font-size:18px;font-weight:700;line-height:1.45;color:#d43a2f;border:1.5px solid #d43a2f;border-radius:10px;padding:12px 14px;margin:0 0 16px;background:color-mix(in srgb,#d43a2f 10%,transparent)}
   .phone-grid{display:grid;gap:12px}
   @media (min-width:440px){.phone-grid{grid-template-columns:1fr 1fr}}
   .phone-tile{
@@ -4413,18 +4414,18 @@
 
   /* ---------- Patientenbeauftragte und Ämter ---------- */
   var FITNESS_OFFICERS = [
-    { day: 0, label: "Montag", name: "W., B.", house: "Saar 441" },
-    { day: 1, label: "Dienstag", name: "M., M.", house: "Baden 112" },
-    { day: 2, label: "Mittwoch", name: "L., P.", house: "Saar 432" },
-    { day: 3, label: "Donnerstag", name: "Z., D.", house: "Württemberg 221" },
-    { day: 4, label: "Freitag Nachmittag", name: "L., C.", house: "Schwaben 715" },
-    { day: 4, label: "Freitag Abend", name: "O., M.", house: "Mainau 12228" },
-    { day: 5, label: "Samstag Nachmittag", name: "F., J.-L.", house: "Franken 627" },
-    { day: 5, label: "Samstag Abend", name: "S., C.", house: "Mainau 12123" },
-    { day: 6, label: "Sonntag Nachmittag", name: "E., M.", house: "Baden 124" },
-    { day: 6, label: "Sonntag Abend", name: "S., H.", house: "Mainau 12227" },
-    { day: -1, label: "Springer", name: "G., A.", house: "Saar 423" },
-    { day: -1, label: "Springer", name: "H., M.", house: "Pfalz 321" }
+    { day: 0, label: "Montag", name: "W., B.", house: "Saar" },
+    { day: 1, label: "Dienstag", name: "M., M.", house: "Baden" },
+    { day: 2, label: "Mittwoch", name: "L., P.", house: "Saar" },
+    { day: 3, label: "Donnerstag", name: "Z., D.", house: "Württemberg" },
+    { day: 4, label: "Freitag Nachmittag", name: "L., C.", house: "Schwaben" },
+    { day: 4, label: "Freitag Abend", name: "O., M.", house: "Mainau" },
+    { day: 5, label: "Samstag Nachmittag", name: "F., J.-L.", house: "Franken" },
+    { day: 5, label: "Samstag Abend", name: "S., C.", house: "Mainau" },
+    { day: 6, label: "Sonntag Nachmittag", name: "E., M.", house: "Baden" },
+    { day: 6, label: "Sonntag Abend", name: "S., H.", house: "Mainau" },
+    { day: -1, label: "Springer", name: "G., A.", house: "Saar" },
+    { day: -1, label: "Springer", name: "H., M.", house: "Pfalz" }
   ];
   var PATIENT_OFFICES = [
     { role: "Spiele-Amt", people: ["Herr S. (Hs. Saar)", "Herr R. (Hs. Pfalz)"] },
@@ -4455,6 +4456,7 @@
     if (!wrap) return;
     var today = berlinNow().day;
     wrap.innerHTML = "";
+    wrap.appendChild(el("p", "office-notice", "Wichtige Info: Die echten Daten der Patienten, die für die Ämter und Aufgaben auf dieser Seite verantwortlich sind, werden im Moment aus Datenschutzgründen nur stark verkürzt gezeigt – die datenschutzrechtliche Klärung steht noch aus. Diese Seite ist in Bearbeitung und wird demnächst in vollem Umfang verfügbar sein."));
     function group(title, stand) {
       var g = el("div", "office-group");
       g.appendChild(el("h4", "", title));
