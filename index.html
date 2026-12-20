@@ -1616,6 +1616,8 @@
   .post-rich p{margin:0 0 8px}
   .post-rich p:last-child{margin-bottom:0}
   .konsole-font-sel{height:36px;border:1px solid var(--border);background:var(--surface);border-radius:10px;color:inherit;padding:0 8px;font-size:.9rem}
+  .speiseplan-img{width:100%;height:auto;border-radius:12px;display:block}
+  .konsole-check{display:flex;align-items:center;gap:8px;margin:10px 0 2px;font-size:.95rem}
   .pf-attach-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .pf-attach-btn{cursor:pointer}
   .pf-attach-preview{max-height:150px;border-radius:12px;margin-top:8px}
@@ -2787,6 +2789,7 @@
           <input type="file" id="konsole-foto" accept="image/*">
           <p class="status" id="konsole-foto-info" role="status" aria-live="polite"></p>
           <label id="konsole-foto-loeschen-wrap" hidden><input type="checkbox" id="konsole-foto-loeschen"> Vorhandenes Foto entfernen</label>
+          <label class="konsole-check"><input type="checkbox" id="konsole-push"> Per Push an alle schicken (Benachrichtigung aufs Handy, nur bei neuen Beiträgen)</label>
           <div class="konsole-actions">
             <button type="button" class="btn" id="konsole-veroeffentlichen">Beitrag veröffentlichen</button>
             <button type="button" class="btn ghost" id="konsole-abbrechen" hidden>Bearbeiten abbrechen</button>
@@ -2810,6 +2813,20 @@
             <button type="button" class="btn" id="konsole-hinweis-senden">Hinweis für heute veröffentlichen</button>
           </div>
           <p class="status" id="konsole-hinweis-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="card konsole-box" aria-label="Speiseplan">
+          <h3><span class="konsole-ico" aria-hidden="true">🍽️</span>Speiseplan</h3>
+          <p class="view-sub">Foto des neuen Wochenplans hochladen – es ersetzt in „Mein Speiseplan“ die eingebaute Tagesliste. Ohne Foto gilt der eingebaute Plan.</p>
+          <label for="speiseplan-label">Bezeichnung (z. B. KW 52 · 21.–27.12.2026)</label>
+          <input type="text" id="speiseplan-label" placeholder="z. B. KW 52 · 21.–27.12.2026">
+          <label for="speiseplan-foto">Foto des Speiseplans</label>
+          <input type="file" id="speiseplan-foto" accept="image/*">
+          <div class="konsole-actions">
+            <button type="button" class="btn" id="speiseplan-senden">Speiseplan veröffentlichen</button>
+            <button type="button" class="btn ghost" id="speiseplan-entfernen" hidden>Foto entfernen</button>
+          </div>
+          <p class="status" id="speiseplan-status" role="status" aria-live="polite"></p>
         </section>
 
         <section class="card konsole-box" aria-label="Abwesenheiten">
@@ -3023,7 +3040,10 @@
           <p>Hier siehst du den Speiseplan der Woche: die Gerichte zum Mittagessen, das Abendessen und die Öffnungszeiten des Speisesaals.</p>
           <button type="button" class="close-info" id="kitchen-info-close">× Schließen</button>
         </div>
-        <p class="view-sub">Speiseplan KW 51 · 14.–20.12.2026</p>
+        <p class="view-sub" id="speiseplan-titel">Speiseplan KW 51 · 14.–20.12.2026</p>
+        <div class="card" id="speiseplan-foto-card" hidden>
+          <img id="speiseplan-foto-img" class="speiseplan-img" alt="Speiseplan der Woche">
+        </div>
 
         <details class="card hours-card hours-details">
           <summary>
@@ -3052,7 +3072,7 @@
         </details>
 
 
-        <div class="card">
+        <div class="card" id="menu-card">
           <div class="day-tabs" role="group" aria-label="Wochentag für den Speiseplan wählen" id="day-tabs"></div>
           <div id="menu-day"></div>
         </div>
@@ -7942,6 +7962,7 @@
       document.getElementById("konsole-foto-info").textContent = "";
       document.getElementById("konsole-foto-loeschen-wrap").hidden = true;
       document.getElementById("konsole-foto-loeschen").checked = false;
+      document.getElementById("konsole-push").checked = false;
       document.getElementById("konsole-veroeffentlichen").textContent = "Beitrag veröffentlichen";
       document.getElementById("konsole-abbrechen").hidden = true;
     }
@@ -8001,7 +8022,13 @@
         return q.then(function (res) {
           pubBtn.disabled = false;
           if (res.error) { status.textContent = "Speichern fehlgeschlagen: " + res.error.message; return; }
-          status.textContent = konsoleEditId ? "Änderungen gespeichert – der Beitrag ist aktualisiert." : "Beitrag veröffentlicht – er steht jetzt in „Aktuelles“.";
+          var wasEdit = !!konsoleEditId;
+          var pushWanted = document.getElementById("konsole-push").checked;
+          status.textContent = wasEdit ? "Änderungen gespeichert – der Beitrag ist aktualisiert." : "Beitrag veröffentlicht – er steht jetzt in „Aktuelles“.";
+          if (!wasEdit && pushWanted) {
+            notifyPush({ kind: "beitrag", title: titel });
+            status.textContent = "Beitrag veröffentlicht und Push an alle gesendet.";
+          }
           resetPostForm();
           document.getElementById("konsole-beitrag-status").textContent = status.textContent;
           loadDynamicContent();
@@ -8011,6 +8038,55 @@
         status.textContent = "Foto-Upload fehlgeschlagen: " + (err && err.message ? err.message : err);
       });
     });
+
+    /* Speiseplan-Foto (Admin) */
+    function refreshSpeiseplanKonsole() {
+      if (!client) return;
+      client.from("speiseplan").select("*").order("created_at", { ascending: false }).limit(1).then(function (res) {
+        var row = res.data && res.data[0];
+        var rm = document.getElementById("speiseplan-entfernen");
+        var st = document.getElementById("speiseplan-status");
+        if (rm) rm.hidden = !row;
+        if (st && row) st.textContent = "Aktuell aktiv: " + (row.label || "Speiseplan-Foto") + " (" + fmtDate(row.created_at) + ").";
+      }).catch(function () {});
+    }
+    var spBtn = document.getElementById("speiseplan-senden");
+    if (spBtn) spBtn.addEventListener("click", function () {
+      var st = document.getElementById("speiseplan-status");
+      var fileInput = document.getElementById("speiseplan-foto");
+      var file = fileInput.files[0] || null;
+      if (!file) { st.textContent = "Bitte zuerst ein Foto wählen."; return; }
+      if (file.size > 8 * 1024 * 1024) { st.textContent = "Das Foto ist zu groß (max. 8 MB)."; return; }
+      spBtn.disabled = true;
+      st.textContent = "Foto wird hochgeladen …";
+      uploadPostPhoto(file).then(function (url) {
+        return client.from("speiseplan").insert({ image_url: url, label: document.getElementById("speiseplan-label").value.trim() || null, created_by: currentUser.id });
+      }).then(function (res) {
+        spBtn.disabled = false;
+        if (res.error) { st.textContent = "Speichern fehlgeschlagen: " + res.error.message; return; }
+        st.textContent = "Speiseplan veröffentlicht – er steht jetzt in „Mein Speiseplan“.";
+        fileInput.value = "";
+        loadSpeiseplan();
+        refreshSpeiseplanKonsole();
+      }).catch(function (err) {
+        spBtn.disabled = false;
+        st.textContent = "Upload fehlgeschlagen: " + (err && err.message ? err.message : err);
+      });
+    });
+    var spRm = document.getElementById("speiseplan-entfernen");
+    if (spRm) spRm.addEventListener("click", function () {
+      var st = document.getElementById("speiseplan-status");
+      client.from("speiseplan").select("id").order("created_at", { ascending: false }).limit(1).then(function (res) {
+        var row = res.data && res.data[0];
+        if (!row) return null;
+        return client.from("speiseplan").delete().eq("id", row.id);
+      }).then(function () {
+        st.textContent = "Foto entfernt – es gilt wieder der eingebaute Plan.";
+        loadSpeiseplan();
+        refreshSpeiseplanKonsole();
+      }).catch(function () {});
+    });
+    refreshSpeiseplanKonsole();
 
     var hinweisKi = document.getElementById("konsole-hinweis-ki");
     if (hinweisKi) hinweisKi.addEventListener("click", function () {
@@ -9038,6 +9114,7 @@
     if (!client || !currentUser) return;
     loadDynamicContent();
     loadAbsences();
+    loadSpeiseplan();
     renderAbsenceBanner();
     if (currentView === "chat") loadChat();
     else countUnreadChat();
@@ -9078,6 +9155,28 @@
       realtimeChannel = null;
     }
     clearChatDot();
+  }
+
+  function loadSpeiseplan() {
+    if (!client) return;
+    client.from("speiseplan").select("*").order("created_at", { ascending: false }).limit(1).then(function (res) {
+      var row = res.data && res.data[0];
+      var card = document.getElementById("speiseplan-foto-card");
+      var img = document.getElementById("speiseplan-foto-img");
+      var titel = document.getElementById("speiseplan-titel");
+      var menuCard = document.getElementById("menu-card");
+      if (!card || !img) return;
+      if (row && row.image_url) {
+        img.src = row.image_url;
+        card.hidden = false;
+        if (menuCard) menuCard.hidden = true;
+        if (titel) titel.textContent = "Speiseplan " + (row.label || "");
+      } else {
+        card.hidden = true;
+        if (menuCard) menuCard.hidden = false;
+        if (titel) titel.textContent = "Speiseplan KW 51 · 14.–20.12.2026";
+      }
+    }).catch(function () {});
   }
 
   /* ---------- Meine Küche: Speiseplan KW 51, 14.–20.12.2026 ---------- */
