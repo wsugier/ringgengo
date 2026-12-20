@@ -1627,6 +1627,18 @@
   .konsole-ico{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--accent);font-size:14px;margin-right:8px;vertical-align:-6px}
   .konsole-info{margin:2px 0 6px;font-size:.8rem;font-weight:400;color:var(--dim);line-height:1.35}
   .konsole-editor{min-height:120px}
+  .konsole-hinweis-editor{min-height:64px}
+  .konsole-watch{border:2px solid #f07d1a;background:#fff7ef;border-radius:12px;padding:10px 12px;margin:0 0 12px}
+  html[data-theme="dark"] .konsole-watch{background:#2c1e10}
+  .konsole-watch b{display:block;margin-bottom:4px}
+  .konsole-watch ul{margin:0;padding-left:18px}
+  .konsole-vorlagen{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 10px}
+  .konsole-vorlagen-label{font-weight:700;font-size:.9rem}
+  .vorlage-chip{border:1.5px solid var(--accent);color:var(--accent);background:none;border-radius:999px;padding:4px 10px;font-size:.85rem;font-weight:700;cursor:pointer;font-family:inherit}
+  .vorlage-chip .vx{margin-left:6px;font-weight:700;opacity:.75}
+  .chat-lock-hinweis{border:1.5px solid #f07d1a;background:#fff7ef;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-weight:600}
+  html[data-theme="dark"] .chat-lock-hinweis{background:#2c1e10}
+  .konsole-vorschau-label{font-weight:700;margin:12px 0 6px}
   .txt-gross{font-size:1.22em}
   .txt-klein{font-size:.86em}
   .post-rich p{margin:0 0 8px}
@@ -2372,6 +2384,7 @@
         <span class="chat-mute-state" id="chat-mute-state">Stummmodus Aus</span>
         <button type="button" class="info-btn chat-head-btn" id="chat-rules-btn" aria-expanded="false" aria-controls="chat-rules-panel" aria-label="Regeln für den Chat anzeigen" title="Regeln für den Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="chat-head-label">Chatregeln</span></button>
         <button type="button" class="info-btn chat-head-btn" id="chat-info-btn" aria-expanded="false" aria-controls="chat-info-panel" aria-label="Informationen zum Chat anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span class="chat-head-label">Info</span></button>
+        <button type="button" class="info-btn chat-head-btn" id="chat-lock-btn" aria-label="Chatraum sperren oder öffnen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="chat-head-label" id="chat-lock-label">Raum sperren</span></button>
       </div>
         <div class="chat-rooms" id="chat-rooms" role="tablist" aria-label="Chaträume">
           <button type="button" class="chat-room room-allgemein active" data-channel="allgemein" role="tab" aria-selected="true">Allgemein<span class="room-badge" hidden></span></button>
@@ -2400,6 +2413,7 @@
       <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
 
       <div class="chat-form-card">
+        <div class="chat-lock-hinweis" id="chat-lock-hinweis" hidden>Dieser Raum ist vorübergehend gesperrt. Ein Admin hat das Schreiben pausiert.</div>
         <div class="emoji-panel" id="emoji-panel" hidden aria-label="Emoticons wählen"></div>
         <div class="chat-attach-preview" id="chat-attach-preview" hidden>
           <img id="chat-attach-thumb" alt="Ausgewähltes Bild">
@@ -2733,10 +2747,6 @@
               <input id="compass-age" type="number" min="10" max="110" inputmode="numeric" placeholder="z. B. 39">
             </div>
             <div class="field">
-              <label>Von welchen Suchtmitteln oder Süchten willst du frei sein? (mehrere möglich)</label>
-              <div class="substance-grid" id="compass-substances"></div>
-            </div>
-            <div class="field">
               <label for="compass-cost">Wie viel Geld hat dich deine Sucht ungefähr pro Tag gekostet? (Euro)</label>
               <input id="compass-cost" type="number" min="0" step="0.5" inputmode="decimal" placeholder="z. B. 15">
             </div>
@@ -2764,7 +2774,6 @@
               <div class="compass-cell"><b id="compass-seconds">0</b><span>Sekunden</span></div>
               <div class="compass-cell"><b id="compass-total-days">0</b><span>Tage gesamt</span></div>
             </div>
-            <p class="small" id="compass-freeof"></p>
           </section>
           <section class="card" aria-label="Dein erspartes Geld">
             <h3>Schon gespart</h3>
@@ -2782,6 +2791,7 @@
 
       <div id="mein-konsole" hidden>
         <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
+        <div id="konsole-watch" class="konsole-watch" hidden></div>
         <div class="tile-grid">
           <div class="tile">
             <div class="tile-row">
@@ -2801,7 +2811,7 @@
                 <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
                 <span class="tile-open-text">
                   <b>Tages-Hinweis</b>
-                  <span class="tile-badge">Kurzer Hinweis oben in „Aktuelles“, gilt nur heute.</span>
+                  <span class="tile-badge">Kurzer Hinweis oben in „Aktuelles“ – für heute oder einen anderen Tag.</span>
                 </span>
                 <span class="chev" aria-hidden="true">›</span>
               </button>
@@ -2867,6 +2877,18 @@
               </button>
             </div>
           </div>
+          <div class="tile">
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-konsole-open="aktivitaeten" aria-label="Aktivitäten öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Aktivitäten</b>
+                  <span class="tile-badge">Wer hat zuletzt was geändert?</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -2875,6 +2897,11 @@
         <section class="card konsole-box" aria-label="Neuer Beitrag für Aktuelles">
           <h3 class="konsole-head"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>Neuer Beitrag für „Aktuelles“</h3>
           <p class="konsole-info">Erscheint sofort für alle in „Aktuelles“ – auf Wunsch mit Foto und Push an alle.</p>
+          <div class="konsole-vorlagen">
+            <span class="konsole-vorlagen-label">Vorlagen:</span>
+            <span id="konsole-vorlagen-chips"></span>
+            <button type="button" class="btn ghost small-btn" id="konsole-vorlage-speichern">Eigene Vorlage speichern</button>
+          </div>
           <label for="konsole-thema">Worum geht es? (kurz beschreiben)</label>
           <textarea id="konsole-thema" rows="3" placeholder="z. B. Morgen fällt die Ried-Wanderung wegen Regen aus, Ersatztermin nächsten Sonntag"></textarea>
           <label for="konsole-kategorie">Art</label>
@@ -2887,6 +2914,8 @@
           </select>
           <label for="konsole-termin">Termin (nur bei Veranstaltungen, optional)</label>
           <input type="datetime-local" id="konsole-termin">
+          <label for="konsole-planen">Veröffentlichung planen (leer = sofort online)</label>
+          <input type="datetime-local" id="konsole-planen">
           <div class="konsole-actions">
             <button type="button" class="btn" id="konsole-ki">Mit KI formulieren</button>
           </div>
@@ -2914,6 +2943,19 @@
             </select>
           </div>
           <div id="konsole-editor" class="pf-editor konsole-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Beitragstext" data-placeholder="Beitragstext – oder oben mit KI formulieren lassen"></div>
+          <div class="konsole-actions">
+            <button type="button" class="btn" id="konsole-ki-bild">KI-Bild erstellen</button>
+          </div>
+          <p class="konsole-info">Bild-KI: kostenloser externer Dienst (Pollinations). Gesendet wird nur deine Beschreibung – keine Patientendaten.</p>
+          <p class="status" id="konsole-ki-bild-status" role="status" aria-live="polite"></p>
+          <div id="konsole-ki-bild-wrap" hidden>
+            <img id="konsole-ki-bild-vorschau" alt="Von der KI erstelltes Bild" style="max-width:100%;border-radius:12px;display:block">
+            <label class="konsole-check"><input type="checkbox" id="konsole-ki-poster"> Als Poster: Titel groß aufs Bild legen (Klinikfarben)</label>
+            <div class="konsole-actions">
+              <button type="button" class="btn ghost" id="konsole-ki-bild-neu">Neues Bild würfeln</button>
+            </div>
+            <p class="konsole-info">Dieses Bild wird beim Veröffentlichen mit hochgeladen (ein eigenes Foto im Foto-Feld hat Vorrang).</p>
+          </div>
           <label for="konsole-foto">Foto (optional, erscheint oben im Beitrag)</label>
           <input type="file" id="konsole-foto" accept="image/*">
           <p class="status" id="konsole-foto-info" role="status" aria-live="polite"></p>
@@ -2921,7 +2963,13 @@
           <label class="konsole-check"><input type="checkbox" id="konsole-push"> Per Push an alle schicken (Benachrichtigung aufs Handy, nur bei neuen Beiträgen)</label>
           <div class="konsole-actions">
             <button type="button" class="btn" id="konsole-veroeffentlichen">Beitrag veröffentlichen</button>
+            <button type="button" class="btn ghost" id="konsole-entwurf">Als Entwurf speichern</button>
+            <button type="button" class="btn ghost" id="konsole-vorschau-btn">Vorschau</button>
             <button type="button" class="btn ghost" id="konsole-abbrechen" hidden>Bearbeiten abbrechen</button>
+          </div>
+          <div id="konsole-vorschau" hidden>
+            <p class="konsole-vorschau-label">Vorschau – so erscheint der Beitrag in „Aktuelles“:</p>
+            <article class="card dyn-post" id="konsole-vorschau-card" style="max-width:380px"></article>
           </div>
           <p class="status" id="konsole-beitrag-status" role="status" aria-live="polite"></p>
         </section>
@@ -2930,8 +2978,8 @@
       <div id="konsole-tageshinweis" class="konsole-sub" hidden>
         <button type="button" class="back-btn" data-konsole-back aria-label="Zurück zur Admin-Konsole">← Admin-Konsole</button>
         <section class="card konsole-box" aria-label="Tages-Hinweis">
-          <h3 class="konsole-head"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>Tages-Hinweis (gilt nur heute)</h3>
-          <p class="konsole-info">Kurzer Hinweis oben in „Aktuelles“, gilt nur heute.</p>
+          <h3 class="konsole-head"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>Tages-Hinweis</h3>
+          <p class="konsole-info">Kurzer Hinweis oben in „Aktuelles“ – du wählst den Tag, an dem er gilt.</p>
           <label for="konsole-bereich">Bereich</label>
           <select id="konsole-bereich">
             <option value="allgemein">Allgemein (Aktuelles)</option>
@@ -2939,12 +2987,31 @@
             <option value="kueche">Küche / Speisesaal</option>
             <option value="klinik">Klinik</option>
           </select>
-          <label for="konsole-hinweis">Hinweis (ein Satz genügt)</label>
-          <input type="text" id="konsole-hinweis" placeholder="z. B. Die Sporthalle hat heute zu.">
+          <label for="konsole-hinweis-datum">Gültig am</label>
+          <input type="date" id="konsole-hinweis-datum">
+          <label for="konsole-hinweis-editor">Hinweis (ein Satz genügt)</label>
+          <div class="pf-toolbar" role="group" aria-label="Formatierung">
+            <button type="button" class="pf-tool" data-h-cmd="bold" aria-label="Fett"><b>F</b></button>
+            <button type="button" class="pf-tool" data-h-cmd="italic" aria-label="Kursiv"><i>K</i></button>
+            <button type="button" class="pf-tool" data-h-cmd="underline" aria-label="Unterstrichen"><u>U</u></button>
+            <span class="pf-tool-sep" aria-hidden="true"></span>
+            <button type="button" class="pf-color" data-h-cmd="foreColor" data-h-color="#20242a" style="background:#20242a" aria-label="Farbe Schwarz"></button>
+            <button type="button" class="pf-color" data-h-cmd="foreColor" data-h-color="#1F4E9C" style="background:#1F4E9C" aria-label="Farbe Blau"></button>
+            <button type="button" class="pf-color" data-h-cmd="foreColor" data-h-color="#dd6f00" style="background:#dd6f00" aria-label="Farbe Orange"></button>
+            <button type="button" class="pf-color" data-h-cmd="foreColor" data-h-color="#1e9e57" style="background:#1e9e57" aria-label="Farbe Grün"></button>
+            <button type="button" class="pf-color" data-h-cmd="foreColor" data-h-color="#cf352b" style="background:#cf352b" aria-label="Farbe Rot"></button>
+          </div>
+          <div id="konsole-hinweis-editor" class="pf-editor konsole-hinweis-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Hinweistext" data-placeholder="z. B. Die Sporthalle hat heute zu."></div>
+          <label class="konsole-check"><input type="checkbox" id="konsole-hinweis-push"> Per Push an alle schicken</label>
           <div class="konsole-actions">
             <button type="button" class="btn" id="konsole-hinweis-ki">Mit KI formulieren</button>
-            <button type="button" class="btn" id="konsole-hinweis-senden">Hinweis für heute veröffentlichen</button>
+            <button type="button" class="btn" id="konsole-hinweis-senden">Hinweis veröffentlichen</button>
           </div>
+          <p class="konsole-vorschau-label">So sieht der Hinweis in „Aktuelles“ aus:</p>
+          <article class="card notice-card" id="konsole-hinweis-vorschau">
+            <p class="dyn-post-meta"><span class="pill" id="konsole-hinweis-vorschau-pill">Hinweis</span><span class="when" id="konsole-hinweis-vorschau-when">Heute</span></p>
+            <div id="konsole-hinweis-vorschau-body"></div>
+          </article>
           <p class="status" id="konsole-hinweis-status" role="status" aria-live="polite"></p>
         </section>
       </div>
@@ -3039,6 +3106,16 @@
           <p class="konsole-info">Veröffentlichte Beiträge und Hinweise bearbeiten oder löschen.</p>
           <ul class="konsole-list" id="konsole-liste"></ul>
           <p class="status" id="konsole-liste-status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <div id="konsole-aktivitaeten" class="konsole-sub" hidden>
+        <button type="button" class="back-btn" data-konsole-back aria-label="Zurück zur Admin-Konsole">← Admin-Konsole</button>
+        <section class="card konsole-box" aria-label="Aktivitäten der Admins">
+          <h3 class="konsole-head"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Aktivitäten</h3>
+          <p class="konsole-info">Wer hat zuletzt was geändert?</p>
+          <ul class="konsole-list" id="konsole-log-liste"></ul>
+          <p class="status" id="konsole-log-status" role="status" aria-live="polite"></p>
         </section>
       </div>
 
@@ -3441,7 +3518,7 @@
           <li><strong>Im Postfach:</strong> Nachrichten mit Absender- und Empfängername und Zeitpunkt, sowie die Information, ob du eine Nachricht schon gelesen hast. Der Inhalt ist Ende-zu-Ende verschlüsselt: Auf dem Server liegt nur der verschlüsselte Text, lesen können ihn nur Absender und Empfänger – auch Admins können ihn nicht lesen. Postfach-Nachrichten werden nach 90 Tagen automatisch gelöscht. Admins sehen bei der Empfänger-Suche die Namen und Briefkastennummern der Patienten, damit sie die richtige Person auswählen können.</li>
           <li><strong>Bei Anmeldungen:</strong> zu welchen Terminen oder Veranstaltungen du dich angemeldet hast.</li>
           <li><strong>Bei Abwesenheiten:</strong> Die Admins pflegen eine Liste, wer heute und morgen abwesend ist. Dein Name erscheint dann an diesen Tagen in „Aktuelles“ für die anderen angemeldeten Nutzer.</li>
-          <li><strong>Im Abstinenzkompass (freiwillig):</strong> wenn du ihn nutzt, dein Abstinenz-Startdatum, dein Alter, die gewählten Suchtmittel und deine geschätzten früheren Tageskosten. Das sind Gesundheitsdaten; sie werden nur in deinem Konto gespeichert, sind nur für dich sichtbar (auch Admins sehen sie nicht) und beruhen auf deiner ausdrücklichen Einwilligung, die du mit dem Eintragen gibst. Du kannst die Angaben jederzeit im Kompass ändern oder vollständig löschen.</li>
+          <li><strong>Im Abstinenzkompass (freiwillig):</strong> wenn du ihn nutzt, dein Abstinenz-Startdatum, dein Alter und deine geschätzten früheren Tageskosten. Das sind Gesundheitsdaten; sie werden nur in deinem Konto gespeichert, sind nur für dich sichtbar (auch Admins sehen sie nicht) und beruhen auf deiner ausdrücklichen Einwilligung, die du mit dem Eintragen gibst. Du kannst die Angaben jederzeit im Kompass ändern oder vollständig löschen.</li>
           <li><strong>Technische Daten:</strong> Für den Betrieb werden nur die technisch notwendigen Daten verarbeitet (zum Beispiel Anmelde- und Sitzungsdaten). Es gibt keine Werbe-Cookies und kein Tracking zu Werbezwecken. Wenn du Push-Benachrichtigungen einschaltest, wird eine technische Geräte-Kennung (das Push-Abonnement deines Geräts) gespeichert, damit dir Hinweise zugestellt werden können; schaltest du Push in „Mein Konto“ wieder aus, wird sie gelöscht. Deine Stumm-Einstellungen für Chat und Postfach werden ebenfalls gespeichert.</li>
         </ul>
         <p>Bitte schreibe in den Chat keine besonders privaten Angaben über dich oder andere – was dort steht, können andere angemeldete Patienten lesen. Persönliche Dinge gehören ins Postfach oder ins Gespräch mit deinem Behandlungsteam.</p>
@@ -7312,6 +7389,7 @@
     document.querySelectorAll(".konsole-sub").forEach(function (d) { d.hidden = d.id !== "konsole-" + sub; });
     window.scrollTo(0, 0);
     loadDynamicContent();
+    if (sub === "aktivitaeten") loadAdminLog();
     syncTabs();
   }
   document.querySelectorAll("[data-konsole-open]").forEach(function (btn) {
@@ -7322,9 +7400,6 @@
   });
 
   /* ---------- Mein Abstinenzkompass ---------- */
-  var COMPASS_SUBSTANCES = ["Alkohol", "Nikotin", "Amphetamine", "Kokain", "Benzos",
-    "Opiate/Opioide", "Cannabis", "Pregabalin", "Ketamin", "Spielsucht", "Psychedelika",
-    "Sexsucht", "Mediensucht", "Arbeitssucht"];
   var COMPASS_QUOTES = [
     ["Auch aus Steinen, die dir in den Weg gelegt werden, kannst du etwas Schönes bauen.", "Johann Wolfgang von Goethe"],
     ["Jedem Anfang wohnt ein Zauber inne, der uns beschützt und der uns hilft zu leben.", "Hermann Hesse"],
@@ -7360,19 +7435,6 @@
   var compassData = undefined; /* undefined = noch nicht geladen, null = keiner, Objekt = gesetzt */
   var compassTimer = null;
   var compassEditing = false;
-
-  (function buildSubstanceChips() {
-    var box = document.getElementById("compass-substances");
-    if (!box) return;
-    COMPASS_SUBSTANCES.forEach(function (name) {
-      var label = el("label", "substance-chip");
-      var input = document.createElement("input");
-      input.type = "checkbox"; input.value = name; input.name = "compass-substance";
-      label.appendChild(input);
-      label.appendChild(document.createTextNode(name));
-      box.appendChild(label);
-    });
-  })();
 
   function compassBreakdown(start, now) {
     var cursor = new Date(start.getTime());
@@ -7419,9 +7481,6 @@
       var start = new Date(compassData.start_at);
       var since = document.getElementById("compass-since");
       if (since) since.textContent = "Start: " + start.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
-      var freeof = document.getElementById("compass-freeof");
-      if (freeof) freeof.textContent = (compassData.substances && compassData.substances.length)
-        ? "Frei von: " + compassData.substances.join(", ") : "";
       var note = document.getElementById("compass-saved-note");
       if (note) note.textContent = "Bei ca. " + fmtEUR(Number(compassData.daily_cost) || 0) + " früheren Kosten pro Tag.";
       var dayIdx = Math.floor(Date.now() / 86400000) % COMPASS_QUOTES.length;
@@ -7454,15 +7513,12 @@
     if (!startVal) { setStatusBox(status, "Bitte gib das Datum deines Abstinenz-Starts an.", "error"); return; }
     var start = new Date(startVal);
     if (isNaN(start.getTime()) || start > new Date()) { setStatusBox(status, "Das Startdatum darf nicht in der Zukunft liegen.", "error"); return; }
-    var subs = [];
-    compassForm.querySelectorAll("input[name='compass-substance']:checked").forEach(function (c) { subs.push(c.value); });
     var ageVal = document.getElementById("compass-age").value;
     var costVal = document.getElementById("compass-cost").value;
     var row = {
       user_id: currentUser.id,
       start_at: start.toISOString(),
       age: ageVal ? parseInt(ageVal, 10) : null,
-      substances: subs,
       daily_cost: costVal ? parseFloat(String(costVal).replace(",", ".")) : 0,
       updated_at: new Date().toISOString()
     };
@@ -7486,9 +7542,6 @@
       start.getFullYear() + "-" + pad(start.getMonth() + 1) + "-" + pad(start.getDate());
     document.getElementById("compass-age").value = compassData.age || "";
     document.getElementById("compass-cost").value = compassData.daily_cost || "";
-    compassForm.querySelectorAll("input[name='compass-substance']").forEach(function (c) {
-      c.checked = (compassData.substances || []).indexOf(c.value) >= 0;
-    });
     document.getElementById("compass-save").textContent = "Änderungen speichern";
     renderCompass();
     window.scrollTo(0, 0);
@@ -7836,9 +7889,18 @@
     });
   }
 
+  function appendNoticeBody(card, n) {
+    if (n.body_html) {
+      var rich = el("div", "post-rich");
+      rich.innerHTML = pfSanitize(n.body_html);
+      card.appendChild(rich);
+    } else {
+      card.appendChild(el("h3", "", n.text));
+    }
+  }
   function renderDynamicContent(posts, notices) {
     var today = todayBerlin();
-    var todays = (notices || []).filter(function (n) { return n.valid_date === today; });
+    var todays = (notices || []).filter(function (n) { return n.valid_date === today && !n.hidden; });
     var nWrap = document.getElementById("dynamic-notices");
     if (nWrap) {
       nWrap.innerHTML = "";
@@ -7848,7 +7910,7 @@
         meta.appendChild(el("span", "pill", NOTICE_AREAS[n.area] || "Hinweis"));
         meta.appendChild(el("span", "when", "Heute"));
         card.appendChild(meta);
-        card.appendChild(el("h3", "", n.text));
+        appendNoticeBody(card, n);
         nWrap.appendChild(card);
       });
     }
@@ -7857,7 +7919,7 @@
       sWrap.innerHTML = "";
       todays.filter(function (n) { return n.area === "sport"; }).forEach(function (n) {
         var card = el("article", "card notice-card");
-        card.appendChild(el("h3", "", n.text));
+        appendNoticeBody(card, n);
         sWrap.appendChild(card);
       });
     }
@@ -7865,6 +7927,8 @@
     if (pWrap) {
       pWrap.innerHTML = "";
       (posts || []).forEach(function (post) {
+        if (post.hidden || post.draft) return;
+        if (post.published_at && new Date(post.published_at) > new Date()) return;
         var card = el("article", "card dyn-post");
         card.id = "dyn-post-" + post.id;
         var meta = el("p", "dyn-post-meta");
@@ -7973,6 +8037,7 @@
       var notices = res[1].data || [];
       renderDynamicContent(posts, notices);
       renderKonsoleList(posts, notices);
+      konsoleWatch(posts, notices);
       renderEntlassungListe();
       loadZuordnung();
     }).catch(function () { /* dynamische Inhalte sind Zusatz, Fehler still ignorieren */ });
@@ -8040,6 +8105,85 @@
     }).catch(function () { st.textContent = "Verbindung fehlgeschlagen. Bitte erneut versuchen."; });
   });
 
+  function logAdmin(action, target) {
+    try {
+      if (!client || !currentUser) return;
+      Promise.resolve(client.from("admin_log").insert({
+        actor_id: currentUser.id,
+        actor_name: displayNameOf(currentUser),
+        action: action,
+        target: target || ""
+      })).catch(function () {});
+    } catch (e) {}
+  }
+  function loadAdminLog() {
+    var list = document.getElementById("konsole-log-liste");
+    var st = document.getElementById("konsole-log-status");
+    if (!list || !client) return;
+    list.innerHTML = "";
+    if (st) st.textContent = "Wird geladen …";
+    client.from("admin_log").select("*").order("created_at", { ascending: false }).limit(50).then(function (res) {
+      if (st) st.textContent = res.error ? "Aktivitäten konnten nicht geladen werden." : "";
+      var rows = (res && res.data) || [];
+      if (!rows.length) { list.appendChild(el("li", "", "Noch keine Einträge.")); return; }
+      rows.forEach(function (r) {
+        var li = el("li");
+        var head = el("div", "kl-head");
+        head.appendChild(el("time", "", fmtDateTime(r.created_at)));
+        head.appendChild(el("b", "", r.actor_name || ""));
+        head.appendChild(el("span", "", r.action || ""));
+        if (r.target) head.appendChild(el("span", "", "„" + r.target + "“"));
+        li.appendChild(head);
+        list.appendChild(li);
+      });
+    }).catch(function () { if (st) st.textContent = "Aktivitäten konnten nicht geladen werden."; });
+  }
+  function konsoleWatch(posts, notices) {
+    var box = document.getElementById("konsole-watch");
+    if (!box) return;
+    var today = todayBerlin();
+    var hasToday = (notices || []).some(function (n) { return n.valid_date === today && !n.hidden; });
+    var oldDraft = (posts || []).some(function (p) {
+      return p.draft && p.created_at && (Date.now() - new Date(p.created_at).getTime()) > 3 * 86400000;
+    });
+    var soon = null;
+    (posts || []).forEach(function (p) {
+      if (soon || !p.published_at || p.draft || p.hidden) return;
+      var t = new Date(p.published_at).getTime();
+      if (t > Date.now() && t - Date.now() < 24 * 3600000) soon = p;
+    });
+    function finish(spHint) {
+      var all = [];
+      if (!hasToday) all.push("Für heute ist noch kein Tages-Hinweis gesetzt.");
+      if (spHint) all.push(spHint);
+      if (oldDraft) all.push("Es gibt einen Entwurf von vor über 3 Tagen – veröffentlichen oder löschen?");
+      if (soon) all.push("Ein geplanter Beitrag geht morgen online: „" + (soon.title || "") + "“");
+      all = all.slice(0, 3);
+      box.innerHTML = "";
+      if (!all.length) { box.hidden = true; return; }
+      box.hidden = false;
+      box.appendChild(el("b", "", "Bitte beachten:"));
+      var ul = el("ul");
+      all.forEach(function (h) { ul.appendChild(el("li", "", h)); });
+      box.appendChild(ul);
+    }
+    if (!client) { finish(null); return; }
+    client.from("speiseplan").select("created_at").order("created_at", { ascending: false }).limit(1).then(function (res) {
+      var row = res.data && res.data[0];
+      var spHint = null;
+      if (!row) {
+        spHint = "Für diese Woche liegt noch kein Speiseplan-Foto vor.";
+      } else {
+        try {
+          var bp = berlinParts(new Date());
+          var mon = addCalendarDays(bp, -bp.weekdayIndex);
+          var mondayStart = berlinWallTime(mon.year, mon.month, mon.day, 0, 0);
+          if (new Date(row.created_at) < mondayStart) spHint = "Für diese Woche liegt noch kein Speiseplan-Foto vor.";
+        } catch (e) {}
+      }
+      finish(spHint);
+    }).catch(function () { finish(null); });
+  }
   function renderKonsoleList(posts, notices) {
     var list = document.getElementById("konsole-liste");
     if (!list || !currentUser) return;
@@ -8060,12 +8204,37 @@
       head.appendChild(el("b", "", item.kind === "post" ? item.row.title : (NOTICE_AREAS[item.row.area] || "Hinweis") + ": " + item.row.text));
       head.appendChild(el("time", "", fmtDateTime(item.row.created_at)));
       if (item.row.author_name) head.appendChild(el("span", "", "von " + kurzName(item.row.author_name)));
+      var badgeText = "";
+      if (item.kind === "post") {
+        if (item.row.draft) badgeText = "Entwurf";
+        else if (item.row.hidden) badgeText = "Gesperrt";
+        else if (item.row.published_at && new Date(item.row.published_at) > new Date()) badgeText = "Geplant: " + fmtDateTime(item.row.published_at);
+        else badgeText = "Online";
+      } else {
+        badgeText = item.row.hidden ? "Gesperrt" : ("Gilt am " + fmtDate(item.row.valid_date));
+      }
+      if (badgeText) head.appendChild(el("span", "pill", badgeText));
       if (item.kind === "post") {
         var editBtn = el("button", "btn ghost small-btn", "Bearbeiten");
         editBtn.type = "button";
         editBtn.addEventListener("click", function () { startPostEdit(item.row); });
         head.appendChild(editBtn);
       }
+      var lockBtn = el("button", "btn ghost small-btn", item.row.hidden ? "Freigeben" : "Sperren");
+      lockBtn.type = "button";
+      lockBtn.addEventListener("click", function () {
+        var table = item.kind === "post" ? "posts" : "notices";
+        var neuHidden = !item.row.hidden;
+        client.from(table).update({ hidden: neuHidden }).eq("id", item.row.id).then(function (res) {
+          if (res.error) { if (st) st.textContent = "Sperren/Freigeben fehlgeschlagen: " + res.error.message; return; }
+          if (st) st.textContent = neuHidden ? "Gesperrt – der Eintrag ist jetzt unsichtbar." : "Freigegeben – der Eintrag ist wieder sichtbar.";
+          logAdmin(
+            (item.kind === "post" ? "Beitrag " : "Hinweis ") + (neuHidden ? "gesperrt" : "freigegeben"),
+            item.kind === "post" ? item.row.title : item.row.text);
+          loadDynamicContent();
+        });
+      });
+      head.appendChild(lockBtn);
       var del = el("button", "btn ghost small-btn konsole-del", "Löschen");
       del.type = "button";
       del.addEventListener("click", function () {
@@ -8074,6 +8243,7 @@
           var st = document.getElementById("konsole-liste-status");
           if (res.error) { if (st) st.textContent = "Löschen fehlgeschlagen: " + res.error.message; return; }
           if (st) st.textContent = "Gelöscht.";
+          logAdmin(item.kind === "post" ? "Beitrag gelöscht" : "Hinweis gelöscht", item.kind === "post" ? item.row.title : item.row.text);
           loadDynamicContent();
         });
       });
@@ -8250,6 +8420,11 @@
       document.getElementById("konsole-titel").value = "";
       konsoleSetEditorPlain("");
       document.getElementById("konsole-termin").value = "";
+      var planenFeld = document.getElementById("konsole-planen");
+      if (planenFeld) planenFeld.value = "";
+      var vorschauWrap = document.getElementById("konsole-vorschau");
+      if (vorschauWrap) vorschauWrap.hidden = true;
+      konsoleKiReset();
       document.getElementById("konsole-foto").value = "";
       document.getElementById("konsole-foto-info").textContent = "";
       document.getElementById("konsole-foto-loeschen-wrap").hidden = true;
@@ -8266,6 +8441,8 @@
       konsoleSetEditorPost(post);
       document.getElementById("konsole-kategorie").value = post.category || "info";
       document.getElementById("konsole-termin").value = post.event_at ? String(post.event_at).slice(0, 16) : "";
+      var planenFeld2 = document.getElementById("konsole-planen");
+      if (planenFeld2) planenFeld2.value = post.published_at ? String(post.published_at).slice(0, 16) : "";
       document.getElementById("konsole-foto").value = "";
       document.getElementById("konsole-foto-info").textContent = post.image_url ? "Dieser Beitrag hat ein Foto. Neues Foto wählen, um es zu ersetzen." : "";
       document.getElementById("konsole-foto-loeschen-wrap").hidden = !post.image_url;
@@ -8290,7 +8467,7 @@
         });
     }
     var pubBtn = document.getElementById("konsole-veroeffentlichen");
-    if (pubBtn) pubBtn.addEventListener("click", function () {
+    function savePost(asDraft) {
       var status = document.getElementById("konsole-beitrag-status");
       var titel = document.getElementById("konsole-titel").value.trim();
       var text = konsoleEditorText();
@@ -8299,13 +8476,21 @@
       var fotoFile = document.getElementById("konsole-foto").files[0] || null;
       if (fotoFile && fotoFile.size > 8 * 1024 * 1024) { status.textContent = "Das Foto ist zu groß (max. 8 MB)."; return; }
       pubBtn.disabled = true;
+      var entwurfBtn = document.getElementById("konsole-entwurf");
+      if (entwurfBtn) entwurfBtn.disabled = true;
       status.textContent = fotoFile ? "Foto wird hochgeladen …" : "Wird gespeichert …";
-      var fotoPromise = fotoFile ? uploadPostPhoto(fotoFile) : Promise.resolve(undefined);
+      var fotoPromise;
+      if (fotoFile) fotoPromise = uploadPostPhoto(fotoFile);
+      else if (konsoleKiBildBlob) fotoPromise = konsoleKiFotoPromise();
+      else fotoPromise = Promise.resolve(undefined);
       fotoPromise.then(function (fotoUrl) {
+        var planen = document.getElementById("konsole-planen").value;
         var payload = {
           title: titel, body: text, body_html: konsoleEditorHtml(),
           category: document.getElementById("konsole-kategorie").value,
-          event_at: termin ? new Date(termin).toISOString() : null
+          event_at: termin ? new Date(termin).toISOString() : null,
+          published_at: asDraft ? null : (planen ? new Date(planen).toISOString() : null),
+          draft: !!asDraft
         };
         if (fotoUrl !== undefined) payload.image_url = fotoUrl;
         else if (konsoleEditId && document.getElementById("konsole-foto-loeschen").checked) payload.image_url = null;
@@ -8314,13 +8499,26 @@
           : client.from("posts").insert(Object.assign(payload, { created_by: currentUser.id, author_name: displayNameOf(currentUser) }));
         return q.then(function (res) {
           pubBtn.disabled = false;
+          var entwurfBtn2 = document.getElementById("konsole-entwurf");
+          if (entwurfBtn2) entwurfBtn2.disabled = false;
           if (res.error) { status.textContent = "Speichern fehlgeschlagen: " + res.error.message; return; }
           var wasEdit = !!konsoleEditId;
           var pushWanted = document.getElementById("konsole-push").checked;
-          status.textContent = wasEdit ? "Änderungen gespeichert – der Beitrag ist aktualisiert." : "Beitrag veröffentlicht – er steht jetzt in „Aktuelles“.";
-          if (!wasEdit && pushWanted) {
-            notifyPush({ kind: "beitrag", title: titel });
-            status.textContent = "Beitrag veröffentlicht und Push an alle gesendet.";
+          var istGeplant = !asDraft && !!(payload.published_at && new Date(payload.published_at) > new Date());
+          if (asDraft) {
+            status.textContent = "Entwurf gespeichert – er erscheint noch nicht in „Aktuelles“.";
+            logAdmin(wasEdit ? "Beitrag als Entwurf gespeichert" : "Entwurf erstellt", titel);
+          } else if (istGeplant) {
+            status.textContent = "Beitrag gespeichert – er geht am " + fmtDateTime(payload.published_at) + " automatisch online.";
+            if (pushWanted && !wasEdit) status.textContent += " Push wird bei geplanten Beiträgen nicht sofort gesendet.";
+            logAdmin(wasEdit ? "Beitrag bearbeitet" : "Beitrag geplant", titel);
+          } else {
+            status.textContent = wasEdit ? "Änderungen gespeichert – der Beitrag ist aktualisiert." : "Beitrag veröffentlicht – er steht jetzt in „Aktuelles“.";
+            logAdmin(wasEdit ? "Beitrag bearbeitet" : "Beitrag veröffentlicht", titel);
+            if (!wasEdit && pushWanted) {
+              notifyPush({ kind: "beitrag", title: titel });
+              status.textContent = "Beitrag veröffentlicht und Push an alle gesendet.";
+            }
           }
           resetPostForm();
           document.getElementById("konsole-beitrag-status").textContent = status.textContent;
@@ -8328,9 +8526,299 @@
         });
       }).catch(function (err) {
         pubBtn.disabled = false;
+        var entwurfBtn3 = document.getElementById("konsole-entwurf");
+        if (entwurfBtn3) entwurfBtn3.disabled = false;
         status.textContent = "Foto-Upload fehlgeschlagen: " + (err && err.message ? err.message : err);
       });
+    }
+    if (pubBtn) pubBtn.addEventListener("click", function () { savePost(false); });
+    var entwurfBtnMain = document.getElementById("konsole-entwurf");
+    if (entwurfBtnMain) entwurfBtnMain.addEventListener("click", function () { savePost(true); });
+
+    /* ===== Vorlagen (Punkt 4) ===== */
+    var VORLAGEN_BUILTIN = [
+      { name: "Terminänderung", titel: "Terminänderung", text: "Der Termin bei [Name] verschiebt sich: Statt [alter Termin] findet er am [neuer Termin] statt. Bitte beachte die neue Zeit." },
+      { name: "Angebot fällt aus", titel: "[Angebot] fällt aus", text: "Heute fällt [Angebot] leider aus. [Ersatz/Grund]. Danke für dein Verständnis." },
+      { name: "Ried-Wanderung", titel: "Ried-Wanderung am Sonntag", text: "Am Sonntag um 12:00 Uhr geht es wieder ins Ried. Treffpunkt ist der Haupteingang. Bitte an festes Schuhwerk denken – bei starkem Regen fällt die Wanderung aus." },
+      { name: "Neuer Speiseplan", titel: "Neuer Speiseplan ist da", text: "Der Speiseplan für die neue Woche hängt jetzt in „Mein Speiseplan“ bereit. Guten Appetit!" }
+    ];
+    function vorlagenKey() { return "rg-vorlagen-" + (currentUser ? currentUser.id : "anon"); }
+    function ladeEigeneVorlagen() {
+      try {
+        var raw = localStorage.getItem(vorlagenKey());
+        var arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+    function speichereEigeneVorlagen(arr) {
+      try { localStorage.setItem(vorlagenKey(), JSON.stringify(arr)); } catch (e) {}
+    }
+    function wendeVorlageAn(tpl) {
+      document.getElementById("konsole-titel").value = tpl.titel || "";
+      konsoleSetEditorPlain(tpl.text || "");
+      updateKonsoleVorschau();
+      document.getElementById("konsole-beitrag-status").textContent = "Vorlage „" + tpl.name + "“ übernommen – bitte die [Platzhalter] ausfüllen.";
+    }
+    function renderVorlagenChips() {
+      var box = document.getElementById("konsole-vorlagen-chips");
+      if (!box) return;
+      box.innerHTML = "";
+      VORLAGEN_BUILTIN.forEach(function (tpl) {
+        var b = el("button", "vorlage-chip", tpl.name);
+        b.type = "button";
+        b.addEventListener("click", function () { wendeVorlageAn(tpl); });
+        box.appendChild(b);
+      });
+      ladeEigeneVorlagen().forEach(function (tpl, idx) {
+        var b = el("button", "vorlage-chip", tpl.name);
+        b.type = "button";
+        var x = el("span", "vx", "×");
+        x.title = "Vorlage löschen";
+        x.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          var arr = ladeEigeneVorlagen();
+          arr.splice(idx, 1);
+          speichereEigeneVorlagen(arr);
+          renderVorlagenChips();
+        });
+        b.appendChild(x);
+        b.addEventListener("click", function () { wendeVorlageAn(tpl); });
+        box.appendChild(b);
+      });
+    }
+    renderVorlagenChips();
+    var vorlageSpeichernBtn = document.getElementById("konsole-vorlage-speichern");
+    if (vorlageSpeichernBtn) vorlageSpeichernBtn.addEventListener("click", function () {
+      var name = window.prompt("Name der Vorlage:");
+      if (!name || !name.trim()) return;
+      var arr = ladeEigeneVorlagen();
+      arr.push({ name: name.trim(), titel: document.getElementById("konsole-titel").value, text: konsoleEditorText() });
+      speichereEigeneVorlagen(arr);
+      renderVorlagenChips();
+      document.getElementById("konsole-beitrag-status").textContent = "Vorlage „" + name.trim() + "“ gespeichert.";
     });
+
+    /* ===== Beitrags-Vorschau (Punkt 5) ===== */
+    var vorschauObjUrl = null;
+    function updateKonsoleVorschau() {
+      var wrap = document.getElementById("konsole-vorschau");
+      if (!wrap || wrap.hidden) return;
+      var card = document.getElementById("konsole-vorschau-card");
+      if (!card) return;
+      card.innerHTML = "";
+      var catLabels = { info: "Info", event: "Event", veranstaltung: "Veranstaltung", wichtig: "Wichtig", therapievorschlag: "Therapievorschlag" };
+      var catClass = { info: "pill", event: "pill pill-event", veranstaltung: "pill pill-event", wichtig: "pill pill-wichtig", therapievorschlag: "pill pill-therapie" };
+      var kat = document.getElementById("konsole-kategorie").value;
+      var meta = el("p", "dyn-post-meta");
+      meta.appendChild(el("span", catClass[kat] || "pill", catLabels[kat] || "Info"));
+      card.appendChild(meta);
+      if (kat === "wichtig") card.classList.add("dyn-post-wichtig"); else card.classList.remove("dyn-post-wichtig");
+      var fotoInput = document.getElementById("konsole-foto");
+      var fotoFile = fotoInput && fotoInput.files ? (fotoInput.files[0] || null) : null;
+      var loeschenCheck = document.getElementById("konsole-foto-loeschen");
+      var imgSrc = null;
+      if (fotoFile) {
+        if (vorschauObjUrl) URL.revokeObjectURL(vorschauObjUrl);
+        vorschauObjUrl = URL.createObjectURL(fotoFile);
+        imgSrc = vorschauObjUrl;
+      } else if (konsoleKiBildBlob) {
+        imgSrc = konsoleKiObjUrl || "";
+      } else if (konsoleEditImage && !(loeschenCheck && loeschenCheck.checked)) {
+        imgSrc = konsoleEditImage;
+      }
+      if (imgSrc) {
+        var img = el("img", "post-photo");
+        img.src = imgSrc; img.alt = "";
+        card.appendChild(img);
+      }
+      card.appendChild(el("h3", "", document.getElementById("konsole-titel").value || "(Titel)"));
+      var html = konsoleEditorHtml();
+      if (html) {
+        var rich = el("div", "post-rich");
+        rich.innerHTML = pfSanitize(html);
+        card.appendChild(rich);
+      } else {
+        var body = el("p", "");
+        body.style.whiteSpace = "pre-wrap";
+        body.textContent = konsoleEditorText();
+        card.appendChild(body);
+      }
+    }
+    var vorschauBtn = document.getElementById("konsole-vorschau-btn");
+    if (vorschauBtn) vorschauBtn.addEventListener("click", function () {
+      var wrap = document.getElementById("konsole-vorschau");
+      if (!wrap) return;
+      wrap.hidden = !wrap.hidden;
+      if (!wrap.hidden) updateKonsoleVorschau();
+    });
+    ["konsole-titel", "konsole-editor", "konsole-kategorie", "konsole-foto", "konsole-foto-loeschen"].forEach(function (id) {
+      var n = document.getElementById(id);
+      if (n) { n.addEventListener("input", updateKonsoleVorschau); n.addEventListener("change", updateKonsoleVorschau); }
+    });
+
+    /* ===== KI-Bild (Pollinations) + Poster-Modus ===== */
+    var konsoleKiBildBlob = null;
+    var konsoleKiPrompt = "";
+    var konsoleKiObjUrl = null;
+    var konsoleKiVorschauToken = 0;
+    function konsoleKiReset() {
+      konsoleKiBildBlob = null;
+      konsoleKiPrompt = "";
+      var wrap = document.getElementById("konsole-ki-bild-wrap");
+      if (wrap) wrap.hidden = true;
+      var poster = document.getElementById("konsole-ki-poster");
+      if (poster) poster.checked = false;
+      var st = document.getElementById("konsole-ki-bild-status");
+      if (st) st.textContent = "";
+    }
+    function setKiImg(img, blob) {
+      if (konsoleKiObjUrl) URL.revokeObjectURL(konsoleKiObjUrl);
+      konsoleKiObjUrl = URL.createObjectURL(blob);
+      img.src = konsoleKiObjUrl;
+    }
+    function updateKonsoleKiVorschau() {
+      var wrap = document.getElementById("konsole-ki-bild-wrap");
+      var img = document.getElementById("konsole-ki-bild-vorschau");
+      if (!wrap || !img) return;
+      if (!konsoleKiBildBlob) { wrap.hidden = true; return; }
+      wrap.hidden = false;
+      var token = ++konsoleKiVorschauToken;
+      var poster = document.getElementById("konsole-ki-poster");
+      if (poster && poster.checked) {
+        konsoleKiPosterBlob().then(function (b) {
+          if (token !== konsoleKiVorschauToken) return;
+          setKiImg(img, b || konsoleKiBildBlob);
+        });
+      } else {
+        setKiImg(img, konsoleKiBildBlob);
+      }
+    }
+    function konsoleKiWrapLines(ctx, text, maxWidth, fontPx) {
+      ctx.font = "700 " + fontPx + "px Georgia, Arial, sans-serif";
+      var words = String(text).split(/\s+/);
+      var lines = [], line = "";
+      words.forEach(function (w) {
+        var test = line ? line + " " + w : w;
+        if (line && ctx.measureText(test).width > maxWidth) { lines.push(line); line = w; }
+        else line = test;
+      });
+      if (line) lines.push(line);
+      return lines;
+    }
+    function konsoleKiPosterBlob() {
+      return new Promise(function (resolve) {
+        if (!konsoleKiBildBlob) { resolve(null); return; }
+        var url = URL.createObjectURL(konsoleKiBildBlob);
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var W = 1024, H = 768;
+            var cv = document.createElement("canvas");
+            cv.width = W; cv.height = H;
+            var ctx = cv.getContext("2d");
+            var scale = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+            var dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+            ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+            URL.revokeObjectURL(url);
+            var bandH = Math.round(H * 0.30);
+            var grad = ctx.createLinearGradient(0, H - bandH - 70, 0, H);
+            grad.addColorStop(0, "rgba(31,78,156,0)");
+            grad.addColorStop(0.45, "rgba(31,78,156,0.80)");
+            grad.addColorStop(1, "rgba(31,78,156,0.90)");
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, H - bandH - 70, W, bandH + 70);
+            var titel = (document.getElementById("konsole-titel").value || "").trim() || "RinggenGO!";
+            var lines = konsoleKiWrapLines(ctx, titel, W - 120, 54).slice(0, 3);
+            ctx.font = "700 54px Georgia, Arial, sans-serif";
+            ctx.fillStyle = "#ffffff";
+            ctx.textAlign = "center";
+            var lineH = 62, totalH = lines.length * lineH + 36;
+            var y = H - bandH + (bandH - totalH) / 2 + 46;
+            lines.forEach(function (ln) { ctx.fillText(ln, W / 2, y); y += lineH; });
+            ctx.font = "700 26px Arial, sans-serif";
+            ctx.fillStyle = "#F07D1A";
+            ctx.fillText("RinggenGO!", W / 2, y + 4);
+            cv.toBlob(function (b) { resolve(b); }, "image/jpeg", 0.9);
+          } catch (e) { resolve(null); }
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); resolve(null); };
+        img.src = url;
+      });
+    }
+    function konsoleKiJpegBlob(blob) {
+      return new Promise(function (resolve) {
+        var url = URL.createObjectURL(blob);
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var cv = document.createElement("canvas");
+            cv.width = img.naturalWidth || 1024;
+            cv.height = img.naturalHeight || 768;
+            cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+            URL.revokeObjectURL(url);
+            cv.toBlob(function (b) { resolve(b || blob); }, "image/jpeg", 0.9);
+          } catch (e) { URL.revokeObjectURL(url); resolve(blob); }
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); resolve(blob); };
+        img.src = url;
+      });
+    }
+    function konsoleKiFotoPromise() {
+      var poster = document.getElementById("konsole-ki-poster");
+      var blobPromise = (poster && poster.checked) ? konsoleKiPosterBlob() : konsoleKiJpegBlob(konsoleKiBildBlob);
+      return blobPromise.then(function (blob) {
+        if (!blob) return undefined;
+        var file = new File([blob], "ki-bild-" + Date.now() + ".jpg", { type: "image/jpeg" });
+        return uploadPostPhoto(file);
+      });
+    }
+    function konsoleKiBildErzeugen(neuerSeed) {
+      var status = document.getElementById("konsole-ki-bild-status");
+      var btn = document.getElementById("konsole-ki-bild");
+      var neuBtn = document.getElementById("konsole-ki-bild-neu");
+      var thema = document.getElementById("konsole-thema").value.trim() || document.getElementById("konsole-titel").value.trim();
+      if (!thema && !konsoleKiPrompt) {
+        if (status) status.textContent = "Bitte zuerst oben kurz beschreiben, worum es geht (oder einen Titel eintragen).";
+        return;
+      }
+      if (btn) btn.disabled = true;
+      if (neuBtn) neuBtn.disabled = true;
+      if (status) status.textContent = "Bild wird erstellt – das kann bis zu einer Minute dauern …";
+      var promptPromise;
+      if (neuerSeed && konsoleKiPrompt) {
+        promptPromise = Promise.resolve(konsoleKiPrompt);
+      } else {
+        promptPromise = kiFormulieren("Turn the following German description into one short English prompt for a warm, friendly flat illustration, poster background, NO text, no letters, no words in the image. Reply with the prompt only, no quotes: " + thema)
+          .then(function (t) { return t.replace(/\s+/g, " ").trim() || thema; })
+          .catch(function () { return thema; });
+      }
+      promptPromise.then(function (prompt) {
+        konsoleKiPrompt = prompt;
+        var seed = Math.floor(Math.random() * 1000000);
+        var ctrl = ("AbortController" in window) ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 90000) : null;
+        return fetch("https://image.pollinations.ai/prompt/" + encodeURIComponent(prompt) + "?width=1024&height=768&nologo=true&seed=" + seed, ctrl ? { signal: ctrl.signal } : {})
+          .then(function (r) { if (timer) clearTimeout(timer); if (!r.ok) throw new Error("http"); return r.blob(); });
+      }).then(function (blob) {
+        konsoleKiBildBlob = blob;
+        if (btn) btn.disabled = false;
+        if (neuBtn) neuBtn.disabled = false;
+        if (status) status.textContent = "Bild erstellt – es wird beim Veröffentlichen mit hochgeladen. Ein eigenes Foto im Foto-Feld hat Vorrang.";
+        updateKonsoleKiVorschau();
+      }).catch(function () {
+        if (btn) btn.disabled = false;
+        if (neuBtn) neuBtn.disabled = false;
+        if (status) status.textContent = "Bild-KI gerade nicht erreichbar – bitte später erneut versuchen oder ein eigenes Foto wählen.";
+      });
+    }
+    var kiBildBtn = document.getElementById("konsole-ki-bild");
+    if (kiBildBtn) kiBildBtn.addEventListener("click", function () { konsoleKiBildErzeugen(false); });
+    var kiBildNeuBtn = document.getElementById("konsole-ki-bild-neu");
+    if (kiBildNeuBtn) kiBildNeuBtn.addEventListener("click", function () { konsoleKiBildErzeugen(true); });
+    var kiPosterCheck = document.getElementById("konsole-ki-poster");
+    if (kiPosterCheck) kiPosterCheck.addEventListener("change", updateKonsoleKiVorschau);
+    var kiTitelFeld = document.getElementById("konsole-titel");
+    if (kiTitelFeld) kiTitelFeld.addEventListener("change", function () { if (konsoleKiBildBlob) updateKonsoleKiVorschau(); });
 
     /* Speiseplan-Foto (Admin) */
     function refreshSpeiseplanKonsole() {
@@ -8358,6 +8846,7 @@
         spBtn.disabled = false;
         if (res.error) { st.textContent = "Speichern fehlgeschlagen: " + res.error.message; return; }
         st.textContent = "Speiseplan veröffentlicht – er steht jetzt in „Mein Speiseplan“.";
+        logAdmin("Speiseplan-Foto hochgeladen", "");
         fileInput.value = "";
         loadSpeiseplan();
         refreshSpeiseplanKonsole();
@@ -8375,22 +8864,87 @@
         return client.from("speiseplan").delete().eq("id", row.id);
       }).then(function () {
         st.textContent = "Foto entfernt – es gilt wieder der eingebaute Plan.";
+        logAdmin("Speiseplan-Foto entfernt", "");
         loadSpeiseplan();
         refreshSpeiseplanKonsole();
       }).catch(function () {});
     });
     refreshSpeiseplanKonsole();
 
+    function hinweisEditorEl() { return document.getElementById("konsole-hinweis-editor"); }
+    function hinweisEditorText() {
+      var ed = hinweisEditorEl(); if (!ed) return "";
+      return (ed.innerText || "").trim();
+    }
+    function hinweisSetPlain(text) {
+      var ed = hinweisEditorEl(); if (!ed) return;
+      ed.innerHTML = escapeHtml(String(text || "")).replace(/\n/g, "<br>");
+    }
+    function hinweisEditorHtml() {
+      var ed = hinweisEditorEl(); if (!ed) return null;
+      var tmp = document.createElement("div");
+      tmp.innerHTML = ed.innerHTML;
+      tmp.querySelectorAll("a").forEach(function (a) {
+        var sp = document.createElement("span");
+        sp.textContent = a.textContent;
+        a.replaceWith(sp);
+      });
+      var clean = pfSanitize(tmp.innerHTML);
+      if (!/<(b|strong|i|em|u|font|span)[\s>]/i.test(clean)) return null;
+      return clean;
+    }
+    document.querySelectorAll("[data-h-cmd]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var ed = hinweisEditorEl(); if (!ed) return;
+        ed.focus();
+        try { document.execCommand("styleWithCSS", false, true); } catch (e) {}
+        var cmd = btn.getAttribute("data-h-cmd");
+        if (cmd === "foreColor") document.execCommand("foreColor", false, btn.getAttribute("data-h-color"));
+        else document.execCommand(cmd, false, null);
+        updateHinweisVorschau();
+      });
+    });
+    function updateHinweisVorschau() {
+      var body = document.getElementById("konsole-hinweis-vorschau-body");
+      if (!body) return;
+      var pill = document.getElementById("konsole-hinweis-vorschau-pill");
+      var bereichEl = document.getElementById("konsole-bereich");
+      if (pill && bereichEl) pill.textContent = NOTICE_AREAS[bereichEl.value] || "Hinweis";
+      var when = document.getElementById("konsole-hinweis-vorschau-when");
+      var datumEl = document.getElementById("konsole-hinweis-datum");
+      var datum = datumEl ? datumEl.value : "";
+      if (when) when.textContent = (!datum || datum === todayBerlin()) ? "Heute" : fmtDate(datum);
+      body.innerHTML = "";
+      var html = hinweisEditorHtml();
+      if (html) {
+        var rich = el("div", "post-rich");
+        rich.innerHTML = pfSanitize(html);
+        body.appendChild(rich);
+      } else {
+        body.appendChild(el("h3", "", hinweisEditorText()));
+      }
+    }
+    var hinweisDatumEl = document.getElementById("konsole-hinweis-datum");
+    if (hinweisDatumEl) {
+      hinweisDatumEl.min = todayBerlin();
+      if (!hinweisDatumEl.value) hinweisDatumEl.value = todayBerlin();
+      hinweisDatumEl.addEventListener("change", updateHinweisVorschau);
+    }
+    var hinweisEdEl = hinweisEditorEl();
+    if (hinweisEdEl) hinweisEdEl.addEventListener("input", updateHinweisVorschau);
+    var bereichSelEl = document.getElementById("konsole-bereich");
+    if (bereichSelEl) bereichSelEl.addEventListener("change", updateHinweisVorschau);
+    updateHinweisVorschau();
     var hinweisKi = document.getElementById("konsole-hinweis-ki");
     if (hinweisKi) hinweisKi.addEventListener("click", function () {
-      var input = document.getElementById("konsole-hinweis");
       var status = document.getElementById("konsole-hinweis-status");
-      var raw = input.value.trim();
+      var raw = hinweisEditorText();
       if (!raw) { status.textContent = "Bitte zuerst den Hinweis kurz eintragen."; return; }
       status.textContent = "KI formuliert …";
       hinweisKi.disabled = true;
       kiFormulieren("Formuliere diesen Hinweis für Patienten einer Klinik freundlich und klar in einem einzigen kurzen Satz auf Deutsch (Du-Form, keine Emojis, nur der Satz): " + raw).then(function (text) {
-        input.value = text.replace(/\s+/g, " ").trim();
+        hinweisSetPlain(text.replace(/\s+/g, " ").trim());
+        updateHinweisVorschau();
         status.textContent = "Fertig – bitte kurz prüfen und dann veröffentlichen.";
       }).catch(function () {
         status.textContent = "Die KI war gerade nicht erreichbar – dein Satz bleibt unverändert.";
@@ -8400,18 +8954,27 @@
     var hinweisBtn = document.getElementById("konsole-hinweis-senden");
     if (hinweisBtn) hinweisBtn.addEventListener("click", function () {
       var status = document.getElementById("konsole-hinweis-status");
-      var text = document.getElementById("konsole-hinweis").value.trim();
+      var text = hinweisEditorText();
       if (!text) { status.textContent = "Bitte einen Hinweis eintragen."; return; }
+      var datumEl2 = document.getElementById("konsole-hinweis-datum");
+      var datum = (datumEl2 && datumEl2.value) ? datumEl2.value : todayBerlin();
+      var pushEl = document.getElementById("konsole-hinweis-push");
+      var pushWanted = !!(pushEl && pushEl.checked);
       hinweisBtn.disabled = true;
       client.from("notices").insert({
         area: document.getElementById("konsole-bereich").value,
-        text: text, valid_date: todayBerlin(),
+        text: text, body_html: hinweisEditorHtml(), valid_date: datum,
         created_by: currentUser.id, author_name: displayNameOf(currentUser)
       }).then(function (res) {
         hinweisBtn.disabled = false;
         if (res.error) { status.textContent = "Veröffentlichen fehlgeschlagen: " + res.error.message; return; }
-        status.textContent = "Hinweis veröffentlicht – er gilt für heute.";
-        document.getElementById("konsole-hinweis").value = "";
+        status.textContent = "Hinweis veröffentlicht – er gilt für " + fmtDate(datum) + ".";
+        logAdmin("Hinweis veröffentlicht", text);
+        if (pushWanted) notifyPush({ kind: "beitrag", title: "Tages-Hinweis: " + text });
+        hinweisSetPlain("");
+        if (pushEl) pushEl.checked = false;
+        if (datumEl2) datumEl2.value = todayBerlin();
+        updateHinweisVorschau();
         loadDynamicContent();
       });
     });
@@ -8893,6 +9456,7 @@
   })();
   function loadChat() {
     if (!client || !currentUser) return;
+    loadChatLocks();
     loadChatMute();
     var box = document.getElementById("chat-messages");
     document.getElementById("chat-input").placeholder = "Nachricht";
@@ -9038,6 +9602,57 @@
         box.appendChild(el("p", "chat-empty", "Der Chat konnte gerade nicht geladen werden. (Grund: " + errorDetail(error) + ")"));
       });
   }
+  /* Chat-Raum sperren (Admin): Tabelle chat_locks */
+  var chatLocks = {};
+  var chatLocksLoaded = false;
+  function roomIsLocked(room) { return !!(chatLocks[room] && chatLocks[room].locked); }
+  function applyChatLockUI() {
+    var locked = roomIsLocked(currentChannel);
+    var isAdm = currentRole === "admin";
+    var hint = document.getElementById("chat-lock-hinweis");
+    var input = document.getElementById("chat-text");
+    var sendBtn = document.getElementById("chat-send");
+    var blocked = locked && !isAdm;
+    if (hint) hint.hidden = !blocked;
+    if (input) {
+      input.disabled = blocked;
+      input.placeholder = blocked ? "Dieser Raum ist gesperrt." : "Nachricht schreiben …";
+    }
+    if (sendBtn) sendBtn.disabled = blocked;
+    var lockBtn = document.getElementById("chat-lock-btn");
+    var lockLabel = document.getElementById("chat-lock-label");
+    if (lockBtn) lockBtn.hidden = !isAdm;
+    if (lockLabel) lockLabel.textContent = locked ? "Raum öffnen" : "Raum sperren";
+  }
+  function loadChatLocks() {
+    if (!client) { applyChatLockUI(); return; }
+    client.from("chat_locks").select("*").then(function (res) {
+      chatLocks = {};
+      ((res && res.data) || []).forEach(function (row) { chatLocks[row.room] = row; });
+      chatLocksLoaded = true;
+      applyChatLockUI();
+    }).catch(function () { applyChatLockUI(); });
+  }
+  var chatLockBtnEl = document.getElementById("chat-lock-btn");
+  if (chatLockBtnEl) chatLockBtnEl.addEventListener("click", function () {
+    if (!client || !currentUser || currentRole !== "admin") return;
+    var neu = !roomIsLocked(currentChannel);
+    chatLockBtnEl.disabled = true;
+    client.from("chat_locks").upsert({
+      room: currentChannel,
+      locked: neu,
+      locked_by: currentUser.id,
+      locked_by_name: displayNameOf(currentUser),
+      locked_at: new Date().toISOString()
+    }, { onConflict: "room" }).then(function (res) {
+      chatLockBtnEl.disabled = false;
+      if (res.error) return;
+      chatLocks[currentChannel] = { room: currentChannel, locked: neu };
+      applyChatLockUI();
+      logAdmin(neu ? "Chat-Raum gesperrt" : "Chat-Raum geöffnet", currentChannel);
+    }).catch(function () { chatLockBtnEl.disabled = false; });
+  });
+
   (function setupEmoji() {
     var panel = document.getElementById("emoji-panel");
     var toggle = document.getElementById("emoji-toggle");
@@ -9201,6 +9816,7 @@
   document.getElementById("chat-form").addEventListener("submit", function (event) {
     event.preventDefault();
     if (!client || !currentUser) return;
+    if (roomIsLocked(currentChannel) && currentRole !== "admin") return;
     var input = document.getElementById("chat-input");
     var body = input.value.trim();
     if (!body && !chatPendingImage) { chatStatus("Bitte zuerst eine Nachricht schreiben oder ein Bild anhängen.", "info"); return; }
