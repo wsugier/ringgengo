@@ -1609,6 +1609,13 @@
   .pf-tool-sep{width:1px;height:22px;background:var(--border);margin:0 2px}
   .pf-editor{min-height:130px;border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--surface);color:inherit}
   .pf-editor:empty:before{content:attr(data-placeholder);color:var(--dim)}
+  .konsole-ico{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--accent);font-size:16px;margin-right:8px;vertical-align:-7px}
+  .konsole-editor{min-height:120px}
+  .txt-gross{font-size:1.22em}
+  .txt-klein{font-size:.86em}
+  .post-rich p{margin:0 0 8px}
+  .post-rich p:last-child{margin-bottom:0}
+  .konsole-font-sel{height:36px;border:1px solid var(--border);background:var(--surface);border-radius:10px;color:inherit;padding:0 8px;font-size:.9rem}
   .pf-attach-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .pf-attach-btn{cursor:pointer}
   .pf-attach-preview{max-height:150px;border-radius:12px;margin-top:8px}
@@ -2736,7 +2743,7 @@
         <p class="view-sub">Hier veröffentlichst du Beiträge für „Aktuelles“ und Tages-Hinweise – direkt, ohne Freigabe. Die Konsole ändert nur Inhalte, nie den Aufbau oder die Funktionen von RinggenGO!.</p>
 
         <section class="card konsole-box" aria-label="Neuer Beitrag für Aktuelles">
-          <h3>Neuer Beitrag für „Aktuelles“</h3>
+          <h3><span class="konsole-ico" aria-hidden="true">📝</span>Neuer Beitrag für „Aktuelles“</h3>
           <label for="konsole-thema">Worum geht es? (kurz beschreiben)</label>
           <textarea id="konsole-thema" rows="3" placeholder="z. B. Morgen fällt die Ried-Wanderung wegen Regen aus, Ersatztermin nächsten Sonntag"></textarea>
           <label for="konsole-kategorie">Art</label>
@@ -2754,8 +2761,28 @@
           </div>
           <label for="konsole-titel">Titel</label>
           <input type="text" id="konsole-titel" placeholder="Titel des Beitrags">
-          <label for="konsole-text">Text</label>
-          <textarea id="konsole-text" rows="5" placeholder="Beitragstext – oder oben mit KI formulieren lassen"></textarea>
+          <label for="konsole-editor">Text</label>
+          <div class="pf-toolbar" role="group" aria-label="Formatierung">
+            <button type="button" class="pf-tool" data-k-cmd="bold" aria-label="Fett"><b>F</b></button>
+            <button type="button" class="pf-tool" data-k-cmd="italic" aria-label="Kursiv"><i>K</i></button>
+            <button type="button" class="pf-tool" data-k-cmd="underline" aria-label="Unterstrichen"><u>U</u></button>
+            <span class="pf-tool-sep" aria-hidden="true"></span>
+            <button type="button" class="pf-color" data-k-cmd="foreColor" data-k-color="#20242a" style="background:#20242a" aria-label="Farbe Schwarz"></button>
+            <button type="button" class="pf-color" data-k-cmd="foreColor" data-k-color="#1F4E9C" style="background:#1F4E9C" aria-label="Farbe Blau"></button>
+            <button type="button" class="pf-color" data-k-cmd="foreColor" data-k-color="#dd6f00" style="background:#dd6f00" aria-label="Farbe Orange"></button>
+            <button type="button" class="pf-color" data-k-cmd="foreColor" data-k-color="#1e9e57" style="background:#1e9e57" aria-label="Farbe Grün"></button>
+            <button type="button" class="pf-color" data-k-cmd="foreColor" data-k-color="#cf352b" style="background:#cf352b" aria-label="Farbe Rot"></button>
+            <span class="pf-tool-sep" aria-hidden="true"></span>
+            <button type="button" class="pf-tool" data-k-size="gross" aria-label="Schrift größer" style="font-weight:700">A+</button>
+            <button type="button" class="pf-tool" data-k-size="klein" aria-label="Schrift kleiner" style="font-weight:700">A-</button>
+            <select id="konsole-font" class="konsole-font-sel" aria-label="Schriftart">
+              <option value="">Schriftart</option>
+              <option value="Arial">Arial</option>
+              <option value="Georgia">Georgia</option>
+              <option value="Verdana">Verdana</option>
+            </select>
+          </div>
+          <div id="konsole-editor" class="pf-editor konsole-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Beitragstext" data-placeholder="Beitragstext – oder oben mit KI formulieren lassen"></div>
           <label for="konsole-foto">Foto (optional, erscheint oben im Beitrag)</label>
           <input type="file" id="konsole-foto" accept="image/*">
           <p class="status" id="konsole-foto-info" role="status" aria-live="polite"></p>
@@ -2768,7 +2795,7 @@
         </section>
 
         <section class="card konsole-box" aria-label="Tages-Hinweis">
-          <h3>Tages-Hinweis (gilt nur heute)</h3>
+          <h3><span class="konsole-ico" aria-hidden="true">📌</span>Tages-Hinweis (gilt nur heute)</h3>
           <label for="konsole-bereich">Bereich</label>
           <select id="konsole-bereich">
             <option value="allgemein">Allgemein (Aktuelles)</option>
@@ -2786,7 +2813,7 @@
         </section>
 
         <section class="card konsole-box" aria-label="Abwesenheiten">
-          <h3>Abwesenheiten (Laufschrift)</h3>
+          <h3><span class="konsole-ico" aria-hidden="true">🚶</span>Abwesenheiten (Laufschrift)</h3>
           <p class="view-sub">Namen der Mitarbeiter, die heute nicht im Haus sind – sie erscheinen in der Laufschrift unter „Aktuelles“. Namen mit Komma trennen. Für morgen kannst du die Namen schon heute eintragen, sie erscheinen erst morgen.</p>
           <label for="abwesenheit-datum">Tag</label>
           <input type="date" id="abwesenheit-datum">
@@ -2800,7 +2827,7 @@
         </section>
 
         <section class="card konsole-box" aria-label="Entlassungen">
-          <h3>Entlassungen</h3>
+          <h3><span class="konsole-ico" aria-hidden="true">🚪</span>Entlassungen</h3>
           <h4 style="margin:4px 0 6px">Entlassung melden</h4>
           <p class="view-sub">Patient wird entlassen? Trage Nachname und Briefkastennummer ein. Das Konto wird am Entlassungstag gelöscht, die Briefkastennummer wird frei. Bestätigung kommt per E-Mail an info@ringgengo.de und als System-Nachricht in dein Postfach. Alternativ: E-Mail an info@ringgengo.de mit Betreff „Entlassungen“ und Nachname + Briefkastennummer im Text.</p>
           <label for="entlassung-nachname">Nachname des Patienten</label>
@@ -2818,7 +2845,7 @@
         </section>
 
         <section class="card konsole-box" aria-label="Code-Zuordnung">
-          <h3>Code-Zuordnung (Patienten)</h3>
+          <h3><span class="konsole-ico" aria-hidden="true">🔑</span>Code-Zuordnung (Patienten)</h3>
           <p class="view-sub">Welcher Einladungscode gehört zu welchem Patienten – immer aktuell aus der Datenbank. Entlassene Patienten bleiben mit Entlassungsdatum sichtbar.</p>
           <label for="zuordnung-suche">Suchen (Code oder Name)</label>
           <input type="text" id="zuordnung-suche" placeholder="z. B. RG- oder Sugier" autocomplete="off">
@@ -2839,7 +2866,7 @@
         </section>
 
         <section class="card konsole-box" aria-label="Veröffentlichte Beiträge und Hinweise">
-          <h3 id="konsole-liste-titel">Alle Beiträge &amp; Hinweise</h3>
+          <h3 id="konsole-liste-titel"><span class="konsole-ico" aria-hidden="true">🗂️</span>Alle Beiträge &amp; Hinweise</h3>
           <ul class="konsole-list" id="konsole-liste"></ul>
           <p class="status" id="konsole-liste-status" role="status" aria-live="polite"></p>
         </section>
@@ -6600,11 +6627,18 @@
             child = next; continue;
           }
           var keepColor = null;
+          var keepFace = null;
+          var keepClass = null;
           if (tag === "FONT") {
             var c = child.getAttribute("color") || "";
             if (/^#[0-9a-f]{6}$/i.test(c)) keepColor = c;
+            var fc = child.getAttribute("face") || "";
+            if (/^(Arial|Georgia|Verdana|Times New Roman)$/.test(fc)) keepFace = fc;
           }
           if (tag === "SPAN") {
+            var cl = child.getAttribute("class") || "";
+            if (/(^|\s)txt-gross(\s|$)/.test(cl)) keepClass = "txt-gross";
+            else if (/(^|\s)txt-klein(\s|$)/.test(cl)) keepClass = "txt-klein";
             var st = child.getAttribute("style") || "";
             var m = st.match(/color:\s*(#[0-9a-f]{3,6}|rgb\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*\))/i);
             if (m) keepColor = m[1];
@@ -6615,6 +6649,8 @@
             if (tag === "FONT") child.setAttribute("color", keepColor);
             else if (tag === "SPAN") child.setAttribute("style", "color:" + keepColor);
           }
+          if (keepFace && tag === "FONT") child.setAttribute("face", keepFace);
+          if (keepClass && tag === "SPAN") child.setAttribute("class", keepClass);
           walk(child);
         } else if (child.nodeType !== 3) {
           node.removeChild(child);
@@ -7509,7 +7545,11 @@
           card.appendChild(img);
         }
         card.appendChild(el("h3", "", post.title));
-        if (post.body) {
+        if (post.body_html) {
+          var rich = el("div", "post-rich");
+          rich.innerHTML = pfSanitize(post.body_html);
+          card.appendChild(rich);
+        } else if (post.body) {
           var body = el("p", "");
           body.style.whiteSpace = "pre-wrap";
           linkifyInto(body, post.body);
@@ -7692,7 +7732,7 @@
     var list = document.getElementById("konsole-liste");
     if (!list || !currentUser) return;
     var title = document.getElementById("konsole-liste-titel");
-    if (title) title.textContent = "Alle Beiträge & Hinweise";
+    if (title) title.innerHTML = "<span class=\"konsole-ico\" aria-hidden=\"true\">🗂️</span>Alle Beiträge & Hinweise";
     list.innerHTML = "";
     var items = [];
     (posts || []).forEach(function (p) { items.push({ kind: "post", row: p }); });
@@ -7793,6 +7833,76 @@
   }
 
   function setupKonsole() {
+    function konsoleEditorEl() { return document.getElementById("konsole-editor"); }
+    function konsoleSetEditorPlain(text) {
+      var ed = konsoleEditorEl(); if (!ed) return;
+      ed.innerHTML = escapeHtml(String(text || "")).replace(/\n/g, "<br>");
+    }
+    function konsoleSetEditorPost(post) {
+      var ed = konsoleEditorEl(); if (!ed) return;
+      if (post.body_html) ed.innerHTML = pfSanitize(post.body_html);
+      else konsoleSetEditorPlain(post.body || "");
+    }
+    function konsoleEditorText() {
+      var ed = konsoleEditorEl(); if (!ed) return "";
+      return (ed.innerText || "").trim();
+    }
+    function konsoleEditorHtml() {
+      var ed = konsoleEditorEl(); if (!ed) return null;
+      var tmp = document.createElement("div");
+      tmp.innerHTML = ed.innerHTML;
+      tmp.querySelectorAll("a").forEach(function (a) {
+        var s = document.createElement("span");
+        s.textContent = a.textContent;
+        a.replaceWith(s);
+      });
+      var clean = pfSanitize(tmp.innerHTML);
+      if (!/<(b|strong|i|em|u|font|span)[\s>]/i.test(clean)) return null;
+      return clean;
+    }
+    function wrapKonsoleSelection(cls) {
+      var ed = konsoleEditorEl(); if (!ed) return;
+      var sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+      var range = sel.getRangeAt(0);
+      if (!ed.contains(range.commonAncestorContainer)) return;
+      var span = document.createElement("span");
+      span.className = "txt-" + cls;
+      try {
+        span.appendChild(range.extractContents());
+        range.insertNode(span);
+      } catch (e) { return; }
+      sel.removeAllRanges();
+    }
+    document.querySelectorAll("[data-k-cmd]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var ed = konsoleEditorEl(); if (!ed) return;
+        ed.focus();
+        try { document.execCommand("styleWithCSS", false, true); } catch (e) {}
+        var cmd = btn.getAttribute("data-k-cmd");
+        if (cmd === "foreColor") document.execCommand("foreColor", false, btn.getAttribute("data-k-color"));
+        else document.execCommand(cmd, false, null);
+      });
+    });
+    document.querySelectorAll("[data-k-size]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var ed = konsoleEditorEl(); if (!ed) return;
+        ed.focus();
+        wrapKonsoleSelection(btn.getAttribute("data-k-size"));
+      });
+    });
+    var konsoleFontSel = document.getElementById("konsole-font");
+    if (konsoleFontSel) konsoleFontSel.addEventListener("change", function () {
+      var ed = konsoleEditorEl(); if (!ed) return;
+      var f = konsoleFontSel.value;
+      konsoleFontSel.value = "";
+      if (!f) return;
+      ed.focus();
+      try { document.execCommand("styleWithCSS", false, false); } catch (e) {}
+      document.execCommand("fontName", false, f);
+      try { document.execCommand("styleWithCSS", false, true); } catch (e) {}
+    });
+
     var kiBtn = document.getElementById("konsole-ki");
     if (kiBtn) kiBtn.addEventListener("click", function () {
       var thema = document.getElementById("konsole-thema").value.trim();
@@ -7809,12 +7919,12 @@
         var body = parts.slice(1).join("\n\n").trim() || titel;
         if (parts.length < 2) { body = titel; titel = thema.slice(0, 60); }
         document.getElementById("konsole-titel").value = titel;
-        document.getElementById("konsole-text").value = body;
+        konsoleSetEditorPlain(body);
         status.textContent = "Fertig formuliert – bitte kurz prüfen und dann veröffentlichen.";
       }).catch(function () {
         var lokal = lokalFormulieren(thema, kategorie, termin);
         document.getElementById("konsole-titel").value = lokal.titel;
-        document.getElementById("konsole-text").value = lokal.body;
+        konsoleSetEditorPlain(lokal.body);
         status.textContent = "Formuliert – bitte kurz prüfen und dann veröffentlichen.";
       }).finally(function () { kiBtn.disabled = false; });
     });
@@ -7826,7 +7936,7 @@
       konsoleEditImage = null;
       document.getElementById("konsole-thema").value = "";
       document.getElementById("konsole-titel").value = "";
-      document.getElementById("konsole-text").value = "";
+      konsoleSetEditorPlain("");
       document.getElementById("konsole-termin").value = "";
       document.getElementById("konsole-foto").value = "";
       document.getElementById("konsole-foto-info").textContent = "";
@@ -7839,7 +7949,7 @@
       konsoleEditId = post.id;
       konsoleEditImage = post.image_url || null;
       document.getElementById("konsole-titel").value = post.title || "";
-      document.getElementById("konsole-text").value = post.body || "";
+      konsoleSetEditorPost(post);
       document.getElementById("konsole-kategorie").value = post.category || "info";
       document.getElementById("konsole-termin").value = post.event_at ? String(post.event_at).slice(0, 16) : "";
       document.getElementById("konsole-foto").value = "";
@@ -7869,7 +7979,7 @@
     if (pubBtn) pubBtn.addEventListener("click", function () {
       var status = document.getElementById("konsole-beitrag-status");
       var titel = document.getElementById("konsole-titel").value.trim();
-      var text = document.getElementById("konsole-text").value.trim();
+      var text = konsoleEditorText();
       if (!titel) { status.textContent = "Bitte einen Titel eintragen."; return; }
       var termin = document.getElementById("konsole-termin").value;
       var fotoFile = document.getElementById("konsole-foto").files[0] || null;
@@ -7879,7 +7989,7 @@
       var fotoPromise = fotoFile ? uploadPostPhoto(fotoFile) : Promise.resolve(undefined);
       fotoPromise.then(function (fotoUrl) {
         var payload = {
-          title: titel, body: text,
+          title: titel, body: text, body_html: konsoleEditorHtml(),
           category: document.getElementById("konsole-kategorie").value,
           event_at: termin ? new Date(termin).toISOString() : null
         };
