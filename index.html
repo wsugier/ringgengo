@@ -79,7 +79,7 @@
     box-shadow:0 0 44px rgba(27,42,61,.20);display:flex;flex-direction:column;position:relative;
   }
   main{flex:1;padding:20px 16px calc(32px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .app.has-nav main{padding-bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .app.has-nav main{padding-bottom:calc(110px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   /* Feiner Übergang beim Ansichtenwechsel */
   main > section:not([hidden]),#mein-home:not([hidden]),
   #mein-kueche:not([hidden]),#mein-freizeit:not([hidden]),#mein-postfach:not([hidden]){animation:view-in .22s ease both}
@@ -1505,7 +1505,7 @@
     width:min(480px,100%);background:var(--surface);border-top:1px solid var(--border);
     box-shadow:var(--shadow-nav);
     display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
-    padding:6px 4px calc(4px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    padding:4px 4px calc(6px + max(0px, env(safe-area-inset-bottom,0px) - 12px));
   }
   @supports (backdrop-filter:blur(8px)){
     nav.bottom-nav{background:color-mix(in srgb,var(--surface) 95%,transparent);backdrop-filter:blur(8px)}
@@ -1529,7 +1529,7 @@
   .tab-btn{
     display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;
     border:0;background:none;color:var(--dim);font-weight:600;font-size:11px;line-height:1.15;
-    padding:4px 1px;border-radius:16px;min-height:60px;text-align:center;
+    padding:3px 1px;border-radius:16px;min-height:54px;text-align:center;
   }
   .tab-btn .tab-icon{
     width:48px;height:32px;border-radius:999px;display:grid;place-items:center;flex:none;
@@ -1540,7 +1540,7 @@
   #tab-mein .tab-icon svg{width:34px;height:34px}
   .tab-btn[aria-current="page"]{color:var(--heading);font-weight:700}
   .tab-btn[aria-current="page"] .tab-icon{background:var(--accent);color:var(--on-accent)}
-  .tab-btn .tab-label{display:flex;flex-direction:column;align-items:center;min-height:26px}
+  .tab-btn .tab-label{display:flex;flex-direction:column;align-items:center;min-height:22px}
   /* Rote Zahl am „Mein RinggenGO!“-Icon: ungelesene Postfach-Nachrichten */
   .tab-btn .tab-icon{position:relative}
   .tab-badge{
