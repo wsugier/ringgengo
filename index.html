@@ -8800,16 +8800,15 @@
       if (sub) {
         status.textContent = "Benachrichtigungen sind eingeschaltet.";
         btn.textContent = "Benachrichtigungen ausschalten";
-        /* Abo sicherheitshalber erneut in der Datenbank speichern (heilt fehlende Einträge). */
+        /* Abo sicherheitshalber erneut speichern; gehoert es einem anderen
+           Konto, heilt es sich per Ab- und Neuanmeldung selbst. */
         if (client && currentUser) {
-          var json = sub.toJSON();
-          client.from("push_subscriptions").upsert({
-            user_id: currentUser.id,
-            endpoint: json.endpoint,
-            p256dh: json.keys.p256dh,
-            auth: json.keys.auth
-          }, { onConflict: "endpoint" }).then(function (res) {
-            if (res.error) status.textContent = "Benachrichtigungen sind eingeschaltet, aber das Speichern auf dem Server ist fehlgeschlagen. Bitte später noch einmal aus- und einschalten.";
+          savePushSub(sub).then(function (ok) {
+            if (ok) return;
+            status.textContent = "Benachrichtigungen werden neu eingerichtet \u2026";
+            navigator.serviceWorker.ready.then(function (reg) {
+              return healPushSub(reg, sub);
+            }).then(function () { refreshPushUI(); }).catch(function () { refreshPushUI(); });
           });
         }
       } else {
@@ -8820,6 +8819,25 @@
       btn.hidden = false;
     });
   }
+  function savePushSub(sub) {
+    var json = sub.toJSON();
+    return client.from("push_subscriptions").upsert({
+      user_id: currentUser.id,
+      endpoint: json.endpoint,
+      p256dh: json.keys.p256dh,
+      auth: json.keys.auth
+    }, { onConflict: "endpoint" }).then(function (res) { return !res.error; });
+  }
+  function healPushSub(reg, sub) {
+    /* Abo gehoert einem anderen Konto: Uebernahme ist per Sicherheitsregel
+       verboten. Altes Abo abmelden und frisch unter dem aktiven Konto anlegen. */
+    return sub.unsubscribe().catch(function () {}).then(function () {
+      return reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+      }).then(function (fresh) { return savePushSub(fresh); });
+    }).catch(function () { return false; });
+  }
   /* Push-Abo bei jedem Anmelden an das aktive Konto binden: sonst kommen
      Meldungen trotz Stumm ueber ein Abo, das noch an einem anderen Konto
      desselben Geraets haengt (Stumm gilt pro Konto). */
@@ -8827,16 +8845,12 @@
     if (!client || !currentUser || !pushSupported()) return;
     if (typeof Notification === "undefined" || Notification.permission !== "granted") return;
     navigator.serviceWorker.ready.then(function (reg) {
-      return reg.pushManager.getSubscription();
-    }).then(function (sub) {
-      if (!sub) return;
-      var json = sub.toJSON();
-      return client.from("push_subscriptions").upsert({
-        user_id: currentUser.id,
-        endpoint: json.endpoint,
-        p256dh: json.keys.p256dh,
-        auth: json.keys.auth
-      }, { onConflict: "endpoint" });
+      return reg.pushManager.getSubscription().then(function (sub) {
+        if (!sub) return;
+        return savePushSub(sub).then(function (ok) {
+          if (!ok) return healPushSub(reg, sub);
+        });
+      });
     }).catch(function () {});
   }
   function pushSubscribe() {
@@ -8847,13 +8861,10 @@
           userVisibleOnly: true,
           applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
         }).then(function (newSub) {
-          var json = newSub.toJSON();
-          return client.from("push_subscriptions").upsert({
-            user_id: currentUser.id,
-            endpoint: json.endpoint,
-            p256dh: json.keys.p256dh,
-            auth: json.keys.auth
-          }, { onConflict: "endpoint" }).then(function () { return true; });
+          return savePushSub(newSub).then(function (ok) {
+            if (ok) return true;
+            return healPushSub(reg, newSub).then(function (healed) { return !!healed; });
+          });
         });
       });
     });
