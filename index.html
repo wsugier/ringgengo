@@ -1681,6 +1681,9 @@
   .konsole-box label{font-size:15px}
   .konsole-box input,.konsole-box select,.konsole-box textarea{font-size:16px;padding:11px 14px;border-radius:12px}
   .konsole-box input[type="text"],.konsole-box input[type="datetime-local"]{padding:11px 14px}
+  .konsole-head{display:flex;align-items:center;gap:12px;margin:0 0 6px}
+  .konsole-head .tile-icon{width:46px;height:46px;border-radius:13px;flex:none;display:grid;place-items:center;background:var(--accent-bright);color:var(--on-accent-bright)}
+  .konsole-head .tile-icon svg{width:25px;height:25px}
 </style>
 </head>
 <body>
@@ -2773,10 +2776,98 @@
 
       <div id="mein-konsole" hidden>
         <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
-        
+        <div class="tile-grid">
+          <div class="tile">
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-konsole-open="beitrag" aria-label="Neuer Beitrag öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Neuer Beitrag</b>
+                  <span class="tile-badge">Erscheint sofort für alle in „Aktuelles“ – auf Wunsch mit Foto und Push an alle.</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-konsole-open="tageshinweis" aria-label="Tages-Hinweis öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Tages-Hinweis</b>
+                  <span class="tile-badge">Kurzer Hinweis oben in „Aktuelles“, gilt nur heute.</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-konsole-open="speiseplan" aria-label="Speiseplan öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Speiseplan</b>
+                  <span class="tile-badge">Ein hochgeladenes Foto ersetzt die Anzeige in „Mein Speiseplan“.</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-konsole-open="abwesenheiten" aria-label="Abwesenheiten öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Abwesenheiten</b>
+                  <span class="tile-badge">Die Namen laufen nur am gewählten Tag oben in „Aktuelles“ mit.</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-konsole-open="entlassungen" aria-label="Entlassungen öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Entlassungen</b>
+                  <span class="tile-badge">Das Konto wird am Entlassungstag gelöscht – Nachname und Briefkastennummer genügen.</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-konsole-open="codes" aria-label="Code-Zuordnung öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="16" r="4.5"/><path d="m11.2 12.8 9.3-9.3"/><path d="m16 6 3 3"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Code-Zuordnung</b>
+                  <span class="tile-badge">Zeigt, welcher Patient sich mit welchem Code registriert hat.</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-konsole-open="alle" aria-label="Alle Beiträge &amp; Hinweise öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Alle Beiträge &amp; Hinweise</b>
+                  <span class="tile-badge">Veröffentlichte Beiträge und Hinweise bearbeiten oder löschen.</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
 
+      <div id="konsole-beitrag" class="konsole-sub" hidden>
+        <button type="button" class="back-btn" data-konsole-back aria-label="Zurück zur Admin-Konsole">← Admin-Konsole</button>
         <section class="card konsole-box" aria-label="Neuer Beitrag für Aktuelles">
-          <h3><span class="konsole-ico" aria-hidden="true">📝</span>Neuer Beitrag für „Aktuelles“</h3>
+          <h3 class="konsole-head"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>Neuer Beitrag für „Aktuelles“</h3>
           <p class="konsole-info">Erscheint sofort für alle in „Aktuelles“ – auf Wunsch mit Foto und Push an alle.</p>
           <label for="konsole-thema">Worum geht es? (kurz beschreiben)</label>
           <textarea id="konsole-thema" rows="3" placeholder="z. B. Morgen fällt die Ried-Wanderung wegen Regen aus, Ersatztermin nächsten Sonntag"></textarea>
@@ -2828,9 +2919,12 @@
           </div>
           <p class="status" id="konsole-beitrag-status" role="status" aria-live="polite"></p>
         </section>
+      </div>
 
+      <div id="konsole-tageshinweis" class="konsole-sub" hidden>
+        <button type="button" class="back-btn" data-konsole-back aria-label="Zurück zur Admin-Konsole">← Admin-Konsole</button>
         <section class="card konsole-box" aria-label="Tages-Hinweis">
-          <h3><span class="konsole-ico" aria-hidden="true">📌</span>Tages-Hinweis (gilt nur heute)</h3>
+          <h3 class="konsole-head"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>Tages-Hinweis (gilt nur heute)</h3>
           <p class="konsole-info">Kurzer Hinweis oben in „Aktuelles“, gilt nur heute.</p>
           <label for="konsole-bereich">Bereich</label>
           <select id="konsole-bereich">
@@ -2847,9 +2941,12 @@
           </div>
           <p class="status" id="konsole-hinweis-status" role="status" aria-live="polite"></p>
         </section>
+      </div>
 
+      <div id="konsole-speiseplan" class="konsole-sub" hidden>
+        <button type="button" class="back-btn" data-konsole-back aria-label="Zurück zur Admin-Konsole">← Admin-Konsole</button>
         <section class="card konsole-box" aria-label="Speiseplan">
-          <h3><span class="konsole-ico" aria-hidden="true">🍽️</span>Speiseplan</h3>
+          <h3 class="konsole-head"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>Speiseplan</h3>
           <p class="konsole-info">Ein hochgeladenes Foto ersetzt die Anzeige in „Mein Speiseplan“.</p>
           <p class="view-sub">Foto des neuen Wochenplans hochladen – es ersetzt in „Mein Speiseplan“ die eingebaute Tagesliste. Ohne Foto gilt der eingebaute Plan.</p>
           <label for="speiseplan-label">Bezeichnung (z. B. KW 52 · 21.–27.12.2026)</label>
@@ -2862,9 +2959,12 @@
           </div>
           <p class="status" id="speiseplan-status" role="status" aria-live="polite"></p>
         </section>
+      </div>
 
+      <div id="konsole-abwesenheiten" class="konsole-sub" hidden>
+        <button type="button" class="back-btn" data-konsole-back aria-label="Zurück zur Admin-Konsole">← Admin-Konsole</button>
         <section class="card konsole-box" aria-label="Abwesenheiten">
-          <h3><span class="konsole-ico" aria-hidden="true">🚶</span>Abwesenheiten (Laufschrift)</h3>
+          <h3 class="konsole-head"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>Abwesenheiten (Laufschrift)</h3>
           <p class="konsole-info">Die Namen laufen nur am gewählten Tag oben in „Aktuelles“ mit.</p>
           <p class="view-sub">Namen der Mitarbeiter, die heute nicht im Haus sind – sie erscheinen in der Laufschrift unter „Aktuelles“. Namen mit Komma trennen. Für morgen kannst du die Namen schon heute eintragen, sie erscheinen erst morgen.</p>
           <label for="abwesenheit-datum">Tag</label>
@@ -2877,9 +2977,12 @@
           </div>
           <p class="status" id="abwesenheit-status" role="status" aria-live="polite"></p>
         </section>
+      </div>
 
+      <div id="konsole-entlassungen" class="konsole-sub" hidden>
+        <button type="button" class="back-btn" data-konsole-back aria-label="Zurück zur Admin-Konsole">← Admin-Konsole</button>
         <section class="card konsole-box" aria-label="Entlassungen">
-          <h3><span class="konsole-ico" aria-hidden="true">🚪</span>Entlassungen</h3>
+          <h3 class="konsole-head"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span>Entlassungen</h3>
           <p class="konsole-info">Das Konto wird am Entlassungstag gelöscht – Nachname und Briefkastennummer genügen.</p>
           <h4 style="margin:4px 0 6px">Entlassung melden</h4>
           <p class="view-sub">Patient wird entlassen? Trage Nachname und Briefkastennummer ein. Das Konto wird am Entlassungstag gelöscht, die Briefkastennummer wird frei. Bestätigung kommt per E-Mail an info@ringgengo.de und als System-Nachricht in dein Postfach. Alternativ: E-Mail an info@ringgengo.de mit Betreff „Entlassungen“ und Nachname + Briefkastennummer im Text.</p>
@@ -2896,9 +2999,12 @@
           <h4 style="margin:14px 0 6px">Zuletzt gemeldete Entlassungen</h4>
           <ul class="konsole-list" id="entlassung-liste"></ul>
         </section>
+      </div>
 
+      <div id="konsole-codes" class="konsole-sub" hidden>
+        <button type="button" class="back-btn" data-konsole-back aria-label="Zurück zur Admin-Konsole">← Admin-Konsole</button>
         <section class="card konsole-box" aria-label="Code-Zuordnung">
-          <h3><span class="konsole-ico" aria-hidden="true">🔑</span>Code-Zuordnung (Patienten)</h3>
+          <h3 class="konsole-head"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="16" r="4.5"/><path d="m11.2 12.8 9.3-9.3"/><path d="m16 6 3 3"/></svg></span>Code-Zuordnung (Patienten)</h3>
           <p class="konsole-info">Zeigt, welcher Patient sich mit welchem Code registriert hat.</p>
           <p class="view-sub">Welcher Einladungscode gehört zu welchem Patienten – immer aktuell aus der Datenbank. Entlassene Patienten bleiben mit Entlassungsdatum sichtbar.</p>
           <label for="zuordnung-suche">Suchen (Code oder Name)</label>
@@ -2918,9 +3024,12 @@
             <button type="button" class="btn ghost" id="zuordnung-neu">Aktualisieren</button>
           </div>
         </section>
+      </div>
 
+      <div id="konsole-alle" class="konsole-sub" hidden>
+        <button type="button" class="back-btn" data-konsole-back aria-label="Zurück zur Admin-Konsole">← Admin-Konsole</button>
         <section class="card konsole-box" aria-label="Veröffentlichte Beiträge und Hinweise">
-          <h3 id="konsole-liste-titel"><span class="konsole-ico" aria-hidden="true">🗂️</span>Alle Beiträge &amp; Hinweise</h3>
+          <h3 id="konsole-liste-titel" class="konsole-head"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg></span>Alle Beiträge &amp; Hinweise</h3>
           <p class="konsole-info">Veröffentlichte Beiträge und Hinweise bearbeiten oder löschen.</p>
           <ul class="konsole-list" id="konsole-liste"></ul>
           <p class="status" id="konsole-liste-status" role="status" aria-live="polite"></p>
@@ -7130,6 +7239,7 @@
     ["kueche", "freizeit", "postfach", "konsole", "konto", "kompass", "nachsorge", "beratung", "wohnen", "adaption", "notfallkoffer"].forEach(function (key) {
       document.getElementById("mein-" + key).hidden = key !== sub;
     });
+    document.querySelectorAll(".konsole-sub").forEach(function (d) { d.hidden = true; });
     window.scrollTo(0, 0);
     /* Beim Öffnen von „Mein RinggenGO!“ Postfach neu laden (rote Zahl
        aktualisieren); im Eingang gleich als gelesen markieren. */
@@ -7147,6 +7257,25 @@
   });
   document.querySelectorAll("[data-mein-back]").forEach(function (btn) {
     btn.addEventListener("click", function () { openMein(null); });
+  });
+
+  /* Admin-Konsole: Menü mit Unterseiten statt Akkordeons (wie „Mein RinggenGO!“) */
+  function openKonsole(sub) {
+    resetOpenStates();
+    document.getElementById("mein-home").hidden = true;
+    ["kueche", "freizeit", "postfach", "konsole", "konto", "kompass", "nachsorge", "beratung", "wohnen", "adaption", "notfallkoffer"].forEach(function (key) {
+      document.getElementById("mein-" + key).hidden = true;
+    });
+    document.querySelectorAll(".konsole-sub").forEach(function (d) { d.hidden = d.id !== "konsole-" + sub; });
+    window.scrollTo(0, 0);
+    loadDynamicContent();
+    syncTabs();
+  }
+  document.querySelectorAll("[data-konsole-open]").forEach(function (btn) {
+    btn.addEventListener("click", function () { openKonsole(btn.getAttribute("data-konsole-open")); });
+  });
+  document.querySelectorAll("[data-konsole-back]").forEach(function (btn) {
+    btn.addEventListener("click", function () { openMein("konsole"); });
   });
 
   /* ---------- Mein Abstinenzkompass ---------- */
@@ -7868,41 +7997,11 @@
     }).catch(function () { st.textContent = "Verbindung fehlgeschlagen. Bitte erneut versuchen."; });
   });
 
-  /* Admin-Konsole: Bereiche kompakt, klappen erst bei Klick auf */
-  (function setupKonsoleAccordion() {
-    document.querySelectorAll(".konsole-box").forEach(function (box) {
-      var h = box.querySelector("h3");
-      if (!h || h.classList.contains("konsole-toggle")) return;
-      var body = el("div", "konsole-body");
-      body.hidden = true;
-      var node = h.nextSibling;
-      while (node) { var next = node.nextSibling; if (!(node.classList && node.classList.contains("konsole-info"))) body.appendChild(node); node = next; }
-      box.appendChild(body);
-      h.classList.add("konsole-toggle");
-      h.setAttribute("role", "button");
-      h.setAttribute("tabindex", "0");
-      h.setAttribute("aria-expanded", "false");
-      var chev = el("span", "chev", "›");
-      chev.setAttribute("aria-hidden", "true");
-      h.appendChild(chev);
-      function toggle() {
-        var open = body.hidden;
-        body.hidden = !open;
-        box.classList.toggle("open", open);
-        h.setAttribute("aria-expanded", open ? "true" : "false");
-      }
-      h.addEventListener("click", toggle);
-      h.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
-      });
-    });
-  })();
-
   function renderKonsoleList(posts, notices) {
     var list = document.getElementById("konsole-liste");
     if (!list || !currentUser) return;
     var title = document.getElementById("konsole-liste-titel");
-    if (title) title.innerHTML = "<span class=\"konsole-ico\" aria-hidden=\"true\">🗂️</span>Alle Beiträge & Hinweise";
+    if (title) title.innerHTML = "<span class=\"tile-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 6h13M8 12h13M8 18h13\"/><path d=\"M3 6h.01M3 12h.01M3 18h.01\"/></svg></span>Alle Beiträge & Hinweise";
     list.innerHTML = "";
     var items = [];
     (posts || []).forEach(function (p) { items.push({ kind: "post", row: p }); });
@@ -8117,6 +8216,7 @@
       document.getElementById("konsole-abbrechen").hidden = true;
     }
     window.startPostEdit = function (post) {
+      openKonsole("beitrag");
       konsoleEditId = post.id;
       konsoleEditImage = post.image_url || null;
       document.getElementById("konsole-titel").value = post.title || "";
