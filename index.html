@@ -3217,7 +3217,7 @@
       <p class="view-sub">Alles Wichtige zu RinggenGO! auf einen Blick. Tippe auf ein Thema, um es zu öffnen.</p>
 
       <details class="card info-acc">
-        <summary><b>Regeln</b><span class="info-acc-chev" aria-hidden="true">▾</span></summary>
+        <summary><span class="konsole-ico" aria-hidden="true">📋</span><b>Regeln</b><span class="info-acc-chev" aria-hidden="true">▾</span></summary>
         <div class="info-acc-body">
           <ul class="rule-list">
             <li><b>Respektvoll miteinander</b>Behandle Mitpatienten so, wie du selbst behandelt werden möchtest. Keine Beleidigungen, keine Drohungen, kein Ausgrenzen.</li>
@@ -3235,7 +3235,7 @@
       </details>
 
       <details class="card info-acc">
-        <summary><b>Ziel der App</b><span class="info-acc-chev" aria-hidden="true">▾</span></summary>
+        <summary><span class="konsole-ico" aria-hidden="true">🎯</span><b>Ziel der App</b><span class="info-acc-chev" aria-hidden="true">▾</span></summary>
         <div class="info-acc-body">
           <p>RinggenGO! bringt die Informationen der Klinik auf dein Handy – an einem Ort, schnell und sicher. Statt Papierstücken an den Wänden und dem Laufen von Tür zu Tür erreicht dich alles direkt hier.</p>
           <h4>Vorteile für Patienten</h4>
@@ -3260,7 +3260,7 @@
       </details>
 
       <details class="card info-acc">
-        <summary><b>Zugang</b><span class="info-acc-chev" aria-hidden="true">▾</span></summary>
+        <summary><span class="konsole-ico" aria-hidden="true">🔑</span><b>Zugang</b><span class="info-acc-chev" aria-hidden="true">▾</span></summary>
         <div class="info-acc-body">
           <ul class="check-list">
             <li>RinggenGO! ist nur für Patienten und Mitarbeiter der Fachklinik Ringgenhof</li>
@@ -3274,7 +3274,7 @@
       </details>
 
       <details class="card info-acc">
-        <summary><b>Postfach-Sicherheit</b><span class="info-acc-chev" aria-hidden="true">▾</span></summary>
+        <summary><span class="konsole-ico" aria-hidden="true">🔒</span><b>Postfach-Sicherheit</b><span class="info-acc-chev" aria-hidden="true">▾</span></summary>
         <div class="info-acc-body">
           <p>Nachrichten im Postfach sind <strong>Ende-zu-Ende-verschlüsselt</strong>: Sie werden auf deinem Gerät verschlüsselt und erst auf dem Gerät der anderen Person wieder lesbar. Auf dem Server liegen nur unlesbare Daten – auch Admins und der Betreiber können sie nicht lesen.</p>
           <ul class="check-list">
@@ -3287,7 +3287,7 @@
       </details>
 
       <details class="card info-acc">
-        <summary><b>Datenschutz</b><span class="info-acc-chev" aria-hidden="true">▾</span></summary>
+        <summary><span class="konsole-ico" aria-hidden="true">🛡️</span><b>Datenschutz</b><span class="info-acc-chev" aria-hidden="true">▾</span></summary>
         <div class="info-acc-body">
 <p><strong>RinggenGO! ist ein geschlossener, interner Bereich nur für Patienten und Mitarbeiter der Fachklinik Ringgenhof.</strong> Zugang gibt es ausschließlich mit einem persönlichen Einmalcode (Patienten) oder Admin-Code (Mitarbeiter) und nur nach Registrierung. Ohne Anmeldung sind nur die Startansicht und die Krisennummern sichtbar. RinggenGO! ist keine öffentliche Webseite und kein soziales Netzwerk.</p>
         <p>Hier steht in klarer Sprache, welche Daten entstehen, wofür sie gebraucht werden und welche Rechte du hast. <strong>Kurz gesagt:</strong> Deine Daten werden nur intern für den Klinikalltag verwendet – für Chat, Postfach und Anmeldungen. Es gibt keine Werbung, keinen Verkauf von Daten, keine Auswertung für fremde Zwecke und keine Weitergabe an Dritte zu Werbe- oder sonstigen fremden Zwecken.</p>
@@ -3357,7 +3357,7 @@
       </details>
 
       <details class="card info-acc">
-        <summary><b>Nutzungsbedingungen</b><span class="info-acc-chev" aria-hidden="true">▾</span></summary>
+        <summary><span class="konsole-ico" aria-hidden="true">📄</span><b>Nutzungsbedingungen</b><span class="info-acc-chev" aria-hidden="true">▾</span></summary>
         <div class="info-acc-body">
 <p>Diese Bedingungen gelten für alle, die RinggenGO! nutzen. Mit der Registrierung und dem Ankreuzen bei der Anmeldung stimmst du ihnen zu.</p>
         <h4>1. Wer darf RinggenGO! nutzen?</h4>
@@ -3386,7 +3386,7 @@
       </details>
 
       <details class="card info-acc">
-        <summary><b>Betreiber &amp; Kontakt</b><span class="info-acc-chev" aria-hidden="true">▾</span></summary>
+        <summary><span class="konsole-ico" aria-hidden="true">🏥</span><b>Betreiber &amp; Kontakt</b><span class="info-acc-chev" aria-hidden="true">▾</span></summary>
         <div class="info-acc-body">
           <p><strong>Entwickelt und betrieben von Wojciech Sugier</strong> – selbst Patient der Fachklinik Ringgenhof. Er hat RinggenGO! gebaut, damit Informationen in der Klinik schneller und sicherer bei allen ankommen.</p>
           <p>Der Einsatz für Patienten und Mitarbeiter erfolgt in Abstimmung mit der Fachklinik Ringgenhof; die Klinik entscheidet über die Freigabe.</p>
@@ -3484,6 +3484,22 @@
     }, wait);
   }
   setTimeout(hideBootSplash, 5000);
+  /* Wartet, bis die Bilder in „Aktuelles“ da sind (max. 2,2 s), damit
+     keine halb geladenen Miniaturen durchblinken. */
+  function waitForFeedImages() {
+    var imgs = Array.prototype.slice.call(document.querySelectorAll("#view-aktuelles img"));
+    var pending = imgs.filter(function (i) { return !i.complete; });
+    if (!pending.length) return Promise.resolve();
+    return new Promise(function (resolve) {
+      var left = pending.length;
+      var timer = setTimeout(resolve, 2200);
+      function step() { left -= 1; if (left <= 0) { clearTimeout(timer); resolve(); } }
+      pending.forEach(function (i) {
+        i.addEventListener("load", step, { once: true });
+        i.addEventListener("error", step, { once: true });
+      });
+    });
+  }
   var currentView = "chat";
   var currentChannel = "allgemein";
   var entriesLoadedFor = null;
@@ -7603,7 +7619,7 @@
         btn.appendChild(infoFace);
       } else if (t.img) {
         var im = document.createElement("img");
-        im.src = t.img; im.alt = ""; im.loading = "lazy";
+        im.src = t.img; im.alt = "";
         btn.appendChild(im);
       } else {
         btn.appendChild(el("span", "poster-fallback", t.title.split(" ").slice(0, 2).join(" ")));
@@ -7764,9 +7780,11 @@
     w.print();
   });
 
+  var dynInFlight = null;
   function loadDynamicContent() {
     if (!client) return Promise.resolve();
-    return Promise.all([
+    if (dynInFlight) return dynInFlight;
+    dynInFlight = Promise.all([
       client.from("posts").select("*").order("created_at", { ascending: false }).limit(30),
       client.from("notices").select("*").order("created_at", { ascending: false }).limit(30)
     ]).then(function (res) {
@@ -7777,6 +7795,8 @@
       renderEntlassungListe();
       loadZuordnung();
     }).catch(function () { /* dynamische Inhalte sind Zusatz, Fehler still ignorieren */ });
+    dynInFlight.then(function () { dynInFlight = null; }, function () { dynInFlight = null; });
+    return dynInFlight;
   }
 
   function renderEntlassungListe() {
@@ -9729,7 +9749,7 @@
     loadAbsences();
     setupRealtime();
     var dynPromise = loadDynamicContent();
-    if (document.getElementById("boot-splash")) dynPromise.then(hideBootSplash, hideBootSplash);
+    if (document.getElementById("boot-splash")) dynPromise.then(waitForFeedImages).then(hideBootSplash, hideBootSplash);
     if (postfachFor && postfachFor !== user.id) resetPostfach();
     document.getElementById("view-auth").hidden = true;
     bottomNav.hidden = false;
