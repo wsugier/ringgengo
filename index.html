@@ -8723,7 +8723,7 @@
     var body = input.value.trim();
     if (!body && !chatPendingImage) { chatStatus("Bitte zuerst eine Nachricht schreiben oder ein Bild anhängen.", "info"); return; }
     var button = document.getElementById("chat-send");
-    setBusy(button, true, "Senden …", "Senden");
+    button.disabled = true;
     chatStatus("", "info");
     var payload = {
       user_id: currentUser.id,
@@ -8747,22 +8747,22 @@
       }
       return result;
     }).then(function (result) {
-      setBusy(button, false, "", "Senden");
+      button.disabled = false;
       if (result.error) {
         chatStatus(saveErrorMessage("Die Nachricht", result.error), "error");
         return;
       }
       input.value = "";
+      input.style.height = "auto";
       chatPendingImage = null;
       var prevEl = document.getElementById("chat-attach-preview");
       if (prevEl) prevEl.hidden = true;
       var fileEl = document.getElementById("chat-attach-input");
       if (fileEl) fileEl.value = "";
-      chatStatus("Gespeichert ✓ Nachricht gesendet.", "ok");
       loadChat();
       notifyPush({ kind: "chat", channel_label: CHANNELS[currentChannel] || "Chat", sender_name: chatDisplayName(fullNameOf(currentUser) || "Patient", []) });
     }).catch(function (error) {
-      setBusy(button, false, "", "Senden");
+      button.disabled = false;
       chatStatus(saveErrorMessage("Die Nachricht", error), "error");
     });
   });
