@@ -503,7 +503,7 @@
   @media (prefers-reduced-motion:reduce){.dining-toggle svg{transition:none}}
 
   /* Adaption */
-  .adaption-map{position:relative;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:4px 0 16px;box-shadow:var(--shadow-sm);background:rgba(31,78,156,.06);padding:10px 8px 4px}.adaption-svg{display:block;width:100%;height:auto}.adaption-land{fill:rgba(31,78,156,.10);stroke:rgba(31,78,156,.9);stroke-width:1.7}.adaption-pinc{fill:#F07D1A;stroke:#fff;stroke-width:2.5}.adaption-pinhit{fill:transparent}.adaption-pinnum{fill:#221503;font-size:12.5px;font-weight:800;text-anchor:middle;pointer-events:none}.adaption-pinlink{cursor:pointer}.adaption-citydot{fill:currentColor;opacity:.6}.adaption-cityname{fill:currentColor;opacity:.85;font-size:11px;font-weight:600}.adaption-maphint{margin:6px 4px 6px;font-size:.82rem;color:var(--muted);text-align:center}.adaption-popup{position:absolute;z-index:5;width:235px;max-width:80%;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 30px rgba(20,30,45,.30);padding:10px 12px;transform:translate(-50%,calc(-100% - 16px))}.adaption-popup.below{transform:translate(-50%,18px)}.adaption-popup b{display:block;font-size:.95rem;margin:0 18px 2px 0}.adaption-popup .ap-ort{display:block;color:var(--dim);font-size:.85rem}.adaption-popup .ap-web{display:inline-block;margin-top:4px;font-size:.85rem}.adaption-popup .ap-more{margin-top:8px}.adaption-popup-close{position:absolute;top:2px;right:6px;border:0;background:none;font-size:20px;line-height:1;padding:4px;cursor:pointer;color:var(--dim)}.adaption-card{scroll-margin-top:84px}.adaption-head{display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;padding:0;margin:0;cursor:pointer;text-align:left;font:inherit;color:inherit}.adaption-headtext{flex:1;min-width:0}.adaption-name{display:flex}.adaption-place{display:block;margin-top:2px}.adaption-more{display:inline-flex;align-items:center;gap:5px;flex:none;background:var(--accent);color:var(--on-accent-bright);border-radius:999px;padding:5px 10px;font-size:.78rem;font-weight:700}.adaption-chev{display:inline-block;transition:transform .2s ease;font-size:.8rem}.adaption-card.open .adaption-chev{transform:rotate(180deg)}.adaption-body{display:none;margin-top:10px}.adaption-card.open .adaption-body{display:block}
+  .adaption-map{position:relative;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:4px 0 16px;box-shadow:var(--shadow-sm);background:rgba(31,78,156,.06);padding:10px 8px 4px}.adaption-svg{display:block;width:100%;height:auto}.adaption-land{fill:rgba(31,78,156,.10);stroke:rgba(31,78,156,.9);stroke-width:1.7}.adaption-pinc{fill:#F07D1A;stroke:#fff;stroke-width:2.5}.adaption-pinhit{fill:transparent}.adaption-pinnum{fill:#221503;font-size:12.5px;font-weight:800;text-anchor:middle;pointer-events:none}.adaption-pinlink{cursor:pointer}.adaption-citydot{fill:currentColor;opacity:.6}.adaption-cityname{fill:currentColor;opacity:.85;font-size:11px;font-weight:600}.adaption-maphint{margin:6px 4px 6px;font-size:.82rem;color:var(--muted);text-align:center}.adaption-popup{position:absolute;z-index:5;left:50%;top:50%;width:235px;max-width:86%;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 30px rgba(20,30,45,.30);padding:10px 12px;transform:translate(-50%,-50%)}.adaption-popup b{display:block;font-size:.95rem;margin:0 18px 2px 0}.adaption-popup .ap-ort{display:block;color:var(--dim);font-size:.85rem}.adaption-popup .ap-web{display:inline-block;margin-top:4px;font-size:.85rem}.adaption-popup .ap-more{margin-top:8px}.adaption-popup-close{position:absolute;top:2px;right:6px;border:0;background:none;font-size:20px;line-height:1;padding:4px;cursor:pointer;color:var(--dim)}.adaption-card{scroll-margin-top:84px}.adaption-head{display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;padding:0;margin:0;cursor:pointer;text-align:left;font:inherit;color:inherit}.adaption-headtext{flex:1;min-width:0}.adaption-name{display:flex}.adaption-place{display:block;margin-top:2px}.adaption-more{display:inline-flex;align-items:center;gap:5px;flex:none;background:var(--accent);color:var(--on-accent-bright);border-radius:999px;padding:5px 10px;font-size:.78rem;font-weight:700}.adaption-chev{display:inline-block;transition:transform .2s ease;font-size:.8rem}.adaption-card.open .adaption-chev{transform:rotate(180deg)}.adaption-body{display:none;margin-top:10px}.adaption-card.open .adaption-body{display:block}
   .adaption-pin{background:#1F4E9C;color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;box-shadow:0 1px 5px rgba(0,0,0,.4)}
   .adaption-card{border:1px solid var(--border);border-radius:14px;background:var(--surface);box-shadow:var(--shadow-sm);padding:14px;margin:0 0 14px;scroll-margin-top:14px}
   .adaption-name{display:flex;align-items:center;gap:9px;font-size:17px;margin:0 0 2px;color:var(--ink)}
@@ -6422,8 +6422,8 @@
       var card = head.closest(".adaption-card");
       if (card) adaptionSetOpen(card, !card.classList.contains("open"));
     });
-    /* Tippen auf einen Karten-Pin zeigt erst eine kleine Info am Pin;
-       erst „Mehr“ oeffnet die Einrichtung und springt dorthin (Wojtek 20.12.). */
+    /* Tippen auf einen Karten-Pin zeigt erst eine kleine Info mittig in der Karte;
+       erst „Mehr“ oeffnet die Einrichtung und springt dorthin (Wojtek 20.12., Mitte 21.12.). */
     var adaptionPopupId = null;
     function hideAdaptionPopup() {
       var p = document.getElementById("adaption-popup");
@@ -6443,11 +6443,7 @@
       var url = link.getAttribute("data-web") || "";
       if (url) { web.href = url; web.hidden = false; } else { web.hidden = true; }
       adaptionPopupId = (link.getAttribute("href") || "").slice(1);
-      var leftPct = (cx + 18) / 1028 * 100;
-      var topPct = (cy + 14) / 1379 * 100;
-      popup.style.left = Math.min(80, Math.max(20, leftPct)) + "%";
-      popup.style.top = topPct + "%";
-      popup.classList.toggle("below", topPct < 22);
+      /* Popup immer mittig in der Karte zeigen (Wojtek 21.12.: am Rand ragte es aus dem Display). */
       popup.hidden = false;
     }
     document.querySelectorAll(".adaption-pinlink").forEach(function (link) {
