@@ -2911,7 +2911,7 @@
         <button type="button" class="back-btn" data-konsole-back aria-label="Zurück zur Admin-Konsole">← Admin-Konsole</button>
         <section class="card konsole-box" aria-label="Neuer Beitrag für Aktuelles">
           <h3 class="konsole-head"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>Neuer Beitrag für „Aktuelles“</h3>
-          <p class="konsole-info">Erscheint sofort für alle in „Aktuelles“ – auf Wunsch mit Foto und Push an alle.</p>
+          <p class="konsole-info">Erscheint in „Aktuelles“ – sofort oder zum gewählten Zeitpunkt, auf Wunsch mit Foto und Push an alle.</p>
           <div class="konsole-vorlagen">
             <span class="konsole-vorlagen-label">Vorlagen:</span>
             <span id="konsole-vorlagen-chips"></span>
@@ -2929,11 +2929,22 @@
           </select>
           <label for="konsole-termin">Termin (nur bei Veranstaltungen, optional)</label>
           <input type="datetime-local" id="konsole-termin">
-          <label for="konsole-planen">Veröffentlichung planen (leer = sofort online)</label>
-          <input type="datetime-local" id="konsole-planen">
-          <div class="konsole-actions">
-            <button type="button" class="btn" id="konsole-ki">Mit KI formulieren</button>
-          </div>
+          <label for="konsole-publish-mode">Veröffentlichen</label>
+          <select id="konsole-publish-mode">
+            <option value="jetzt">Jetzt (sofort online)</option>
+            <option value="planen">Datum wählen (planen)</option>
+          </select>
+          <input type="datetime-local" id="konsole-planen" hidden aria-label="Geplanter Zeitpunkt">
+          <label for="konsole-dauer">Anzeigedauer</label>
+          <select id="konsole-dauer">
+            <option value="">Ohne Ablauf (bleibt online)</option>
+            <option value="1">1 Tag</option>
+            <option value="3">3 Tage</option>
+            <option value="7">7 Tage</option>
+            <option value="14">14 Tage</option>
+            <option value="30">30 Tage</option>
+          </select>
+          <p class="konsole-info" id="konsole-dauer-info" hidden></p>
           <label for="konsole-titel">Titel</label>
           <input type="text" id="konsole-titel" placeholder="Titel des Beitrags">
           <label for="konsole-editor">Text</label>
@@ -2957,26 +2968,14 @@
               <option value="Verdana">Verdana</option>
             </select>
           </div>
-          <div id="konsole-editor" class="pf-editor konsole-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Beitragstext" data-placeholder="Beitragstext – oder oben mit KI formulieren lassen"></div>
-          <div class="konsole-actions">
-            <button type="button" class="btn" id="konsole-ki-bild">KI-Bild erstellen</button>
-          </div>
-          <p class="konsole-info">Bild-KI: kostenloser externer Dienst (Pollinations). Gesendet wird nur deine Beschreibung – keine Patientendaten.</p>
-          <p class="status" id="konsole-ki-bild-status" role="status" aria-live="polite"></p>
-          <div id="konsole-ki-bild-wrap" hidden>
-            <img id="konsole-ki-bild-vorschau" alt="Von der KI erstelltes Bild" style="max-width:100%;border-radius:12px;display:block">
-            <label class="konsole-check"><input type="checkbox" id="konsole-ki-poster"> Als Poster: Titel groß aufs Bild legen (Klinikfarben)</label>
-            <div class="konsole-actions">
-              <button type="button" class="btn ghost" id="konsole-ki-bild-neu">Neues Bild würfeln</button>
-            </div>
-            <p class="konsole-info">Dieses Bild wird beim Veröffentlichen mit hochgeladen (ein eigenes Foto im Foto-Feld hat Vorrang).</p>
-          </div>
+          <div id="konsole-editor" class="pf-editor konsole-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Beitragstext" data-placeholder="Beitragstext – oder unten mit KI formulieren lassen"></div>
           <label for="konsole-foto">Foto (optional, erscheint oben im Beitrag)</label>
           <input type="file" id="konsole-foto" accept="image/*">
           <p class="status" id="konsole-foto-info" role="status" aria-live="polite"></p>
           <label id="konsole-foto-loeschen-wrap" hidden><input type="checkbox" id="konsole-foto-loeschen"> Vorhandenes Foto entfernen</label>
           <label class="konsole-check"><input type="checkbox" id="konsole-push"> Per Push an alle schicken (Benachrichtigung aufs Handy, nur bei neuen Beiträgen)</label>
           <div class="konsole-actions">
+            <button type="button" class="btn" id="konsole-ki">Mit KI formulieren</button>
             <button type="button" class="btn" id="konsole-veroeffentlichen">Beitrag veröffentlichen</button>
             <button type="button" class="btn ghost" id="konsole-entwurf">Als Entwurf speichern</button>
             <button type="button" class="btn ghost" id="konsole-vorschau-btn">Vorschau</button>
@@ -8592,6 +8591,7 @@
       (posts || []).forEach(function (post) {
         if (post.hidden || post.draft) return;
         if (post.published_at && new Date(post.published_at) > new Date()) return;
+        if (post.expires_at && new Date(post.expires_at) <= new Date()) return;
         var card = el("article", "card dyn-post");
         card.id = "dyn-post-" + post.id;
         var meta = el("p", "dyn-post-meta");
@@ -8877,6 +8877,10 @@
         badgeText = item.row.hidden ? "Gesperrt" : ("Gilt am " + fmtDate(item.row.valid_date));
       }
       if (badgeText) head.appendChild(el("span", "pill", badgeText));
+      if (item.kind === "post" && item.row.expires_at && !item.row.draft) {
+        var abgelaufenPill = new Date(item.row.expires_at) <= new Date();
+        head.appendChild(el("span", "pill", (abgelaufenPill ? "Abgelaufen: " : "Läuft ab: ") + fmtDateTime(item.row.expires_at)));
+      }
       if (item.kind === "post") {
         var editBtn = el("button", "btn ghost small-btn", "Bearbeiten");
         editBtn.type = "button";
@@ -9076,6 +9080,7 @@
 
     var konsoleEditId = null;
     var konsoleEditImage = null;
+    var konsoleEditExpires = null;
     function resetPostForm() {
       konsoleEditId = null;
       konsoleEditImage = null;
@@ -9084,10 +9089,20 @@
       konsoleSetEditorPlain("");
       document.getElementById("konsole-termin").value = "";
       var planenFeld = document.getElementById("konsole-planen");
-      if (planenFeld) planenFeld.value = "";
+      if (planenFeld) { planenFeld.value = ""; planenFeld.hidden = true; }
+      var modusFeldReset = document.getElementById("konsole-publish-mode");
+      if (modusFeldReset) modusFeldReset.value = "jetzt";
+      var dauerFeldReset = document.getElementById("konsole-dauer");
+      if (dauerFeldReset) {
+        var alteKeepReset = dauerFeldReset.querySelector('option[value="keep"]');
+        if (alteKeepReset) alteKeepReset.remove();
+        dauerFeldReset.value = "";
+      }
+      var dauerInfoReset = document.getElementById("konsole-dauer-info");
+      if (dauerInfoReset) { dauerInfoReset.hidden = true; dauerInfoReset.textContent = ""; }
+      konsoleEditExpires = null;
       var vorschauWrap = document.getElementById("konsole-vorschau");
       if (vorschauWrap) vorschauWrap.hidden = true;
-      konsoleKiReset();
       document.getElementById("konsole-foto").value = "";
       document.getElementById("konsole-foto-info").textContent = "";
       document.getElementById("konsole-foto-loeschen-wrap").hidden = true;
@@ -9106,6 +9121,33 @@
       document.getElementById("konsole-termin").value = post.event_at ? String(post.event_at).slice(0, 16) : "";
       var planenFeld2 = document.getElementById("konsole-planen");
       if (planenFeld2) planenFeld2.value = post.published_at ? String(post.published_at).slice(0, 16) : "";
+      var istGeplantEdit = !!(post.published_at && new Date(post.published_at) > new Date());
+      var modusFeldEdit = document.getElementById("konsole-publish-mode");
+      if (modusFeldEdit) modusFeldEdit.value = istGeplantEdit ? "planen" : "jetzt";
+      if (planenFeld2) planenFeld2.hidden = !istGeplantEdit;
+      konsoleEditExpires = post.expires_at || null;
+      var dauerFeldEdit = document.getElementById("konsole-dauer");
+      var dauerInfoEdit = document.getElementById("konsole-dauer-info");
+      if (dauerFeldEdit) {
+        var alteKeepEdit = dauerFeldEdit.querySelector('option[value="keep"]');
+        if (alteKeepEdit) alteKeepEdit.remove();
+        dauerFeldEdit.value = "";
+      }
+      if (dauerInfoEdit) { dauerInfoEdit.hidden = true; dauerInfoEdit.textContent = ""; }
+      if (post.expires_at && dauerFeldEdit) {
+        var dauerGesetztEdit = false;
+        if (post.published_at) {
+          var diffTageEdit = Math.round((new Date(post.expires_at).getTime() - new Date(post.published_at).getTime()) / 86400000);
+          if ([1, 3, 7, 14, 30].indexOf(diffTageEdit) >= 0) { dauerFeldEdit.value = String(diffTageEdit); dauerGesetztEdit = true; }
+        }
+        if (!dauerGesetztEdit) {
+          var keepOptEdit = document.createElement("option");
+          keepOptEdit.value = "keep";
+          keepOptEdit.textContent = "Ablauf unverändert: " + fmtDateTime(post.expires_at);
+          dauerFeldEdit.appendChild(keepOptEdit);
+          dauerFeldEdit.value = "keep";
+        }
+      }
       document.getElementById("konsole-foto").value = "";
       document.getElementById("konsole-foto-info").textContent = post.image_url ? "Dieser Beitrag hat ein Foto. Neues Foto wählen, um es zu ersetzen." : "";
       document.getElementById("konsole-foto-loeschen-wrap").hidden = !post.image_url;
@@ -9135,6 +9177,13 @@
       var titel = document.getElementById("konsole-titel").value.trim();
       var text = konsoleEditorText();
       if (!titel) { status.textContent = "Bitte einen Titel eintragen."; return; }
+      if (!asDraft) {
+        var modusCheck = document.getElementById("konsole-publish-mode");
+        if (modusCheck && modusCheck.value === "planen" && !document.getElementById("konsole-planen").value) {
+          status.textContent = "Bitte ein Datum mit Uhrzeit für die geplante Veröffentlichung wählen – oder bei „Veröffentlichen“ einfach „Jetzt“ lassen.";
+          return;
+        }
+      }
       var termin = document.getElementById("konsole-termin").value;
       var fotoFile = document.getElementById("konsole-foto").files[0] || null;
       if (fotoFile && fotoFile.size > 8 * 1024 * 1024) { status.textContent = "Das Foto ist zu groß (max. 8 MB)."; return; }
@@ -9144,15 +9193,25 @@
       status.textContent = fotoFile ? "Foto wird hochgeladen …" : "Wird gespeichert …";
       var fotoPromise;
       if (fotoFile) fotoPromise = uploadPostPhoto(fotoFile);
-      else if (konsoleKiBildBlob) fotoPromise = konsoleKiFotoPromise();
       else fotoPromise = Promise.resolve(undefined);
       fotoPromise.then(function (fotoUrl) {
         var planen = document.getElementById("konsole-planen").value;
+        var modusFeldSave = document.getElementById("konsole-publish-mode");
+        var geplantSave = !!(modusFeldSave && modusFeldSave.value === "planen" && planen);
+        var publishedIso = asDraft ? null : (geplantSave ? new Date(planen).toISOString() : new Date().toISOString());
+        var dauerFeldSave = document.getElementById("konsole-dauer");
+        var dauerWertSave = dauerFeldSave ? dauerFeldSave.value : "";
+        var expiresIso = null;
+        if (!asDraft) {
+          if (dauerWertSave === "keep" && konsoleEditExpires) expiresIso = konsoleEditExpires;
+          else if (publishedIso && parseInt(dauerWertSave, 10) > 0) expiresIso = new Date(new Date(publishedIso).getTime() + parseInt(dauerWertSave, 10) * 86400000).toISOString();
+        }
         var payload = {
           title: titel, body: text, body_html: konsoleEditorHtml(),
           category: document.getElementById("konsole-kategorie").value,
           event_at: termin ? new Date(termin).toISOString() : null,
-          published_at: asDraft ? null : (planen ? new Date(planen).toISOString() : null),
+          published_at: publishedIso,
+          expires_at: expiresIso,
           draft: !!asDraft
         };
         if (fotoUrl !== undefined) payload.image_url = fotoUrl;
@@ -9197,6 +9256,11 @@
     if (pubBtn) pubBtn.addEventListener("click", function () { savePost(false); });
     var entwurfBtnMain = document.getElementById("konsole-entwurf");
     if (entwurfBtnMain) entwurfBtnMain.addEventListener("click", function () { savePost(true); });
+    var publishModeFeld = document.getElementById("konsole-publish-mode");
+    if (publishModeFeld) publishModeFeld.addEventListener("change", function () {
+      var pf = document.getElementById("konsole-planen");
+      if (pf) pf.hidden = publishModeFeld.value !== "planen";
+    });
 
     /* ===== Vorlagen (Punkt 4) ===== */
     var VORLAGEN_BUILTIN = [
@@ -9284,8 +9348,6 @@
         if (vorschauObjUrl) URL.revokeObjectURL(vorschauObjUrl);
         vorschauObjUrl = URL.createObjectURL(fotoFile);
         imgSrc = vorschauObjUrl;
-      } else if (konsoleKiBildBlob) {
-        imgSrc = konsoleKiObjUrl || "";
       } else if (konsoleEditImage && !(loeschenCheck && loeschenCheck.checked)) {
         imgSrc = konsoleEditImage;
       }
@@ -9318,170 +9380,6 @@
       var n = document.getElementById(id);
       if (n) { n.addEventListener("input", updateKonsoleVorschau); n.addEventListener("change", updateKonsoleVorschau); }
     });
-
-    /* ===== KI-Bild (Pollinations) + Poster-Modus ===== */
-    var konsoleKiBildBlob = null;
-    var konsoleKiPrompt = "";
-    var konsoleKiObjUrl = null;
-    var konsoleKiVorschauToken = 0;
-    function konsoleKiReset() {
-      konsoleKiBildBlob = null;
-      konsoleKiPrompt = "";
-      var wrap = document.getElementById("konsole-ki-bild-wrap");
-      if (wrap) wrap.hidden = true;
-      var poster = document.getElementById("konsole-ki-poster");
-      if (poster) poster.checked = false;
-      var st = document.getElementById("konsole-ki-bild-status");
-      if (st) st.textContent = "";
-    }
-    function setKiImg(img, blob) {
-      if (konsoleKiObjUrl) URL.revokeObjectURL(konsoleKiObjUrl);
-      konsoleKiObjUrl = URL.createObjectURL(blob);
-      img.src = konsoleKiObjUrl;
-    }
-    function updateKonsoleKiVorschau() {
-      var wrap = document.getElementById("konsole-ki-bild-wrap");
-      var img = document.getElementById("konsole-ki-bild-vorschau");
-      if (!wrap || !img) return;
-      if (!konsoleKiBildBlob) { wrap.hidden = true; return; }
-      wrap.hidden = false;
-      var token = ++konsoleKiVorschauToken;
-      var poster = document.getElementById("konsole-ki-poster");
-      if (poster && poster.checked) {
-        konsoleKiPosterBlob().then(function (b) {
-          if (token !== konsoleKiVorschauToken) return;
-          setKiImg(img, b || konsoleKiBildBlob);
-        });
-      } else {
-        setKiImg(img, konsoleKiBildBlob);
-      }
-    }
-    function konsoleKiWrapLines(ctx, text, maxWidth, fontPx) {
-      ctx.font = "700 " + fontPx + "px Georgia, Arial, sans-serif";
-      var words = String(text).split(/\s+/);
-      var lines = [], line = "";
-      words.forEach(function (w) {
-        var test = line ? line + " " + w : w;
-        if (line && ctx.measureText(test).width > maxWidth) { lines.push(line); line = w; }
-        else line = test;
-      });
-      if (line) lines.push(line);
-      return lines;
-    }
-    function konsoleKiPosterBlob() {
-      return new Promise(function (resolve) {
-        if (!konsoleKiBildBlob) { resolve(null); return; }
-        var url = URL.createObjectURL(konsoleKiBildBlob);
-        var img = new Image();
-        img.onload = function () {
-          try {
-            var W = 1024, H = 768;
-            var cv = document.createElement("canvas");
-            cv.width = W; cv.height = H;
-            var ctx = cv.getContext("2d");
-            var scale = Math.max(W / img.naturalWidth, H / img.naturalHeight);
-            var dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
-            ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
-            URL.revokeObjectURL(url);
-            var bandH = Math.round(H * 0.30);
-            var grad = ctx.createLinearGradient(0, H - bandH - 70, 0, H);
-            grad.addColorStop(0, "rgba(31,78,156,0)");
-            grad.addColorStop(0.45, "rgba(31,78,156,0.80)");
-            grad.addColorStop(1, "rgba(31,78,156,0.90)");
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, H - bandH - 70, W, bandH + 70);
-            var titel = (document.getElementById("konsole-titel").value || "").trim() || "RinggenGO!";
-            var lines = konsoleKiWrapLines(ctx, titel, W - 120, 54).slice(0, 3);
-            ctx.font = "700 54px Georgia, Arial, sans-serif";
-            ctx.fillStyle = "#ffffff";
-            ctx.textAlign = "center";
-            var lineH = 62, totalH = lines.length * lineH + 36;
-            var y = H - bandH + (bandH - totalH) / 2 + 46;
-            lines.forEach(function (ln) { ctx.fillText(ln, W / 2, y); y += lineH; });
-            ctx.font = "700 26px Arial, sans-serif";
-            ctx.fillStyle = "#F07D1A";
-            ctx.fillText("RinggenGO!", W / 2, y + 4);
-            cv.toBlob(function (b) { resolve(b); }, "image/jpeg", 0.9);
-          } catch (e) { resolve(null); }
-        };
-        img.onerror = function () { URL.revokeObjectURL(url); resolve(null); };
-        img.src = url;
-      });
-    }
-    function konsoleKiJpegBlob(blob) {
-      return new Promise(function (resolve) {
-        var url = URL.createObjectURL(blob);
-        var img = new Image();
-        img.onload = function () {
-          try {
-            var cv = document.createElement("canvas");
-            cv.width = img.naturalWidth || 1024;
-            cv.height = img.naturalHeight || 768;
-            cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
-            URL.revokeObjectURL(url);
-            cv.toBlob(function (b) { resolve(b || blob); }, "image/jpeg", 0.9);
-          } catch (e) { URL.revokeObjectURL(url); resolve(blob); }
-        };
-        img.onerror = function () { URL.revokeObjectURL(url); resolve(blob); };
-        img.src = url;
-      });
-    }
-    function konsoleKiFotoPromise() {
-      var poster = document.getElementById("konsole-ki-poster");
-      var blobPromise = (poster && poster.checked) ? konsoleKiPosterBlob() : konsoleKiJpegBlob(konsoleKiBildBlob);
-      return blobPromise.then(function (blob) {
-        if (!blob) return undefined;
-        var file = new File([blob], "ki-bild-" + Date.now() + ".jpg", { type: "image/jpeg" });
-        return uploadPostPhoto(file);
-      });
-    }
-    function konsoleKiBildErzeugen(neuerSeed) {
-      var status = document.getElementById("konsole-ki-bild-status");
-      var btn = document.getElementById("konsole-ki-bild");
-      var neuBtn = document.getElementById("konsole-ki-bild-neu");
-      var thema = document.getElementById("konsole-thema").value.trim() || document.getElementById("konsole-titel").value.trim();
-      if (!thema && !konsoleKiPrompt) {
-        if (status) status.textContent = "Bitte zuerst oben kurz beschreiben, worum es geht (oder einen Titel eintragen).";
-        return;
-      }
-      if (btn) btn.disabled = true;
-      if (neuBtn) neuBtn.disabled = true;
-      if (status) status.textContent = "Bild wird erstellt – das kann bis zu einer Minute dauern …";
-      var promptPromise;
-      if (neuerSeed && konsoleKiPrompt) {
-        promptPromise = Promise.resolve(konsoleKiPrompt);
-      } else {
-        promptPromise = kiFormulieren("Turn the following German description into one short English prompt for a warm, friendly flat illustration, poster background, NO text, no letters, no words in the image. Reply with the prompt only, no quotes: " + thema)
-          .then(function (t) { return t.replace(/\s+/g, " ").trim() || thema; })
-          .catch(function () { return thema; });
-      }
-      promptPromise.then(function (prompt) {
-        konsoleKiPrompt = prompt;
-        var seed = Math.floor(Math.random() * 1000000);
-        var ctrl = ("AbortController" in window) ? new AbortController() : null;
-        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 90000) : null;
-        return fetch("https://image.pollinations.ai/prompt/" + encodeURIComponent(prompt) + "?width=1024&height=768&nologo=true&seed=" + seed, ctrl ? { signal: ctrl.signal } : {})
-          .then(function (r) { if (timer) clearTimeout(timer); if (!r.ok) throw new Error("http"); return r.blob(); });
-      }).then(function (blob) {
-        konsoleKiBildBlob = blob;
-        if (btn) btn.disabled = false;
-        if (neuBtn) neuBtn.disabled = false;
-        if (status) status.textContent = "Bild erstellt – es wird beim Veröffentlichen mit hochgeladen. Ein eigenes Foto im Foto-Feld hat Vorrang.";
-        updateKonsoleKiVorschau();
-      }).catch(function () {
-        if (btn) btn.disabled = false;
-        if (neuBtn) neuBtn.disabled = false;
-        if (status) status.textContent = "Bild-KI gerade nicht erreichbar – bitte später erneut versuchen oder ein eigenes Foto wählen.";
-      });
-    }
-    var kiBildBtn = document.getElementById("konsole-ki-bild");
-    if (kiBildBtn) kiBildBtn.addEventListener("click", function () { konsoleKiBildErzeugen(false); });
-    var kiBildNeuBtn = document.getElementById("konsole-ki-bild-neu");
-    if (kiBildNeuBtn) kiBildNeuBtn.addEventListener("click", function () { konsoleKiBildErzeugen(true); });
-    var kiPosterCheck = document.getElementById("konsole-ki-poster");
-    if (kiPosterCheck) kiPosterCheck.addEventListener("change", updateKonsoleKiVorschau);
-    var kiTitelFeld = document.getElementById("konsole-titel");
-    if (kiTitelFeld) kiTitelFeld.addEventListener("change", function () { if (konsoleKiBildBlob) updateKonsoleKiVorschau(); });
 
     /* Speiseplan-Foto (Admin) */
     function refreshSpeiseplanKonsole() {
