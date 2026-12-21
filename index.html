@@ -1325,6 +1325,21 @@
   .menu-info p{margin:0 0 9px}
   .menu-info p:last-child{margin-bottom:0}
   .menu-info .lbl{color:var(--dim);font-size:14px;display:block;font-weight:600}
+  .menu-day-title{border-bottom:3px solid var(--accent);padding-bottom:7px}
+  .menu-info p{border-left:4px solid var(--border);padding-left:10px}
+  .menu-info p.m-suppe{border-left-color:#d99a00}.menu-info p.m-suppe .lbl{color:#a97600}
+  .menu-info p.m-haupt{border-left-color:#F07D1A}.menu-info p.m-haupt .lbl{color:#c75e00}
+  .menu-info p.m-brunch{border-left-color:#F07D1A}.menu-info p.m-brunch .lbl{color:#c75e00}
+  .menu-info p.m-gesund{border-left-color:#5B8C3E}.menu-info p.m-gesund .lbl{color:#4a7431}
+  .menu-info p.m-veg{border-left-color:#2E8B74}.menu-info p.m-veg .lbl{color:#22705d}
+  .menu-info p.m-dessert{border-left-color:#1F4E9C}.menu-info p.m-dessert .lbl{color:#1F4E9C}
+  .menu-info p.m-abend{border-left-color:#8A5BA6}.menu-info p.m-abend .lbl{color:#744a8f}
+  html[data-theme="dark"] .menu-info p.m-suppe .lbl{color:#FFC400}
+  html[data-theme="dark"] .menu-info p.m-haupt .lbl,html[data-theme="dark"] .menu-info p.m-brunch .lbl{color:#F59B42}
+  html[data-theme="dark"] .menu-info p.m-gesund .lbl{color:#9CCB6B}
+  html[data-theme="dark"] .menu-info p.m-veg .lbl{color:#63C7B2}
+  html[data-theme="dark"] .menu-info p.m-dessert .lbl{color:#8DB8F2}
+  html[data-theme="dark"] .menu-info p.m-abend .lbl{color:#C39BD8}
 
   /* ---------- Sport / Freizeit (kompakte Wochenliste) ---------- */
   .sport-section-title{font-size:26px;margin:4px 0 6px}
@@ -10141,8 +10156,8 @@
       evening: "Geflügelsalami, Corned Beef, Gewürzgurken / Vegetarisch: Tortenbrie, Frischkäse (Petrella) Paprika, Gewürzgurken" }
   ];
   /* Nur Information: Der Speiseplan wird angezeigt. */
-  function menuRow(label, text) {
-    var p = el("p");
+  function menuRow(label, text, cls) {
+    var p = el("p", cls || "");
     p.appendChild(el("span", "lbl", label));
     p.appendChild(document.createTextNode(text));
     return p;
@@ -10156,13 +10171,13 @@
     box.appendChild(el("h4", "menu-day-title", dayNames[d.day] + ", " + d.date));
     var info = el("div", "menu-info");
     info.appendChild(el("h4", null, d.brunch ? "Brunch" : "Mittagessen"));
-    if (d.brunch) info.appendChild(menuRow("Verlängertes Frühstück", d.brunch.replace(/^Brunch\s*/, "")));
-    if (d.soup) info.appendChild(menuRow("Suppe", d.soup));
-    if (d.main1) info.appendChild(menuRow("Hauptgericht 1", d.main1));
-    if (d.healthy) info.appendChild(menuRow("Bewusst gesund", d.healthy));
-    if (d.veg) info.appendChild(menuRow("Vegetarisch", d.veg));
-    if (d.dessert) info.appendChild(menuRow("Dessert", d.dessert));
-    info.appendChild(menuRow("Abendessen", d.evening));
+    if (d.brunch) info.appendChild(menuRow("Verlängertes Frühstück", d.brunch.replace(/^Brunch\s*/, ""), "m-brunch"));
+    if (d.soup) info.appendChild(menuRow("Suppe", d.soup, "m-suppe"));
+    if (d.main1) info.appendChild(menuRow("Hauptgericht 1", d.main1, "m-haupt"));
+    if (d.healthy) info.appendChild(menuRow("Bewusst gesund", d.healthy, "m-gesund"));
+    if (d.veg) info.appendChild(menuRow("Vegetarisch", d.veg, "m-veg"));
+    if (d.dessert) info.appendChild(menuRow("Dessert", d.dessert, "m-dessert"));
+    info.appendChild(menuRow("Abendessen", d.evening, "m-abend"));
     box.appendChild(info);
   }
   function renderKitchen() {
