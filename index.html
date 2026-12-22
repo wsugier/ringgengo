@@ -3990,8 +3990,10 @@
     return prefix + initial + " " + parts.slice(1).join(" ");
   }
 
-  /* Chat-Anzeige: Vorname lang, Nachname gekuerzt. Bei Kollision (gleicher
-     Vorname und gleicher Nachnamen-Anfangsbuchstabe) zwei Buchstaben. */
+  /* Chat-Anzeige (seit v132): Nur der Vorname, ohne Nachname-Initial.
+     Nur wenn ein anderer bekannter Patient denselben Vornamen hat,
+     kommt bei genau diesen das Nachname-Initial dazu (bei gleichem
+     Initial wie bisher zwei Buchstaben). */
   function chatNameParts(name) {
     var n = String(name || "").trim();
     if (!n || n.indexOf("@") !== -1) return null;
@@ -4005,15 +4007,35 @@
   function chatDisplayName(name, allNames) {
     var me = chatNameParts(name);
     if (!me) return String(name || "");
+    var clash = false;
     var letters = 1;
     (allNames || []).forEach(function (other) {
       if (other === name) return;
       var o = chatNameParts(other);
       if (!o) return;
-      if (o.first === me.first &&
-          o.last.charAt(0).toUpperCase() === me.last.charAt(0).toUpperCase()) letters = 2;
+      if (o.first !== me.first) return;
+      clash = true;
+      if (o.last.charAt(0).toUpperCase() === me.last.charAt(0).toUpperCase()) letters = 2;
     });
+    if (!clash) return me.first;
     return me.first + " " + me.last.slice(0, letters) + ".";
+  }
+  /* Namenspool fuer die Kollisionspruefung: alle der App bekannten
+     vollen Namen (uebergebene Namen, z. B. Chat-Absender, plus alle
+     Anmeldungen). Grenze: Wer weder geschrieben noch sich angemeldet
+     hat, ist dem Client nicht bekannt. */
+  function knownPatientNames(extra) {
+    var pool = [];
+    var seen = {};
+    function add(n) {
+      n = String(n || "").trim();
+      if (n && !seen[n]) { seen[n] = 1; pool.push(n); }
+    }
+    (extra || []).forEach(add);
+    Object.keys(signupsByEvent || {}).forEach(function (key) {
+      (signupsByEvent[key] || []).forEach(function (s) { add(s.display_name); });
+    });
+    return pool;
   }
   function displayNameOf(user) {
     if (!user) return "";
@@ -8579,8 +8601,9 @@
         return;
       }
       var ul = el("ul");
+      var signupNames = knownPatientNames([]);
       list.forEach(function (s) {
-        var label = kurzName(s.display_name || "Patient");
+        var label = chatDisplayName(s.display_name || "Patient", signupNames);
         if (s.detail) label += " · " + s.detail;
         if (currentUser && s.user_id === currentUser.id) label += " (du)";
         ul.appendChild(el("li", null, label));
@@ -10299,7 +10322,7 @@
           return;
         }
         var lastDay = "";
-        var authorNames = messages.map(function (x) { return x.display_name || "Patient"; });
+        var authorNames = knownPatientNames(messages.map(function (x) { return x.display_name || "Patient"; }));
         messages.forEach(function (m) {
           var own = currentUser && m.user_id === currentUser.id;
           var isTeam = m.sender_role === "admin";
@@ -10672,7 +10695,7 @@
       var fileEl = document.getElementById("chat-attach-input");
       if (fileEl) fileEl.value = "";
       loadChat();
-      notifyPush({ kind: "chat", channel_label: CHANNELS[currentChannel] || "Chat", sender_name: chatDisplayName(fullNameOf(currentUser) || "Patient", []) });
+      notifyPush({ kind: "chat", channel_label: CHANNELS[currentChannel] || "Chat", sender_name: chatDisplayName(fullNameOf(currentUser) || "Patient", knownPatientNames([])) });
     }).catch(function (error) {
       button.disabled = false;
       chatStatus(saveErrorMessage("Die Nachricht", error), "error");
