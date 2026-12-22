@@ -8688,18 +8688,21 @@
 
   /* Cover fuer Beitraege ohne Bild NUR in der Miniaturen-Leiste:
      nur die blaue Sprechblase aus dem App-Logo (ohne Bogen, ohne
-     Kreuz), darin als kleine Laufschrift der Kategorie-Begriff des
-     Beitrags (z. B. "Info", "Event") in Weiss. Im Feed bekommen
-     Beitraege ohne Bild kein Cover (wie vor v119). */
-  function bubbleCover(term, cls) {
+     Kreuz), darin als kleine Laufschrift der volle Titel des
+     Beitrags in Weiss (Dauer an die Titellaenge angepasst, damit
+     die Laufgeschwindigkeit gleichmaessig bleibt). Im Feed
+     bekommen Beitraege ohne Bild kein Cover (wie vor v119). */
+  function bubbleCover(title, cls) {
     var wrap = el("div", cls);
     wrap.setAttribute("aria-hidden", "true");
     var bubble = el("div", "cover-bubble");
     bubble.innerHTML = '<svg viewBox="12 15 40 41" aria-hidden="true"><path d="M32 17c9.9 0 18 7.3 18 16.3S41.9 49.6 32 49.6c-2.1 0-4.1-.3-6-1L17.4 54l2-9.1C16.2 42.1 14 37.9 14 33.3 14 24.3 22.1 17 32 17z" fill="#1F4E9C"/></svg>';
     var band = el("div", "cover-marquee");
     var track = el("span", "cover-marquee-track");
+    var label = (title || "Beitrag").trim();
     var text = "";
-    for (var i = 0; i < 6; i++) text += (term || "Info") + " · ";
+    while (text.length < 48) text += label + " · ";
+    track.style.animationDuration = Math.max(6, text.length * 0.24) + "s";
     track.appendChild(el("span", "cover-marquee-copy", text));
     var copy2 = el("span", "cover-marquee-copy", text);
     copy2.setAttribute("aria-hidden", "true");
@@ -8738,14 +8741,14 @@
         btn.appendChild(wichtigFace);
       } else if (t.info) {
         isBubble = true;
-        btn.appendChild(bubbleCover(t.cat, "poster-cover"));
+        btn.appendChild(bubbleCover(t.title, "poster-cover"));
       } else if (t.img) {
         var im = document.createElement("img");
         im.src = t.img; im.alt = "";
         btn.appendChild(im);
       } else {
         isBubble = true;
-        btn.appendChild(bubbleCover(t.cat, "poster-cover"));
+        btn.appendChild(bubbleCover(t.title, "poster-cover"));
       }
       if (isBubble) btn.classList.add("poster-tile-bubble");
       else btn.appendChild(el("span", "poster-label", t.title));
