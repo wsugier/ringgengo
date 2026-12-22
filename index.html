@@ -1086,6 +1086,7 @@
     flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;
     border:0;background:none;color:var(--text);padding:0;min-height:48px;
   }
+  a.tile-open{text-decoration:none;cursor:pointer}
   .tile-open .tile-icon{
     width:44px;height:44px;border-radius:16px;flex:none;display:grid;place-items:center;
     background:radial-gradient(ellipse 120% 95% at 50% 45%,rgba(0,0,0,0) 52%,rgba(110,45,0,.55) 100%),linear-gradient(180deg,#ffb35e 0%,#f98d2b 30%,#e8730d 55%,#f98d2b 80%,#d96a08 100%);box-shadow:0 3px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(146,64,0,.5);color:var(--on-accent-bright);
@@ -2894,6 +2895,7 @@
           <div class="tile">
             <div class="tile-row">
               <button type="button" class="tile-open" data-mein-open="adaption" aria-label="Adaptionseinrichtungen öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
                 <span class="tile-open-text">
                   <b>Adaption</b>
                   <span class="tile-badge">Einrichtungen in ganz Deutschland, mit Karte</span>
@@ -2905,6 +2907,7 @@
           <div class="tile">
             <div class="tile-row">
               <button type="button" class="tile-open" data-mein-open="beratung" aria-label="Suchtberatungsstellen öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
                 <span class="tile-open-text">
                   <b>Suchtberatungsstelle</b>
                   <span class="tile-badge">Beratung in der Region – kostenlos und auf Wunsch anonym</span>
@@ -2916,6 +2919,7 @@
           <div class="tile">
             <div class="tile-row">
               <button type="button" class="tile-open" data-mein-open="wohnen" aria-label="Betreutes Wohnen öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M12 17.5s-3-2.1-3-4.3A1.8 1.8 0 0 1 12 12a1.8 1.8 0 0 1 3 1.2c0 2.2-3 4.3-3 4.3z"/></svg></span>
                 <span class="tile-open-text">
                   <b>Betreutes Wohnen</b>
                   <span class="tile-badge">Wohnen mit Unterstützung nach der Therapie</span>
@@ -3569,35 +3573,73 @@
         <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
         <p class="view-sub">Beruf, Umschulung und Ausbildung nach der Reha: Hier findest du die wichtigsten offiziellen Anlaufstellen und erste Schritte – kostenlos und unverbindlich.</p>
 
-        <section class="card" aria-label="Check-U der Bundesagentur für Arbeit">
-          <h3>Check-U – der Stärken-Test der Arbeitsagentur</h3>
-          <p>Check-U ist das kostenlose Erkundungstool der Bundesagentur für Arbeit. In einem Selbsttest findest du heraus, wo deine Stärken und Interessen liegen – und welche Ausbildungen und Berufe dazu passen. Ohne Anmeldung, direkt im Browser. Nimm dir dafür in Ruhe Zeit (der Test dauert etwa 80 Minuten, du kannst jederzeit pausieren).</p>
-          <a class="btn block br-link" href="https://www.check-u.de" target="_blank" rel="noopener">Check-U starten</a>
-        </section>
-
-        <section class="card" aria-label="BERUFENET">
-          <h3>BERUFENET – Berufe im Überblick</h3>
-          <p>Das Lexikon der Arbeitsagentur: Zu fast jedem Beruf gibt es einen Steckbrief – was man dort macht, wie die Ausbildung läuft und welche Aussichten der Beruf hat.</p>
-          <a class="btn block br-link" href="https://web.arbeitsagentur.de/berufenet/" target="_blank" rel="noopener">Berufe im BERUFENET ansehen</a>
-        </section>
-
-        <section class="card" aria-label="planet-beruf.de">
-          <h3>planet-beruf.de – Ausbildung und Berufswahl</h3>
-          <p>Das Portal der Arbeitsagentur rund um Ausbildung und Berufswahl: Berufsfelder entdecken, Tagesabläufe in Berufen kennenlernen und Tipps für die Bewerbung bekommen.</p>
-          <a class="btn block br-link" href="https://www.planet-beruf.de" target="_blank" rel="noopener">planet-beruf.de öffnen</a>
-        </section>
-
-        <section class="card" aria-label="Jobsuche der Bundesagentur für Arbeit">
-          <h3>Jobsuche – Stellen und Ausbildungsplätze</h3>
-          <p>Die Stellenbörse der Bundesagentur für Arbeit: Hier suchst du nach Jobs und Ausbildungsplätzen in deiner Region – auch ohne Anmeldung zum Stöbern.</p>
-          <a class="btn block br-link" href="https://www.arbeitsagentur.de/jobsuche" target="_blank" rel="noopener">Zur Jobsuche</a>
-        </section>
-
-        <section class="card" aria-label="mein NOW – Weiterbildung und Umschulung">
-          <h3>mein NOW – Weiterbildung und Umschulung finden</h3>
-          <p>Das Weiterbildungsportal der Bundesagentur für Arbeit: Hier findest du Kurse, Weiterbildungen und Umschulungen in ganz Deutschland und kannst prüfen, welche Förderung für dich in Frage kommt.</p>
-          <a class="btn block br-link" href="https://mein-now.de" target="_blank" rel="noopener">mein NOW öffnen</a>
-        </section>
+        <div class="tile-grid">
+          <div class="tile">
+            <div class="tile-row">
+              <a class="tile-open" href="https://www.check-u.de" target="_blank" rel="noopener" aria-label="Check-U in neuem Tab öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Check-U</b>
+                  <span class="tile-badge">Der Stärken-Test der Arbeitsagentur</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </a>
+            </div>
+            <small>Check-U ist das kostenlose Erkundungstool der Bundesagentur für Arbeit. In einem Selbsttest findest du heraus, wo deine Stärken und Interessen liegen – und welche Ausbildungen und Berufe dazu passen. Ohne Anmeldung, direkt im Browser. Nimm dir dafür in Ruhe Zeit (der Test dauert etwa 80 Minuten, du kannst jederzeit pausieren).</small>
+          </div>
+          <div class="tile">
+            <div class="tile-row">
+              <a class="tile-open" href="https://web.arbeitsagentur.de/berufenet/" target="_blank" rel="noopener" aria-label="BERUFENET in neuem Tab öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg></span>
+                <span class="tile-open-text">
+                  <b>BERUFENET</b>
+                  <span class="tile-badge">Berufe im Überblick</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </a>
+            </div>
+            <small>Das Lexikon der Arbeitsagentur: Zu fast jedem Beruf gibt es einen Steckbrief – was man dort macht, wie die Ausbildung läuft und welche Aussichten der Beruf hat.</small>
+          </div>
+          <div class="tile">
+            <div class="tile-row">
+              <a class="tile-open" href="https://www.planet-beruf.de" target="_blank" rel="noopener" aria-label="planet-beruf.de in neuem Tab öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+                <span class="tile-open-text">
+                  <b>planet-beruf.de</b>
+                  <span class="tile-badge">Ausbildung und Berufswahl</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </a>
+            </div>
+            <small>Das Portal der Arbeitsagentur rund um Ausbildung und Berufswahl: Berufsfelder entdecken, Tagesabläufe in Berufen kennenlernen und Tipps für die Bewerbung bekommen.</small>
+          </div>
+          <div class="tile">
+            <div class="tile-row">
+              <a class="tile-open" href="https://www.arbeitsagentur.de/jobsuche" target="_blank" rel="noopener" aria-label="Jobsuche in neuem Tab öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Jobsuche</b>
+                  <span class="tile-badge">Stellen und Ausbildungsplätze suchen</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </a>
+            </div>
+            <small>Die Stellenbörse der Bundesagentur für Arbeit: Hier suchst du nach Jobs und Ausbildungsplätzen in deiner Region – auch ohne Anmeldung zum Stöbern.</small>
+          </div>
+          <div class="tile">
+            <div class="tile-row">
+              <a class="tile-open" href="https://mein-now.de" target="_blank" rel="noopener" aria-label="mein NOW in neuem Tab öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.4V16c0 1.66 2.69 3 6 3s6-1.34 6-3v-4.6"/><path d="M22 9v5"/></svg></span>
+                <span class="tile-open-text">
+                  <b>mein NOW</b>
+                  <span class="tile-badge">Weiterbildung und Umschulung finden</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </a>
+            </div>
+            <small>Das Weiterbildungsportal der Bundesagentur für Arbeit: Hier findest du Kurse, Weiterbildungen und Umschulungen in ganz Deutschland und kannst prüfen, welche Förderung für dich in Frage kommt.</small>
+          </div>
+        </div>
 
         <section class="card" aria-label="Umschulung – so geht's">
           <h3>Umschulung – so geht's</h3>
@@ -3620,13 +3662,68 @@
       <div id="mein-training" hidden>
         <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
         <p class="view-sub">Kurzes Training für Kopf und Gedächtnis – ganz ohne Druck. Deine Ergebnisse werden nicht gespeichert.</p>
-        <nav class="tr-nav" aria-label="Übung auswählen">
-          <button type="button" class="tr-chip" data-tr-goto="tr-sec-1">Zu mir – Weg von mir</button>
-          <button type="button" class="tr-chip" data-tr-goto="tr-sec-2">Wörter merken</button>
-          <button type="button" class="tr-chip" data-tr-goto="tr-sec-3">Stopp!</button>
-          <button type="button" class="tr-chip" data-tr-goto="tr-sec-4">Farbe zählt!</button>
-          <button type="button" class="tr-chip" data-tr-goto="tr-sec-5">Farben-Folge</button>
-        </nav>
+        <div class="tile-grid">
+          <div class="tile">
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-tr-goto="tr-sec-1" aria-label="Übung Zu mir – Weg von mir öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19V5"/><path d="M4 8l3-3 3 3"/><path d="M17 5v14"/><path d="M14 16l3 3 3-3"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Zu mir – Weg von mir</b>
+                  <span class="tile-badge">Fotos: Gesundes zu dir, Alkohol weg</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-tr-goto="tr-sec-2" aria-label="Übung Wörter merken öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Wörter merken</b>
+                  <span class="tile-badge">5 Wörter einprägen und wiederfinden</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-tr-goto="tr-sec-3" aria-label="Übung Stopp! öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Stopp!</b>
+                  <span class="tile-badge">Nur bei Alkoholfreiem tippen</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-tr-goto="tr-sec-4" aria-label="Übung Farbe zählt! öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Farbe zählt!</b>
+                  <span class="tile-badge">Die Druckfarbe zählt, nicht das Wort</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-tr-goto="tr-sec-5" aria-label="Übung Farben-Folge öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Farben-Folge</b>
+                  <span class="tile-badge">Leuchtfolge merken und nachtippen</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+        </div>
 
 
         <section class="card" id="tr-sec-1" aria-label="Zu mir – Weg von mir">
