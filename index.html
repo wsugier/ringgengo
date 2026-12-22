@@ -1784,6 +1784,10 @@
   .tr-chip[aria-pressed="true"]{background:#2d5484;color:#fff;border-color:#2d5484}
   .tr-chip.right{border-color:#2e9e4f;background:rgba(46,158,79,.18)}
   .tr-chip.wrong{border-color:#d33;background:rgba(221,51,51,.15)}
+
+  .br-list{margin:0;padding-left:18px}
+  .br-list li{margin:7px 0}
+  .br-link{margin-top:10px}
 </style>
 </head>
 <body>
@@ -2822,6 +2826,18 @@
               </button>
             </div>
           </div>
+          <div class="tile" id="tile-beruf">
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-mein-open="beruf" aria-label="Mein Beruf öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Mein Beruf</b>
+                  <span class="tile-badge">Umschulung, Ausbildung und Orientierung</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
           <div class="tile" id="tile-konto">
             <div class="tile-row">
               <button type="button" class="tile-open" data-mein-open="konto" aria-label="Mein Konto öffnen">
@@ -3515,6 +3531,58 @@
         <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
         <section class="card" aria-label="Mein Notfallkoffer">
           <p>in Bearbeitung</p>
+        </section>
+      </div>
+
+      <!-- Mein Beruf -->
+      <div id="mein-beruf" hidden>
+        <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
+        <p class="view-sub">Beruf, Umschulung und Ausbildung nach der Reha: Hier findest du die wichtigsten offiziellen Anlaufstellen und erste Schritte – kostenlos und unverbindlich.</p>
+
+        <section class="card" aria-label="Check-U der Bundesagentur für Arbeit">
+          <h3>Check-U – der Stärken-Test der Arbeitsagentur</h3>
+          <p>Check-U ist das kostenlose Erkundungstool der Bundesagentur für Arbeit. In einem Selbsttest findest du heraus, wo deine Stärken und Interessen liegen – und welche Ausbildungen und Berufe dazu passen. Ohne Anmeldung, direkt im Browser. Nimm dir dafür in Ruhe Zeit (der Test dauert etwa 80 Minuten, du kannst jederzeit pausieren).</p>
+          <a class="btn block br-link" href="https://www.check-u.de" target="_blank" rel="noopener">Check-U starten</a>
+        </section>
+
+        <section class="card" aria-label="BERUFENET">
+          <h3>BERUFENET – Berufe im Überblick</h3>
+          <p>Das Lexikon der Arbeitsagentur: Zu fast jedem Beruf gibt es einen Steckbrief – was man dort macht, wie die Ausbildung läuft und welche Aussichten der Beruf hat.</p>
+          <a class="btn block br-link" href="https://web.arbeitsagentur.de/berufenet/" target="_blank" rel="noopener">Berufe im BERUFENET ansehen</a>
+        </section>
+
+        <section class="card" aria-label="planet-beruf.de">
+          <h3>planet-beruf.de – Ausbildung und Berufswahl</h3>
+          <p>Das Portal der Arbeitsagentur rund um Ausbildung und Berufswahl: Berufsfelder entdecken, Tagesabläufe in Berufen kennenlernen und Tipps für die Bewerbung bekommen.</p>
+          <a class="btn block br-link" href="https://www.planet-beruf.de" target="_blank" rel="noopener">planet-beruf.de öffnen</a>
+        </section>
+
+        <section class="card" aria-label="Jobsuche der Bundesagentur für Arbeit">
+          <h3>Jobsuche – Stellen und Ausbildungsplätze</h3>
+          <p>Die Stellenbörse der Bundesagentur für Arbeit: Hier suchst du nach Jobs und Ausbildungsplätzen in deiner Region – auch ohne Anmeldung zum Stöbern.</p>
+          <a class="btn block br-link" href="https://www.arbeitsagentur.de/jobsuche" target="_blank" rel="noopener">Zur Jobsuche</a>
+        </section>
+
+        <section class="card" aria-label="mein NOW – Weiterbildung und Umschulung">
+          <h3>mein NOW – Weiterbildung und Umschulung finden</h3>
+          <p>Das Weiterbildungsportal der Bundesagentur für Arbeit: Hier findest du Kurse, Weiterbildungen und Umschulungen in ganz Deutschland und kannst prüfen, welche Förderung für dich in Frage kommt.</p>
+          <a class="btn block br-link" href="https://mein-now.de" target="_blank" rel="noopener">mein NOW öffnen</a>
+        </section>
+
+        <section class="card" aria-label="Umschulung – so geht's">
+          <h3>Umschulung – so geht's</h3>
+          <ul class="br-list">
+            <li><b>Beratung holen:</b> Erste Anlaufstelle ist die Agentur für Arbeit oder das Jobcenter. Nach einer Reha kann auch die Rentenversicherung zuständig sein – Stichwort berufliche Rehabilitation (Leistungen zur Teilhabe am Arbeitsleben, kurz LTA).</li>
+            <li><b>Förderung klären:</b> Umschulungen und Weiterbildungen können zum Beispiel über einen Bildungsgutschein gefördert werden. Was für dich möglich ist, entscheidet deine Beratungsstelle mit dir zusammen.</li>
+            <li><b>Angebot suchen:</b> Passende Kurse und Umschulungen findest du bei mein NOW (Link oben).</li>
+            <li><b>Früh anfangen:</b> Sprich am besten schon hier in der Klinik den Sozialdienst an und vereinbare einen Beratungstermin – so geht nach der Entlassung keine Zeit verloren.</li>
+          </ul>
+          <p>Diese Seite ist nur ein Wegweiser und keine Beratung. Was in deinem Fall gilt, klärst du am besten direkt mit der Agentur für Arbeit, dem Jobcenter oder der Rentenversicherung.</p>
+        </section>
+
+        <section class="card" aria-label="Gut zu wissen: Lebenslauf und Bewerbung">
+          <h3>Gut zu wissen: Lebenslauf und Bewerbung</h3>
+          <p>Ein Lebenslauf sollte lückenlos sein – eine Pause ist aber kein Makel. Die Zeit in der Klinik kannst du ehrlich und knapp erklären, zum Beispiel als „gesundheitliche Auszeit" oder „berufliche Neuorientierung". Diagnosen oder Einzelheiten zu deiner Erkrankung gehören nicht in die Bewerbung.</p>
         </section>
       </div>
 
@@ -8351,7 +8419,7 @@
     resetOpenStates();
     if (!sub) setStatusBox(document.getElementById("my-signups-status"), "");
     document.getElementById("mein-home").hidden = !!sub;
-    ["kueche", "freizeit", "postfach", "konsole", "konto", "kompass", "nachsorge", "beratung", "wohnen", "adaption", "notfallkoffer", "training"].forEach(function (key) {
+    ["kueche", "freizeit", "postfach", "konsole", "konto", "kompass", "nachsorge", "beratung", "wohnen", "adaption", "notfallkoffer", "training", "beruf"].forEach(function (key) {
       document.getElementById("mein-" + key).hidden = key !== sub;
     });
     document.querySelectorAll(".konsole-sub").forEach(function (d) { d.hidden = true; });
@@ -8520,7 +8588,7 @@
   function openKonsole(sub) {
     resetOpenStates();
     document.getElementById("mein-home").hidden = true;
-    ["kueche", "freizeit", "postfach", "konsole", "konto", "kompass", "nachsorge", "beratung", "wohnen", "adaption", "notfallkoffer", "training"].forEach(function (key) {
+    ["kueche", "freizeit", "postfach", "konsole", "konto", "kompass", "nachsorge", "beratung", "wohnen", "adaption", "notfallkoffer", "training", "beruf"].forEach(function (key) {
       document.getElementById("mein-" + key).hidden = true;
     });
     document.querySelectorAll(".konsole-sub").forEach(function (d) { d.hidden = d.id !== "konsole-" + sub; });
