@@ -1785,6 +1785,23 @@
   .tr-chip.right{border-color:#2e9e4f;background:rgba(46,158,79,.18)}
   .tr-chip.wrong{border-color:#d33;background:rgba(221,51,51,.15)}
 
+  .tr-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .tr-nav .tr-chip{font-size:16px;padding:10px 14px;min-height:44px}
+  .tr4-word{font-size:46px;font-weight:800;letter-spacing:1px;line-height:1.15;padding:6px 0 0}
+  .tr4-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .tr4-btn{font-size:19px;font-weight:700;padding:16px 10px;border-radius:12px;border:2px solid var(--border);cursor:pointer;min-height:56px;color:#fff}
+  .tr4-btn[data-color="orange"]{background:#f07d1a}
+  .tr4-btn[data-color="blue"]{background:#2d5484}
+  .tr4-btn[data-color="yellow"]{background:#ffc400;color:#262626}
+  .tr4-btn[data-color="green"]{background:#2e9e4f}
+  .tr5-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 4px}
+  .tr5-pad{min-height:92px;border-radius:16px;border:2px solid var(--border);cursor:pointer;opacity:.5;padding:0}
+  .tr5-pad[data-pad="0"]{background:#f07d1a}
+  .tr5-pad[data-pad="1"]{background:#2d5484}
+  .tr5-pad[data-pad="2"]{background:#ffc400}
+  .tr5-pad[data-pad="3"]{background:#2e9e4f}
+  .tr5-pad.lit{opacity:1;filter:brightness(1.3)}
+
   .br-list{margin:0;padding-left:18px}
   .br-list li{margin:7px 0}
   .br-link{margin-top:10px}
@@ -3590,8 +3607,16 @@
       <div id="mein-training" hidden>
         <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
         <p class="view-sub">Kurzes Training für Kopf und Gedächtnis – ganz ohne Druck. Deine Ergebnisse werden nicht gespeichert.</p>
+        <nav class="tr-nav" aria-label="Übung auswählen">
+          <button type="button" class="tr-chip" data-tr-goto="tr-sec-1">Zu mir – Weg von mir</button>
+          <button type="button" class="tr-chip" data-tr-goto="tr-sec-2">Wörter merken</button>
+          <button type="button" class="tr-chip" data-tr-goto="tr-sec-3">Stopp!</button>
+          <button type="button" class="tr-chip" data-tr-goto="tr-sec-4">Farbe zählt!</button>
+          <button type="button" class="tr-chip" data-tr-goto="tr-sec-5">Farben-Folge</button>
+        </nav>
 
-        <section class="card" aria-label="Zu mir – Weg von mir">
+
+        <section class="card" id="tr-sec-1" aria-label="Zu mir – Weg von mir">
           <h3>Zu mir – Weg von mir</h3>
           <p class="tr-intro">Gesundes darf zu dir, Alkohol und Zigaretten schiebst du weg. Tippe schnell den passenden Knopf – oder wische auf dem Bild nach oben (weg) oder unten (zu dir).</p>
           <div id="tr1-start">
@@ -3613,7 +3638,7 @@
           </div>
         </section>
 
-        <section class="card" aria-label="Wörter merken">
+        <section class="card" id="tr-sec-2" aria-label="Wörter merken">
           <h3>Wörter merken</h3>
           <p class="tr-intro">Präge dir 5 Wörter gut ein. Danach verschwinden sie – tippe dann genau diese 5 aus 10 Wörtern an.</p>
           <div id="tr2-start">
@@ -3630,6 +3655,65 @@
             <p class="tr-status" id="tr2-result" hidden></p>
             <button type="button" class="btn block" id="tr2-again" hidden>Neue Runde</button>
           </div>
+        </section>
+
+        <section class="card" id="tr-sec-3" aria-label="Stopp!">
+          <h3>Stopp!</h3>
+          <p class="tr-intro">Bilder erscheinen kurz in der Mitte: Tippe nur bei Wasser, Saft, Kaffee und Tee auf das Bild – bei Alkohol tippst du nicht, du bleibst ganz ruhig.</p>
+          <div id="tr3-start">
+            <button type="button" class="btn block" id="tr3-start-btn">Runde starten (20 Bilder)</button>
+          </div>
+          <div id="tr3-game" hidden>
+            <div class="tr-stage" id="tr3-stage">
+              <div class="tr-emoji" id="tr3-emoji">💧</div>
+              <div class="tr-word" id="tr3-word">Wasser</div>
+              <div class="tr-timer"><div id="tr3-timerbar"></div></div>
+            </div>
+            <p class="tr-status" id="tr3-status"></p>
+          </div>
+          <div id="tr3-done" hidden>
+            <p class="tr-status" id="tr3-result"></p>
+            <button type="button" class="btn block" id="tr3-again">Nochmal spielen</button>
+          </div>
+        </section>
+
+        <section class="card" id="tr-sec-4" aria-label="Farbe zählt!">
+          <h3>Farbe zählt!</h3>
+          <p class="tr-intro">Nicht das Wort lesen: Tippe die Farbe an, in der das Wort geschrieben ist. Du hast 45 Sekunden – wie viele schaffst du?</p>
+          <div id="tr4-start">
+            <button type="button" class="btn block" id="tr4-start-btn">Runde starten (45 Sekunden)</button>
+          </div>
+          <div id="tr4-game" hidden>
+            <div class="tr-stage">
+              <div class="tr4-word" id="tr4-word">BLAU</div>
+              <p class="tr-status" id="tr4-time"></p>
+            </div>
+            <div class="tr4-btns" id="tr4-btns">
+              <button type="button" class="tr4-btn" data-color="orange">Orange</button>
+              <button type="button" class="tr4-btn" data-color="blue">Blau</button>
+              <button type="button" class="tr4-btn" data-color="yellow">Gelb</button>
+              <button type="button" class="tr4-btn" data-color="green">Grün</button>
+            </div>
+            <p class="tr-status" id="tr4-status"></p>
+          </div>
+          <div id="tr4-done" hidden>
+            <p class="tr-status" id="tr4-result"></p>
+            <button type="button" class="btn block" id="tr4-again">Nochmal spielen</button>
+          </div>
+        </section>
+
+        <section class="card" id="tr-sec-5" aria-label="Farben-Folge">
+          <h3>Farben-Folge</h3>
+          <p class="tr-intro">Die vier Farben leuchten in einer Folge auf – merke sie dir und tippe sie danach in derselben Reihenfolge nach. Jede geschaffte Runde wird die Folge länger.</p>
+          <div class="tr5-grid" id="tr5-grid">
+            <button type="button" class="tr5-pad" data-pad="0" aria-label="Orange"></button>
+            <button type="button" class="tr5-pad" data-pad="1" aria-label="Blau"></button>
+            <button type="button" class="tr5-pad" data-pad="2" aria-label="Gelb"></button>
+            <button type="button" class="tr5-pad" data-pad="3" aria-label="Grün"></button>
+          </div>
+          <p class="tr-status" id="tr5-status">Tippe auf „Start“ – die erste Folge hat 3 Farben.</p>
+          <button type="button" class="btn block" id="tr5-start-btn">Start</button>
+          <button type="button" class="btn block" id="tr5-again" hidden>Nochmal spielen</button>
         </section>
       </div>
 
@@ -8582,6 +8666,187 @@
       el("tr2-again").hidden = false;
     });
   })();
+
+  /* Mein Training Teil 2: Stopp!, Farbe zählt!, Farben-Folge – rein lokal, keine Speicherung */
+  (function () {
+    function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    function el(id) { return document.getElementById(id); }
+
+    /* Übungs-Auswahl: zu den Abschnitten springen */
+    Array.prototype.forEach.call(document.querySelectorAll("[data-tr-goto]"), function (b) {
+      b.addEventListener("click", function () {
+        var t = el(b.getAttribute("data-tr-goto"));
+        if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    /* Übung 3: Stopp! (Go/No-Go) */
+    var TR_GO = [["\uD83D\uDCA7", "Wasser"], ["\uD83E\uDDC3", "Saft"], ["\u2615", "Kaffee"], ["\uD83C\uDF75", "Tee"]];
+    var TR_NOGO = [["\uD83C\uDF7A", "Bier"], ["\uD83C\uDF77", "Wein"], ["\uD83E\uDD43", "Schnaps"], ["\uD83C\uDF7E", "Sektflasche"]];
+    var t3 = { items: [], idx: 0, right: 0, errTap: 0, errMiss: 0, timer: null, deadline: 0, limit: 1500, lock: false };
+    function t3Show(s) { ["tr3-start", "tr3-game", "tr3-done"].forEach(function (x) { el(x).hidden = x !== s; }); }
+    function t3Begin() {
+      var gp = shuffle(TR_GO.slice()), np = shuffle(TR_NOGO.slice()), items = [], i;
+      for (i = 0; i < 12; i++) items.push({ e: gp[i % 4][0], n: gp[i % 4][1], go: true });
+      for (i = 0; i < 8; i++) items.push({ e: np[i % 4][0], n: np[i % 4][1], go: false });
+      t3.items = shuffle(items);
+      t3.idx = 0; t3.right = 0; t3.errTap = 0; t3.errMiss = 0;
+      t3Show("tr3-game");
+      t3Next();
+    }
+    function t3Next() {
+      if (t3.idx >= t3.items.length) {
+        t3Show("tr3-done");
+        var m = t3.right >= 17 ? "Stark! " : t3.right >= 12 ? "Gut gemacht! " : "Weiter üben – die Bremse wird stärker! ";
+        var d = "";
+        if (t3.errTap) d += " Bei Alkohol getippt: " + t3.errTap + "-mal.";
+        if (t3.errMiss) d += " Gute Getränke verpasst: " + t3.errMiss + "-mal.";
+        el("tr3-result").textContent = m + "Du hast " + t3.right + " von 20 Bildern richtig." + d;
+        return;
+      }
+      var it = t3.items[t3.idx];
+      el("tr3-emoji").textContent = it.e;
+      el("tr3-word").textContent = it.n;
+      el("tr3-status").textContent = "Bild " + (t3.idx + 1) + " von 20 · Richtig: " + t3.right;
+      el("tr3-stage").classList.remove("tr-flash-ok", "tr-flash-no");
+      t3.limit = Math.max(900, 1500 - t3.idx * 30);
+      t3.deadline = Date.now() + t3.limit;
+      t3.lock = false;
+      clearInterval(t3.timer);
+      t3.timer = setInterval(t3Tick, 50);
+      t3Tick();
+    }
+    function t3Tick() {
+      if (el("mein-training").hidden) { clearInterval(t3.timer); return; }
+      var left = t3.deadline - Date.now();
+      el("tr3-timerbar").style.width = Math.max(0, left / t3.limit * 100) + "%";
+      if (left <= 0) t3Answer(false);
+    }
+    function t3Answer(tapped) {
+      if (t3.lock || t3.idx >= t3.items.length) return;
+      t3.lock = true;
+      clearInterval(t3.timer);
+      var it = t3.items[t3.idx];
+      var ok = it.go ? tapped : !tapped;
+      if (ok) t3.right++;
+      else if (it.go) t3.errMiss++;
+      else t3.errTap++;
+      el("tr3-stage").classList.add(ok ? "tr-flash-ok" : "tr-flash-no");
+      el("tr3-status").textContent = ok ? (it.go ? "Richtig getippt!" : "Richtig – ruhig geblieben!") : (it.go ? "Verpasst – bei " + it.n + " darfst du tippen." : "Stopp! Bei " + it.n + " nicht tippen.");
+      t3.idx++;
+      setTimeout(function () { if (!el("mein-training").hidden) t3Next(); }, 600);
+    }
+    el("tr3-start-btn").addEventListener("click", t3Begin);
+    el("tr3-again").addEventListener("click", t3Begin);
+    el("tr3-stage").addEventListener("click", function () { t3Answer(true); });
+
+    /* Übung 4: Farbe zählt! (Stroop) */
+    var TR_COLORS = [
+      { key: "orange", word: "ORANGE", hex: "#f07d1a" },
+      { key: "blue", word: "BLAU", hex: "#2d5484" },
+      { key: "yellow", word: "GELB", hex: "#ffc400" },
+      { key: "green", word: "GR\u00dcN", hex: "#2e9e4f" }
+    ];
+    var t4 = { right: 0, wrong: 0, ink: null, timer: null, endsAt: 0, running: false };
+    function t4Show(s) { ["tr4-start", "tr4-game", "tr4-done"].forEach(function (x) { el(x).hidden = x !== s; }); }
+    function t4Next() {
+      var w = Math.floor(Math.random() * 4), k;
+      do { k = Math.floor(Math.random() * 4); } while (k === w);
+      t4.ink = TR_COLORS[k].key;
+      var elw = el("tr4-word");
+      elw.textContent = TR_COLORS[w].word;
+      elw.style.color = TR_COLORS[k].hex;
+    }
+    function t4Begin() {
+      t4.right = 0; t4.wrong = 0; t4.running = true;
+      t4.endsAt = Date.now() + 45000;
+      t4Show("tr4-game");
+      el("tr4-status").textContent = "Richtig: 0 · Falsch: 0";
+      t4Next();
+      clearInterval(t4.timer);
+      t4.timer = setInterval(t4Tick, 200);
+      t4Tick();
+    }
+    function t4Tick() {
+      if (el("mein-training").hidden) { clearInterval(t4.timer); t4.running = false; return; }
+      var left = Math.max(0, Math.ceil((t4.endsAt - Date.now()) / 1000));
+      el("tr4-time").textContent = "Noch " + left + " Sekunden";
+      if (left <= 0) {
+        clearInterval(t4.timer);
+        t4.running = false;
+        t4Show("tr4-done");
+        el("tr4-result").textContent = "Geschafft! In 45 Sekunden hast du " + t4.right + "-mal die richtige Farbe getippt und " + t4.wrong + " Fehler gemacht.";
+      }
+    }
+    Array.prototype.forEach.call(el("tr4-btns").children, function (b) {
+      b.addEventListener("click", function () {
+        if (!t4.running) return;
+        if (b.getAttribute("data-color") === t4.ink) t4.right++; else t4.wrong++;
+        el("tr4-status").textContent = "Richtig: " + t4.right + " · Falsch: " + t4.wrong;
+        t4Next();
+      });
+    });
+    el("tr4-start-btn").addEventListener("click", t4Begin);
+    el("tr4-again").addEventListener("click", t4Begin);
+
+    /* Übung 5: Farben-Folge (Simon-Prinzip) */
+    var t5 = { seq: [], pos: 0, best: 0, accepting: false };
+    function t5Flash(i, ms) {
+      var p = el("tr5-grid").children[i];
+      p.classList.add("lit");
+      setTimeout(function () { p.classList.remove("lit"); }, ms || 420);
+    }
+    function t5Play() {
+      t5.accepting = false;
+      el("tr5-status").textContent = "Gut zuschauen: Die Folge leuchtet auf …";
+      var i = 0;
+      function step() {
+        if (el("mein-training").hidden) return;
+        if (i >= t5.seq.length) {
+          t5.pos = 0;
+          t5.accepting = true;
+          el("tr5-status").textContent = "Jetzt du: Tippe die " + t5.seq.length + " Farben in derselben Reihenfolge nach.";
+          return;
+        }
+        t5Flash(t5.seq[i], 430);
+        i++;
+        setTimeout(step, 640);
+      }
+      setTimeout(step, 500);
+    }
+    function t5Start() {
+      t5.seq = [Math.floor(Math.random() * 4), Math.floor(Math.random() * 4), Math.floor(Math.random() * 4)];
+      t5.best = 0;
+      el("tr5-start-btn").hidden = true;
+      el("tr5-again").hidden = true;
+      t5Play();
+    }
+    Array.prototype.forEach.call(el("tr5-grid").children, function (p, i) {
+      p.addEventListener("click", function () {
+        if (!t5.accepting) return;
+        t5Flash(i, 250);
+        if (i !== t5.seq[t5.pos]) {
+          t5.accepting = false;
+          el("tr5-status").textContent = t5.best > 0
+            ? "Nicht ganz – geschafft hast du eine Folge von " + t5.best + " Farben. Versuch es gleich nochmal!"
+            : "Nicht ganz – die Folge war noch zu lang. Versuch es gleich nochmal!";
+          el("tr5-again").hidden = false;
+          return;
+        }
+        t5.pos++;
+        if (t5.pos >= t5.seq.length) {
+          t5.accepting = false;
+          t5.best = t5.seq.length;
+          el("tr5-status").textContent = "Richtig! Die Folge wird eine Farbe länger …";
+          t5.seq.push(Math.floor(Math.random() * 4));
+          setTimeout(function () { if (!el("mein-training").hidden) t5Play(); }, 900);
+        }
+      });
+    });
+    el("tr5-start-btn").addEventListener("click", t5Start);
+    el("tr5-again").addEventListener("click", t5Start);
+  })();
+
 
 
   /* Admin-Konsole: Menü mit Unterseiten statt Akkordeons (wie „Mein RinggenGO!“) */
