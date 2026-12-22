@@ -3223,6 +3223,18 @@
               </button>
             </div>
           </div>
+          <div class="tile">
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-konsole-open="chatmoderation" aria-label="Chatmoderation öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Chatmoderation</b>
+                  <span class="tile-badge">Wortfilter für den Chat und Protokoll der Treffer.</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -3449,6 +3461,24 @@
           <p class="konsole-info">Wer hat zuletzt was geändert?</p>
           <ul class="konsole-list" id="konsole-log-liste"></ul>
           <p class="status" id="konsole-log-status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <div id="konsole-chatmoderation" class="konsole-sub" hidden>
+        <button type="button" class="back-btn" data-konsole-back aria-label="Zurück zur Admin-Konsole">← Admin-Konsole</button>
+        <section class="card konsole-box" aria-label="Chatmoderation">
+          <h3 class="konsole-head"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4"/></svg></span>Chatmoderation</h3>
+          <p class="konsole-info">Wortfilter für den Chat: Eine Nachricht mit einem gesperrten Wort wird nicht gesendet. Der Absender sieht einen Hinweis, der Treffer erscheint unten im Protokoll – ohne den Nachrichtentext.</p>
+          <label for="filter-enabled"><input type="checkbox" id="filter-enabled"> Wortfilter aktiv</label>
+          <p class="status" id="filter-settings-status" role="status" aria-live="polite"></p>
+          <label for="filter-word-input">Wort hinzufügen</label>
+          <input type="text" id="filter-word-input" placeholder="Neues Wort …">
+          <button type="button" class="btn" id="filter-word-add">Hinzufügen</button>
+          <p class="status" id="filter-word-status" role="status" aria-live="polite"></p>
+          <ul class="konsole-list" id="filter-word-liste"></ul>
+          <h4>Protokoll der Treffer</h4>
+          <ul class="konsole-list" id="filter-hit-liste"></ul>
+          <p class="status" id="filter-hit-status" role="status" aria-live="polite"></p>
         </section>
       </div>
 
@@ -9109,6 +9139,7 @@
     window.scrollTo(0, 0);
     loadDynamicContent();
     if (sub === "aktivitaeten") loadAdminLog();
+    if (sub === "chatmoderation") loadChatFilterAdmin();
     syncTabs();
   }
   document.querySelectorAll("[data-konsole-open]").forEach(function (btn) {
@@ -11098,6 +11129,7 @@
   function loadChat() {
     if (!client || !currentUser) return;
     loadChatLocks();
+    loadChatFilter();
     loadChatMute();
     var box = document.getElementById("chat-messages");
     document.getElementById("chat-input").placeholder = "Nachricht";
@@ -11274,6 +11306,142 @@
       applyChatLockUI();
     }).catch(function () { applyChatLockUI(); });
   }
+  /* Wortfilter für den Chat (v140): Tabellen chat_filter_settings,
+     chat_filter_words, chat_filter_hits. Prüfung läuft clientseitig;
+     schlägt das Laden fehl (z. B. Tabellen fehlen), bleibt der Filter aus
+     und der Chat läuft wie bisher. */
+  var chatFilterEnabled = false;
+  var chatFilterWords = [];
+  function normalizeForFilter(s) {
+    return String(s || "").toLowerCase().replace(/ß/g, "ss");
+  }
+  function findBlockedWord(body) {
+    var text = normalizeForFilter(body);
+    if (!text) return null;
+    for (var i = 0; i < chatFilterWords.length; i++) {
+      var w = chatFilterWords[i];
+      if (!w) continue;
+      if (w.length <= 4) {
+        var re = new RegExp("(^|[^a-zäöü0-9])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "($|[^a-zäöü0-9])");
+        if (re.test(text)) return w;
+      } else if (text.indexOf(w) !== -1) {
+        return w;
+      }
+    }
+    return null;
+  }
+  function loadChatFilter() {
+    if (!client) return;
+    client.from("chat_filter_settings").select("enabled").then(function (res) {
+      var rows = (res && res.data) || [];
+      if (!res.error && rows.length) chatFilterEnabled = !!rows[0].enabled;
+    }).catch(function () {});
+    client.from("chat_filter_words").select("word").eq("active", true).then(function (res) {
+      if (res.error) return;
+      chatFilterWords = ((res && res.data) || []).map(function (r) { return normalizeForFilter(r.word); }).filter(Boolean);
+    }).catch(function () {});
+  }
+  function logFilterHit(word) {
+    try {
+      if (!client || !currentUser) return;
+      Promise.resolve(client.from("chat_filter_hits").insert({
+        user_id: currentUser.id,
+        user_name: fullNameOf(currentUser),
+        room: currentChannel,
+        word: word
+      })).catch(function () {});
+    } catch (e) {}
+  }
+  /* Admin-Konsole → Chatmoderation */
+  function renderFilterWords(rows) {
+    var list = document.getElementById("filter-word-liste");
+    if (!list) return;
+    list.innerHTML = "";
+    if (!rows.length) { list.appendChild(el("li", "", "Noch keine Wörter eingetragen.")); return; }
+    rows.forEach(function (r) {
+      var li = el("li");
+      var head = el("div", "kl-head");
+      head.appendChild(el("b", "", r.word));
+      var del = el("button", "btn btn-ghost", "Entfernen");
+      del.type = "button";
+      del.addEventListener("click", function () {
+        if (!client) return;
+        client.from("chat_filter_words").delete().eq("id", r.id).then(function (res) {
+          if (res.error) { var st = document.getElementById("filter-word-status"); if (st) st.textContent = "Entfernen fehlgeschlagen."; return; }
+          logAdmin("Wortfilter: Wort entfernt", r.word);
+          loadChatFilterAdmin();
+          loadChatFilter();
+        }).catch(function () {});
+      });
+      head.appendChild(del);
+      li.appendChild(head);
+      list.appendChild(li);
+    });
+  }
+  function loadChatFilterAdmin() {
+    if (!client || !currentUser || !isAdmin()) return;
+    var stS = document.getElementById("filter-settings-status");
+    var stW = document.getElementById("filter-word-status");
+    var stH = document.getElementById("filter-hit-status");
+    client.from("chat_filter_settings").select("*").then(function (res) {
+      var box = document.getElementById("filter-enabled");
+      if (res.error) { if (stS) stS.textContent = "Einstellung konnte nicht geladen werden (Tabelle fehlt evtl. noch)."; return; }
+      var rows = (res && res.data) || [];
+      if (box && rows.length) box.checked = !!rows[0].enabled;
+      if (stS) stS.textContent = "";
+    }).catch(function () { if (stS) stS.textContent = "Einstellung konnte nicht geladen werden."; });
+    client.from("chat_filter_words").select("*").order("word", { ascending: true }).then(function (res) {
+      if (stW) stW.textContent = res.error ? "Wortliste konnte nicht geladen werden." : "";
+      renderFilterWords(((res && res.data) || []));
+    }).catch(function () { if (stW) stW.textContent = "Wortliste konnte nicht geladen werden."; });
+    var hlist = document.getElementById("filter-hit-liste");
+    if (hlist) hlist.innerHTML = "";
+    if (stH) stH.textContent = "Wird geladen …";
+    client.from("chat_filter_hits").select("*").order("created_at", { ascending: false }).limit(50).then(function (res) {
+      if (stH) stH.textContent = res.error ? "Protokoll konnte nicht geladen werden." : "";
+      var rows = (res && res.data) || [];
+      if (!hlist) return;
+      if (!rows.length) { hlist.appendChild(el("li", "", "Noch keine Treffer.")); return; }
+      rows.forEach(function (r) {
+        var li = el("li");
+        var head = el("div", "kl-head");
+        head.appendChild(el("time", "", fmtDateTime(r.created_at)));
+        head.appendChild(el("b", "", r.user_name || ""));
+        head.appendChild(el("span", "", CHANNELS[r.room] || r.room || ""));
+        head.appendChild(el("span", "", "„" + (r.word || "") + "“"));
+        li.appendChild(head);
+        hlist.appendChild(li);
+      });
+    }).catch(function () { if (stH) stH.textContent = "Protokoll konnte nicht geladen werden."; });
+  }
+  (function setupChatFilterAdmin() {
+    var box = document.getElementById("filter-enabled");
+    if (box) box.addEventListener("change", function () {
+      if (!client || !isAdmin()) return;
+      var st = document.getElementById("filter-settings-status");
+      client.from("chat_filter_settings").upsert({ id: 1, enabled: box.checked, updated_at: new Date().toISOString() }, { onConflict: "id" }).then(function (res) {
+        if (st) st.textContent = res.error ? "Speichern fehlgeschlagen." : (box.checked ? "Wortfilter ist aktiv." : "Wortfilter ist aus.");
+        if (!res.error) { chatFilterEnabled = box.checked; logAdmin(box.checked ? "Wortfilter aktiviert" : "Wortfilter deaktiviert", "Chat"); }
+      }).catch(function () { if (st) st.textContent = "Speichern fehlgeschlagen."; });
+    });
+    var addBtn = document.getElementById("filter-word-add");
+    if (addBtn) addBtn.addEventListener("click", function () {
+      var input = document.getElementById("filter-word-input");
+      var st = document.getElementById("filter-word-status");
+      var w = normalizeForFilter(input ? input.value.trim() : "");
+      if (!w) { if (st) st.textContent = "Bitte ein Wort eintragen."; return; }
+      if (!client || !isAdmin()) return;
+      client.from("chat_filter_words").insert({ word: w }).then(function (res) {
+        if (res.error) { if (st) st.textContent = "Hinzufügen fehlgeschlagen (Wort evtl. schon vorhanden)."; return; }
+        if (input) input.value = "";
+        if (st) st.textContent = "Wort hinzugefügt.";
+        logAdmin("Wortfilter: Wort hinzugefügt", w);
+        loadChatFilterAdmin();
+        loadChatFilter();
+      }).catch(function () { if (st) st.textContent = "Hinzufügen fehlgeschlagen."; });
+    });
+  })();
+
   var chatLockBtnEl = document.getElementById("chat-lock-btn");
   if (chatLockBtnEl) chatLockBtnEl.addEventListener("click", function () {
     if (!client || !currentUser || currentRole !== "admin") return;
@@ -11461,6 +11629,14 @@
     var input = document.getElementById("chat-input");
     var body = input.value.trim();
     if (!body && !chatPendingImage) { chatStatus("Bitte zuerst eine Nachricht schreiben oder ein Bild anhängen.", "info"); return; }
+    if (body && chatFilterEnabled && chatFilterWords.length) {
+      var blockedWord = findBlockedWord(body);
+      if (blockedWord) {
+        logFilterHit(blockedWord);
+        chatStatus("Diese Nachricht enthält ein Wort, das im Chat nicht erlaubt ist, und wurde nicht gesendet.", "error");
+        return;
+      }
+    }
     var button = document.getElementById("chat-send");
     button.disabled = true;
     chatStatus("", "info");
