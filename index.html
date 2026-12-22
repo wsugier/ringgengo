@@ -5403,27 +5403,27 @@
 
   /* ---------- Patientenbeauftragte und Ämter ---------- */
   var FITNESS_OFFICERS = [
-    { day: 0, label: "Montag", name: "W., B.", house: "Saar" },
-    { day: 1, label: "Dienstag", name: "M., M.", house: "Baden" },
-    { day: 2, label: "Mittwoch", name: "L., P.", house: "Saar" },
-    { day: 3, label: "Donnerstag", name: "Z., D.", house: "Württemberg" },
-    { day: 4, label: "Freitag Nachmittag", name: "L., C.", house: "Schwaben" },
-    { day: 4, label: "Freitag Abend", name: "O., M.", house: "Mainau" },
-    { day: 5, label: "Samstag Nachmittag", name: "F., J.-L.", house: "Franken" },
-    { day: 5, label: "Samstag Abend", name: "S., C.", house: "Mainau" },
-    { day: 6, label: "Sonntag Nachmittag", name: "E., M.", house: "Baden" },
-    { day: 6, label: "Sonntag Abend", name: "S., H.", house: "Mainau" },
-    { day: -1, label: "Springer", name: "G., A.", house: "Saar" },
-    { day: -1, label: "Springer", name: "H., M.", house: "Pfalz" }
+    { day: 0, label: "Montag", name: "W., B." },
+    { day: 1, label: "Dienstag", name: "M., M." },
+    { day: 2, label: "Mittwoch", name: "L., P." },
+    { day: 3, label: "Donnerstag", name: "Daniel" },
+    { day: 4, label: "Freitag Nachmittag", name: "L., C." },
+    { day: 4, label: "Freitag Abend", name: "Marius" },
+    { day: 5, label: "Samstag Nachmittag", name: "F., J.-L." },
+    { day: 5, label: "Samstag Abend", name: "Christian" },
+    { day: 6, label: "Sonntag Nachmittag", name: "E., M." },
+    { day: 6, label: "Sonntag Abend", name: "S., H." },
+    { day: -1, label: "Springer", name: "G., A." },
+    { day: -1, label: "Springer", name: "H., M." }
   ];
   var PATIENT_OFFICES = [
-    { role: "Spiele-Amt", people: ["Herr S. (Hs. Saar)", "Herr R. (Hs. Pfalz)"] },
-    { role: "Patientenbibliothek", people: ["Herr S. (Hs. Breisgau)", "Herr W. (Hs. Baden)"] },
+    { role: "Spiele-Amt", people: ["Herr S.", "Herr R."] },
+    { role: "Patientenbibliothek", people: ["Herr S.", "Herr W."] },
     { role: "Kultur", people: [] },
-    { role: "Kegelbahn", people: ["Herr D. (Hs. Franken)", "Herr H. (Hs. Schwaben)"] },
-    { role: "Patientencafeteria", people: ["Herr B. (Hs. Baden)", "Herr V. (Hs. Hegau)"] },
+    { role: "Kegelbahn", people: ["Herr D.", "Herr H."] },
+    { role: "Patientencafeteria", people: ["Herr B.", "Herr V."] },
     { role: "Offenes Atelier", people: [] },
-    { role: "Sauna", people: ["Herr Y. (Hs. Baden)", "Herr W. (Hs. Pfalz)", "Herr F. (Hs. Saar)", "Herr M. (Hs. Saar)"] },
+    { role: "Sauna", people: ["Herr Y.", "Herr W.", "Herr F.", "Herr M."] },
     { role: "Musikraum", people: [] },
     { role: "Bandbeauftragter", people: [] },
     { role: "Sporthalle", people: ["Herr P."] },
@@ -5432,13 +5432,9 @@
     { role: "Abteilungssprecher Alkohol und Spielsucht", people: [] }
   ];
   var HOUSE_SPEAKERS = [
-    ["Haus Breisgau", "Herr G."], ["Haus Württemberg", "Herr S."],
-    ["Haus Baden", "Herr B."], ["Haus Pfalz", "Herr W."],
-    ["Haus Saar neu", "Herr K."], ["Haus Saar alt", "Herr S."],
-    ["Haus Allgäu", "Herr B."], ["Haus Schwarzwald", "Herr M."],
-    ["Riedweiler", "Herr H."], ["Haus Schwaben", "Herr H."],
-    ["Haus Franken", "Herr H."], ["Haus Linzgau/Hegau", "Herr S."],
-    ["Haus Mainau", "Herr S."]
+    "Herr G.", "Herr S.", "Herr B.", "Herr W.", "Herr K.", "Herr S.",
+    "Herr B.", "Herr M.", "Herr H.", "Herr H.", "Herr H.", "Herr S.",
+    "Herr S."
   ];
   function renderPatientOffices() {
     var wrap = document.getElementById("patient-offices");
@@ -5462,7 +5458,6 @@
       if (o.day === today) role.appendChild(el("span", "office-today-tag", " · Heute"));
       li.appendChild(role);
       li.appendChild(el("span", "office-name", o.name));
-      li.appendChild(el("span", "office-house", o.house));
       li.appendChild(el("span", "office-phone", "Zimmertelefon: XXX"));
       fit.appendChild(li);
     });
@@ -5477,8 +5472,7 @@
     var speakers = group("Haussprecher", "");
     HOUSE_SPEAKERS.forEach(function (h) {
       var li = el("li", "office-row");
-      li.appendChild(el("span", "office-role", h[0]));
-      li.appendChild(el("span", "office-name", h[1]));
+      li.appendChild(el("span", "office-name", h));
       li.appendChild(el("span", "office-phone", "Zimmertelefon: XXX"));
       speakers.appendChild(li);
     });
