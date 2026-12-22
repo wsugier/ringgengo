@@ -1025,6 +1025,7 @@
   .office-role{font-weight:700;min-width:150px}
   .office-name{flex:1;min-width:160px}
   .office-house{color:var(--dim);font-size:13.5px}
+  .office-phone{color:var(--dim);font-size:13.5px}
   .office-today-tag{color:var(--accent);font-weight:800;font-size:12.5px}
   .office-notice{font-size:18px;font-weight:700;line-height:1.45;color:#d43a2f;border:1.5px solid #d43a2f;border-radius:10px;padding:12px 14px;margin:0 0 16px;background:color-mix(in srgb,#d43a2f 10%,transparent)}
   .phone-grid{display:grid;gap:12px}
@@ -5038,7 +5039,7 @@
     if (!wrap) return;
     var today = berlinNow().day;
     wrap.innerHTML = "";
-    wrap.appendChild(el("p", "office-notice", "Wichtige Info: Die echten Daten der Patienten, die für die Ämter und Aufgaben auf dieser Seite verantwortlich sind, werden im Moment aus Datenschutzgründen nur stark verkürzt gezeigt – die datenschutzrechtliche Klärung steht noch aus. Diese Seite ist in Bearbeitung und wird demnächst in vollem Umfang verfügbar sein."));
+    wrap.appendChild(el("p", "office-notice", "Hinweis: Die Zimmertelefonnummern sind aus Datenschutzgründen derzeit nicht sichtbar. Diese Funktion bleibt einer späteren Freigabe vorbehalten."));
     function group(title, stand) {
       var g = el("div", "office-group");
       g.appendChild(el("h4", "", title));
@@ -5056,6 +5057,7 @@
       li.appendChild(role);
       li.appendChild(el("span", "office-name", o.name));
       li.appendChild(el("span", "office-house", o.house));
+      li.appendChild(el("span", "office-phone", "Zimmertelefon: XXX"));
       fit.appendChild(li);
     });
     var offices = group("Patientenämter", "Gültig ab: 08.12.2026");
@@ -5063,6 +5065,7 @@
       var li = el("li", "office-row");
       li.appendChild(el("span", "office-role", o.role));
       li.appendChild(el("span", "office-name", o.people.length ? o.people.join(" · ") : "zurzeit nicht besetzt"));
+      if (o.people.length) li.appendChild(el("span", "office-phone", "Zimmertelefon: XXX"));
       offices.appendChild(li);
     });
     var speakers = group("Haussprecher", "");
@@ -5070,6 +5073,7 @@
       var li = el("li", "office-row");
       li.appendChild(el("span", "office-role", h[0]));
       li.appendChild(el("span", "office-name", h[1]));
+      li.appendChild(el("span", "office-phone", "Zimmertelefon: XXX"));
       speakers.appendChild(li);
     });
   }
