@@ -356,6 +356,7 @@
   .poster-tile img{width:100%;height:72px;object-fit:cover;display:block}
   .poster-tile .poster-fallback{height:72px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent),var(--accent-bright));color:var(--on-accent);font-weight:800;font-size:15px;padding:6px;text-align:center}
   .poster-cover{height:72px;width:100%;background:linear-gradient(160deg,#142c47,#0b1c2f);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+  html[data-theme="light"] .poster-cover{background:var(--surface)}
   .cover-bubble{position:relative;height:92%}
   .poster-cover .cover-bubble{height:auto;width:96%}
   .poster-cover .cover-bubble svg{width:100%;height:auto}
@@ -8702,7 +8703,7 @@
     var label = (title || "Beitrag").trim();
     var text = "";
     while (text.length < 48) text += label + " · ";
-    track.style.animationDuration = Math.max(6, text.length * 0.24) + "s";
+    track.style.animationDuration = Math.max(4.2, text.length * 0.112) + "s";
     track.appendChild(el("span", "cover-marquee-copy", text));
     var copy2 = el("span", "cover-marquee-copy", text);
     copy2.setAttribute("aria-hidden", "true");
