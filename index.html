@@ -1802,6 +1802,19 @@
   .tr5-pad[data-pad="3"]{background:#2e9e4f}
   .tr5-pad.lit{opacity:1;filter:brightness(1.3)}
 
+  .tr-photo{display:block;width:100%;height:46vh;max-height:440px;object-fit:cover;border-radius:14px;background:var(--surface-alt);-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+  #tr1-stage{touch-action:none}
+  #tr1-away,#tr1-to{font-size:22px;padding:20px 12px;min-height:64px}
+  #mein-training>section.card{display:none}
+  #mein-training>section.card.tr-open{display:block;position:fixed;inset:8px;z-index:4001;overflow-y:auto;margin:0 auto;max-width:620px;width:calc(100% - 16px)}
+  .tr-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:4000}
+  #tr-close{position:fixed;top:12px;right:12px;z-index:4002;min-width:52px;min-height:52px;border-radius:99px;font-size:22px;line-height:1;padding:10px 14px}
+  .tr-gate{position:absolute;inset:0;background:var(--surface);z-index:5;display:flex;flex-direction:column;justify-content:center;padding:22px 18px;text-align:center;border-radius:14px}
+  .tr-gate h4{font-size:25px;margin:0 0 12px}
+  .tr-gate p{font-size:18px;line-height:1.5;margin:0 auto 20px;max-width:44ch}
+  .tr-gate .btn{font-size:22px;padding:16px}
+  .tr-count{font-size:110px;font-weight:800;line-height:1.1}
+
   .br-list{margin:0;padding-left:18px}
   .br-list li{margin:7px 0}
   .br-link{margin-top:10px}
@@ -3618,14 +3631,14 @@
 
         <section class="card" id="tr-sec-1" aria-label="Zu mir – Weg von mir">
           <h3>Zu mir – Weg von mir</h3>
-          <p class="tr-intro">Gesundes darf zu dir, Alkohol und Zigaretten schiebst du weg. Tippe schnell den passenden Knopf – oder wische auf dem Bild nach oben (weg) oder unten (zu dir).</p>
+          <p class="tr-intro">Du siehst echte Fotos: Gesundes darf zu dir, Alkohol und Zigaretten schiebst du weg. Wische auf dem Bild nach oben (weg von mir) oder unten (zu mir) – oder tippe die großen Knöpfe. Es gibt 3 Runden mit je 15 Bildern.</p>
           <div id="tr1-start">
-            <button type="button" class="btn block" id="tr1-start-btn">Runde starten (20 Gegenstände)</button>
+            <button type="button" class="btn block" id="tr1-start-btn">Start (3 Runden à 15)</button>
           </div>
           <div id="tr1-game" hidden>
             <button type="button" class="btn block" id="tr1-away">⬆ Weg von mir</button>
             <div class="tr-stage" id="tr1-stage">
-              <div class="tr-emoji" id="tr1-emoji">🍺</div>
+              <img class="tr-photo" id="tr1-img" src="assets/training/bad-03.jpg" alt="">
               <div class="tr-word" id="tr1-word">Bier</div>
               <div class="tr-timer"><div id="tr1-timerbar"></div></div>
             </div>
@@ -3659,13 +3672,13 @@
 
         <section class="card" id="tr-sec-3" aria-label="Stopp!">
           <h3>Stopp!</h3>
-          <p class="tr-intro">Bilder erscheinen kurz in der Mitte: Tippe nur bei Wasser, Saft, Kaffee und Tee auf das Bild – bei Alkohol tippst du nicht, du bleibst ganz ruhig.</p>
+          <p class="tr-intro">Echte Fotos erscheinen kurz in der Mitte: Tippe nur bei alkoholfreien Getränken auf das Bild – bei Alkohol tippst du nicht, du bleibst ganz ruhig. Es gibt 3 Runden mit je 15 Bildern.</p>
           <div id="tr3-start">
-            <button type="button" class="btn block" id="tr3-start-btn">Runde starten (20 Bilder)</button>
+            <button type="button" class="btn block" id="tr3-start-btn">Start (3 Runden à 15)</button>
           </div>
           <div id="tr3-game" hidden>
             <div class="tr-stage" id="tr3-stage">
-              <div class="tr-emoji" id="tr3-emoji">💧</div>
+              <img class="tr-photo" id="tr3-img" src="assets/training/good-01.jpg" alt="">
               <div class="tr-word" id="tr3-word">Wasser</div>
               <div class="tr-timer"><div id="tr3-timerbar"></div></div>
             </div>
@@ -3715,6 +3728,8 @@
           <button type="button" class="btn block" id="tr5-start-btn">Start</button>
           <button type="button" class="btn block" id="tr5-again" hidden>Nochmal spielen</button>
         </section>
+        <div class="tr-backdrop" id="tr-backdrop" hidden></div>
+        <button type="button" class="btn" id="tr-close" hidden aria-label="Übung schließen">✕</button>
       </div>
 
       <!-- Meine Küche -->
@@ -8530,30 +8545,48 @@
     function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
     function el(id) { return document.getElementById(id); }
 
-    /* Übung 1: Zu mir – Weg von mir */
-    var TR_BAD = [["\uD83C\uDF7A", "Bier"], ["\uD83C\uDF7B", "Bierkrüge"], ["\uD83C\uDF7E", "Sektflasche"], ["\uD83E\uDD43", "Schnaps"], ["\uD83C\uDF77", "Weinglas"], ["\uD83C\uDF78", "Cocktail"], ["\uD83E\uDD42", "Sektgläser"], ["\uD83D\uDEAC", "Zigarette"]];
-    var TR_GOOD = [["\uD83C\uDF4E", "Apfel"], ["\uD83C\uDF4A", "Orange"], ["\uD83D\uDCA7", "Wasser"], ["\uD83E\uDDC3", "Saft"], ["\uD83E\uDD57", "Salat"], ["\uD83C\uDF5E", "Brot"], ["\uD83C\uDF4C", "Banane"], ["\uD83E\uDD5B", "Milch"], ["\uD83C\uDF53", "Erdbeeren"], ["\uD83E\uDD55", "Karotte"], ["\uD83C\uDF47", "Trauben"], ["\uD83E\uDD52", "Gurke"], ["\uD83C\uDF51", "Pfirsich"], ["\uD83C\uDF4B", "Zitrone"]];
-    var t1 = { items: [], idx: 0, right: 0, timer: null, deadline: 0, limit: 4000, lock: false };
+    /* Übung 1: Zu mir – Weg von mir – echte Fotos, 3 Runden à 15, rein lokal */
+    var TR1_BAD = [["assets/training/bad-01.jpg", "Bierflaschen"], ["assets/training/bad-02.jpg", "Bierglas"], ["assets/training/bad-03.jpg", "Bierdose"], ["assets/training/bad-04.jpg", "Weinflasche"], ["assets/training/bad-05.jpg", "Weinglas"], ["assets/training/bad-06.jpg", "Whiskyflasche"], ["assets/training/bad-07.jpg", "Wodkaflasche"], ["assets/training/bad-08.jpg", "Schnapsflasche"], ["assets/training/bad-09.jpg", "Sektflasche"], ["assets/training/bad-10.jpg", "Zigarette"], ["assets/training/bad-11.jpg", "Bierkrug"], ["assets/training/bad-12.jpg", "Whiskyflaschen"], ["assets/training/bad-13.jpg", "Likörflasche"], ["assets/training/bad-14.jpg", "Bierkasten"], ["assets/training/bad-15.jpg", "Zigaretten"]];
+    var TR1_GOOD = [["assets/training/good-01.jpg", "Wasserglas"], ["assets/training/good-02.jpg", "Wasserflasche"], ["assets/training/good-03.jpg", "Orangensaft"], ["assets/training/good-04.jpg", "Kaffee"], ["assets/training/good-05.jpg", "Tee"], ["assets/training/good-06.jpg", "Apfel"], ["assets/training/good-07.jpg", "Banane"], ["assets/training/good-08.jpg", "Orange"], ["assets/training/good-09.jpg", "Trauben"], ["assets/training/good-10.jpg", "Salat"], ["assets/training/good-11.jpg", "Brot"], ["assets/training/good-12.jpg", "Suppe"], ["assets/training/good-13.jpg", "Milch"], ["assets/training/good-14.jpg", "Smoothie"], ["assets/training/good-15.jpg", "Limonade"]];
+    var t1 = { items: [], idx: 0, right: 0, rightTotal: 0, round: 1, timer: null, deadline: 0, limit: 4000, lock: false, phase: "play" };
     function t1Show(s) { ["tr1-start", "tr1-game", "tr1-done"].forEach(function (x) { el(x).hidden = x !== s; }); }
+    function t1RoundItems() {
+      var bad = shuffle(TR1_BAD.slice()).slice(0, 7).map(function (x) { return { img: x[0], n: x[1], bad: true }; });
+      var good = shuffle(TR1_GOOD.slice()).slice(0, 8).map(function (x) { return { img: x[0], n: x[1], bad: false }; });
+      return shuffle(bad.concat(good));
+    }
     function t1Begin() {
-      var bad = shuffle(TR_BAD.slice()).slice(0, 8).map(function (x) { return { e: x[0], n: x[1], bad: true }; });
-      var good = shuffle(TR_GOOD.slice()).slice(0, 12).map(function (x) { return { e: x[0], n: x[1], bad: false }; });
-      t1.items = shuffle(bad.concat(good));
-      t1.idx = 0; t1.right = 0;
+      t1.round = 1; t1.rightTotal = 0; t1.right = 0; t1.idx = 0;
+      t1.items = t1RoundItems(); t1.phase = "play";
+      t1Show("tr1-game");
+      t1Next();
+    }
+    function t1NextRound() {
+      t1.round++; t1.right = 0; t1.idx = 0;
+      t1.items = t1RoundItems(); t1.phase = "play";
       t1Show("tr1-game");
       t1Next();
     }
     function t1Next() {
       if (t1.idx >= t1.items.length) {
+        t1.rightTotal += t1.right;
         t1Show("tr1-done");
-        var m = t1.right >= 17 ? "Stark! " : t1.right >= 12 ? "Gut gemacht! " : "Weiter üben – es wird besser! ";
-        el("tr1-result").textContent = m + "Du hast " + t1.right + " von 20 Gegenständen richtig sortiert.";
+        if (t1.round < 3) {
+          t1.phase = "round";
+          el("tr1-result").textContent = "Runde " + t1.round + " geschafft: " + t1.right + " von 15 richtig. Insgesamt bisher: " + t1.rightTotal + " von " + (t1.round * 15) + ".";
+          el("tr1-again").textContent = "Weiter zu Runde " + (t1.round + 1);
+        } else {
+          t1.phase = "done";
+          var m = t1.rightTotal >= 40 ? "Stark! " : t1.rightTotal >= 30 ? "Gut gemacht! " : "Weiter üben – es wird besser! ";
+          el("tr1-result").textContent = m + "Du hast " + t1.rightTotal + " von 45 Bildern richtig sortiert.";
+          el("tr1-again").textContent = "Nochmal spielen";
+        }
         return;
       }
       var it = t1.items[t1.idx];
-      el("tr1-emoji").textContent = it.e;
+      el("tr1-img").src = it.img;
       el("tr1-word").textContent = it.n;
-      el("tr1-status").textContent = "Gegenstand " + (t1.idx + 1) + " von 20 · Richtig: " + t1.right;
+      el("tr1-status").textContent = "Runde " + t1.round + " · Bild " + (t1.idx + 1) + " von 15 · Richtig: " + t1.right;
       el("tr1-stage").classList.remove("tr-flash-ok", "tr-flash-no");
       t1.limit = Math.max(2000, 4000 - t1.idx * 120);
       t1.deadline = Date.now() + t1.limit;
@@ -8581,7 +8614,7 @@
       setTimeout(function () { if (!el("mein-training").hidden) t1Next(); }, 650);
     }
     el("tr1-start-btn").addEventListener("click", t1Begin);
-    el("tr1-again").addEventListener("click", t1Begin);
+    el("tr1-again").addEventListener("click", function () { if (t1.phase === "round") t1NextRound(); else t1Begin(); });
     el("tr1-away").addEventListener("click", function () { t1Answer(true); });
     el("tr1-to").addEventListener("click", function () { t1Answer(false); });
     var trTouchY = null;
@@ -8680,34 +8713,51 @@
       });
     });
 
-    /* Übung 3: Stopp! (Go/No-Go) */
-    var TR_GO = [["\uD83D\uDCA7", "Wasser"], ["\uD83E\uDDC3", "Saft"], ["\u2615", "Kaffee"], ["\uD83C\uDF75", "Tee"]];
-    var TR_NOGO = [["\uD83C\uDF7A", "Bier"], ["\uD83C\uDF77", "Wein"], ["\uD83E\uDD43", "Schnaps"], ["\uD83C\uDF7E", "Sektflasche"]];
-    var t3 = { items: [], idx: 0, right: 0, errTap: 0, errMiss: 0, timer: null, deadline: 0, limit: 1500, lock: false };
+    /* Übung 3: Stopp! (Go/No-Go) – echte Fotos, 3 Runden à 15, rein lokal */
+    var TR3_GO = [["assets/training/good-01.jpg", "Wasserglas"], ["assets/training/good-02.jpg", "Wasserflasche"], ["assets/training/good-03.jpg", "Orangensaft"], ["assets/training/good-04.jpg", "Kaffee"], ["assets/training/good-05.jpg", "Tee"], ["assets/training/good-13.jpg", "Milch"], ["assets/training/good-14.jpg", "Smoothie"], ["assets/training/good-15.jpg", "Limonade"]];
+    var TR3_NOGO = [["assets/training/bad-01.jpg", "Bierflaschen"], ["assets/training/bad-02.jpg", "Bierglas"], ["assets/training/bad-03.jpg", "Bierdose"], ["assets/training/bad-04.jpg", "Weinflasche"], ["assets/training/bad-05.jpg", "Weinglas"], ["assets/training/bad-06.jpg", "Whiskyflasche"], ["assets/training/bad-07.jpg", "Wodkaflasche"], ["assets/training/bad-08.jpg", "Schnapsflasche"], ["assets/training/bad-09.jpg", "Sektflasche"], ["assets/training/bad-10.jpg", "Zigarette"], ["assets/training/bad-11.jpg", "Bierkrug"], ["assets/training/bad-12.jpg", "Whiskyflaschen"], ["assets/training/bad-13.jpg", "Likörflasche"], ["assets/training/bad-14.jpg", "Bierkasten"], ["assets/training/bad-15.jpg", "Zigaretten"]];
+    var t3 = { items: [], idx: 0, right: 0, rightTotal: 0, round: 1, errTap: 0, errMiss: 0, timer: null, deadline: 0, limit: 1500, lock: false, phase: "play" };
     function t3Show(s) { ["tr3-start", "tr3-game", "tr3-done"].forEach(function (x) { el(x).hidden = x !== s; }); }
+    function t3RoundItems() {
+      var go = shuffle(TR3_GO.slice()).map(function (x) { return { img: x[0], n: x[1], go: true }; });
+      var nogo = shuffle(TR3_NOGO.slice()).slice(0, 7).map(function (x) { return { img: x[0], n: x[1], go: false }; });
+      return shuffle(go.concat(nogo));
+    }
     function t3Begin() {
-      var gp = shuffle(TR_GO.slice()), np = shuffle(TR_NOGO.slice()), items = [], i;
-      for (i = 0; i < 12; i++) items.push({ e: gp[i % 4][0], n: gp[i % 4][1], go: true });
-      for (i = 0; i < 8; i++) items.push({ e: np[i % 4][0], n: np[i % 4][1], go: false });
-      t3.items = shuffle(items);
-      t3.idx = 0; t3.right = 0; t3.errTap = 0; t3.errMiss = 0;
+      t3.round = 1; t3.rightTotal = 0; t3.right = 0; t3.idx = 0; t3.errTap = 0; t3.errMiss = 0;
+      t3.items = t3RoundItems(); t3.phase = "play";
+      t3Show("tr3-game");
+      t3Next();
+    }
+    function t3NextRound() {
+      t3.round++; t3.right = 0; t3.idx = 0;
+      t3.items = t3RoundItems(); t3.phase = "play";
       t3Show("tr3-game");
       t3Next();
     }
     function t3Next() {
       if (t3.idx >= t3.items.length) {
+        t3.rightTotal += t3.right;
         t3Show("tr3-done");
-        var m = t3.right >= 17 ? "Stark! " : t3.right >= 12 ? "Gut gemacht! " : "Weiter üben – die Bremse wird stärker! ";
-        var d = "";
-        if (t3.errTap) d += " Bei Alkohol getippt: " + t3.errTap + "-mal.";
-        if (t3.errMiss) d += " Gute Getränke verpasst: " + t3.errMiss + "-mal.";
-        el("tr3-result").textContent = m + "Du hast " + t3.right + " von 20 Bildern richtig." + d;
+        if (t3.round < 3) {
+          t3.phase = "round";
+          el("tr3-result").textContent = "Runde " + t3.round + " geschafft: " + t3.right + " von 15 richtig. Insgesamt bisher: " + t3.rightTotal + " von " + (t3.round * 15) + ".";
+          el("tr3-again").textContent = "Weiter zu Runde " + (t3.round + 1);
+        } else {
+          t3.phase = "done";
+          var m = t3.rightTotal >= 40 ? "Stark! " : t3.rightTotal >= 30 ? "Gut gemacht! " : "Weiter üben – die Bremse wird stärker! ";
+          var d = "";
+          if (t3.errTap) d += " Bei Alkohol getippt: " + t3.errTap + "-mal.";
+          if (t3.errMiss) d += " Gute Getränke verpasst: " + t3.errMiss + "-mal.";
+          el("tr3-result").textContent = m + "Du hast " + t3.rightTotal + " von 45 Bildern richtig." + d;
+          el("tr3-again").textContent = "Nochmal spielen";
+        }
         return;
       }
       var it = t3.items[t3.idx];
-      el("tr3-emoji").textContent = it.e;
+      el("tr3-img").src = it.img;
       el("tr3-word").textContent = it.n;
-      el("tr3-status").textContent = "Bild " + (t3.idx + 1) + " von 20 · Richtig: " + t3.right;
+      el("tr3-status").textContent = "Runde " + t3.round + " · Bild " + (t3.idx + 1) + " von 15 · Richtig: " + t3.right;
       el("tr3-stage").classList.remove("tr-flash-ok", "tr-flash-no");
       t3.limit = Math.max(900, 1500 - t3.idx * 30);
       t3.deadline = Date.now() + t3.limit;
@@ -8737,7 +8787,7 @@
       setTimeout(function () { if (!el("mein-training").hidden) t3Next(); }, 600);
     }
     el("tr3-start-btn").addEventListener("click", t3Begin);
-    el("tr3-again").addEventListener("click", t3Begin);
+    el("tr3-again").addEventListener("click", function () { if (t3.phase === "round") t3NextRound(); else t3Begin(); });
     el("tr3-stage").addEventListener("click", function () { t3Answer(true); });
 
     /* Übung 4: Farbe zählt! (Stroop) */
@@ -8845,6 +8895,83 @@
     });
     el("tr5-start-btn").addEventListener("click", t5Start);
     el("tr5-again").addEventListener("click", t5Start);
+  })();
+
+  /* Mein Training Teil 3: Übungen öffnen sich in einem Fenster über der Ansicht;
+     einheitlicher Start: Erklärung lesen -> Start-Knopf -> 3-2-1-Countdown -> Übung */
+  (function () {
+    function el(id) { return document.getElementById(id); }
+    var TR_GATE = {
+      "tr-sec-1": { btn: "tr1-start-btn", title: "Zu mir – Weg von mir", text: "Du siehst gleich echte Fotos. Gesundes ziehst du zu dir: auf dem Bild nach unten wischen oder den Knopf „Zu mir“ tippen. Alkohol und Zigaretten schiebst du weg: nach oben wischen oder „Weg von mir“ tippen. Es gibt 3 Runden mit je 15 Bildern." },
+      "tr-sec-2": { btn: "tr2-start-btn", title: "Wörter merken", text: "Gleich werden dir 5 Wörter für ein paar Sekunden gezeigt. Präge sie dir gut ein. Danach verschwinden sie – und du tippst genau diese 5 aus 10 Wörtern an." },
+      "tr-sec-3": { btn: "tr3-start-btn", title: "Stopp!", text: "Echte Fotos erscheinen kurz in der Mitte. Tippe nur bei alkoholfreien Getränken (zum Beispiel Wasser, Saft, Kaffee, Tee oder Milch) auf das Bild. Bei Alkohol tippst du nicht – du bleibst ganz ruhig. Es gibt 3 Runden mit je 15 Bildern." },
+      "tr-sec-4": { btn: "tr4-start-btn", title: "Farbe zählt!", text: "Ein Farbwort erscheint in einer anderen Farbe geschrieben – da steht zum Beispiel „BLAU“, aber in Orange. Tippe immer die Farbe an, in der das Wort geschrieben ist, nicht das Wort selbst. Du hast 45 Sekunden Zeit." },
+      "tr-sec-5": { btn: "tr5-start-btn", title: "Farben-Folge", text: "Die vier Farben leuchten in einer Folge auf. Merke sie dir und tippe sie danach in derselben Reihenfolge nach. Jede geschaffte Runde wird die Folge eine Farbe länger." }
+    };
+    var gate = document.createElement("div");
+    gate.className = "tr-gate";
+    gate.hidden = true;
+    gate.innerHTML = '<h4></h4><p></p><button type="button" class="btn block">Start</button><div class="tr-count" hidden></div>';
+    var gateTitle = gate.querySelector("h4"), gateText = gate.querySelector("p"),
+        gateBtn = gate.querySelector("button"), gateCount = gate.querySelector(".tr-count");
+    var gateTimer = null, currentBtn = null, openSec = null;
+    function stopGateTimer() { if (gateTimer) { clearInterval(gateTimer); gateTimer = null; } }
+    gateBtn.addEventListener("click", function () {
+      gateBtn.hidden = true; gateText.hidden = true; gateTitle.hidden = true;
+      gateCount.hidden = false;
+      var n = 3;
+      gateCount.textContent = n;
+      stopGateTimer();
+      gateTimer = setInterval(function () {
+        n--;
+        if (n <= 0) {
+          stopGateTimer();
+          gate.hidden = true;
+          if (currentBtn) el(currentBtn).click();
+        } else {
+          gateCount.textContent = n;
+        }
+      }, 800);
+    });
+    function showGate(secId) {
+      var cfg = TR_GATE[secId];
+      if (!cfg) return;
+      currentBtn = cfg.btn;
+      gateTitle.textContent = cfg.title;
+      gateText.textContent = cfg.text;
+      gateTitle.hidden = false; gateText.hidden = false; gateBtn.hidden = false; gateCount.hidden = true;
+      el(secId).appendChild(gate);
+      gate.hidden = false;
+    }
+    function closeOv() {
+      stopGateTimer();
+      gate.hidden = true;
+      if (openSec) { openSec.classList.remove("tr-open"); openSec = null; }
+      if (el("tr-backdrop")) el("tr-backdrop").hidden = true;
+      if (el("tr-close")) el("tr-close").hidden = true;
+    }
+    function openOv(secId) {
+      var sec = el(secId);
+      if (!sec) return;
+      closeOv();
+      sec.classList.add("tr-open");
+      openSec = sec;
+      el("tr-backdrop").hidden = false;
+      el("tr-close").hidden = false;
+      showGate(secId);
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-tr-goto]"), function (b) {
+      b.addEventListener("click", function () { openOv(b.getAttribute("data-tr-goto")); });
+    });
+    el("tr-close").addEventListener("click", closeOv);
+    el("tr-backdrop").addEventListener("click", closeOv);
+    /* Trainings-Fotos vorladen, damit sie im Spiel sofort da sind */
+    for (var i = 1; i <= 15; i++) {
+      ["bad", "good"].forEach(function (c) {
+        var im = new Image();
+        im.src = "assets/training/" + c + "-" + (i < 10 ? "0" : "") + i + ".jpg";
+      });
+    }
   })();
 
 
