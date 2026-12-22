@@ -355,6 +355,23 @@
   .poster-tile:hover{border-color:var(--accent)}
   .poster-tile img{width:100%;height:72px;object-fit:cover;display:block}
   .poster-tile .poster-fallback{height:72px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent),var(--accent-bright));color:var(--on-accent);font-weight:800;font-size:15px;padding:6px;text-align:center}
+  .post-cover{position:relative;width:100%;height:210px;border-radius:12px;margin:0 0 10px;background:linear-gradient(160deg,#142c47,#0b1c2f);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .poster-cover{height:72px;width:100%;background:linear-gradient(160deg,#142c47,#0b1c2f);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+  .cover-bubble{position:relative;height:92%}
+  .poster-cover .cover-bubble{height:94%}
+  .cover-bubble svg{height:100%;width:auto;display:block}
+  .cover-title{position:absolute;top:13%;left:15%;right:15%;bottom:27%;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-weight:800;line-height:1.16}
+  .cover-title-in{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+  .post-cover .cover-title-in{-webkit-line-clamp:4}
+  .poster-cover .cover-title-in{-webkit-line-clamp:3}
+  .post-cover .cover-title.ct-1{font-size:34px}
+  .post-cover .cover-title.ct-2{font-size:26px}
+  .post-cover .cover-title.ct-3{font-size:21px}
+  .post-cover .cover-title.ct-4{font-size:17px}
+  .poster-cover .cover-title.ct-1{font-size:15.5px}
+  .poster-cover .cover-title.ct-2{font-size:13.5px}
+  .poster-cover .cover-title.ct-3{font-size:12px}
+  .poster-cover .cover-title.ct-4{font-size:12px}
   .poster-tile .poster-label{display:block;padding:6px 8px;font-size:12.5px;font-weight:700;line-height:1.25}
   .poster-flash{outline:3px solid var(--accent-bright);outline-offset:2px;transition:outline-color .3s}
   .weather-card{margin-bottom:14px;padding:12px 14px}
@@ -1547,6 +1564,7 @@
     #view-aktuelles>#dynamic-posts{display:contents}
     #view-aktuelles article.card{margin:0}
     #view-aktuelles .post-img,#view-aktuelles .post-photo{height:300px;object-fit:cover}
+    #view-aktuelles .post-cover{height:300px}
     .daily-list{cursor:grab}
     .daily-list.dragging{cursor:grabbing;scroll-snap-type:none}
   }
@@ -8659,6 +8677,26 @@
   }
   var NOTICE_AREAS = { allgemein: "Hinweis", sport: "Sport", kueche: "Küche", klinik: "Klinik" };
 
+  /* Einheitliches Cover fuer Beitraege ohne Bild: nur die blaue
+     Sprechblase aus dem App-Logo (ohne Bogen, ohne Kreuz), darin der
+     Titel in Weiss. Schriftstufe nach Titellaenge, damit der Titel
+     lesbar bleibt und nichts angeschnitten wirkt. */
+  function coverTitleClass(title) {
+    var n = (title || "").trim().length;
+    return n <= 20 ? "ct-1" : n <= 40 ? "ct-2" : n <= 70 ? "ct-3" : "ct-4";
+  }
+  function bubbleCover(title, cls) {
+    var wrap = el("div", cls);
+    wrap.setAttribute("aria-hidden", "true");
+    var bubble = el("div", "cover-bubble");
+    bubble.innerHTML = '<svg viewBox="12 15 40 41" aria-hidden="true"><path d="M32 17c9.9 0 18 7.3 18 16.3S41.9 49.6 32 49.6c-2.1 0-4.1-.3-6-1L17.4 54l2-9.1C16.2 42.1 14 37.9 14 33.3 14 24.3 22.1 17 32 17z" fill="#1F4E9C"/></svg>';
+    var t = el("span", "cover-title " + coverTitleClass(title));
+    t.appendChild(el("span", "cover-title-in", title || "Beitrag"));
+    bubble.appendChild(t);
+    wrap.appendChild(bubble);
+    return wrap;
+  }
+
   function buildPosterStrip() {
     var strip = document.getElementById("poster-strip");
     if (!strip) return;
@@ -8684,15 +8722,13 @@
         wichtigFace.setAttribute("aria-hidden", "true");
         btn.appendChild(wichtigFace);
       } else if (t.info) {
-        var infoFace = el("span", "poster-info-face");
-        infoFace.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>';
-        btn.appendChild(infoFace);
+        btn.appendChild(bubbleCover(t.title, "poster-cover"));
       } else if (t.img) {
         var im = document.createElement("img");
         im.src = t.img; im.alt = "";
         btn.appendChild(im);
       } else {
-        btn.appendChild(el("span", "poster-fallback", t.title.split(" ").slice(0, 2).join(" ")));
+        btn.appendChild(bubbleCover(t.title, "poster-cover"));
       }
       btn.appendChild(el("span", "poster-label", t.title));
       btn.addEventListener("click", function () {
@@ -8782,6 +8818,8 @@
           img.alt = "";
           img.loading = "lazy";
           card.appendChild(img);
+        } else {
+          card.appendChild(bubbleCover(post.title, "post-cover"));
         }
         card.appendChild(el("h3", "", post.title));
         if (post.body_html) {
@@ -9529,6 +9567,8 @@
         var img = el("img", "post-photo");
         img.src = imgSrc; img.alt = "";
         card.appendChild(img);
+      } else {
+        card.appendChild(bubbleCover(document.getElementById("konsole-titel").value || "(Titel)", "post-cover"));
       }
       card.appendChild(el("h3", "", document.getElementById("konsole-titel").value || "(Titel)"));
       var html = konsoleEditorHtml();
