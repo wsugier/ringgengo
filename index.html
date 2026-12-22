@@ -753,6 +753,15 @@
     font-size:27px;line-height:1.2;margin:0 0 4px;font-weight:700;
   }
   .clinic-section-sub{margin:0 0 16px;color:var(--dim)}
+  /* Zimmer & Bereiche: Karten mit Foto-Platzhalter (echte Fotos folgen) */
+  .zimmer-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:6px}
+  @media (min-width:720px){.zimmer-grid{grid-template-columns:1fr 1fr}}
+  .zimmer-card{border:1px solid var(--border);border-radius:14px;background:var(--surface);box-shadow:var(--shadow-sm);padding:12px 14px 14px;margin:0}
+  .zimmer-foto{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:16/9;border:1.5px dashed var(--border);border-radius:10px;background:var(--bg);color:var(--dim);font-size:14px;font-weight:600;margin:0 0 10px}
+  .zimmer-foto svg{width:30px;height:30px;opacity:.65}
+  .zimmer-name{font-size:17px;margin:0 0 2px;color:var(--ink)}
+  .zimmer-kat{margin:0 0 6px;color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+  .zimmer-info{margin:0;color:var(--dim);font-size:14.5px;line-height:1.45}
   .clinic-search{position:relative;margin-bottom:12px}
   .building-select-label{display:block;font-weight:700;margin:0 0 6px;color:var(--heading)}
   .building-select{width:100%;padding:12px 14px;font-size:16px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);margin-bottom:12px}
@@ -2168,6 +2177,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.1 5.6 9 3 3.7 5.3a1 1 0 0 0-.7 1v13.1a.5.5 0 0 0 .7.5L9 17.7l6 2.7 5.3-2.3a1 1 0 0 0 .7-1V4.1a.5.5 0 0 0-.7-.5Z"/><path d="M9 3v14.7M15 5.6v14.8"/></svg>
           <span>Lageplan</span>
         </button>
+        <button type="button" class="clinic-tab" id="clinic-tab-zimmer" role="tab" aria-selected="false" aria-controls="clinic-panel-zimmer" data-clinic-tab="zimmer" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+          <span>Zimmer &amp; Bereiche</span>
+        </button>
         <button type="button" class="clinic-tab" id="clinic-tab-abteilungen" role="tab" aria-selected="false" aria-controls="clinic-panel-abteilungen" data-clinic-tab="abteilungen" tabindex="-1">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
           <span>Abteilungen &amp; Ansprechpartner</span>
@@ -2286,6 +2299,165 @@
         <p class="clinic-count" id="building-count" role="status"></p>
 
         <article class="building-detail" id="building-detail" aria-live="polite"></article>
+      </section>
+      <!-- 1b. Zimmer & Bereiche -->
+      <section class="clinic-block" id="clinic-panel-zimmer" role="tabpanel" aria-labelledby="clinic-tab-zimmer" data-clinic-panel="zimmer" tabindex="0" hidden>
+        <div class="title-row">
+          <h3 class="clinic-section-title">Zimmer &amp; Bereiche</h3>
+          <button type="button" class="info-btn" id="klinik-zimmer-info-btn" aria-expanded="false" aria-controls="klinik-zimmer-info-panel" aria-label="Informationen zu Zimmern und Bereichen anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
+        </div>
+        <div class="info-panel" id="klinik-zimmer-info-panel" hidden>
+          <p>Die Zimmer und Bereiche der Klinik im Überblick – vom Wohnhaus bis zur Sauna. Die Fotos dazu sind noch in Bearbeitung und werden nach und nach ergänzt.</p>
+          <button type="button" class="close-info" id="klinik-zimmer-info-close">× Schließen</button>
+        </div>
+        <div class="zimmer-grid">
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Haus Baden</h4>
+            <p class="zimmer-kat">Wohnhaus</p>
+            <p class="zimmer-info">Wohnhaus. Hier sitzt die Fachabteilung Sucht und Psychose (Leitung im Obergeschoss).</p>
+          </article>
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Haus Württemberg</h4>
+            <p class="zimmer-kat">Wohnhaus</p>
+            <p class="zimmer-info">Wohnhaus. Leitung der Fachabteilung Alkohol und Spielsucht im Obergeschoss.</p>
+          </article>
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Haus Pfalz</h4>
+            <p class="zimmer-kat">Wohnhaus</p>
+            <p class="zimmer-info">Wohnhaus. Sporttherapie im Erdgeschoss.</p>
+          </article>
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Haus Saar / Saarland</h4>
+            <p class="zimmer-kat">Wohn- und Therapiehaus</p>
+            <p class="zimmer-info">Wohn- und Therapiehaus. Fachabteilung Drogen: Leitung im Obergeschoss, Bezugstherapeuten im Erdgeschoss.</p>
+          </article>
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Haus Allgäu</h4>
+            <p class="zimmer-kat">Wohn- und Therapiehaus</p>
+            <p class="zimmer-info">Wohn- und Therapiehaus: Medizinische Abteilung, Arbeits- und Ergotherapie, Sport- und Physiotherapie, Kunsttherapie und Sozialberatung.</p>
+          </article>
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Haus Franken</h4>
+            <p class="zimmer-kat">Wohnhaus</p>
+            <p class="zimmer-info">Wohnhaus. Bezugstherapie und Arbeitstherapie im Erdgeschoss.</p>
+          </article>
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Haus Schwaben</h4>
+            <p class="zimmer-kat">Wohnhaus</p>
+            <p class="zimmer-info">Wohnhaus. Bezugstherapeuten der Fachabteilungen Alkohol/Spielsucht und Drogen im Erdgeschoss.</p>
+          </article>
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Haus Breisgau</h4>
+            <p class="zimmer-kat">Wohnhaus</p>
+            <p class="zimmer-info">Wohnhaus am südlichen Rand des Geländes, nahe der Riedhauser Straße.</p>
+          </article>
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Haus Schwarzwald</h4>
+            <p class="zimmer-kat">Wohn- und Therapiehaus</p>
+            <p class="zimmer-info">Wohn- und Therapiehaus. Bezugstherapie im Erdgeschoss, dazu Ernährungsberatung und Kochschulung.</p>
+          </article>
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Zentrale</h4>
+            <p class="zimmer-kat">Versorgung &amp; Gemeinschaft</p>
+            <p class="zimmer-info">Das Herz der Klinik: Speisesaal und Turnhalle, Verwaltung, Hauswirtschaft und Ausgabeküche.</p>
+          </article>
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Haus Hegau / Linzgau</h4>
+            <p class="zimmer-kat">Wohnhaus</p>
+            <p class="zimmer-info">Wohnhaus am östlichen Rand des Geländes.</p>
+          </article>
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Gemeinschaftshaus Riedweiler – Haus Mainau</h4>
+            <p class="zimmer-kat">Versorgung &amp; Gemeinschaft</p>
+            <p class="zimmer-info">Gemeinschaftshaus beim Hofgut Riedweiler. Arbeitstherapie in Riedweiler.</p>
+          </article>
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Grüne Werkstatt</h4>
+            <p class="zimmer-kat">Therapie &amp; Arbeit</p>
+            <p class="zimmer-info">Arbeitstherapie in der Grünen Werkstatt.</p>
+          </article>
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Schreinerei und Hausmeisterei</h4>
+            <p class="zimmer-kat">Therapie &amp; Arbeit</p>
+            <p class="zimmer-info">Schreinerei der Arbeitstherapie und Hausmeisterei.</p>
+          </article>
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Haus Bodensee</h4>
+            <p class="zimmer-kat">Wohnhaus</p>
+            <p class="zimmer-info">Wohnhaus. Arztsekretariat und Bezugstherapie im Obergeschoss.</p>
+          </article>
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Werkstatt Landwirtschaft und Schlosserei</h4>
+            <p class="zimmer-kat">Therapie &amp; Arbeit</p>
+            <p class="zimmer-info">Werkstatt für Landwirtschaft und Schlosserei beim Hofgut Riedweiler.</p>
+          </article>
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Schafstall und Bergehalle</h4>
+            <p class="zimmer-kat">Therapie &amp; Arbeit</p>
+            <p class="zimmer-info">Schafstall und Bergehalle der Landwirtschaft.</p>
+          </article>
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Maschinenhalle Landwirtschaft</h4>
+            <p class="zimmer-kat">Therapie &amp; Arbeit</p>
+            <p class="zimmer-info">Maschinenhalle der Landwirtschaft beim Hofgut Riedweiler.</p>
+          </article>
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Hühnerstall</h4>
+            <p class="zimmer-kat">Therapie &amp; Arbeit</p>
+            <p class="zimmer-info">Hühnerstall der Landwirtschaft.</p>
+          </article>
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Sporthalle</h4>
+            <p class="zimmer-kat">Versorgung &amp; Gemeinschaft</p>
+            <p class="zimmer-info">Sporthalle der Klinik – hier finden die Sportangebote und die Turniere statt.</p>
+          </article>
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Sauna</h4>
+          </article>
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Kegelbahn</h4>
+          </article>
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Raucherplatz</h4>
+            <p class="zimmer-kat">Versorgung &amp; Gemeinschaft</p>
+            <p class="zimmer-info">Ausgewiesener Raucherplatz am Parkplatz.</p>
+          </article>
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Raucherplatz</h4>
+            <p class="zimmer-kat">Versorgung &amp; Gemeinschaft</p>
+            <p class="zimmer-info">Ausgewiesener Raucherplatz an der Schreinerei.</p>
+          </article>
+          <article class="zimmer-card">
+            <div class="zimmer-foto" role="img" aria-label="Foto folgt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>Foto folgt</span></div>
+            <h4 class="zimmer-name">Kirche am Weg</h4>
+            <p class="zimmer-kat">Versorgung &amp; Gemeinschaft</p>
+            <p class="zimmer-info">Die Kirche am Weg, direkt südlich der Zentrale an der Riedhauser Straße.</p>
+          </article>
+        </div>
       </section>
 
       <!-- 2. Abteilungen & Ansprechpartner (Therapeut/-in und Mitarbeiter/-in Suche) -->
@@ -3924,6 +4096,7 @@
    ["chat-rules-btn", "chat-rules-panel", "chat-rules-close", "den Chat-Regeln"],
    ["tile-kompass-info-btn", "tile-kompass-info-panel", "tile-kompass-info-close", "Mein Abstinenzkompass"],
    ["klinik-lageplan-info-btn", "klinik-lageplan-info-panel", "klinik-lageplan-info-close", "dem Lageplan"],
+   ["klinik-zimmer-info-btn", "klinik-zimmer-info-panel", "klinik-zimmer-info-close", "den Zimmern & Bereichen"],
    ["klinik-abteilungen-info-btn", "klinik-abteilungen-info-panel", "klinik-abteilungen-info-close", "den Abteilungen & Ansprechpartnern"],
    ["klinik-oeffnungszeiten-info-btn", "klinik-oeffnungszeiten-info-panel", "klinik-oeffnungszeiten-info-close", "den Öffnungszeiten"],
    ["klinik-telefonnummern-info-btn", "klinik-telefonnummern-info-panel", "klinik-telefonnummern-info-close", "den Wichtigen Kontakten"]].forEach(function (cfg) {
