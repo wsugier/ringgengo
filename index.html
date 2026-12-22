@@ -121,7 +121,7 @@
     color:var(--dim);display:grid;place-items:center;padding:0;
   }
   .theme-switch button svg{width:19px;height:19px}
-  .theme-switch button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+  .theme-switch button[aria-pressed="true"]{background:linear-gradient(145deg,#ff9a3d,#ef7a15);box-shadow:3px 3px 7px rgba(0,0,0,.45),-2px -2px 5px rgba(255,190,120,.35),inset 0 1px 1px rgba(255,255,255,.35);color:var(--on-accent)}
 
   /* ---------- Allgemeine Bausteine ---------- */
   /* Ansicht-Überschriften kleiner, als einzeilige Laufschrift (rechts → links).
@@ -164,7 +164,7 @@
   .pill.warn{background:var(--warn-bg);color:var(--warn-text)}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;
-    background:var(--accent);color:var(--on-accent);font-weight:600;font-size:17px;
+    background:linear-gradient(145deg,#ff9a3d,#ef7a15);box-shadow:3px 3px 7px rgba(0,0,0,.45),-2px -2px 5px rgba(255,190,120,.35),inset 0 1px 1px rgba(255,255,255,.35);color:var(--on-accent);font-weight:600;font-size:17px;
     padding:11px 22px;min-height:48px;text-decoration:none;
     transition:background-color .15s ease,transform .1s ease;
   }
@@ -172,10 +172,10 @@
   .btn:active{transform:scale(.98)}
   .btn:disabled{opacity:.55;cursor:wait}
   .btn.block{width:100%}
-  .btn.secondary,.btn.ghost{background:var(--surface);border:1px solid var(--border);color:var(--text);font-weight:600}
+  .btn.secondary,.btn.ghost{background:var(--surface);border:1px solid var(--border);color:var(--text);font-weight:600;box-shadow:none}
   .btn.secondary:hover,.btn.ghost:hover{background:var(--surface-alt);filter:none}
   .btn.small-btn{padding:9px 18px;min-height:44px;font-size:16px}
-  .btn.danger-ghost{background:var(--surface);border:1px solid var(--border);color:var(--danger)}
+  .btn.danger-ghost{background:var(--surface);border:1px solid var(--border);color:var(--danger);box-shadow:none}
   .btn.danger-ghost.confirm{background:var(--danger);color:#fff;border-color:var(--danger)}
   html[data-theme="dark"] .btn.danger-ghost.confirm{color:#221503}
   .back-btn{
@@ -244,7 +244,7 @@
     flex:1;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:11px;
     font-weight:600;font-size:17px;color:var(--dim);min-height:48px;
   }
-  .auth-tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .auth-tab[aria-pressed="true"]{background:linear-gradient(145deg,#ff9a3d,#ef7a15);box-shadow:3px 3px 7px rgba(0,0,0,.45),-2px -2px 5px rgba(255,190,120,.35),inset 0 1px 1px rgba(255,255,255,.35);border-color:var(--accent);color:var(--on-accent)}
   /* „Passwort vergessen?“ und Formulare zum Zurücksetzen */
   .forgot-link{
     display:block;margin:6px auto 0;border:0;background:none;color:var(--accent);
@@ -340,7 +340,7 @@
   @keyframes bootspin{to{transform:rotate(360deg)}}
   .install-banner{display:flex;align-items:center;gap:10px;background:#1F4E9C;color:#fff;border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:14px;line-height:1.4}
   .install-banner-text{flex:1}
-  .install-banner-btn{background:var(--accent);color:var(--on-accent-bright);border:0;border-radius:10px;padding:8px 12px;font-weight:700;white-space:nowrap}
+  .install-banner-btn{background:linear-gradient(145deg,#ff9a3d,#ef7a15);box-shadow:3px 3px 7px rgba(0,0,0,.45),-2px -2px 5px rgba(255,190,120,.35),inset 0 1px 1px rgba(255,255,255,.35);color:var(--on-accent-bright);border:0;border-radius:10px;padding:8px 12px;font-weight:700;white-space:nowrap}
   .install-banner-hint{background:var(--accent);color:var(--on-accent-bright)}
   .install-banner-hint .install-banner-close{color:var(--on-accent-bright)}
   .install-banner-close{background:transparent;border:0;color:#fff;font-size:20px;line-height:1;padding:4px 6px;cursor:pointer}
@@ -515,11 +515,11 @@
   @media (prefers-reduced-motion:reduce){.dining-toggle svg{transition:none}}
 
   /* Adaption */
-  .adaption-map{position:relative;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:4px 0 16px;box-shadow:var(--shadow-sm);background:rgba(31,78,156,.06);padding:10px 8px 4px}.adaption-svg{display:block;width:100%;height:auto}.adaption-land{fill:rgba(31,78,156,.10);stroke:rgba(31,78,156,.9);stroke-width:1.7}.adaption-pinc{fill:#F07D1A;stroke:#fff;stroke-width:2.5}.adaption-pinhit{fill:transparent}.adaption-pinnum{fill:#221503;font-size:12.5px;font-weight:800;text-anchor:middle;pointer-events:none}.adaption-pinlink{cursor:pointer}.adaption-citydot{fill:currentColor;opacity:.6}.adaption-cityname{fill:currentColor;opacity:.85;font-size:11px;font-weight:600}.adaption-maphint{margin:6px 4px 6px;font-size:.82rem;color:var(--muted);text-align:center}.adaption-popup{position:absolute;z-index:5;left:50%;top:50%;width:235px;max-width:86%;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 30px rgba(20,30,45,.30);padding:10px 12px;transform:translate(-50%,-50%)}.adaption-popup b{display:block;font-size:.95rem;margin:0 18px 2px 0}.adaption-popup .ap-ort{display:block;color:var(--dim);font-size:.85rem}.adaption-popup .ap-web{display:inline-block;margin-top:4px;font-size:.85rem}.adaption-popup .ap-more{margin-top:8px}.adaption-popup-close{position:absolute;top:2px;right:6px;border:0;background:none;font-size:20px;line-height:1;padding:4px;cursor:pointer;color:var(--dim)}.adaption-card{scroll-margin-top:84px}.adaption-head{display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;padding:0;margin:0;cursor:pointer;text-align:left;font:inherit;color:inherit}.adaption-headtext{flex:1;min-width:0}.adaption-name{display:flex}.adaption-place{display:block;margin-top:2px}.adaption-more{display:inline-flex;align-items:center;gap:5px;flex:none;background:var(--accent);color:var(--on-accent-bright);border-radius:999px;padding:5px 10px;font-size:.78rem;font-weight:700}.adaption-chev{display:inline-block;transition:transform .2s ease;font-size:.8rem}.adaption-card.open .adaption-chev{transform:rotate(180deg)}.adaption-body{display:none;margin-top:10px}.adaption-card.open .adaption-body{display:block}
+  .adaption-map{position:relative;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:4px 0 16px;box-shadow:var(--shadow-sm);background:rgba(31,78,156,.06);padding:10px 8px 4px}.adaption-svg{display:block;width:100%;height:auto}.adaption-land{fill:rgba(31,78,156,.10);stroke:rgba(31,78,156,.9);stroke-width:1.7}.adaption-pinc{fill:#F07D1A;stroke:#fff;stroke-width:2.5}.adaption-pinhit{fill:transparent}.adaption-pinnum{fill:#221503;font-size:12.5px;font-weight:800;text-anchor:middle;pointer-events:none}.adaption-pinlink{cursor:pointer}.adaption-citydot{fill:currentColor;opacity:.6}.adaption-cityname{fill:currentColor;opacity:.85;font-size:11px;font-weight:600}.adaption-maphint{margin:6px 4px 6px;font-size:.82rem;color:var(--muted);text-align:center}.adaption-popup{position:absolute;z-index:5;left:50%;top:50%;width:235px;max-width:86%;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 30px rgba(20,30,45,.30);padding:10px 12px;transform:translate(-50%,-50%)}.adaption-popup b{display:block;font-size:.95rem;margin:0 18px 2px 0}.adaption-popup .ap-ort{display:block;color:var(--dim);font-size:.85rem}.adaption-popup .ap-web{display:inline-block;margin-top:4px;font-size:.85rem}.adaption-popup .ap-more{margin-top:8px}.adaption-popup-close{position:absolute;top:2px;right:6px;border:0;background:none;font-size:20px;line-height:1;padding:4px;cursor:pointer;color:var(--dim)}.adaption-card{scroll-margin-top:84px}.adaption-head{display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;padding:0;margin:0;cursor:pointer;text-align:left;font:inherit;color:inherit}.adaption-headtext{flex:1;min-width:0}.adaption-name{display:flex}.adaption-place{display:block;margin-top:2px}.adaption-more{display:inline-flex;align-items:center;gap:5px;flex:none;background:linear-gradient(145deg,#ff9a3d,#ef7a15);box-shadow:3px 3px 7px rgba(0,0,0,.45),-2px -2px 5px rgba(255,190,120,.35),inset 0 1px 1px rgba(255,255,255,.35);color:var(--on-accent-bright);border-radius:999px;padding:5px 10px;font-size:.78rem;font-weight:700}.adaption-chev{display:inline-block;transition:transform .2s ease;font-size:.8rem}.adaption-card.open .adaption-chev{transform:rotate(180deg)}.adaption-body{display:none;margin-top:10px}.adaption-card.open .adaption-body{display:block}
   .adaption-pin{background:#1F4E9C;color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;box-shadow:0 1px 5px rgba(0,0,0,.4)}
   .adaption-card{border:1px solid var(--border);border-radius:14px;background:var(--surface);box-shadow:var(--shadow-sm);padding:14px;margin:0 0 14px;scroll-margin-top:14px}
   .adaption-name{display:flex;align-items:center;gap:9px;font-size:17px;margin:0 0 2px;color:var(--ink)}
-  .adaption-num{background:#1F4E9C;color:#fff;border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+  .adaption-num{background:linear-gradient(145deg,#2f66b8,#1F4E9C);box-shadow:3px 3px 7px rgba(0,0,0,.45),-2px -2px 5px rgba(255,190,120,.35),inset 0 1px 1px rgba(255,255,255,.35);color:#fff;border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
   .adaption-place{margin:0 0 10px;color:var(--dim);font-size:14px}
   .adaption-row{margin:0 0 7px;font-size:15px;line-height:1.45}
   .adaption-row b{color:var(--ink)}
@@ -679,7 +679,7 @@
     border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:9px 18px;
     font-weight:600;color:var(--dim);min-height:46px;
   }
-  .filter-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .filter-btn[aria-pressed="true"]{background:linear-gradient(145deg,#ff9a3d,#ef7a15);box-shadow:3px 3px 7px rgba(0,0,0,.45),-2px -2px 5px rgba(255,190,120,.35),inset 0 1px 1px rgba(255,255,255,.35);border-color:var(--accent);color:var(--on-accent)}
 
   /* ---------- Listen (Zeiten, Regeln) ---------- */
   .rows{margin:0;padding:0;list-style:none}
@@ -752,7 +752,7 @@
   .clinic-tab svg{width:19px;height:19px;color:var(--accent);flex:none}
   .clinic-tab:hover{border-color:var(--accent)}
   .clinic-tab[aria-selected="true"]{
-    background:var(--accent);border-color:var(--accent);color:var(--on-accent);
+    background:linear-gradient(145deg,#ff9a3d,#ef7a15);box-shadow:3px 3px 7px rgba(0,0,0,.45),-2px -2px 5px rgba(255,190,120,.35),inset 0 1px 1px rgba(255,255,255,.35);border-color:var(--accent);color:var(--on-accent);
   }
   .clinic-tab[aria-selected="true"] svg{color:var(--on-accent)}
   .clinic-block:not([hidden]){animation:view-in .22s ease both}
@@ -870,11 +870,11 @@
   .building-list-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--surface-alt)}
   .building-list-nr{
     flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
-    background:var(--heading);color:#fff;font-weight:800;
+    background:linear-gradient(145deg,#2f66b8,#1F4E9C);box-shadow:3px 3px 7px rgba(0,0,0,.45),-2px -2px 5px rgba(255,190,120,.35),inset 0 1px 1px rgba(255,255,255,.35);color:#fff;font-weight:800;
   }
-  html[data-theme="dark"] .building-list-nr{color:#0a1a2c}
+  html[data-theme="dark"] .building-list-nr{color:#fff}
   .building-list-btn[aria-pressed="true"] .building-list-nr{
-    background:var(--accent-bright);color:var(--on-accent-bright);
+    background:linear-gradient(145deg,#ff9a3d,#ef7a15);color:var(--on-accent-bright);
   }
   .building-list-btn b,.staff-hit-btn b{display:block;line-height:1.3}
   .building-list-btn small,.staff-hit-btn small{display:block;color:var(--dim);font-size:14px;line-height:1.35}
@@ -1064,11 +1064,13 @@
   .chat-motto-row{justify-content:flex-end}
   .chat-rooms{position:sticky;top:131px;z-index:19;background:var(--bg);display:flex;gap:6px;flex-wrap:wrap;padding:2px 0 8px}
   .chat-room{border:1.5px solid var(--room-c,#1F4E9C);color:var(--room-c,#1F4E9C);background:none;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
-  .chat-room.active{background:var(--room-c,#1F4E9C);color:#fff}
+  .chat-room.active{background:var(--room-c,#1F4E9C);color:#fff;box-shadow:3px 3px 7px rgba(0,0,0,.45),-2px -2px 5px rgba(255,190,120,.35),inset 0 1px 1px rgba(255,255,255,.35)}
   .room-allgemein{--room-c:#1F4E9C}
   .room-sport{--room-c:#1e9e57}
   .room-freizeit{--room-c:#dd6f00}
   .room-wichtig{--room-c:#cf352b}
+  .chat-room.room-allgemein.active{background:linear-gradient(145deg,#2f66b8,#1F4E9C)}
+  .chat-room.room-freizeit.active{background:linear-gradient(145deg,#ff9a3d,#ef7a15)}
   .room-badge{background:#cf352b;color:#fff;border-radius:999px;font-size:10px;font-weight:800;min-width:17px;height:17px;display:inline-grid;place-items:center;padding:0 4px}
   .chat-room.active .room-badge{background:#fff;color:#cf352b}
   #view-chat .chat-motto-row{position:sticky;top:76px;z-index:20;background:var(--bg);padding:6px 0}
@@ -1103,7 +1105,7 @@
     border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:7px 13px;
     font-size:15px;font-weight:600;color:var(--dim);min-height:40px;
   }
-  .channel-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .channel-btn[aria-pressed="true"]{background:linear-gradient(145deg,#ff9a3d,#ef7a15);box-shadow:3px 3px 7px rgba(0,0,0,.45),-2px -2px 5px rgba(255,190,120,.35),inset 0 1px 1px rgba(255,255,255,.35);border-color:var(--accent);color:var(--on-accent)}
   .chat-messages{display:grid;gap:3px;margin-bottom:16px;background:#ECE5DD;border-radius:16px;padding:14px 10px}
   html[data-theme="dark"] .chat-messages{background:#0e2338}
   .msg{display:flex;justify-content:flex-start;align-items:flex-start;gap:6px;margin-top:2px}
@@ -1339,7 +1341,7 @@
     font-weight:700;color:var(--dim);min-height:56px;text-align:center;line-height:1.25;
   }
   .day-btn small{display:block;font-size:13px;font-weight:600;opacity:.85}
-  .day-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .day-btn[aria-pressed="true"]{background:linear-gradient(145deg,#ff9a3d,#ef7a15);box-shadow:3px 3px 7px rgba(0,0,0,.45),-2px -2px 5px rgba(255,190,120,.35),inset 0 1px 1px rgba(255,255,255,.35);border-color:var(--accent);color:var(--on-accent)}
   .menu-day-title{font-family:"Iowan Old Style",Palatino,Georgia,serif;color:var(--heading);font-size:26px;margin:0 0 12px}
   .menu-info{background:var(--surface-alt);border-radius:12px;padding:14px 15px;margin-top:16px}
   .menu-info h4{margin:0 0 8px;font-size:16px;color:var(--heading)}
@@ -1375,7 +1377,7 @@
   .created-by{text-align:center;color:var(--dim);font-size:12.5px;margin-top:20px}
   footer.app-foot .created-by{margin:2px 0 0}
 .sport-day-summary{color:var(--dim);font-size:14px;font-weight:600;flex:1 1 100%;order:5;min-width:0}
-  .sport-more{display:inline-flex;align-items:center;gap:5px;flex:none;margin-left:auto;background:var(--accent);color:var(--on-accent-bright);border-radius:999px;padding:5px 10px;font-size:.78rem;font-weight:700}
+  .sport-more{display:inline-flex;align-items:center;gap:5px;flex:none;margin-left:auto;background:linear-gradient(145deg,#ff9a3d,#ef7a15);box-shadow:3px 3px 7px rgba(0,0,0,.45),-2px -2px 5px rgba(255,190,120,.35),inset 0 1px 1px rgba(255,255,255,.35);color:var(--on-accent-bright);border-radius:999px;padding:5px 10px;font-size:.78rem;font-weight:700}
   .sport-chev{display:inline-block;transition:transform .2s ease;font-size:.8rem}
   .sport-day.open .sport-chev{transform:rotate(180deg)}
   .sport-day-body{display:none}
@@ -1575,7 +1577,7 @@
   #tab-mein .tab-icon{width:64px;height:44px}
   #tab-mein .tab-icon svg{width:34px;height:34px}
   .tab-btn[aria-current="page"]{color:var(--heading);font-weight:700}
-  .tab-btn[aria-current="page"] .tab-icon{background:var(--accent);color:var(--on-accent)}
+  .tab-btn[aria-current="page"] .tab-icon{background:linear-gradient(145deg,#ff9a3d,#ef7a15);box-shadow:3px 3px 7px rgba(0,0,0,.45),-2px -2px 5px rgba(255,190,120,.35),inset 0 1px 1px rgba(255,255,255,.35);color:var(--on-accent)}
   .tab-btn .tab-label{display:flex;flex-direction:column;align-items:center;min-height:22px}
   /* Rote Zahl am „Mein RinggenGO!“-Icon: ungelesene Postfach-Nachrichten */
   .tab-btn .tab-icon{position:relative}
@@ -1621,7 +1623,8 @@
   .pf-security{padding:0;overflow:hidden}
   .pf-security-head{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:12px 14px;text-align:left;color:inherit;cursor:pointer}
   .pf-security-head small{color:var(--dim)}
-  .pf-lock{font-size:22px}
+  .pf-lock{display:inline-flex;flex:none}
+  .pf-lock svg{width:24px;height:24px}
   .pf-security-chev{margin-left:auto;color:var(--dim)}
   .pf-security-body{padding:0 14px 12px}
   .info-acc{padding:0;overflow:hidden}
@@ -1633,6 +1636,8 @@
   .info-acc-body .rule-list{margin-top:0}
   .pf-security-body p{margin:6px 0;font-size:.92rem}
   .pf-write{margin:12px 0 10px;font-size:1rem}
+  .pf-write-ico{display:inline-flex;color:var(--on-accent-bright)}
+  .pf-write-ico svg{width:21px;height:21px}
   .pf-list{display:flex;flex-direction:column;gap:8px}
   .pf-item{position:relative;display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 12px;cursor:pointer;color:inherit}
   .pf-item.unread{border-left:4px solid var(--accent)}
@@ -1689,7 +1694,7 @@
   /* Wojtek 19.12.: Knoepfe im Postfach kleiner, Reiter muessen passen */
   #mein-postfach .btn{padding:9px 14px;font-size:.95rem;min-height:44px}
   .pf-write{margin:10px 0 10px}
-  #postfach-lock-reset{background:none;border:0;color:var(--dim);font-size:.85rem;min-height:40px;text-decoration:underline;padding:6px}
+  #postfach-lock-reset{background:none;border:0;color:var(--dim);font-size:.85rem;min-height:40px;text-decoration:underline;padding:6px;box-shadow:none}
   .postfach-tabs{gap:6px}
   .postfach-tab{flex:1 1 0;padding:8px 4px;font-size:.9rem;white-space:nowrap}
   .postfach-tab-count{font-size:.72rem;padding:1px 6px}
@@ -1699,7 +1704,7 @@
     padding:7px 4px;font-weight:600;font-size:.9rem;color:var(--dim);min-height:40px;
     display:inline-flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;
   }
-  .postfach-tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .postfach-tab[aria-pressed="true"]{background:linear-gradient(145deg,#ff9a3d,#ef7a15);box-shadow:3px 3px 7px rgba(0,0,0,.45),-2px -2px 5px rgba(255,190,120,.35),inset 0 1px 1px rgba(255,255,255,.35);border-color:var(--accent);color:var(--on-accent)}
   .postfach-tab-count{
     background:#c62828;color:#fff;border-radius:999px;min-width:22px;height:22px;
     padding:0 6px;font-size:13px;font-weight:800;line-height:22px;text-align:center;
@@ -1709,7 +1714,7 @@
     flex:1 1 0;border:1px solid var(--border);background:var(--surface);border-radius:999px;
     padding:7px 4px;font-weight:600;font-size:.9rem;color:var(--dim);min-height:40px;
   }
-  .postfach-empfaenger-tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .postfach-empfaenger-tab[aria-pressed="true"]{background:linear-gradient(145deg,#ff9a3d,#ef7a15);box-shadow:3px 3px 7px rgba(0,0,0,.45),-2px -2px 5px rgba(255,190,120,.35),inset 0 1px 1px rgba(255,255,255,.35);border-color:var(--accent);color:var(--on-accent)}
   /* Suchvorschläge für Mitarbeiter */
   .postfach-vorschlaege{
     border:1px solid var(--border);border-radius:12px;background:var(--surface);
@@ -3325,20 +3330,6 @@
         <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
         <p class="nachrichten-neu" id="postfach-neu-banner" role="status" hidden><span class="dot" aria-hidden="true"></span><span id="postfach-neu-banner-text"></span></p>
 
-        <div class="card pf-security">
-          <button type="button" class="pf-security-head" id="pf-security-toggle" aria-expanded="false">
-            <span class="pf-lock" aria-hidden="true">🔒</span>
-            <span><b>Sicher &amp; verschlüsselt</b><br><small>So sind deine Nachrichten geschützt</small></span>
-            <span class="pf-security-chev" aria-hidden="true">▾</span>
-          </button>
-          <div class="pf-security-body" id="pf-security-body" hidden>
-            <p><strong>Ende-zu-Ende-verschlüsselt:</strong> Deine Nachrichten werden auf deinem Gerät verschlüsselt und erst auf dem Gerät der anderen Person wieder lesbar. Auf dem Server liegen nur unlesbare Daten – niemand sonst kann sie lesen, auch keine Admins und nicht der Betreiber.</p>
-            <p>Die Übertragung läuft verschlüsselt (HTTPS), die Daten liegen auf Servern in Frankfurt. Nachrichten werden nach <strong>90 Tagen automatisch gelöscht</strong>.</p>
-            <p>Nach dem ersten Entsperren bleibt dein Schlüssel auf diesem Gerät gespeichert, damit du ihn nicht jedes Mal eingeben musst – wie bei WhatsApp. Beim Abmelden wird er von diesem Gerät gelöscht.</p>
-            <p><strong>Gut zu wissen:</strong> Das ist normal bei Ende-zu-Ende-Verschlüsselung – und genau so gewollt, zu deinem Schutz. Nur dein Passwort entsperrt deine Nachrichten, nicht einmal wir können sie lesen. Setzt du dein Passwort per E-Mail-Link zurück, geht der alte Schlüssel verloren, und alte Nachrichten sind auf einem neuen Gerät nicht mehr lesbar.</p>
-          </div>
-        </div>
-
         <div class="card pf-lock-card" id="postfach-lock" hidden>
           <h3 id="postfach-lock-title">Postfach entsperren</h3>
           <p id="postfach-lock-text" class="small"></p>
@@ -3353,7 +3344,7 @@
           <button type="button" class="btn btn-ghost block" id="postfach-lock-reset">Neuen Schlüssel erstellen (alte Nachrichten gehen verloren)</button>
         </div>
 
-        <button type="button" class="btn block pf-write" id="postfach-write-btn">✉️ Nachricht schreiben</button>
+        <button type="button" class="btn block pf-write" id="postfach-write-btn"><span class="pf-write-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>Nachricht schreiben</button>
 
         <div class="postfach-tabs" role="group" aria-label="Postfach-Bereiche" id="postfach-tabs-row">
           <button type="button" class="postfach-tab" data-postfach-tab="eingang" aria-pressed="true">Posteingang<span class="postfach-tab-count" id="postfach-eingang-count" hidden>0</span></button>
@@ -3451,6 +3442,20 @@
           </div>
         </div>
         <p class="status" id="postfach-status" role="status" aria-live="polite"></p>
+
+        <div class="card pf-security">
+          <button type="button" class="pf-security-head" id="pf-security-toggle" aria-expanded="false">
+            <span class="pf-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+            <span><b>Sicher &amp; verschlüsselt</b><br><small>So sind deine Nachrichten geschützt</small></span>
+            <span class="pf-security-chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="pf-security-body" id="pf-security-body" hidden>
+            <p><strong>Ende-zu-Ende-verschlüsselt:</strong> Deine Nachrichten werden auf deinem Gerät verschlüsselt und erst auf dem Gerät der anderen Person wieder lesbar. Auf dem Server liegen nur unlesbare Daten – niemand sonst kann sie lesen, auch keine Admins und nicht der Betreiber.</p>
+            <p>Die Übertragung läuft verschlüsselt (HTTPS), die Daten liegen auf Servern in Frankfurt. Nachrichten werden nach <strong>90 Tagen automatisch gelöscht</strong>.</p>
+            <p>Nach dem ersten Entsperren bleibt dein Schlüssel auf diesem Gerät gespeichert, damit du ihn nicht jedes Mal eingeben musst – wie bei WhatsApp. Beim Abmelden wird er von diesem Gerät gelöscht.</p>
+            <p><strong>Gut zu wissen:</strong> Das ist normal bei Ende-zu-Ende-Verschlüsselung – und genau so gewollt, zu deinem Schutz. Nur dein Passwort entsperrt deine Nachrichten, nicht einmal wir können sie lesen. Setzt du dein Passwort per E-Mail-Link zurück, geht der alte Schlüssel verloren, und alte Nachrichten sind auf einem neuen Gerät nicht mehr lesbar.</p>
+          </div>
+        </div>
       </div>
 
       <!-- Mein Notfallkoffer -->
