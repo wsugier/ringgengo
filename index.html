@@ -2035,6 +2035,13 @@
         <button type="button" class="btn install-banner-btn" id="push-prompt-yes">Einschalten</button>
         <button type="button" class="install-banner-close" id="push-prompt-no" aria-label="Später">×</button>
       </div>
+      <div class="title-row aktuelles-mute-row">
+        <button type="button" class="info-btn" id="akt-mute-btn" aria-pressed="true" aria-label="Benachrichtigungen für Aktuelles einschalten" title="Aktuelles ist stumm – antippen, um Push-Meldungen für Aktuelles einzuschalten">
+          <svg id="akt-mute-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <svg id="akt-mute-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><line x1="3" y1="3" x2="21" y2="21"/></svg>
+        </button>
+        <span class="chat-mute-state" id="akt-mute-state">Benachrichtigungen Aus</span>
+      </div>
       <p class="view-sub" id="aktuelles-stand"></p>
 
       <p class="ticker" id="absence-ticker" role="status" hidden>
@@ -11154,6 +11161,7 @@
     loadChatLocks();
     loadChatFilter();
     loadChatMute();
+    loadAktuellesMute();
     var box = document.getElementById("chat-messages");
     document.getElementById("chat-input").placeholder = "Nachricht";
     if (!box.children.length) {
@@ -11581,6 +11589,46 @@
     if (pb) pb.addEventListener("click", function () { setPostfachMuted(!postfachMuted); });
     refreshChatMuteBtn();
     refreshPostfachMuteBtn();
+  })();
+  var aktuellesMuted = true; /* Standard: stumm - Aktuelles-Pushs erst nach eigenem Einschalten */
+  var aktuellesMuteLoaded = false;
+  function refreshAktMuteBtn() {
+    var btn = document.getElementById("akt-mute-btn");
+    var on = document.getElementById("akt-mute-icon-on");
+    var off = document.getElementById("akt-mute-icon-off");
+    if (!btn) return;
+    btn.setAttribute("aria-pressed", aktuellesMuted ? "true" : "false");
+    btn.title = aktuellesMuted ? "Aktuelles ist stumm – antippen, um Push-Meldungen einzuschalten" : "Aktuelles stummschalten: keine Push-Meldungen für Beiträge und Abwesenheiten";
+    if (on) on.hidden = aktuellesMuted;
+    if (off) off.hidden = !aktuellesMuted;
+    var st = document.getElementById("akt-mute-state");
+    if (st) st.textContent = aktuellesMuted ? "Benachrichtigungen Aus" : "Benachrichtigungen Ein";
+  }
+  function loadAktuellesMute() {
+    if (aktuellesMuteLoaded || !client || !currentUser) return;
+    aktuellesMuteLoaded = true;
+    client.from("user_settings").select("aktuelles_muted").eq("user_id", currentUser.id).maybeSingle()
+      .then(function (r) {
+        /* Nur ein ausdruecklich gespeichertes "false" schaltet die Pushs ein.
+           Keine Zeile, kein Wert oder eine (noch) fehlende Spalte bedeuten: stumm. */
+        aktuellesMuted = !(r.data && r.data.aktuelles_muted === false);
+        refreshAktMuteBtn();
+      })
+      .catch(function () { refreshAktMuteBtn(); });
+  }
+  function setAktuellesMuted(m) {
+    aktuellesMuted = m;
+    refreshAktMuteBtn();
+    if (!client || !currentUser) return;
+    client.from("user_settings")
+      .upsert({ user_id: currentUser.id, aktuelles_muted: m, updated_at: new Date().toISOString() }, { onConflict: "user_id" })
+      .then(function () {})
+      .catch(function () {});
+  }
+  (function setupAktMute() {
+    var btn = document.getElementById("akt-mute-btn");
+    if (btn) btn.addEventListener("click", function () { setAktuellesMuted(!aktuellesMuted); });
+    refreshAktMuteBtn();
   })();
   var chatPendingImage = null;
   function compressChatImage(file) {
@@ -12378,7 +12426,7 @@
     currentUser = user;
     currentRole = roleOf(user);
     rebindPushSubscription();
-    if (!sameUser) { chatMuteLoaded = false; loadChatMute(); }
+    if (!sameUser) { chatMuteLoaded = false; loadChatMute(); aktuellesMuteLoaded = false; loadAktuellesMute(); }
     updateKonsoleTile();
     renderKonto();
     loadAbsences();
