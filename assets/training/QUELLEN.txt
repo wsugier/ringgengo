@@ -1,0 +1,153 @@
+Quellen und Lizenzen der Trainings-Bilder (assets/training/)
+Alle Bilder: Wikimedia Commons, frei lizenziert (Public Domain / CC0 / CC BY / CC BY-SA).
+
+bad-01.jpg – Motiv: Bierflaschen
+  Commons-Datei: File:Beer bottles 2018 G1.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Beer_bottles_2018_G1.jpg
+  Lizenz: Public domain | Urheber: George Chernilevsky
+
+bad-02.jpg – Motiv: Bierglas
+  Commons-Datei: File:Beer wuerzburger hofbraue v.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Beer_wuerzburger_hofbraue_v.jpg
+  Lizenz: CC BY-SA 3.0 | Urheber: Christian "VisualBeo" Horvat
+
+bad-03.jpg – Motiv: Bierdose
+  Commons-Datei: File:Berber limited Edition, 2019.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Berber_limited_Edition,_2019.jpg
+  Lizenz: CC BY-SA 4.0 | Urheber: Habib M'henni
+
+bad-04.jpg – Motiv: Weinflasche
+  Commons-Datei: File:Glass of Red Wine with a bottle of Red Wine - Evan Swigart.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Glass_of_Red_Wine_with_a_bottle_of_Red_Wine_-_Evan_Swigart.jpg
+  Lizenz: CC BY 2.0 | Urheber: Evan Swigart from Chicago, USA
+
+bad-05.jpg – Motiv: Weinglas
+  Commons-Datei: File:Red Wine Glass.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Red_Wine_Glass.jpg
+  Lizenz: CC BY-SA 3.0 | Urheber: André Karwath aka Aka
+
+bad-06.jpg – Motiv: Whiskyflasche
+  Commons-Datei: File:Bottle of whisky from the Scotch Malt Whisky Society.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Bottle_of_whisky_from_the_Scotch_Malt_Whisky_Society.jpg
+  Lizenz: CC BY 2.0 | Urheber: Paul Joseph
+
+bad-07.jpg – Motiv: Wodkaflasche
+  Commons-Datei: File:Tito's Vodka bottle 1.75L size.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Tito%27s_Vodka_bottle_1.75L_size.jpg
+  Lizenz: CC BY-SA 4.0 | Urheber: Kenneth C. Zirkel
+
+bad-08.jpg – Motiv: Schnapsflasche
+  Commons-Datei: File:MvpIMG 9911.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:MvpIMG_9911.jpg
+  Lizenz: CC BY-SA 4.0 | Urheber: Johnson82UT
+
+bad-09.jpg – Motiv: Sektflasche
+  Commons-Datei: File:Champagne flute and bottle.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Champagne_flute_and_bottle.jpg
+  Lizenz: CC BY 2.0 | Urheber: Taken on September 22, 2005
+
+bad-10.jpg – Motiv: Zigarette
+  Commons-Datei: File:Cigarette holder and lit cigarette.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Cigarette_holder_and_lit_cigarette.jpg
+  Lizenz: CC BY-SA 4.0 | Urheber: UnifiedFunctionality
+
+bad-11.jpg – Motiv: Bierkrug
+  Commons-Datei: File:Glass beer mug full.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Glass_beer_mug_full.jpg
+  Lizenz: CC BY 4.0 | Urheber: AxtImHause
+
+bad-12.jpg – Motiv: Whiskyflaschen
+  Commons-Datei: File:The scotch whisky experience (Ank Kumar, infosys limited ) 03.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:The_scotch_whisky_experience_(Ank_Kumar,_infosys_limited_)_03.jpg
+  Lizenz: CC BY-SA 4.0 | Urheber: Ank Kumar
+
+bad-13.jpg – Motiv: Likörflasche
+  Commons-Datei: File:Luxardo Amaretto bottle, 750ml.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Luxardo_Amaretto_bottle,_750ml.jpg
+  Lizenz: CC0 | Urheber: Ccyyrree
+
+bad-14.jpg – Motiv: Bierkasten
+  Commons-Datei: File:Bierkasten 001.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Bierkasten_001.jpg
+  Lizenz: Public domain | Urheber: Eichinger at German Wikipedia
+
+bad-15.jpg – Motiv: Zigaretten
+  Commons-Datei: File:L&M Finely Cut cigarettes 02.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:L%26M_Finely_Cut_cigarettes_02.jpg
+  Lizenz: CC BY-SA 4.0 | Urheber: LoMit
+
+good-01.jpg – Motiv: Wasserglas
+  Commons-Datei: File:Fasting 4-Fasting-a-glass-of-water-on-an-empty-plate.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Fasting_4-Fasting-a-glass-of-water-on-an-empty-plate.jpg
+  Lizenz: CC BY-SA 3.0 | Urheber: Dr Jean Fortunet
+
+good-02.jpg – Motiv: Wasserflasche
+  Commons-Datei: File:Water bottle (13779).jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Water_bottle_(13779).jpg
+  Lizenz: CC BY-SA 4.0 | Urheber: Mukesh721
+
+good-03.jpg – Motiv: Orangensaft
+  Commons-Datei: File:Orange juice 1 edit1.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Orange_juice_1_edit1.jpg
+  Lizenz: Public domain | Urheber: Agency of the United States Department of Agriculture
+Edited Version by: Arad
+
+good-04.jpg – Motiv: Kaffee
+  Commons-Datei: File:A small cup of coffee.JPG
+  Seite: https://commons.wikimedia.org/wiki/File:A_small_cup_of_coffee.JPG
+  Lizenz: CC BY-SA 2.0 | Urheber: Julius Schorzman
+
+good-05.jpg – Motiv: Tee
+  Commons-Datei: File:Glass of tea 05119.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Glass_of_tea_05119.jpg
+  Lizenz: CC BY-SA 3.0 | Urheber: Nevit Dilmen
+
+good-06.jpg – Motiv: Apfel
+  Commons-Datei: File:Red Apple.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Red_Apple.jpg
+  Lizenz: CC BY 2.0 | Urheber: Abhijit Tembhekar from Mumbai, India
+
+good-07.jpg – Motiv: Banane
+  Commons-Datei: File:Cavendish banana from Maracaibo.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Cavendish_banana_from_Maracaibo.jpg
+  Lizenz: CC BY-SA 3.0 | Urheber: Wilfredo Rodríguez (Wilfredor)
+
+good-08.jpg – Motiv: Orange
+  Commons-Datei: File:Oranges - whole-halved-segment.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg
+  Lizenz: CC BY-SA 4.0 | Urheber: Ivar Leidus
+
+good-09.jpg – Motiv: Trauben
+  Commons-Datei: File:Grapes, Dry Creek Valley-7705.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Grapes,_Dry_Creek_Valley-7705.jpg
+  Lizenz: CC BY-SA 4.0 | Urheber: Frank Schulenburg
+
+good-10.jpg – Motiv: Salat
+  Commons-Datei: File:Green Salad - Flat Iron 2026-02-24.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Green_Salad_-_Flat_Iron_2026-02-24.jpg
+  Lizenz: CC0 | Urheber: Andy Li
+
+good-11.jpg – Motiv: Brot
+  Commons-Datei: File:Fresh bread 8530.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Fresh_bread_8530.jpg
+  Lizenz: CC BY-SA 4.0 | Urheber: Chris Light
+
+good-12.jpg – Motiv: Suppe
+  Commons-Datei: File:Tomato soup.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Tomato_soup.jpg
+  Lizenz: CC BY-SA 2.0 | Urheber: siehe Commons-Seite
+
+good-13.jpg – Motiv: Milch
+  Commons-Datei: File:Glass of Milk (33657535532).jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Glass_of_Milk_(33657535532).jpg
+  Lizenz: CC BY 2.0 | Urheber: NIAID
+
+good-14.jpg – Motiv: Smoothie
+  Commons-Datei: File:A glass of hyderabad smoothie.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:A_glass_of_hyderabad_smoothie.jpg
+  Lizenz: CC BY-SA 4.0 | Urheber: Queen Asali
+
+good-15.jpg – Motiv: Limonade
+  Commons-Datei: File:Fresh lemonade and lemons.jpg
+  Seite: https://commons.wikimedia.org/wiki/File:Fresh_lemonade_and_lemons.jpg
+  Lizenz: CC BY-SA 4.0 | Urheber: Eric Polk
