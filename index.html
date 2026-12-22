@@ -9833,7 +9833,7 @@
       var endHour = endMatch ? Number(endMatch[1]) : 20;
       var endMinute = endMatch ? Number(endMatch[2]) : 0;
       var sport = signupOccurrence(
-        created, WEEKDAYS.indexOf(slot.day), hour, minute, endHour, endMinute);
+        new Date(), WEEKDAYS.indexOf(slot.day), hour, minute, endHour, endMinute);
       function pad(n) { return (n < 10 ? "0" : "") + n; }
       return {
         key: key, title: sportName + " in der Sporthalle",
@@ -9940,14 +9940,6 @@
       main.appendChild(whenLine);
       if (item.detail) main.appendChild(el("div", "my-signup-detail", item.detail));
       li.appendChild(main);
-      var cancel = el("button", "btn ghost small-btn my-signup-cancel", "Abmelden");
-      cancel.type = "button";
-      cancel.setAttribute("aria-label",
-        "Von „" + item.title + "“ (" + whenLabel + ") abmelden");
-      cancel.addEventListener("click", function () {
-        toggleSignup(item.key, "", cancel);
-      });
-      li.appendChild(cancel);
       list.appendChild(li);
     });
     box.appendChild(list);
