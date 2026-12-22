@@ -518,7 +518,7 @@
   .adaption-map{position:relative;border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:4px 0 16px;box-shadow:var(--shadow-sm);background:rgba(31,78,156,.06);padding:10px 8px 4px}.adaption-svg{display:block;width:100%;height:auto}.adaption-land{fill:rgba(31,78,156,.10);stroke:rgba(31,78,156,.9);stroke-width:1.7}.adaption-pinc{fill:#F07D1A;stroke:#fff;stroke-width:2.5}.adaption-pinhit{fill:transparent}.adaption-pinnum{fill:#221503;font-size:12.5px;font-weight:800;text-anchor:middle;pointer-events:none}.adaption-pinlink{cursor:pointer}.adaption-citydot{fill:currentColor;opacity:.6}.adaption-cityname{fill:currentColor;opacity:.85;font-size:11px;font-weight:600}.adaption-maphint{margin:6px 4px 6px;font-size:.82rem;color:var(--muted);text-align:center}.adaption-popup{position:absolute;z-index:5;left:50%;top:50%;width:235px;max-width:86%;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 30px rgba(20,30,45,.30);padding:10px 12px;transform:translate(-50%,-50%)}.adaption-popup b{display:block;font-size:.95rem;margin:0 18px 2px 0}.adaption-popup .ap-ort{display:block;color:var(--dim);font-size:.85rem}.adaption-popup .ap-web{display:inline-block;margin-top:4px;font-size:.85rem}.adaption-popup .ap-more{margin-top:8px}.adaption-popup-close{position:absolute;top:2px;right:6px;border:0;background:none;font-size:20px;line-height:1;padding:4px;cursor:pointer;color:var(--dim)}.adaption-card{scroll-margin-top:84px}.adaption-head{display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;padding:0;margin:0;cursor:pointer;text-align:left;font:inherit;color:inherit}.adaption-headtext{flex:1;min-width:0}.adaption-name{display:flex}.adaption-place{display:block;margin-top:2px}.adaption-more{display:inline-flex;align-items:center;gap:5px;flex:none;background:radial-gradient(ellipse 120% 95% at 50% 45%,rgba(0,0,0,0) 52%,rgba(110,45,0,.55) 100%),linear-gradient(180deg,#ffb35e 0%,#f98d2b 30%,#e8730d 55%,#f98d2b 80%,#d96a08 100%);box-shadow:0 3px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(146,64,0,.5);color:var(--on-accent-bright);border-radius:999px;padding:5px 10px;font-size:.78rem;font-weight:700}.adaption-chev{display:inline-block;transition:transform .2s ease;font-size:.8rem}.adaption-card.open .adaption-chev{transform:rotate(180deg)}.adaption-body{display:none;margin-top:10px}.adaption-card.open .adaption-body{display:block}
   .adaption-pin{background:#1F4E9C;color:#fff;border:2px solid #fff;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;box-shadow:0 1px 5px rgba(0,0,0,.4)}
   .adaption-card{border:1px solid var(--border);border-radius:14px;background:var(--surface);box-shadow:var(--shadow-sm);padding:14px;margin:0 0 14px;scroll-margin-top:14px}
-  .bsuche-card{border:2px solid var(--accent);padding:18px}.bsuche-title{display:flex;align-items:center;gap:12px;margin-top:0}.bsuche-row{display:flex;gap:12px;flex-wrap:wrap}.bsuche-plz{flex:1 1 150px}.bsuche-umkreis{flex:1 1 130px}.bsuche-btn{width:100%;margin-top:14px;padding:13px 16px;font-size:17px;font-weight:700}.bsuche-merker{margin-top:16px;text-align:center}.bsuche-merker .plz-gross{display:block;font-size:36px;font-weight:800;letter-spacing:4px;color:var(--ink);line-height:1.1}.bsuche-merker p{margin:5px 0 0;font-size:15.5px;font-weight:600;color:var(--ink)}
+  .dhs-suche-tile{border:2px solid var(--accent);margin-bottom:20px}
   .adaption-name{display:flex;align-items:center;gap:9px;font-size:17px;margin:0 0 2px;color:var(--ink)}
   .adaption-num{background:radial-gradient(ellipse 120% 95% at 50% 45%,rgba(0,0,0,0) 52%,rgba(0,15,45,.55) 100%),linear-gradient(180deg,#55739f 0%,#3c6194 30%,#2d5484 55%,#3c6194 80%,#24466f 100%);box-shadow:0 3px 6px rgba(0,0,0,.55),inset 0 1px 0 rgba(200,222,255,.4),inset 0 -1px 0 rgba(0,0,0,.5);color:#fff;border-radius:50%;width:26px;height:26px;flex:0 0 26px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
   .adaption-place{margin:0 0 10px;color:var(--dim);font-size:14px}
@@ -2969,32 +2969,18 @@
           <h3>Suchtberatungsstellen</h3>
           <p>Eine Suchtberatungsstelle hilft dir auch nach der Klinik weiter – bei Rückfallgefahr, Krisen, Fragen zu weiteren Hilfen und für Angehörige. Die Beratung ist kostenlos, vertraulich und auf Wunsch anonym. Tippe auf „Mehr" bei einer Stelle für mehr Informationen.</p>
         </section>
-        <section class="card bsuche-card" aria-label="Suchtberatung suchen">
-          <h3 class="bsuche-title"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg></span>Suchtberatung suchen</h3>
-          <p>Du suchst eine Beratungsstelle in deiner Nähe? Gib deine Postleitzahl ein und tippe auf „Suchen“ – es öffnet sich das Suchthilfeverzeichnis der Deutschen Hauptstelle für Suchtfragen (DHS). Die DHS-Seite kann die Angaben leider nicht übernehmen; deine Postleitzahl steht dann hier groß als Merkhilfe.</p>
-          <form id="beratung-suche-form" novalidate>
-            <div class="bsuche-row">
-              <div class="field bsuche-plz">
-                <label for="beratung-plz">Postleitzahl</label>
-                <input id="beratung-plz" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="z. B. 88212">
-              </div>
-              <div class="field bsuche-umkreis">
-                <label for="beratung-umkreis">Umkreis</label>
-                <select id="beratung-umkreis">
-                  <option value="10">10 km</option>
-                  <option value="25" selected>25 km</option>
-                  <option value="50">50 km</option>
-                </select>
-              </div>
-            </div>
-            <div class="bsuche-merker" id="beratung-plz-merker" hidden>
-              <span class="plz-gross" id="beratung-plz-gross"></span>
-              <p>Bitte die Postleitzahl dort noch einmal eintragen.</p>
-            </div>
-            <button type="submit" class="btn bsuche-btn">Suchen</button>
-            <p class="status" id="beratung-suche-status" role="status" aria-live="polite"></p>
-          </form>
-        </section>
+        <div class="tile dhs-suche-tile">
+          <div class="tile-row">
+            <a class="tile-open" href="https://www.dhs.de/service/suchthilfeverzeichnis" target="_blank" rel="noopener" aria-label="Suchtberatung suchen – DHS-Suchthilfeverzeichnis in neuem Tab öffnen">
+              <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg></span>
+              <span class="tile-open-text">
+                <b>Suchtberatung suchen</b>
+              </span>
+              <span class="chev" aria-hidden="true">›</span>
+            </a>
+          </div>
+          <small>Im offiziellen Verzeichnis der Deutschen Hauptstelle für Suchtfragen (DHS) – dort Postleitzahl eingeben und Stelle in der Nähe finden.</small>
+        </div>
         <div id="beratung-liste">
         <article class="adaption-card" id="beratung-card-1"><button type="button" class="adaption-head" aria-expanded="false"><span class="adaption-headtext"><span class="adaption-name"><span class="adaption-num">1</span>Caritas Suchthilfen Ravensburg</span><span class="adaption-place">Ravensburg · Caritas Bodensee-Oberschwaben</span></span><span class="adaption-more"><span class="adaption-more-label">Mehr</span><span class="adaption-chev">▾</span></span></button><div class="adaption-body"><p class="adaption-row"><b>Angebot:</b> Suchtberatung für Betroffene und Angehörige bei Alkohol, Medikamenten, illegalen Drogen und verhaltensbezogenen Süchten – kostenlos und unter Schweigepflicht, mit Vermittlung in Behandlung und ambulanter Rehabilitation Sucht (ARS) vor Ort.</p><p class="adaption-row"><b>Kontakt:</b> Tel. 0751 36256-80 · <a href="https://www.caritas-bodensee-oberschwaben.de/hilfeundberatung/sucht/information-und-beratung/information-und-beratung" target="_blank" rel="noopener">www.caritas-bodensee-oberschwaben.de/hilfeundberatung/sucht/information-und-beratung/information-und-beratung</a></p></div></article>
         <article class="adaption-card" id="beratung-card-2"><button type="button" class="adaption-head" aria-expanded="false"><span class="adaption-headtext"><span class="adaption-name"><span class="adaption-num">2</span>Caritas Suchthilfen Wangen</span><span class="adaption-place">Wangen im Allgäu · Caritas Bodensee-Oberschwaben</span></span><span class="adaption-more"><span class="adaption-more-label">Mehr</span><span class="adaption-chev">▾</span></span></button><div class="adaption-body"><p class="adaption-row"><b>Angebot:</b> Suchtberatungsstelle der Caritas in Wangen (Buchweg 8) mit Beratung, Rehabilitation und Prävention sowie Info- und Motivationsgruppe und Frühstückstreff für Suchtkranke.</p><p class="adaption-row"><b>Kontakt:</b> Tel. 07522 70751-0 · <a href="https://www.caritas-bodensee-oberschwaben.de/hilfeundberatung/sucht/information-und-beratung/information-und-beratung" target="_blank" rel="noopener">www.caritas-bodensee-oberschwaben.de/hilfeundberatung/sucht/information-und-beratung/information-und-beratung</a></p></div></article>
@@ -12963,48 +12949,6 @@
   }
   if (searchInput) searchInput.addEventListener("input", render);
   render();
-})();
-</script>
-<script>
-(function () {
-  var form = document.getElementById("beratung-suche-form");
-  if (!form) return;
-  var plzEl = document.getElementById("beratung-plz");
-  var umkEl = document.getElementById("beratung-umkreis");
-  var statusEl = document.getElementById("beratung-suche-status");
-  var merkerEl = document.getElementById("beratung-plz-merker");
-  var grossEl = document.getElementById("beratung-plz-gross");
-  function zeigeMerker(plz) {
-    if (!merkerEl || !grossEl) return;
-    grossEl.textContent = plz;
-    merkerEl.hidden = false;
-  }
-  plzEl.addEventListener("input", function () {
-    var p = (plzEl.value || "").replace(/\s+/g, "");
-    if (/^\d{5}$/.test(p)) zeigeMerker(p);
-    else if (merkerEl) merkerEl.hidden = true;
-  });
-  function showStatus(msg, type) {
-    statusEl.textContent = msg;
-    statusEl.className = "status show " + type;
-  }
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    var plz = (plzEl.value || "").replace(/\s+/g, "");
-    if (!/^\d{5}$/.test(plz)) {
-      showStatus("Bitte gib eine gültige Postleitzahl mit 5 Ziffern ein.", "error");
-      plzEl.focus();
-      return;
-    }
-    statusEl.textContent = "";
-    statusEl.className = "status";
-    zeigeMerker(plz);
-    /* Kein Deep-Link moeglich: Die DHS-Seite schuetzt ihre Suche mit einer
-       Pruefsumme (cHash), die nur der DHS-Server erzeugen kann. Ohne sie
-       wird die Suche dort nicht ausgefuehrt. Deshalb oeffnet sich die
-       Suchseite ohne Angaben; die PLZ steht als Merkhilfe ueber dem Knopf. */
-    window.open("https://www.dhs.de/service/suchthilfeverzeichnis/", "_blank", "noopener");
-  });
 })();
 </script>
 </body>
