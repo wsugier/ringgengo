@@ -1811,6 +1811,9 @@
   #mein-training>section.card.tr-open{display:block;position:fixed;inset:8px;z-index:4001;overflow-y:auto;margin:0 auto;max-width:620px;width:calc(100% - 16px)}
   .tr-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:4000}
   #tr-close{position:fixed;top:12px;right:12px;z-index:4002;min-width:52px;min-height:52px;border-radius:99px;font-size:22px;line-height:1;padding:10px 14px}
+  .flyer-backdrop{position:fixed;inset:0;background:#111;z-index:4100}
+  #flyer-frame{position:fixed;left:0;right:0;top:68px;bottom:0;width:100%;height:calc(100% - 68px);border:0;background:#fff;z-index:4101}
+  #flyer-close{position:fixed;top:10px;right:12px;z-index:4102;min-width:52px;min-height:52px;border-radius:99px;font-size:22px;line-height:1;padding:10px 14px}
   .tr-gate{position:absolute;inset:0;background:var(--surface);z-index:5;display:flex;flex-direction:column;justify-content:center;padding:22px 18px;text-align:center;border-radius:14px}
   .tr-gate h4{font-size:25px;margin:0 0 12px}
   .tr-gate p{font-size:18px;line-height:1.5;margin:0 auto 20px;max-width:44ch}
@@ -9117,6 +9120,24 @@
     });
     el("tr-close").addEventListener("click", closeOv);
     el("tr-backdrop").addEventListener("click", closeOv);
+    /* Flyer-Viewer (Nachsorge): PDF schlicht und gross in der App zeigen, mit ✕ schliessen */
+    function openFlyer(url) {
+      el("flyer-frame").src = url;
+      el("flyer-backdrop").hidden = false;
+      el("flyer-frame").hidden = false;
+      el("flyer-close").hidden = false;
+    }
+    function closeFlyer() {
+      el("flyer-backdrop").hidden = true;
+      el("flyer-frame").hidden = true;
+      el("flyer-close").hidden = true;
+      el("flyer-frame").src = "about:blank";
+    }
+    el("flyer-close").addEventListener("click", closeFlyer);
+    el("flyer-backdrop").addEventListener("click", closeFlyer);
+    Array.prototype.forEach.call(document.querySelectorAll("#mein-nachsorge a[href^='flyer/']"), function (a) {
+      a.addEventListener("click", function (ev) { ev.preventDefault(); openFlyer(a.getAttribute("href")); });
+    });
     /* Trainings-Fotos vorladen, damit sie im Spiel sofort da sind */
     for (var i = 1; i <= 15; i++) {
       ["bad", "good"].forEach(function (c) {
@@ -12922,5 +12943,8 @@
   });
 })();
 </script>
+<div class="flyer-backdrop" id="flyer-backdrop" hidden></div>
+<iframe id="flyer-frame" hidden title="Flyer ansehen"></iframe>
+<button type="button" class="btn" id="flyer-close" hidden aria-label="Flyer schließen">✕</button>
 </body>
 </html>
