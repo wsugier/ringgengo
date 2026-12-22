@@ -317,10 +317,10 @@
   /* Abwesenheits-Banner als Laufschrift: weiße Karte, blaue Schrift (wie in der App) */
   .ticker{
     background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-    color:var(--heading);font-size:15px;font-weight:600;
-    padding:12px 0;overflow:hidden;white-space:nowrap;margin-bottom:20px;box-shadow:var(--shadow-sm);
+    color:var(--heading);font-size:18px;font-weight:600;
+    padding:13px 0;overflow:hidden;white-space:nowrap;margin-bottom:20px;box-shadow:var(--shadow-sm);
   }
-  .ticker-track{display:inline-flex;width:max-content;animation:ticker 7s linear infinite}
+  .ticker-track{display:inline-flex;width:max-content;animation:ticker 4.9s linear infinite}
   .ticker-copy{white-space:nowrap;padding-right:4rem}
   .ticker:hover .ticker-track{animation-play-state:paused}
   @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -6758,7 +6758,7 @@
       copy2.setAttribute("aria-hidden", "true");
       track.appendChild(copy1);
       track.appendChild(copy2);
-      track.style.animationDuration = Math.max(6, text.length * 0.16) + "s";
+      track.style.animationDuration = Math.max(4.2, text.length * 0.112) + "s";
       ticker.hidden = false;
     } else {
       track.innerHTML = "";
