@@ -1767,6 +1767,23 @@
   html[data-theme="light"] .postfach-empfaenger-tab[aria-pressed="true"],
   html[data-theme="light"] .chat-room.active{box-shadow:0 3px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(146,64,0,.5)}
   html[data-theme="light"] .btn.secondary,html[data-theme="light"] .btn.ghost,html[data-theme="light"] .btn.danger-ghost{box-shadow:none}
+
+  .tr-intro{margin:0 0 12px}
+  .tr-stage{text-align:center;padding:16px 8px 8px;user-select:none;-webkit-user-select:none;border-radius:14px}
+  .tr-emoji{font-size:84px;line-height:1.15}
+  .tr-word{font-size:24px;font-weight:700;margin-top:6px}
+  .tr-timer{height:8px;background:var(--surface-alt);border-radius:99px;margin:14px 4px 4px;overflow:hidden}
+  .tr-timer>div{height:100%;width:100%;background:#f07d1a;border-radius:99px}
+  .tr-status{text-align:center;font-weight:600;margin:10px 0 0;min-height:22px}
+  .tr-flash-ok{outline:3px solid #2e9e4f}
+  .tr-flash-no{outline:3px solid #d33}
+  .tr-words{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:10px 0}
+  .tr-bigword{font-size:22px;font-weight:700;background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:10px 16px}
+  .tr-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:6px 0 4px}
+  .tr-chip{font-size:19px;font-weight:600;padding:12px 18px;border-radius:99px;border:2px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;min-height:48px}
+  .tr-chip[aria-pressed="true"]{background:#2d5484;color:#fff;border-color:#2d5484}
+  .tr-chip.right{border-color:#2e9e4f;background:rgba(46,158,79,.18)}
+  .tr-chip.wrong{border-color:#d33;background:rgba(221,51,51,.15)}
 </style>
 </head>
 <body>
@@ -2793,6 +2810,18 @@
               </button>
             </div>
           </div>
+          <div class="tile" id="tile-training">
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-mein-open="training" aria-label="Mein Training öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Mein Training</b>
+                  <span class="tile-badge">Gedächtnis und Reaktion üben</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
           <div class="tile" id="tile-konto">
             <div class="tile-row">
               <button type="button" class="tile-open" data-mein-open="konto" aria-label="Mein Konto öffnen">
@@ -3486,6 +3515,53 @@
         <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
         <section class="card" aria-label="Mein Notfallkoffer">
           <p>in Bearbeitung</p>
+        </section>
+      </div>
+
+      <!-- Mein Training -->
+      <div id="mein-training" hidden>
+        <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
+        <p class="view-sub">Kurzes Training für Kopf und Gedächtnis – ganz ohne Druck. Deine Ergebnisse werden nicht gespeichert.</p>
+
+        <section class="card" aria-label="Zu mir – Weg von mir">
+          <h3>Zu mir – Weg von mir</h3>
+          <p class="tr-intro">Gesundes darf zu dir, Alkohol und Zigaretten schiebst du weg. Tippe schnell den passenden Knopf – oder wische auf dem Bild nach oben (weg) oder unten (zu dir).</p>
+          <div id="tr1-start">
+            <button type="button" class="btn block" id="tr1-start-btn">Runde starten (20 Gegenstände)</button>
+          </div>
+          <div id="tr1-game" hidden>
+            <button type="button" class="btn block" id="tr1-away">⬆ Weg von mir</button>
+            <div class="tr-stage" id="tr1-stage">
+              <div class="tr-emoji" id="tr1-emoji">🍺</div>
+              <div class="tr-word" id="tr1-word">Bier</div>
+              <div class="tr-timer"><div id="tr1-timerbar"></div></div>
+            </div>
+            <button type="button" class="btn block" id="tr1-to">⬇ Zu mir</button>
+            <p class="tr-status" id="tr1-status"></p>
+          </div>
+          <div id="tr1-done" hidden>
+            <p class="tr-status" id="tr1-result"></p>
+            <button type="button" class="btn block" id="tr1-again">Nochmal spielen</button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Wörter merken">
+          <h3>Wörter merken</h3>
+          <p class="tr-intro">Präge dir 5 Wörter gut ein. Danach verschwinden sie – tippe dann genau diese 5 aus 10 Wörtern an.</p>
+          <div id="tr2-start">
+            <button type="button" class="btn block" id="tr2-start-btn">Runde starten</button>
+          </div>
+          <div id="tr2-show" hidden>
+            <div class="tr-words" id="tr2-words"></div>
+            <p class="tr-status" id="tr2-count"></p>
+          </div>
+          <div id="tr2-pick" hidden>
+            <div class="tr-chips" id="tr2-chips"></div>
+            <p class="tr-status" id="tr2-pick-status"></p>
+            <button type="button" class="btn block" id="tr2-check" disabled>Prüfen</button>
+            <p class="tr-status" id="tr2-result" hidden></p>
+            <button type="button" class="btn block" id="tr2-again" hidden>Neue Runde</button>
+          </div>
         </section>
       </div>
 
@@ -8275,7 +8351,7 @@
     resetOpenStates();
     if (!sub) setStatusBox(document.getElementById("my-signups-status"), "");
     document.getElementById("mein-home").hidden = !!sub;
-    ["kueche", "freizeit", "postfach", "konsole", "konto", "kompass", "nachsorge", "beratung", "wohnen", "adaption", "notfallkoffer"].forEach(function (key) {
+    ["kueche", "freizeit", "postfach", "konsole", "konto", "kompass", "nachsorge", "beratung", "wohnen", "adaption", "notfallkoffer", "training"].forEach(function (key) {
       document.getElementById("mein-" + key).hidden = key !== sub;
     });
     document.querySelectorAll(".konsole-sub").forEach(function (d) { d.hidden = true; });
@@ -8297,12 +8373,154 @@
   document.querySelectorAll("[data-mein-back]").forEach(function (btn) {
     btn.addEventListener("click", function () { openMein(null); });
   });
+  /* Mein Training: zwei einfache kognitive Übungen, rein lokal, keine Speicherung */
+  (function () {
+    function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    function el(id) { return document.getElementById(id); }
+
+    /* Übung 1: Zu mir – Weg von mir */
+    var TR_BAD = [["\uD83C\uDF7A", "Bier"], ["\uD83C\uDF7B", "Bierkrüge"], ["\uD83C\uDF7E", "Sektflasche"], ["\uD83E\uDD43", "Schnaps"], ["\uD83C\uDF77", "Weinglas"], ["\uD83C\uDF78", "Cocktail"], ["\uD83E\uDD42", "Sektgläser"], ["\uD83D\uDEAC", "Zigarette"]];
+    var TR_GOOD = [["\uD83C\uDF4E", "Apfel"], ["\uD83C\uDF4A", "Orange"], ["\uD83D\uDCA7", "Wasser"], ["\uD83E\uDDC3", "Saft"], ["\uD83E\uDD57", "Salat"], ["\uD83C\uDF5E", "Brot"], ["\uD83C\uDF4C", "Banane"], ["\uD83E\uDD5B", "Milch"], ["\uD83C\uDF53", "Erdbeeren"], ["\uD83E\uDD55", "Karotte"], ["\uD83C\uDF47", "Trauben"], ["\uD83E\uDD52", "Gurke"], ["\uD83C\uDF51", "Pfirsich"], ["\uD83C\uDF4B", "Zitrone"]];
+    var t1 = { items: [], idx: 0, right: 0, timer: null, deadline: 0, limit: 4000, lock: false };
+    function t1Show(s) { ["tr1-start", "tr1-game", "tr1-done"].forEach(function (x) { el(x).hidden = x !== s; }); }
+    function t1Begin() {
+      var bad = shuffle(TR_BAD.slice()).slice(0, 8).map(function (x) { return { e: x[0], n: x[1], bad: true }; });
+      var good = shuffle(TR_GOOD.slice()).slice(0, 12).map(function (x) { return { e: x[0], n: x[1], bad: false }; });
+      t1.items = shuffle(bad.concat(good));
+      t1.idx = 0; t1.right = 0;
+      t1Show("tr1-game");
+      t1Next();
+    }
+    function t1Next() {
+      if (t1.idx >= t1.items.length) {
+        t1Show("tr1-done");
+        var m = t1.right >= 17 ? "Stark! " : t1.right >= 12 ? "Gut gemacht! " : "Weiter üben – es wird besser! ";
+        el("tr1-result").textContent = m + "Du hast " + t1.right + " von 20 Gegenständen richtig sortiert.";
+        return;
+      }
+      var it = t1.items[t1.idx];
+      el("tr1-emoji").textContent = it.e;
+      el("tr1-word").textContent = it.n;
+      el("tr1-status").textContent = "Gegenstand " + (t1.idx + 1) + " von 20 · Richtig: " + t1.right;
+      el("tr1-stage").classList.remove("tr-flash-ok", "tr-flash-no");
+      t1.limit = Math.max(2000, 4000 - t1.idx * 120);
+      t1.deadline = Date.now() + t1.limit;
+      t1.lock = false;
+      clearInterval(t1.timer);
+      t1.timer = setInterval(t1Tick, 50);
+      t1Tick();
+    }
+    function t1Tick() {
+      if (el("mein-training").hidden) { clearInterval(t1.timer); return; }
+      var left = t1.deadline - Date.now();
+      el("tr1-timerbar").style.width = Math.max(0, left / t1.limit * 100) + "%";
+      if (left <= 0) t1Answer(null);
+    }
+    function t1Answer(away) {
+      if (t1.lock || t1.idx >= t1.items.length) return;
+      t1.lock = true;
+      clearInterval(t1.timer);
+      var it = t1.items[t1.idx];
+      var ok = away !== null && away === it.bad;
+      if (ok) t1.right++;
+      el("tr1-stage").classList.add(ok ? "tr-flash-ok" : "tr-flash-no");
+      el("tr1-status").textContent = (ok ? "Richtig! " : away === null ? "Zu langsam – " : "Nicht ganz – ") + it.n + (it.bad ? " gehört weg von dir." : " darf zu dir.");
+      t1.idx++;
+      setTimeout(function () { if (!el("mein-training").hidden) t1Next(); }, 650);
+    }
+    el("tr1-start-btn").addEventListener("click", t1Begin);
+    el("tr1-again").addEventListener("click", t1Begin);
+    el("tr1-away").addEventListener("click", function () { t1Answer(true); });
+    el("tr1-to").addEventListener("click", function () { t1Answer(false); });
+    var trTouchY = null;
+    el("tr1-stage").addEventListener("touchstart", function (e) { trTouchY = e.changedTouches[0].clientY; }, { passive: true });
+    el("tr1-stage").addEventListener("touchend", function (e) {
+      if (trTouchY === null) return;
+      var dy = e.changedTouches[0].clientY - trTouchY;
+      trTouchY = null;
+      if (dy < -40) t1Answer(true);
+      else if (dy > 40) t1Answer(false);
+    }, { passive: true });
+
+    /* Übung 2: Wörter merken */
+    var TR_WORDS = ["Sonne", "Garten", "Vogel", "Fluss", "Wolke", "Berg", "Blume", "Hund", "Katze", "Buch", "Musik", "Wald", "See", "Stern", "Mond", "Baum", "Haus", "Weg", "Lachen", "Ruhe", "Tee", "Kuchen", "Fahrrad", "Fenster", "Brücke", "Insel", "Schnee", "Regen", "Wiese", "Kerze"];
+    var t2 = { targets: [], options: [], picked: [], timer: null };
+    function t2Show(s) { ["tr2-start", "tr2-show", "tr2-pick"].forEach(function (x) { el(x).hidden = x !== s; }); }
+    function t2Begin() {
+      var pool = shuffle(TR_WORDS.slice());
+      t2.targets = pool.slice(0, 5);
+      t2.options = shuffle(t2.targets.concat(pool.slice(5, 10)));
+      t2.picked = [];
+      var box = el("tr2-words");
+      box.innerHTML = "";
+      t2.targets.forEach(function (w) {
+        var s = document.createElement("span");
+        s.className = "tr-bigword";
+        s.textContent = w;
+        box.appendChild(s);
+      });
+      t2Show("tr2-show");
+      var sec = 6;
+      el("tr2-count").textContent = "Merke dir die Wörter … " + sec;
+      clearInterval(t2.timer);
+      t2.timer = setInterval(function () {
+        if (el("mein-training").hidden) { clearInterval(t2.timer); return; }
+        sec--;
+        if (sec <= 0) { clearInterval(t2.timer); t2PickPhase(); }
+        else el("tr2-count").textContent = "Merke dir die Wörter … " + sec;
+      }, 1000);
+    }
+    function t2PickPhase() {
+      var box = el("tr2-chips");
+      box.innerHTML = "";
+      t2.options.forEach(function (w) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "tr-chip";
+        b.textContent = w;
+        b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var i = t2.picked.indexOf(w);
+          if (i >= 0) { t2.picked.splice(i, 1); b.setAttribute("aria-pressed", "false"); }
+          else if (t2.picked.length < 5) { t2.picked.push(w); b.setAttribute("aria-pressed", "true"); }
+          el("tr2-pick-status").textContent = t2.picked.length + " von 5 ausgewählt";
+          el("tr2-check").disabled = t2.picked.length !== 5;
+        });
+        box.appendChild(b);
+      });
+      el("tr2-pick-status").textContent = "0 von 5 ausgewählt";
+      el("tr2-check").disabled = true;
+      el("tr2-check").hidden = false;
+      el("tr2-result").hidden = true;
+      el("tr2-again").hidden = true;
+      t2Show("tr2-pick");
+    }
+    el("tr2-start-btn").addEventListener("click", t2Begin);
+    el("tr2-again").addEventListener("click", t2Begin);
+    el("tr2-check").addEventListener("click", function () {
+      var right = 0;
+      t2.picked.forEach(function (w) { if (t2.targets.indexOf(w) >= 0) right++; });
+      Array.prototype.forEach.call(el("tr2-chips").children, function (b) {
+        var isT = t2.targets.indexOf(b.textContent) >= 0;
+        var isP = t2.picked.indexOf(b.textContent) >= 0;
+        if (isP && isT) b.classList.add("right");
+        else if (isP) b.classList.add("wrong");
+        b.disabled = true;
+      });
+      var missed = t2.targets.filter(function (w) { return t2.picked.indexOf(w) < 0; });
+      el("tr2-result").textContent = "Du hast " + right + " von 5 Wörtern richtig gemerkt." + (missed.length ? " Vergessen: " + missed.join(", ") + "." : " Alle Wörter gefunden – stark!");
+      el("tr2-result").hidden = false;
+      el("tr2-check").hidden = true;
+      el("tr2-again").hidden = false;
+    });
+  })();
+
 
   /* Admin-Konsole: Menü mit Unterseiten statt Akkordeons (wie „Mein RinggenGO!“) */
   function openKonsole(sub) {
     resetOpenStates();
     document.getElementById("mein-home").hidden = true;
-    ["kueche", "freizeit", "postfach", "konsole", "konto", "kompass", "nachsorge", "beratung", "wohnen", "adaption", "notfallkoffer"].forEach(function (key) {
+    ["kueche", "freizeit", "postfach", "konsole", "konto", "kompass", "nachsorge", "beratung", "wohnen", "adaption", "notfallkoffer", "training"].forEach(function (key) {
       document.getElementById("mein-" + key).hidden = true;
     });
     document.querySelectorAll(".konsole-sub").forEach(function (d) { d.hidden = d.id !== "konsole-" + sub; });
