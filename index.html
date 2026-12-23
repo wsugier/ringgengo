@@ -3317,11 +3317,11 @@
             <button type="button" class="btn ghost" id="konsole-vorschau-btn">Vorschau</button>
             <button type="button" class="btn ghost" id="konsole-abbrechen" hidden>Bearbeiten abbrechen</button>
           </div>
+          <p class="status" id="konsole-beitrag-status" role="status" aria-live="polite"></p>
           <div id="konsole-vorschau" hidden>
             <p class="konsole-vorschau-label">Vorschau – so erscheint der Beitrag in „Aktuelles“:</p>
             <article class="card dyn-post" id="konsole-vorschau-card" style="max-width:380px"></article>
           </div>
-          <p class="status" id="konsole-beitrag-status" role="status" aria-live="polite"></p>
         </section>
       </div>
 
@@ -4380,7 +4380,7 @@
       Kontakt: <a href="mailto:info@ringgengo.de">info@ringgengo.de</a>
       <p class="created-by">Created by Wojciech Sugier</p>
       <p class="created-by">© 2026 Voitech Online. Alle Rechte vorbehalten.</p>
-      <p class="created-by">Version 1.0.1</p>
+      <p class="created-by">Version 1.0.2</p>
     </footer>
   </main>
   <div id="sign-print" hidden role="dialog" aria-label="Türzettel drucken">
@@ -4464,7 +4464,7 @@
   "use strict";
 
   var SUPABASE_URL = "https://btygsgqsfcpdjjskhnas.supabase.co";
-  var APP_VERSION = "1.0.1"; /* Bei jedem Sammel-Upload mit Fusszeile + SW-Cache anheben */
+  var APP_VERSION = "1.0.2"; /* Bei jedem Sammel-Upload mit Fusszeile + SW-Cache anheben */
   var VAPID_PUBLIC_KEY = "BLRiYuQ7eXJuTjOT0pZ24EtQThmaOeyrMqQB4KCOSEgWmqc6d85AEp5kiiyPNUo9nEKaUz3GfhJoeY0wCtoclWs";
   var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ0eWdzZ3FzZmNwZGpqc2tobmFzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNTk1OTUsImV4cCI6MjExMjgzNTU5NX0.AW3WgLUh8H3Jw8PRu_3-7NriOoxCD5oPKUr-hoQ9PNQ";
   var WEEKDAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
@@ -9014,9 +9014,21 @@
   }
   var brandHome = document.getElementById("brand-home");
   if (brandHome) {
-    brandHome.addEventListener("click", function () { switchView("aktuelles"); });
-    brandHome.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); switchView("aktuelles"); } });
+    brandHome.addEventListener("click", function () { location.reload(); });
+    brandHome.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); location.reload(); } });
   }
+  /* Frisch starten statt alte Ansicht: Wer die App ueber die Ikone wieder
+     oeffnet, nachdem sie laenger im Hintergrund war (ab 60 Sekunden), oder
+     wenn das System die eingefrorene Seite wiederherstellt, bekommt einen
+     echten Neuladevorgang und landet auf "Aktuelles". Kurzes Wegschalten
+     (z. B. kurz ein Foto ansehen) loest nichts aus. */
+  var rgVerstecktSeit = null;
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { rgVerstecktSeit = Date.now(); return; }
+    if (rgVerstecktSeit && Date.now() - rgVerstecktSeit >= 60000) location.reload();
+    rgVerstecktSeit = null;
+  });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });
   /* Rote Zahl am Chat-Icon: ungelesene Chat-Nachrichten (Echtzeit) */
   var chatUnread = 0;
   function chatSeenKey() { return "ringgengo-chat-seen-" + (currentUser ? currentUser.id : ""); }
@@ -11325,13 +11337,13 @@
       document.getElementById("konsole-veroeffentlichen").textContent = "Änderungen speichern";
       resetPosterGen();
       document.getElementById("konsole-abbrechen").hidden = false;
-      document.getElementById("konsole-beitrag-status").textContent = "Du bearbeitest jetzt: „" + (post.title || "") + "“";
+      setStatusBox(document.getElementById("konsole-beitrag-status"), "Du bearbeitest jetzt: „" + (post.title || "") + "“", "info");
       document.getElementById("konsole-titel").scrollIntoView({ behavior: "smooth", block: "center" });
     };
     var abbrechenBtn = document.getElementById("konsole-abbrechen");
     if (abbrechenBtn) abbrechenBtn.addEventListener("click", function () {
       resetPostForm();
-      document.getElementById("konsole-beitrag-status").textContent = "Bearbeiten abgebrochen.";
+      setStatusBox(document.getElementById("konsole-beitrag-status"), "Bearbeiten abgebrochen.", "info");
     });
     function shrinkImageFile(file) {
       return new Promise(function (resolve) {
@@ -11570,22 +11582,22 @@
       var status = document.getElementById("konsole-beitrag-status");
       var titel = document.getElementById("konsole-titel").value.trim();
       var text = konsoleEditorText();
-      if (!titel) { status.textContent = "Bitte einen Titel eintragen."; return; }
+      if (!titel) { setStatusBox(status, "Bitte einen Titel eintragen.", "error"); return; }
       if (!asDraft) {
         var modusCheck = document.getElementById("konsole-publish-mode");
         if (modusCheck && modusCheck.value === "planen" && !document.getElementById("konsole-planen").value) {
-          status.textContent = "Bitte ein Datum mit Uhrzeit für die geplante Veröffentlichung wählen – oder bei „Veröffentlichen“ einfach „Jetzt“ lassen.";
+          setStatusBox(status, "Bitte ein Datum mit Uhrzeit für die geplante Veröffentlichung wählen – oder bei „Veröffentlichen“ einfach „Jetzt“ lassen.", "error");
           return;
         }
       }
       var termin = document.getElementById("konsole-termin").value;
       var fotoFile = document.getElementById("konsole-foto").files[0] || null;
       if (!fotoFile && posterBlob) fotoFile = posterBlob;
-      if (fotoFile && fotoFile.size > 8 * 1024 * 1024) { status.textContent = "Das Foto ist zu groß (max. 8 MB)."; return; }
+      if (fotoFile && fotoFile.size > 8 * 1024 * 1024) { setStatusBox(status, "Das Foto ist zu groß (max. 8 MB).", "error"); return; }
       pubBtn.disabled = true;
       var entwurfBtn = document.getElementById("konsole-entwurf");
       if (entwurfBtn) entwurfBtn.disabled = true;
-      status.textContent = fotoFile ? "Foto wird hochgeladen …" : "Wird gespeichert …";
+      setStatusBox(status, fotoFile ? "Foto wird hochgeladen …" : "Wird gespeichert …", "info");
       var fotoPromise;
       if (fotoFile) fotoPromise = uploadPostPhoto(fotoFile);
       else fotoPromise = Promise.resolve(undefined);
@@ -11618,34 +11630,35 @@
           pubBtn.disabled = false;
           var entwurfBtn2 = document.getElementById("konsole-entwurf");
           if (entwurfBtn2) entwurfBtn2.disabled = false;
-          if (res.error) { status.textContent = "Speichern fehlgeschlagen: " + res.error.message; return; }
+          if (res.error) { setStatusBox(status, "Speichern fehlgeschlagen: " + res.error.message, "error"); return; }
           var wasEdit = !!konsoleEditId;
           var pushWanted = document.getElementById("konsole-push").checked;
           var istGeplant = !asDraft && !!(payload.published_at && new Date(payload.published_at) > new Date());
+          var meldung;
           if (asDraft) {
-            status.textContent = "Entwurf gespeichert – er erscheint noch nicht in „Aktuelles“.";
+            meldung = "Entwurf gespeichert – er erscheint noch nicht in „Aktuelles“.";
             logAdmin(wasEdit ? "Beitrag als Entwurf gespeichert" : "Entwurf erstellt", titel);
           } else if (istGeplant) {
-            status.textContent = "Beitrag gespeichert – er geht am " + fmtDateTime(payload.published_at) + " automatisch online.";
-            if (pushWanted && !wasEdit) status.textContent += " Push wird bei geplanten Beiträgen nicht sofort gesendet.";
+            meldung = "Beitrag gespeichert – er geht am " + fmtDateTime(payload.published_at) + " automatisch online.";
+            if (pushWanted && !wasEdit) meldung += " Push wird bei geplanten Beiträgen nicht sofort gesendet.";
             logAdmin(wasEdit ? "Beitrag bearbeitet" : "Beitrag geplant", titel);
           } else {
-            status.textContent = wasEdit ? "Änderungen gespeichert – der Beitrag ist aktualisiert." : "Beitrag veröffentlicht – er steht jetzt in „Aktuelles“.";
+            meldung = wasEdit ? "Änderungen gespeichert – der Beitrag ist aktualisiert." : "Beitrag veröffentlicht – er steht jetzt in „Aktuelles“.";
             logAdmin(wasEdit ? "Beitrag bearbeitet" : "Beitrag veröffentlicht", titel);
             if (!wasEdit && pushWanted) {
               notifyPush({ kind: "beitrag", title: titel });
-              status.textContent = "Beitrag veröffentlicht und Push an alle gesendet.";
+              meldung = "Beitrag veröffentlicht und Push an alle gesendet.";
             }
           }
           resetPostForm();
-          document.getElementById("konsole-beitrag-status").textContent = status.textContent;
+          setStatusBox(document.getElementById("konsole-beitrag-status"), meldung, "ok");
           loadDynamicContent();
         });
       }).catch(function (err) {
         pubBtn.disabled = false;
         var entwurfBtn3 = document.getElementById("konsole-entwurf");
         if (entwurfBtn3) entwurfBtn3.disabled = false;
-        status.textContent = "Foto-Upload fehlgeschlagen: " + (err && err.message ? err.message : err);
+        setStatusBox(status, "Foto-Upload fehlgeschlagen: " + (err && err.message ? err.message : err), "error");
       });
     }
     if (pubBtn) pubBtn.addEventListener("click", function () { savePost(false); });
