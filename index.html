@@ -4313,10 +4313,11 @@
       <p class="created-by">v2.0</p>
     </footer>
   </main>
-  <div id="sign-print" hidden role="dialog" aria-label="T\u00fcrzettel drucken">
+  <div id="sign-print" hidden role="dialog" aria-label="Türzettel drucken">
     <div class="sign-print-bar">
-      <button type="button" class="btn" id="sign-print-do">Drucken / Als PDF speichern</button>
-      <button type="button" class="btn ghost" id="sign-print-close">Schlie\u00dfen</button>
+      <button type="button" class="btn" id="sign-print-pdf">Als PDF speichern / teilen</button>
+      <button type="button" class="btn ghost" id="sign-print-do">Drucken</button>
+      <button type="button" class="btn ghost" id="sign-print-close">Schließen</button>
     </div>
     <div id="sign-print-body"></div>
   </div>
@@ -10550,9 +10551,12 @@
     if (key === tomorrow) return "morgen";
     return "am " + fmtDate(key);
   }
+  var signData = { names: [], word: "" };
   function printDoorSigns(names) {
     if (!names.length) return;
     var word = abwDayWord();
+    signData.names = names.slice();
+    signData.word = word;
     var overlay = document.getElementById("sign-print");
     var body = document.getElementById("sign-print-body");
     if (!overlay || !body) return;
@@ -10562,10 +10566,83 @@
     overlay.hidden = false;
     overlay.scrollTop = 0;
   }
+  function pdfEsc(t) {
+    var out = "";
+    for (var i = 0; i < t.length; i++) {
+      var c = t.charCodeAt(i);
+      if (c === 40 || c === 41 || c === 92) out += "\\" + t.charAt(i);
+      else if (c < 32 || c > 126) { var o = c.toString(8); while (o.length < 3) o = "0" + o; out += "\\" + o; }
+      else out += t.charAt(i);
+    }
+    return out;
+  }
+  function pdfTextWidth(t, size) {
+    var w = 0;
+    for (var i = 0; i < t.length; i++) {
+      var ch = t.charAt(i);
+      var f = ch === " " ? 0.30 : (/[A-ZÄÖÜ]/.test(ch) ? 0.72 : 0.56);
+      w += f * size;
+    }
+    return w;
+  }
+  function buildDoorSignPdf(names, word) {
+    var W = 842, H = 595;
+    var streams = names.map(function (n) {
+      var lines = [
+        { t: n, s: 60, y: 350 },
+        { t: "ist " + word, s: 52, y: 262 },
+        { t: "nicht im Haus", s: 52, y: 178 }
+      ];
+      var stream = "";
+      lines.forEach(function (L) {
+        var size = L.s;
+        var w = pdfTextWidth(L.t, size);
+        if (w > 780) { size = Math.floor(size * 780 / w); w = pdfTextWidth(L.t, size); }
+        var x = Math.round((W - w) / 2);
+        stream += "BT /F1 " + size + " Tf 1 0 0 1 " + x + " " + L.y + " Tm (" + pdfEsc(L.t) + ") Tj ET\n";
+      });
+      return stream;
+    });
+    var pageNums = [], contNums = [], next = 4;
+    streams.forEach(function () { pageNums.push(next); contNums.push(next + 1); next += 2; });
+    var objs = [];
+    objs[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+    objs[2] = "<< /Type /Pages /Kids [" + pageNums.map(function (n) { return n + " 0 R"; }).join(" ") + "] /Count " + pageNums.length + " >>";
+    objs[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+    streams.forEach(function (stream, i) {
+      objs[pageNums[i]] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + W + " " + H + "] /Resources << /Font << /F1 3 0 R >> >> /Contents " + contNums[i] + " 0 R >>";
+      objs[contNums[i]] = "<< /Length " + stream.length + " >>\nstream\n" + stream + "endstream";
+    });
+    var pdf = "%PDF-1.4\n";
+    var offsets = [0];
+    for (var i = 1; i < objs.length; i++) { offsets[i] = pdf.length; pdf += i + " 0 obj\n" + objs[i] + "\nendobj\n"; }
+    var xrefPos = pdf.length;
+    pdf += "xref\n0 " + objs.length + "\n0000000000 65535 f \n";
+    for (var j = 1; j < objs.length; j++) { var off = String(offsets[j]); while (off.length < 10) off = "0" + off; pdf += off + " 00000 n \n"; }
+    pdf += "trailer\n<< /Size " + objs.length + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF";
+    var bytes = new Uint8Array(pdf.length);
+    for (var k = 0; k < pdf.length; k++) bytes[k] = pdf.charCodeAt(k) & 0xff;
+    return new Blob([bytes], { type: "application/pdf" });
+  }
   (function signPrintInit() {
     var overlay = document.getElementById("sign-print");
     if (!overlay) return;
     document.getElementById("sign-print-do").addEventListener("click", function () { window.print(); });
+    document.getElementById("sign-print-pdf").addEventListener("click", function () {
+      if (!signData.names.length) return;
+      var blob = buildDoorSignPdf(signData.names, signData.word);
+      var file = null;
+      try { file = new File([blob], "Tuerzettel.pdf", { type: "application/pdf" }); } catch (e) { file = null; }
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: "T\u00fcrzettel" }).catch(function () {});
+      } else {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = "Tuerzettel.pdf";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      }
+    });
     document.getElementById("sign-print-close").addEventListener("click", function () { overlay.hidden = true; });
   })();
   function renderAbwZettel() {
