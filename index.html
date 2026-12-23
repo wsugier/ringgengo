@@ -3163,7 +3163,7 @@
                 <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16c.6-1.2 1.4-1.8 2.5-1.8s1.9.6 2.5 1.8"/><path d="M14 9h5M14 13h5"/></svg></span>
                 <span class="tile-open-text">
                   <b>Codes ausstellen</b>
-                  <span class="tile-badge">Persönlichen Einmalcode für einen Patienten oder Mitarbeiter erstellen – an den Nachnamen gebunden.</span>
+                  <span class="tile-badge">Persönlichen Einmalcode für einen Patienten oder Mitarbeiter erstellen – an Nachnamen und Briefkastennummer gebunden.</span>
                 </span>
                 <span class="chev" aria-hidden="true">›</span>
               </button>
@@ -3402,11 +3402,13 @@
         <button type="button" class="back-btn" data-konsole-back aria-label="Zurück zur Admin-Konsole">← Admin-Konsole</button>
         <section class="card konsole-box" aria-label="Codes ausstellen">
           <h3 class="konsole-head"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16c.6-1.2 1.4-1.8 2.5-1.8s1.9.6 2.5 1.8"/><path d="M14 9h5M14 13h5"/></svg></span>Codes ausstellen</h3>
-          <p class="view-sub">Erstelle einen persönlichen Einmalcode für genau eine Person. Der Code ist an den Nachnamen gebunden: Registrieren kann sich damit nur, wer genau diesen Nachnamen angibt (Schreibvarianten wie Müller/Mueller sind okay). So bleibt jedes Konto einer echten Person zugeordnet.</p>
+          <p class="view-sub">Erstelle einen persönlichen Einmalcode für genau eine Person. Der Code ist an Nachnamen und Briefkastennummer gebunden: Registrieren kann sich damit nur, wer genau diesen Nachnamen und diese Nummer angibt (Schreibvarianten wie Müller/Mueller sind okay). So bleibt jedes Konto einer echten Person zugeordnet.</p>
           <label for="aus-surname">Nachname (wie in den Aufnahmeunterlagen)</label>
           <input type="text" id="aus-surname" placeholder="z. B. Sugier" autocomplete="off">
           <label for="aus-firstname">Vorname (optional, steht mit auf der Karte)</label>
           <input type="text" id="aus-firstname" placeholder="z. B. Wojciech" autocomplete="off">
+          <label for="aus-bk">Briefkastennummer (wird mit dem Code verbunden)</label>
+          <input type="text" id="aus-bk" placeholder="z. B. 128" inputmode="numeric" autocomplete="off">
           <label for="aus-kind">Art des Codes</label>
           <select id="aus-kind">
             <option value="patient">Patienten-Code (RG-…)</option>
@@ -10381,13 +10383,13 @@
       var head = el("div", "kl-head");
       head.appendChild(el("b", "", r.code));
       var name = ((r.assigned_firstname || "") + " " + (r.assigned_surname || "")).trim();
-      var txt = name + (r.issued_at ? " · ausgestellt am " + fmtDate(r.issued_at) : "") + (r.active ? "" : " · zurückgenommen");
+      var txt = name + (r.assigned_briefkasten ? " · BK " + r.assigned_briefkasten : "") + (r.issued_at ? " · ausgestellt am " + fmtDate(r.issued_at) : "") + (r.active ? "" : " · zurückgenommen");
       head.appendChild(el("span", "zuordnung-meta", txt));
       li.appendChild(head);
       var acts = el("div", "konsole-actions");
       var bPrint = el("button", "btn ghost", "Karte drucken");
       bPrint.type = "button";
-      bPrint.addEventListener("click", function () { printInviteCard(r.code, r.assigned_surname, r.assigned_firstname); });
+      bPrint.addEventListener("click", function () { printInviteCard(r.code, r.assigned_surname, r.assigned_firstname, r.assigned_briefkasten); });
       acts.appendChild(bPrint);
       var bFix = el("button", "btn ghost", "Name korrigieren");
       bFix.type = "button";
@@ -10396,7 +10398,9 @@
         if (sn === null) return;
         var fn = window.prompt("Vorname (optional):", r.assigned_firstname || "");
         if (fn === null) return;
-        client.rpc("admin_fix_invite", { p_code: r.code, p_surname: sn, p_firstname: fn }).then(function (res) {
+        var bk2 = window.prompt("Briefkastennummer:", r.assigned_briefkasten || "");
+        if (bk2 === null) return;
+        client.rpc("admin_fix_invite", { p_code: r.code, p_surname: sn, p_firstname: fn, p_briefkasten: bk2 }).then(function (res) {
           if (res.error) { window.alert("Korrigieren hat nicht geklappt: " + res.error.message); return; }
           loadIssuedInvites();
         }).catch(function () {});
@@ -10432,7 +10436,7 @@
       renderIssued();
     }).catch(function () {});
   }
-  function printInviteCard(code, surname, firstname) {
+  function printInviteCard(code, surname, firstname, bk) {
     var name = ((firstname || "") + " " + (surname || "")).trim();
     var html = "<div class='doc-sheet'><div class='doc-card'>"
       + "<div class='brand'>Ringgen<span>GO!</span></div>"
@@ -10440,10 +10444,11 @@
       + "<div>Dein persönlicher Einmalcode:</div>"
       + "<div class='code'>" + abwEsc(code) + "</div>"
       + (name ? "<div>Ausgestellt für: <span class='name'>" + abwEsc(name) + "</span></div>" : "")
+      + (bk ? "<div>Briefkastennummer: <span class='name'>" + abwEsc(bk) + "</span></div>" : "")
       + "<ol><li>www.ringgengo.de auf dem Handy öffnen</li><li>„Registrieren“ wählen</li><li>Code, deinen Namen, deine Briefkastennummer, E-Mail und ein Passwort eingeben</li></ol>"
       + "<div class='foot'>Der Code ist nur für dich bestimmt und kann nur einmal verwendet werden. Bitte nicht weitergeben.</div>"
       + "</div></div>";
-    openDocPrint(html, function () { return buildInvitePdf(code, surname, firstname); }, "Einmalcode-Karte.pdf");
+    openDocPrint(html, function () { return buildInvitePdf(code, surname, firstname, bk); }, "Einmalcode-Karte.pdf");
   }
   (function ausInit() {
     var create = document.getElementById("aus-create");
@@ -10452,15 +10457,17 @@
       var st = document.getElementById("aus-status");
       var surname = document.getElementById("aus-surname").value.trim();
       var firstname = document.getElementById("aus-firstname").value.trim();
+      var bk = document.getElementById("aus-bk").value.trim();
       var kind = document.getElementById("aus-kind").value;
       if (!surname) { setStatusBox(st, "Bitte den Nachnamen eintragen.", "error"); return; }
+      if (kind !== "admin" && !bk) { setStatusBox(st, "Bitte die Briefkastennummer eintragen – der Code wird damit verbunden.", "error"); return; }
       setBusy(create, true, "Code wird erstellt …", "Code erstellen");
-      client.rpc("admin_issue_invite", { p_surname: surname, p_firstname: firstname, p_kind: kind }).then(function (res) {
+      client.rpc("admin_issue_invite", { p_surname: surname, p_firstname: firstname, p_kind: kind, p_briefkasten: bk || null }).then(function (res) {
         setBusy(create, false, "", "Code erstellen");
         if (res.error) { setStatusBox(st, "Das hat nicht geklappt: " + res.error.message, "error"); return; }
-        ausLast = { code: res.data, surname: surname, firstname: firstname };
+        ausLast = { code: res.data, surname: surname, firstname: firstname, bk: bk };
         document.getElementById("aus-result-code").textContent = res.data;
-        document.getElementById("aus-result-name").textContent = "Ausgestellt für: " + ((firstname + " " + surname).trim());
+        document.getElementById("aus-result-name").textContent = "Ausgestellt für: " + ((firstname + " " + surname).trim()) + (bk ? " · BK " + bk : "");
         document.getElementById("aus-result").hidden = false;
         setStatusBox(st, "Code erstellt.", "ok");
         loadIssuedInvites();
@@ -10470,12 +10477,13 @@
       });
     });
     var printBtn = document.getElementById("aus-print");
-    if (printBtn) printBtn.addEventListener("click", function () { if (ausLast) printInviteCard(ausLast.code, ausLast.surname, ausLast.firstname); });
+    if (printBtn) printBtn.addEventListener("click", function () { if (ausLast) printInviteCard(ausLast.code, ausLast.surname, ausLast.firstname, ausLast.bk); });
     var nextBtn = document.getElementById("aus-next");
     if (nextBtn) nextBtn.addEventListener("click", function () {
       document.getElementById("aus-result").hidden = true;
       document.getElementById("aus-surname").value = "";
       document.getElementById("aus-firstname").value = "";
+      document.getElementById("aus-bk").value = "";
       document.getElementById("aus-surname").focus();
     });
     var refresh = document.getElementById("aus-refresh");
@@ -10690,7 +10698,7 @@
     }
     return pdfAssemble(streams, W, H);
   }
-  function buildInvitePdf(code, surname, firstname) {
+  function buildInvitePdf(code, surname, firstname, bk) {
     var name = ((firstname || "") + " " + (surname || "")).trim();
     var W = 595, H = 842;
     var x0 = 175, wCard = 245, top = 770;
@@ -10703,6 +10711,7 @@
     st += pdfLine("F1", 24, Math.round(x0 + (wCard - pdfTextWidth(code, 24)) / 2), top - 126, code, "0.07 0.13 0.25 rg");
     var y = top - 165;
     if (name) { st += pdfLine("F2", 12, x, y, "Ausgestellt für: " + name, "0.07 0.13 0.25 rg"); y -= 24; }
+    if (bk) { st += pdfLine("F2", 12, x, y, "Briefkastennummer: " + bk, "0.07 0.13 0.25 rg"); y -= 24; }
     ["1. www.ringgengo.de auf dem Handy öffnen", "2. „Registrieren“ wählen", "3. Code, deinen Namen,", "    deine Briefkastennummer, E-Mail", "    und ein Passwort eingeben"].forEach(function (t2) {
       st += pdfLine("F2", 11, x, y, t2, "0.07 0.13 0.25 rg"); y -= 16;
     });
@@ -13273,7 +13282,12 @@
     /* Namensbindung: Ist der Code auf einen Nachnamen ausgestellt, muss
        der eingegebene Name dazu passen (Vorab-Pruefung; schlaegt sie fehl
        oder ist sie nicht erreichbar, laeuft die Registrierung wie bisher). */
-    client.rpc("check_invite_binding", { p_code: inviteCode, p_fullname: name }).then(function (res) {
+    client.rpc("check_invite_binding", { p_code: inviteCode, p_fullname: name, p_briefkasten: briefkastennummer }).then(function (res) {
+      if (res && !res.error && res.data === "bk_mismatch") {
+        setBusy(button, false, "", "Registrieren und anmelden");
+        authStatus("Diese Briefkastennummer passt nicht zu dem Einladungscode. Bitte prüfe die Nummer auf deiner Code-Karte – oder wende dich an die Klinik, falls der Code falsch ausgestellt wurde.", "error");
+        return;
+      }
       if (res && !res.error && res.data === "mismatch") {
         setBusy(button, false, "", "Registrieren und anmelden");
         authStatus("Dieser Einladungscode ist auf einen anderen Nachnamen ausgestellt. Bitte prüfe, ob du deinen Namen richtig geschrieben hast – oder wende dich an die Klinik, falls der Code falsch ausgestellt wurde.", "error");
