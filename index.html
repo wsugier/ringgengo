@@ -1763,7 +1763,7 @@
   .postfach-vorschlag small{display:block;color:var(--dim);font-size:14px;line-height:1.35}
   .postfach-vorschlag-empty{padding:12px 14px;color:var(--dim);margin:0}
   .tab-btn .tab-label .nowrap{white-space:nowrap;font-size:10px;letter-spacing:-.02em}
-.post-photo{width:100%;border-radius:12px;display:block;margin:0 0 10px}
+.post-photo{width:100%;border-radius:12px;display:block;margin:0 0 10px;background:rgba(127,160,220,.14)}
 .zuordnung-meta{font-size:13px;color:#5a6478}
 
   /* v96: Admin-Konsole wie „Mein RinggenGO!" (Kachel-Stil, Serifen-Titel) */
@@ -10378,7 +10378,9 @@
           img.className = "post-photo";
           img.src = post.image_url;
           img.alt = "";
-          img.loading = "lazy";
+          img.loading = "eager";
+          img.decoding = "async";
+          img.onerror = function () { img.style.display = "none"; };
           card.appendChild(img);
         }
         card.appendChild(el("h3", "", post.title));
