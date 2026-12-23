@@ -4188,7 +4188,7 @@
         <p>Für all das genügt eine E-Mail an <a href="mailto:datenschutz@ringgengo.de">datenschutz@ringgengo.de</a>. Wenn du der Meinung bist, dass mit deinen Daten nicht korrekt umgegangen wird, hast du außerdem das Recht, dich bei der zuständigen Datenschutz-Aufsichtsbehörde zu beschweren (in Baden-Württemberg: Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit).</p>
 
         <h4>10. Sicherheit</h4>
-        <p>RinggenGO! ist ein geschlossener Bereich: Zugang nur mit persönlichem Einmalcode und Anmeldung, Datenübertragung verschlüsselt (HTTPS), Passwörter nur als Hash, Server in der EU (Frankfurt). Die Daten liegen bei Supabase; auch die gespeicherte Fassung ist verschlüsselt. Die Betreiber-Zugänge zu Supabase und GitHub sind zusätzlich mit einer Zwei-Faktor-Authentifizierung gesichert. Die Authenticator-App läuft auf einem separaten, nur dafür genutzten Gerät. Nachrichten im Postfach sind Ende-zu-Ende verschlüsselt – lesen können sie nur Absender und Empfänger. Bitte gib deine Zugangsdaten und deinen Code nicht an andere weiter und melde dich ab, wenn du ein fremdes Gerät benutzt hast. Wenn dir etwas auffällt (zum Beispiel ein fremder Zugriff), melde dich bitte sofort unter <a href="mailto:info@ringgengo.de">info@ringgengo.de</a>.</p>
+        <p>RinggenGO! ist ein geschlossener Bereich: Zugang nur mit persönlichem Einmalcode und Anmeldung, Datenübertragung verschlüsselt (HTTPS), Passwörter nur als Hash, Server in der EU (Frankfurt). Die Daten liegen bei Supabase; auch die gespeicherte Fassung ist verschlüsselt. Die Betreiber-Zugänge zu Supabase und GitHub sind zusätzlich mit einer Zwei-Faktor-Authentifizierung gesichert. Die Authenticator-App läuft auf einem separaten, nur dafür genutzten Gerät. Nachrichten im Postfach sind Ende-zu-Ende verschlüsselt – lesen können sie nur Absender und Empfänger. Dein Konto kann auf höchstens zwei Geräten gleichzeitig angemeldet sein; meldet sich ein drittes Gerät an, wird das älteste automatisch abgemeldet. So bleiben deine Zugangsdaten geschützt, selbst wenn sie weitergegeben würden. Bitte gib deine Zugangsdaten und deinen Code nicht an andere weiter und melde dich ab, wenn du ein fremdes Gerät benutzt hast. Wenn dir etwas auffällt (zum Beispiel ein fremder Zugriff), melde dich bitte sofort unter <a href="mailto:info@ringgengo.de">info@ringgengo.de</a>.</p>
 
         <p class="privacy-contact"><a class="btn ghost small-btn" href="mailto:datenschutz@ringgengo.de?subject=RinggenGO!%3A%20Frage%20zum%20Datenschutz">Frage zum Datenschutz per E-Mail</a></p>
         </div>
@@ -11620,6 +11620,66 @@
     if (btn) btn.addEventListener("click", function () { setAktuellesMuted(!aktuellesMuted); });
     refreshAktMuteBtn();
   })();
+  /* Geraete-Limit: max. 2 angemeldete Geraete pro Konto (Schutz gegen
+     Weitergabe der Zugangsdaten). Fehlertolerant: ohne die Tabelle
+     user_devices passiert einfach nichts. */
+  var explicitLoginFlag = false;
+  var deviceKickNotice = false;
+  var deviceCheckDone = false;
+  function rgDeviceId() {
+    try {
+      var id = localStorage.getItem("rg-device-id");
+      if (!id) {
+        id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+          : "d-" + Date.now() + "-" + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+        localStorage.setItem("rg-device-id", id);
+      }
+      return id;
+    } catch (e) { return null; }
+  }
+  function kickThisDevice() {
+    deviceKickNotice = true;
+    try { client.auth.signOut(); } catch (e) {}
+  }
+  function registerDevice() {
+    if (deviceCheckDone || !client || !currentUser) return;
+    deviceCheckDone = true;
+    var mode = explicitLoginFlag ? "login" : "session";
+    explicitLoginFlag = false;
+    var did = rgDeviceId();
+    if (!did) return;
+    var uid = currentUser.id;
+    function proceed() {
+      var label = "";
+      try { label = (navigator.userAgent || "").slice(0, 120); } catch (e) {}
+      client.from("user_devices")
+        .upsert({ user_id: uid, device_id: did, label: label, active: true, last_seen: new Date().toISOString() }, { onConflict: "user_id,device_id" })
+        .then(function () {
+          return client.from("user_devices").select("device_id, active, last_seen").eq("user_id", uid).eq("active", true).order("last_seen", { ascending: false });
+        })
+        .then(function (r) {
+          var rows = (r && r.data) || [];
+          if (rows.length <= 2) return;
+          var extra = rows.slice(2);
+          var selfKicked = extra.some(function (x) { return x.device_id === did; });
+          var jobs = extra.map(function (x) {
+            return client.from("user_devices").update({ active: false }).eq("user_id", uid).eq("device_id", x.device_id);
+          });
+          Promise.all(jobs).then(function () { if (selfKicked) kickThisDevice(); }).catch(function () {});
+        })
+        .catch(function () {});
+    }
+    if (mode === "session") {
+      client.from("user_devices").select("active").eq("user_id", uid).eq("device_id", did).maybeSingle()
+        .then(function (r) {
+          if (r && r.data && r.data.active === false) { kickThisDevice(); return; }
+          proceed();
+        })
+        .catch(function () {});
+    } else {
+      proceed();
+    }
+  }
   var chatPendingImage = null;
   function compressChatImage(file) {
     return new Promise(function (resolve, reject) {
@@ -12383,6 +12443,7 @@
 
   function showLoggedOut() {
     recoveryMode = false;
+    if (deviceKickNotice) { deviceKickNotice = false; deviceCheckDone = false; setTimeout(function () { authStatus("Du wurdest auf diesem Gerät abgemeldet, weil dein Konto auf mehr als zwei Geräten angemeldet war. Pro Konto sind höchstens zwei Geräte erlaubt.", "info"); }, 60); }
     showAuthTab("login");
     var wasLoggedIn = !!currentUser;
     currentUser = null;
@@ -12416,6 +12477,7 @@
     currentUser = user;
     currentRole = roleOf(user);
     rebindPushSubscription();
+    registerDevice();
     if (!sameUser) { chatMuteLoaded = false; loadChatMute(); aktuellesMuteLoaded = false; loadAktuellesMute(); }
     updateKonsoleTile();
     renderKonto();
@@ -12610,6 +12672,7 @@
         return;
       }
       if (recoveryMode && event !== "SIGNED_OUT") { showResetForm(); return; }
+      if (event === "SIGNED_IN") explicitLoginFlag = true;
       if (session && session.user) showLoggedIn(session.user);
       else if (event === "SIGNED_OUT" || (event === "INITIAL_SESSION" && !recoveryLinkError)) showLoggedOut();
     });
