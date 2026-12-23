@@ -4423,7 +4423,7 @@
       Kontakt: <a href="mailto:info@ringgengo.de">info@ringgengo.de</a>
       <p class="created-by">Created by Wojciech Sugier</p>
       <p class="created-by">© 2026 Voitech Online. Alle Rechte vorbehalten.</p>
-      <p class="created-by">Version 1.2.1</p>
+      <p class="created-by">Version 1.2.2</p>
     </footer>
   </main>
   <div id="sign-print" hidden role="dialog" aria-label="Türzettel drucken">
@@ -4507,7 +4507,7 @@
   "use strict";
 
   var SUPABASE_URL = "https://btygsgqsfcpdjjskhnas.supabase.co";
-  var APP_VERSION = "1.2.1"; /* Bei jedem Sammel-Upload mit Fusszeile + SW-Cache anheben */
+  var APP_VERSION = "1.2.2"; /* Bei jedem Sammel-Upload mit Fusszeile + SW-Cache anheben */
   var VAPID_PUBLIC_KEY = "BLRiYuQ7eXJuTjOT0pZ24EtQThmaOeyrMqQB4KCOSEgWmqc6d85AEp5kiiyPNUo9nEKaUz3GfhJoeY0wCtoclWs";
   var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ0eWdzZ3FzZmNwZGpqc2tobmFzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNTk1OTUsImV4cCI6MjExMjgzNTU5NX0.AW3WgLUh8H3Jw8PRu_3-7NriOoxCD5oPKUr-hoQ9PNQ";
   var WEEKDAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
@@ -9081,9 +9081,33 @@
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) { rgVerstecktSeit = Date.now(); return; }
     if (rgVerstecktSeit && Date.now() - rgVerstecktSeit >= 60000) location.reload();
+    checkAppVersion();
     rgVerstecktSeit = null;
   });
   window.addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });
+  /* Versions-Wache: holt eine winzige Datei vom Server (immer frisch, nie
+     aus dem Zwischenspeicher). Steht dort eine andere Version als die
+     laufende, laedt die App genau einmal neu – so kommen neue Versionen
+     auch dann an, wenn das Geraet die Seite nur aus dem Speicher holt
+     und eine normale Aktualisierung auslaesst. */
+  function checkAppVersion() {
+    if (!window.fetch) return;
+    fetch("version.json?ts=" + Date.now(), { cache: "no-store" }).then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (data) {
+      if (!data || !data.version || data.version === APP_VERSION) return;
+      var key = "rg-update-" + data.version;
+      try { if (window.sessionStorage.getItem(key)) return; window.sessionStorage.setItem(key, "1"); } catch (e) {}
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistration) {
+        navigator.serviceWorker.getRegistration().then(function (reg) { if (reg) reg.update().catch(function () {}); }).catch(function () {});
+      }
+      setTimeout(function () { location.reload(); }, 500);
+    }).catch(function () {});
+  }
+  setTimeout(checkAppVersion, 3000);
+  /* Dem Geraet sagen: App-Daten bitte nicht von selbst loeschen –
+     sonst kann das System die gespeicherte Anmeldung mit wegwerfen. */
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
   /* Rote Zahl am Chat-Icon: ungelesene Chat-Nachrichten (Echtzeit) */
   var chatUnread = 0;
   function chatSeenKey() { return "ringgengo-chat-seen-" + (currentUser ? currentUser.id : ""); }
@@ -13646,15 +13670,34 @@
         window.sessionStorage.removeItem("rg-ephemeral");
       }
     } catch (e) {}
-    client.auth.signInWithPassword({ email: email, password: password }).then(function (result) {
-      setBusy(button, false, "", "Anmelden");
-      if (result.error) { authStatus(germanError(result.error), "error"); return; }
-      e2eeOnLogin(password);
-      document.getElementById("login-password").value = "";
-    }).catch(function (error) {
-      setBusy(button, false, "", "Anmelden");
-      authStatus(germanError(error), "error");
-    });
+    var tryLogin = function (zweiterVersuch) {
+      client.auth.signInWithPassword({ email: email, password: password }).then(function (result) {
+        if (result.error) {
+          var m1 = String(result.error.message || "").toLowerCase();
+          if (!zweiterVersuch && (m1.indexOf("failed to fetch") !== -1 || m1.indexOf("network") !== -1 || m1.indexOf("load failed") !== -1)) {
+            authStatus("Die Verbindung wackelt – ich versuche es noch einmal \u2026", "info");
+            setTimeout(function () { tryLogin(true); }, 1500);
+            return;
+          }
+          setBusy(button, false, "", "Anmelden");
+          authStatus(germanError(result.error), "error");
+          return;
+        }
+        setBusy(button, false, "", "Anmelden");
+        e2eeOnLogin(password);
+        document.getElementById("login-password").value = "";
+      }).catch(function (error) {
+        var m2 = String((error && error.message) || "").toLowerCase();
+        if (!zweiterVersuch && (m2.indexOf("failed to fetch") !== -1 || m2.indexOf("network") !== -1 || m2.indexOf("load failed") !== -1)) {
+          authStatus("Die Verbindung wackelt – ich versuche es noch einmal \u2026", "info");
+          setTimeout(function () { tryLogin(true); }, 1500);
+          return;
+        }
+        setBusy(button, false, "", "Anmelden");
+        authStatus(germanError(error), "error");
+      });
+    };
+    tryLogin(false);
   });
 
   registerForm.addEventListener("submit", function (event) {
