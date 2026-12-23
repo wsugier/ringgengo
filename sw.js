@@ -1,6 +1,6 @@
 /* RinggenGO! Service Worker: macht die App installierbar und zeigt Push-Meldungen.
    Strategie: Seite immer frisch vom Netz (network-first), Bilder/Symbole aus dem Cache. */
-var CACHE = "ringgengo-1.0";
+var CACHE = "ringgengo-1.0.1";
 var CORE = ["/", "/manifest.webmanifest", "/assets/icon-192.png", "/assets/icon-512.png", "/assets/apple-touch-icon.png", "/assets/training/bad-01.jpg", "/assets/training/bad-02.jpg", "/assets/training/bad-03.jpg", "/assets/training/bad-04.jpg", "/assets/training/bad-05.jpg", "/assets/training/bad-06.jpg", "/assets/training/bad-07.jpg", "/assets/training/bad-08.jpg", "/assets/training/bad-09.jpg", "/assets/training/bad-10.jpg", "/assets/training/bad-11.jpg", "/assets/training/bad-12.jpg", "/assets/training/bad-13.jpg", "/assets/training/bad-14.jpg", "/assets/training/bad-15.jpg", "/assets/training/good-01.jpg", "/assets/training/good-02.jpg", "/assets/training/good-03.jpg", "/assets/training/good-04.jpg", "/assets/training/good-05.jpg", "/assets/training/good-06.jpg", "/assets/training/good-07.jpg", "/assets/training/good-08.jpg", "/assets/training/good-09.jpg", "/assets/training/good-10.jpg", "/assets/training/good-11.jpg", "/assets/training/good-12.jpg", "/assets/training/good-13.jpg", "/assets/training/good-14.jpg", "/assets/training/good-15.jpg"];
 
 self.addEventListener("install", function (event) {
@@ -17,7 +17,21 @@ self.addEventListener("fetch", function (event) {
   var req = event.request;
   if (req.method !== "GET") return;
   var url = new URL(req.url);
-  if (url.origin !== self.location.origin) return; /* Supabase & Co. immer direkt */
+  if (url.origin !== self.location.origin) {
+    /* Beitrags-Bilder aus dem Supabase-Speicher: aus dem Zwischenspeicher
+       zeigen und im Hintergrund erneuern (wie bei eigenen Dateien) - so
+       sind sie ab dem zweiten Start sofort da und haengen nicht am Netz. */
+    if (url.pathname.indexOf("/storage/v1/object/public/post-images/") === 0) {
+      event.respondWith(caches.match(req).then(function (hit) {
+        var net = fetch(req).then(function (res) {
+          if (res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (cache) { cache.put(req, copy); }); }
+          return res;
+        }).catch(function () { return hit; });
+        return hit || net;
+      }));
+    }
+    return;
+  }
   if (req.mode === "navigate" || url.pathname === "/" || url.pathname.endsWith("index.html")) {
     event.respondWith(fetch(req).then(function (res) {
       var copy = res.clone();
