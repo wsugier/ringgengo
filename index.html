@@ -1124,6 +1124,10 @@
     text-decoration:none;opacity:.8;
   }
   .msg-report-icon:hover,.msg-report-icon:focus-visible{opacity:1;background:rgba(198,40,40,.12)}
+  .bubble.has-del-x{padding-right:22px}
+  .msg-del-x{position:absolute;top:0;right:0;width:24px;height:24px;border:0;background:transparent;color:#d92d20;font-size:17px;font-weight:800;line-height:1;display:grid;place-items:center;cursor:pointer;z-index:3;padding:0}
+  .msg-del-x:hover,.msg-del-x:focus-visible{background:rgba(217,45,32,.14);border-radius:50%}
+  .msg.admin .msg-del-x{color:#ff8a80}
   .msg.admin .msg-report-icon{color:#FFC400}
   .msg.admin .msg-report-icon:hover{background:rgba(255,255,255,.18)}
   html[data-theme="dark"] .bubble{background:#2a313b;color:#f2f2f2}
@@ -11929,6 +11933,23 @@
                 });
             });
             bubble.appendChild(confirmBox);
+          }
+          if (isAdmin() && !m.deleted_by_admin && m.id !== null && m.id !== undefined) {
+            bubble.classList.add("has-del-x");
+            var delX = el("button", "msg-del-x", "\u00d7");
+            delX.type = "button";
+            delX.title = "Nachricht l\u00f6schen (Moderation)";
+            delX.setAttribute("aria-label", "Nachricht als Moderator l\u00f6schen");
+            delX.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+            delX.addEventListener("click", function (e) {
+              e.stopPropagation();
+              if (!window.confirm("Diese Nachricht als Moderator/Admin l\u00f6schen?")) return;
+              client.from("chat_messages").update({ deleted_by_admin: true, body: "" }).eq("id", m.id).then(function (res) {
+                if (res.error) { chatStatus("L\u00f6schen fehlgeschlagen: " + res.error.message, "error"); return; }
+                loadChat();
+              });
+            });
+            bubble.appendChild(delX);
           }
           if (!m.deleted_by_admin) {
             (function () {
