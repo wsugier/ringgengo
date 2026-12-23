@@ -19,14 +19,14 @@
   /* ===== RinggenGO! Designsystem – 1:1 wie in der App (Space patienten-app-prototyp) =====
      Farbwelt nach dem Klinik-Schild: kräftiges Orange, Dunkelblau, Gelb als
      sparsames Highlight, Weiß als helle Fläche auf warmem Cremeweiß.
-     --accent ist das tiefere Orange für Buttons mit weißer Schrift (Kontrast ca. 5:1);
+     --accent ist das tiefere Orange für Buttons mit dunkler Schrift;
      --accent-bright ist das leuchtende Schild-Orange für große Flächen. */
   :root{
     color-scheme:light;
     --bg:#ffffff; --surface:#ffffff; --surface-alt:#eef3f9;
     --text:#1b2a3d; --dim:#5d6b7a; --border:#dde3ec;
     --accent:#f07d1a; --accent-bright:#f07d1a;
-    --on-accent:#ffffff; --on-accent-bright:#221503;
+    --on-accent:#221503; --on-accent-bright:#221503;
     --heading:#1f4e9c; --highlight:#ffc400; --info:#1f4e9c;
     --warn-bg:#fdf0d5; --warn-text:#7c4a03; --warn-border:#e5c26b;
     --danger:#b5442a; --green:#2e7d32;
@@ -1957,6 +1957,19 @@
     }
     .tab-btn { transition: color .18s ease, background-color .18s ease, opacity .18s ease; }
   }
+
+  /* ===== FARBEN 1.2 – einheitlich dunkle Schrift/Symbole auf Metall =====
+     Regel wie in der Design-Demo entschieden: Auf Metallorange immer
+     Dunkelbraun (#221503), auf Stahlblau immer dunkles Marineblau
+     (#081527) – in Hell und Dunkel gleich, nie Weiss auf Metall.
+     Der Hellmodus nutzt dafuer oben --on-accent:#221503; dieser Block
+     deckt die fest verdrahteten Stellen ab. Zum Rueckbau Block loeschen
+     und --on-accent im :root wieder auf #ffffff setzen. */
+  .adaption-num{color:#081527}
+  .building-list-nr{color:#081527}
+  .building-list-btn[aria-pressed="true"] .building-list-nr{color:#081527}
+  .chat-room.room-allgemein.active{color:#081527}
+  .chat-room.room-freizeit.active{color:#221503}
 </style>
 </head>
 <body>
@@ -4409,7 +4422,7 @@
       Kontakt: <a href="mailto:info@ringgengo.de">info@ringgengo.de</a>
       <p class="created-by">Created by Wojciech Sugier</p>
       <p class="created-by">© 2026 Voitech Online. Alle Rechte vorbehalten.</p>
-      <p class="created-by">Version 1.1.0</p>
+      <p class="created-by">Version 1.2.0</p>
     </footer>
   </main>
   <div id="sign-print" hidden role="dialog" aria-label="Türzettel drucken">
@@ -4493,7 +4506,7 @@
   "use strict";
 
   var SUPABASE_URL = "https://btygsgqsfcpdjjskhnas.supabase.co";
-  var APP_VERSION = "1.1.0"; /* Bei jedem Sammel-Upload mit Fusszeile + SW-Cache anheben */
+  var APP_VERSION = "1.2.0"; /* Bei jedem Sammel-Upload mit Fusszeile + SW-Cache anheben */
   var VAPID_PUBLIC_KEY = "BLRiYuQ7eXJuTjOT0pZ24EtQThmaOeyrMqQB4KCOSEgWmqc6d85AEp5kiiyPNUo9nEKaUz3GfhJoeY0wCtoclWs";
   var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ0eWdzZ3FzZmNwZGpqc2tobmFzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNTk1OTUsImV4cCI6MjExMjgzNTU5NX0.AW3WgLUh8H3Jw8PRu_3-7NriOoxCD5oPKUr-hoQ9PNQ";
   var WEEKDAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
