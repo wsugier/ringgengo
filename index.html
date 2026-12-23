@@ -1622,6 +1622,35 @@
   .admin-message.unread{border:2px solid #c62828;background:#fdf3f2}
   html[data-theme="dark"] .admin-message.unread{background:#2c1714}
   /* Reiter im Postfach und Empfänger-Auswahl */
+
+  /* Mein Notfallkoffer */
+  .nk-callgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+  .nk-call{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--surface2,#22314f);border:1px solid var(--border);color:var(--text);text-decoration:none;font-weight:600;font-size:.95rem}
+  .nk-call small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+  .nk-call svg{flex:none}
+  .nk-list{list-style:none;margin:8px 0;padding:0}
+  .nk-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:10px;margin-bottom:6px;background:var(--surface2,#22314f)}
+  .nk-item .nk-grow{flex:1;min-width:0}
+  .nk-item .nk-sub{color:var(--muted);font-size:.85rem}
+  .nk-iconbtn{flex:none;border:1px solid var(--border);background:transparent;color:var(--text);border-radius:8px;padding:6px 9px;cursor:pointer;text-decoration:none;font-size:.9rem}
+  .nk-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .nk-chip{border:1px solid var(--border);background:transparent;color:var(--text);border-radius:999px;padding:6px 11px;cursor:pointer;font-size:.88rem}
+  .nk-chip:active{transform:scale(.97)}
+  .nk-step{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:10px 12px;margin-bottom:6px;border:1px solid var(--border);border-radius:10px;background:var(--surface2,#22314f);color:var(--text);cursor:pointer;font-size:.95rem}
+  .nk-step .nk-box{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--accent,#F07D1A);display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:transparent;margin-top:1px}
+  .nk-step.done{opacity:.65}
+  .nk-step.done .nk-box{background:var(--accent,#F07D1A);color:#fff}
+  .nk-step.done .nk-steptext{text-decoration:line-through}
+  .nk-photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+  .nk-photo{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+  .nk-photo img{width:100%;height:150px;object-fit:cover;display:block}
+  .nk-photo button{position:absolute;top:6px;right:6px;border:none;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;width:28px;height:28px;cursor:pointer;font-size:15px;line-height:1}
+  .nk-statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+  .nk-stat{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--surface2,#22314f)}
+  .nk-stat b{display:block;font-size:1.45rem;color:var(--accent,#F07D1A);line-height:1.1}
+  .nk-stat span{font-size:.86rem;color:var(--text)}
+  .nk-addrow{display:flex;gap:8px;margin-top:8px}
+  .nk-addrow input{flex:1;min-width:0}
   /* Postfach neu: Ordner, Leseansicht, Editor, Sicherheit */
   .pf-security{padding:0;overflow:hidden}
   .pf-security-head{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:10px 12px;text-align:left;color:inherit;cursor:pointer;line-height:1.35}
@@ -2855,7 +2884,7 @@
                 <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M12 11v6M9 14h6"/></svg></span>
                 <span class="tile-open-text">
                   <b>Mein Notfallkoffer</b>
-                  <span class="tile-badge">In Bearbeitung</span>
+                  <span class="tile-badge">Für Momente mit Suchtdruck</span>
                 </span>
                 <span class="chev" aria-hidden="true">›</span>
               </button>
@@ -3623,8 +3652,88 @@
       <!-- Mein Notfallkoffer -->
       <div id="mein-notfallkoffer" hidden>
         <button type="button" class="back-btn" data-mein-back aria-label="Zurück zu Mein RinggenGO!">← Mein RinggenGO!</button>
-        <section class="card" aria-label="Mein Notfallkoffer">
-          <p>in Bearbeitung</p>
+        <p class="view-sub">Dein persönlicher Koffer für Momente mit Suchtdruck: Kontakte, dein Plan und deine Gründe – immer griffbereit. <strong>Nur für dich:</strong> Niemand sonst sieht diese Inhalte, auch keine Admins. Deine Fotos bleiben nur auf diesem Gerät.</p>
+
+        <section class="card" aria-label="Gerade Suchtdruck">
+          <h3>Gerade Suchtdruck?</h3>
+          <p>Atme durch: Suchtdruck ist unangenehm, aber er geht vorbei – meist nach <strong>20 bis 30 Minuten</strong>. Diese Zeit gilt es zu überbrücken. Ruf jemanden an oder arbeite unten deinen Plan Schritt für Schritt ab.</p>
+          <div class="nk-callgrid">
+            <a class="nk-call" href="tel:+497503920162"><span>📞</span><span>Fachklinik Ringgenhof<small>07503 920162</small></span></a>
+            <a class="nk-call" href="tel:+4915118236788"><span>📞</span><span>Diensthabende Person<small>0151 18236788</small></span></a>
+            <a class="nk-call" href="tel:+498001110111"><span>📞</span><span>Telefonseelsorge<small>0800 111 0 111 · kostenlos, Tag und Nacht</small></span></a>
+            <a class="nk-call" href="tel:112"><span>🆘</span><span>Notruf<small>112 · bei akuter Gefahr</small></span></a>
+          </div>
+          <div id="nk-quick-contacts"></div>
+        </section>
+
+        <section class="card" aria-label="Meine Notfall-Kontakte">
+          <h3>Meine Notfall-Kontakte</h3>
+          <p class="small muted">Personen, die du bei Suchtdruck anrufen kannst – zum Beispiel dein Sponsor, Freunde, Familie oder deine Selbsthilfegruppe. Tippe auf eine Nummer, um anzurufen.</p>
+          <ul class="nk-list" id="nk-contacts"></ul>
+          <form id="nk-contact-form" novalidate>
+            <div class="field"><label for="nk-contact-name">Name</label><input id="nk-contact-name" type="text" maxlength="60" placeholder="z. B. Mein Sponsor Thomas"></div>
+            <div class="field"><label for="nk-contact-tel">Telefonnummer</label><input id="nk-contact-tel" type="tel" maxlength="30" placeholder="z. B. 0151 12345678"></div>
+            <button type="submit" class="btn">Kontakt speichern</button>
+          </form>
+        </section>
+
+        <section class="card" aria-label="Mein Plan bei Suchtdruck">
+          <h3>Mein Plan – Schritt für Schritt</h3>
+          <p class="small muted">Wenn der Druck kommt, musst du nicht nachdenken – arbeite einfach die Schritte von oben nach unten ab und hake sie an.</p>
+          <div id="nk-steps"></div>
+          <button type="button" class="btn ghost" id="nk-steps-reset">Schritte zurücksetzen</button>
+        </section>
+
+        <section class="card" aria-label="Was mir hilft">
+          <h3>Was mir hilft</h3>
+          <p class="small muted">Tippe Ideen an, um sie in deinen Koffer zu übernehmen – oder füge eigene hinzu. Im Akutfall zählt alles, was die kritischen Minuten überbrückt.</p>
+          <div id="nk-ideas"></div>
+          <ul class="nk-list" id="nk-strategies"></ul>
+          <form id="nk-strategy-form" novalidate>
+            <div class="nk-addrow"><input id="nk-strategy-input" type="text" maxlength="120" placeholder="Eigene Idee, z. B. Mit dem Hund rausgehen"><button type="submit" class="btn">Hinzufügen</button></div>
+          </form>
+        </section>
+
+        <section class="card" aria-label="Warum ich clean bleibe">
+          <h3>Warum ich clean bleibe</h3>
+          <p class="small muted">Deine Gründe für deine Genesung – schreib sie in ruhigen Momenten auf und lies sie, wenn es schwer wird. Fotos von Menschen und Momenten, für die es sich lohnt, helfen besonders.</p>
+          <ul class="nk-list" id="nk-reasons"></ul>
+          <form id="nk-reason-form" novalidate>
+            <div class="nk-addrow"><input id="nk-reason-input" type="text" maxlength="200" placeholder="Mein Grund, z. B. Für meine Kinder da sein"><button type="submit" class="btn">Hinzufügen</button></div>
+          </form>
+          <div class="nk-photos" id="nk-photos"></div>
+          <label class="btn ghost" for="nk-photo-input" style="display:inline-block;cursor:pointer">Foto hinzufügen</label>
+          <input id="nk-photo-input" type="file" accept="image/*" multiple hidden>
+          <p class="small muted">Fotos werden nur auf diesem Gerät gespeichert (nicht auf dem Server) – höchstens 4 Bilder.</p>
+        </section>
+
+        <section class="card" aria-label="Meine Warnsignale">
+          <h3>Meine Warnsignale</h3>
+          <p class="small muted">Woran merkst du früh, dass es kippen könnte? Wer seine Warnsignale kennt, kann gegensteuern, bevor der Druck groß wird.</p>
+          <div class="nk-chips" id="nk-signal-ideas"></div>
+          <ul class="nk-list" id="nk-signals"></ul>
+          <form id="nk-signal-form" novalidate>
+            <div class="nk-addrow"><input id="nk-signal-input" type="text" maxlength="120" placeholder="Eigenes Warnsignal, z. B. Wenn ich mich zurückziehe"><button type="submit" class="btn">Hinzufügen</button></div>
+          </form>
+        </section>
+
+        <section class="card" aria-label="Was auf dem Spiel steht">
+          <h3>Was auf dem Spiel steht</h3>
+          <p class="small muted">Keine Vorwürfe – nur die nackten Zahlen. Lies sie in Ruhe, wenn du dich daran erinnern willst, warum du diesen Weg gehst.</p>
+          <div class="nk-statgrid">
+            <div class="nk-stat"><b>74.000</b><span>Menschen sterben in Deutschland jedes Jahr an den Folgen von Alkohol – allein oder zusammen mit Tabak.</span></div>
+            <div class="nk-stat"><b>2.137</b><span>Menschen starben 2024 an illegalen Drogen – mehr als doppelt so viele wie vor zehn Jahren.</span></div>
+            <div class="nk-stat"><b>127.000</b><span>Todesfälle im Jahr gehen in Deutschland auf das Rauchen zurück.</span></div>
+            <div class="nk-stat"><b>20+ Jahre</b><span>Lebenszeit verlieren Menschen mit Alkoholabhängigkeit im Durchschnitt, zeigen Studien.</span></div>
+          </div>
+          <p><strong>Krankheiten, die Sucht mit sich bringt:</strong> Leberzirrhose · Krebs (u. a. Mund, Rachen, Speiseröhre, Leber, Darm, Brust) · Entzündung der Bauchspeicheldrüse · Herzmuskelschwäche und Bluthochdruck · Schlaganfall · Demenz und Nervenschäden · Depressionen · bei Drogen außerdem: Überdosis mit Atemstillstand, Herzinfarkt und Psychosen, HIV und Hepatitis durch Spritzen.</p>
+          <p><strong>Was viele nach und nach verlieren:</strong> die Partnerschaft und Familie · den Kontakt zu den eigenen Kindern · Arbeit und Wohnung · Geld (bis in die Schulden) · den Führerschein · die Freiheit (viele Straftaten passieren unter Einfluss) · die Gesundheit · und am Ende das Leben.</p>
+          <p class="small muted">Quellen: DHS (Jahrbuch Sucht), Beauftragter der Bundesregierung für Sucht- und Drogenfragen, Bundeskriminalamt (Drogentote 2024). Stand: Dezember 2026.</p>
+        </section>
+
+        <section class="card" aria-label="Notfallkoffer löschen">
+          <button type="button" class="btn ghost" id="nk-delete-all">Meinen Notfallkoffer komplett löschen</button>
+          <p class="status" id="nk-status" role="status" aria-live="polite"></p>
         </section>
       </div>
 
@@ -8905,6 +9014,7 @@
     if (sub === "konto") { renderKonto(); refreshPushUI(); refreshBiolockUI(); loadChatMute(); }
     if (sub === "kueche") { selectedMenuDay = menuTodayIndex(); renderKitchen(); }
     if (sub === "kompass") loadCompass();
+    if (sub === "notfallkoffer") loadNotfallkoffer();
     if (sub !== "kompass") stopCompassTicker();
     syncTabs();
   }
@@ -9547,6 +9657,187 @@
       renderCompass();
     });
   });
+
+
+  /* ---------- Mein Notfallkoffer ---------- */
+  var nkData = null;
+  var nkLoaded = false;
+  var NK_STEPS = [
+    "Ort wechseln: Geh weg von dem Ort, an dem der Druck gerade stark ist.",
+    "Jemanden anrufen: Nutze deine Notfall-Kontakte oben – du musst da nicht allein durch.",
+    "Körper wecken: Ein großes Glas Wasser trinken, kaltes Wasser ins Gesicht oder kurz an die frische Luft.",
+    "Gründe ansehen: Lies unten deine Gründe und sieh dir deine Fotos an.",
+    "20 Minuten durchhalten: Suchtdruck lässt fast immer nach. Stelle dir einen Wecker und bleib dran.",
+    "Danach: Etwas Gutes für dich tun – essen, duschen, ausruhen. Du hast es geschafft."
+  ];
+  var NK_IDEAS = {
+    "Sinne wecken": ["Eiswürfel in der Hand schmelzen lassen", "Kalt duschen oder kaltes Wasser ins Gesicht", "Etwas Saures essen, z. B. eine Zitronenscheibe", "An einem starken Duft riechen, z. B. Minzöl", "Ein Glas Wasser langsam und bewusst trinken"],
+    "In Bewegung kommen": ["Eine Runde spazieren gehen", "Treppen steigen oder um den Block laufen", "Liegestütze oder Kniebeugen machen", "Den Raum verlassen und woanders hingehen", "Musik anmachen und dazu bewegen"],
+    "Kopf beschäftigen": ["Jemandem eine Nachricht schreiben", "Aufräumen oder etwas mit den Händen tun", "Ein Kreuzworträtsel oder eine Denkaufgabe lösen", "Aufschreiben, was gerade in dir vorgeht", "Meine Gründe und Fotos ansehen"]
+  };
+  var NK_SIGNAL_IDEAS = ["Wenn ich schlecht schlafe", "Wenn ich mich zurückziehe", "Wenn ich alte Bekannte treffe", "Wenn ich mich gestritten habe", "Wenn ich Langeweile habe", "Wenn ich an alte Orte denke", "Wenn ich Feiertage vor mir habe"];
+  function nkEsc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function nkTelHref(t) { return "tel:" + String(t || "").replace(/[^+0-9]/g, ""); }
+  function nkEmpty() { return { contacts: [], reasons: [], signals: [], strategies: [] }; }
+  function nkStatus(msg, kind) { var el = document.getElementById("nk-status"); if (el) setStatusBox(el, msg, kind || ""); }
+  function loadNotfallkoffer() {
+    nkRenderAll();
+    if (nkLoaded || !client || !currentUser) return;
+    nkLoaded = true;
+    client.from("notfallkoffer").select("*").eq("user_id", currentUser.id).maybeSingle()
+      .then(function (r) {
+        if (r && r.data) {
+          nkData = { contacts: r.data.contacts || [], reasons: r.data.reasons || [], signals: r.data.signals || [], strategies: r.data.strategies || [] };
+        } else if (!nkData) nkData = nkEmpty();
+        nkRenderAll();
+      })
+      .catch(function () { if (!nkData) nkData = nkEmpty(); nkRenderAll(); });
+  }
+  function nkSave() {
+    if (!client || !currentUser || !nkData) return;
+    var row = { user_id: currentUser.id, contacts: nkData.contacts, reasons: nkData.reasons, signals: nkData.signals, strategies: nkData.strategies, updated_at: new Date().toISOString() };
+    client.from("notfallkoffer").upsert(row, { onConflict: "user_id" }).then(function (res) {
+      if (res && res.error) nkStatus("Speichern hat gerade nicht geklappt – deine Einträge bleiben auf diesem Gerät sichtbar, prüfe bitte deine Verbindung.", "error");
+    }).catch(function () {});
+  }
+  function nkRenderAll() {
+    if (!nkData) nkData = nkEmpty();
+    nkRenderContacts(); nkRenderSteps(); nkRenderIdeas(); nkRenderTextList("strategies", "nk-strategies"); nkRenderTextList("reasons", "nk-reasons"); nkRenderTextList("signals", "nk-signals"); nkRenderSignalIdeas(); nkRenderPhotos();
+  }
+  function nkRenderContacts() {
+    var ul = document.getElementById("nk-contacts");
+    var quick = document.getElementById("nk-quick-contacts");
+    if (!ul) return;
+    ul.innerHTML = nkData.contacts.map(function (c, i) {
+      return '<li class="nk-item"><span class="nk-grow"><b>' + nkEsc(c.name) + '</b><br><span class="nk-sub">' + nkEsc(c.tel) + '</span></span>' +
+        '<a class="nk-iconbtn" href="' + nkTelHref(c.tel) + '" aria-label="Anrufen">📞 Anrufen</a>' +
+        '<button type="button" class="nk-iconbtn" data-nk-del-contact="' + i + '" aria-label="Kontakt löschen">✕</button></li>';
+    }).join("") || '<li class="nk-item"><span class="nk-grow nk-sub">Noch keine eigenen Kontakte gespeichert.</span></li>';
+    if (quick) {
+      quick.innerHTML = nkData.contacts.length ? '<p class="small muted" style="margin:10px 0 4px">Deine Kontakte:</p><div class="nk-callgrid">' + nkData.contacts.map(function (c) {
+        return '<a class="nk-call" href="' + nkTelHref(c.tel) + '"><span>📞</span><span>' + nkEsc(c.name) + '<small>' + nkEsc(c.tel) + '</small></span></a>';
+      }).join("") + '</div>' : "";
+    }
+  }
+  function nkRenderSteps() {
+    var box = document.getElementById("nk-steps");
+    if (!box) return;
+    box.innerHTML = NK_STEPS.map(function (t, i) {
+      return '<button type="button" class="nk-step" data-nk-step="' + i + '"><span class="nk-box">✓</span><span class="nk-steptext">' + nkEsc(t) + '</span></button>';
+    }).join("");
+  }
+  function nkRenderIdeas() {
+    var box = document.getElementById("nk-ideas");
+    if (!box) return;
+    box.innerHTML = Object.keys(NK_IDEAS).map(function (cat) {
+      return '<p class="small muted" style="margin:8px 0 2px"><b>' + nkEsc(cat) + '</b></p><div class="nk-chips">' + NK_IDEAS[cat].map(function (t) {
+        var has = nkData.strategies.indexOf(t) >= 0;
+        return '<button type="button" class="nk-chip" data-nk-idea="' + nkEsc(t) + '"' + (has ? ' disabled style="opacity:.45"' : '') + '>' + (has ? "✓ " : "+ ") + nkEsc(t) + '</button>';
+      }).join("") + '</div>';
+    }).join("");
+  }
+  function nkRenderSignalIdeas() {
+    var box = document.getElementById("nk-signal-ideas");
+    if (!box) return;
+    box.innerHTML = NK_SIGNAL_IDEAS.map(function (t) {
+      var has = nkData.signals.indexOf(t) >= 0;
+      return '<button type="button" class="nk-chip" data-nk-signal-idea="' + nkEsc(t) + '"' + (has ? ' disabled style="opacity:.45"' : '') + '>' + (has ? "✓ " : "+ ") + nkEsc(t) + '</button>';
+    }).join("");
+  }
+  function nkRenderTextList(key, elId) {
+    var ul = document.getElementById(elId);
+    if (!ul) return;
+    ul.innerHTML = nkData[key].map(function (t, i) {
+      return '<li class="nk-item"><span class="nk-grow">' + nkEsc(t) + '</span><button type="button" class="nk-iconbtn" data-nk-del="' + key + ':' + i + '" aria-label="Eintrag löschen">✕</button></li>';
+    }).join("");
+  }
+  function nkPhotosKey() { return "rg-nk-photos-" + (currentUser ? currentUser.id : "anon"); }
+  function nkPhotos() { try { return JSON.parse(localStorage.getItem(nkPhotosKey()) || "[]"); } catch (e) { return []; } }
+  function nkRenderPhotos() {
+    var box = document.getElementById("nk-photos");
+    if (!box) return;
+    box.innerHTML = nkPhotos().map(function (src, i) {
+      return '<div class="nk-photo"><img src="' + src + '" alt="Mein Erinnerungsfoto"><button type="button" data-nk-del-photo="' + i + '" aria-label="Foto löschen">✕</button></div>';
+    }).join("");
+  }
+  document.addEventListener("click", function (ev) {
+    var t = ev.target.closest ? ev.target.closest("[data-nk-del-contact],[data-nk-del],[data-nk-idea],[data-nk-signal-idea],[data-nk-step],[data-nk-del-photo]") : null;
+    if (!t) return;
+    if (!nkData) nkData = nkEmpty();
+    if (t.hasAttribute("data-nk-del-contact")) { nkData.contacts.splice(parseInt(t.getAttribute("data-nk-del-contact"), 10), 1); nkSave(); nkRenderAll(); return; }
+    if (t.hasAttribute("data-nk-del")) { var parts = t.getAttribute("data-nk-del").split(":"); nkData[parts[0]].splice(parseInt(parts[1], 10), 1); nkSave(); nkRenderAll(); return; }
+    if (t.hasAttribute("data-nk-idea")) { var v = t.getAttribute("data-nk-idea"); if (nkData.strategies.indexOf(v) < 0) { nkData.strategies.push(v); nkSave(); nkRenderAll(); } return; }
+    if (t.hasAttribute("data-nk-signal-idea")) { var v2 = t.getAttribute("data-nk-signal-idea"); if (nkData.signals.indexOf(v2) < 0) { nkData.signals.push(v2); nkSave(); nkRenderAll(); } return; }
+    if (t.hasAttribute("data-nk-step")) { t.classList.toggle("done"); return; }
+    if (t.hasAttribute("data-nk-del-photo")) { var ph = nkPhotos(); ph.splice(parseInt(t.getAttribute("data-nk-del-photo"), 10), 1); try { localStorage.setItem(nkPhotosKey(), JSON.stringify(ph)); } catch (e) {} nkRenderPhotos(); return; }
+  });
+  (function nkInit() {
+    var cf = document.getElementById("nk-contact-form");
+    if (cf) cf.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (!nkData) nkData = nkEmpty();
+      var name = document.getElementById("nk-contact-name").value.trim();
+      var tel = document.getElementById("nk-contact-tel").value.trim();
+      if (!name || !tel) { nkStatus("Bitte Name und Telefonnummer eintragen.", "error"); return; }
+      nkData.contacts.push({ name: name, tel: tel });
+      document.getElementById("nk-contact-name").value = ""; document.getElementById("nk-contact-tel").value = "";
+      nkSave(); nkRenderAll(); nkStatus("Kontakt gespeichert.", "ok");
+    });
+    function addForm(formId, inputId, key) {
+      var f = document.getElementById(formId);
+      if (!f) return;
+      f.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        if (!nkData) nkData = nkEmpty();
+        var v = document.getElementById(inputId).value.trim();
+        if (!v) return;
+        if (nkData[key].indexOf(v) < 0) nkData[key].push(v);
+        document.getElementById(inputId).value = "";
+        nkSave(); nkRenderAll();
+      });
+    }
+    addForm("nk-strategy-form", "nk-strategy-input", "strategies");
+    addForm("nk-reason-form", "nk-reason-input", "reasons");
+    addForm("nk-signal-form", "nk-signal-input", "signals");
+    var reset = document.getElementById("nk-steps-reset");
+    if (reset) reset.addEventListener("click", function () { nkRenderSteps(); });
+    var del = document.getElementById("nk-delete-all");
+    if (del) del.addEventListener("click", function () {
+      if (!window.confirm("Meinen Notfallkoffer wirklich komplett löschen? Alle Kontakte, Gründe, Signale und Fotos werden entfernt.")) return;
+      nkData = nkEmpty();
+      try { localStorage.removeItem(nkPhotosKey()); } catch (e) {}
+      nkRenderAll();
+      if (client && currentUser) client.from("notfallkoffer").delete().eq("user_id", currentUser.id).then(function () {}).catch(function () {});
+      nkStatus("Dein Notfallkoffer wurde gelöscht.", "ok");
+    });
+    var photoInput = document.getElementById("nk-photo-input");
+    if (photoInput) photoInput.addEventListener("change", function () {
+      var files = Array.prototype.slice.call(photoInput.files || []);
+      if (!files.length) return;
+      var current = nkPhotos();
+      var room = 4 - current.length;
+      if (room <= 0) { nkStatus("Höchstens 4 Fotos – bitte erst eines löschen.", "error"); return; }
+      files.slice(0, room).forEach(function (file) {
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () {
+          var maxSide = 900;
+          var scale = Math.min(1, maxSide / Math.max(img.width || 1, img.height || 1));
+          var w = Math.max(1, Math.round(img.width * scale)), h = Math.max(1, Math.round(img.height * scale));
+          var canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          URL.revokeObjectURL(url);
+          var dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+          var arr = nkPhotos(); arr.push(dataUrl);
+          try { localStorage.setItem(nkPhotosKey(), JSON.stringify(arr)); nkRenderPhotos(); }
+          catch (e) { nkStatus("Das Foto ist zu groß für den Speicher dieses Geräts.", "error"); }
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); };
+        img.src = url;
+      });
+      photoInput.value = "";
+    });
+  })();
 
   /* ---------- Wetter Wilhelmsdorf (live, Open-Meteo, Karte wie in der App) ---------- */
   function weatherKind(code) {
