@@ -110,20 +110,41 @@
   
   /* Hell/Dunkel-Schalter: Pille mit Sonne und Mond wie in der App */
   .top-actions{display:flex;align-items:center;gap:8px;flex:none}
-  .konto-shortcut{width:52px;height:52px;border:1px solid var(--border);background:var(--surface);border-radius:999px;color:var(--dim);display:grid;place-items:center;padding:0;cursor:pointer}
-  .konto-shortcut svg{width:24px;height:24px}
+  .konto-shortcut{width:44px;height:44px;border:1px solid var(--border);background:var(--surface);border-radius:999px;color:var(--dim);display:grid;place-items:center;padding:0;cursor:pointer}
+  .konto-shortcut svg{width:20px;height:20px}
   .theme-switch{
     flex:none;display:flex;gap:2px;border:1px solid var(--border);background:var(--surface);
     border-radius:999px;padding:4px;
   }
   .theme-switch button{
-    width:44px;height:44px;min-height:44px;border:0;border-radius:999px;background:none;
+    width:36px;height:36px;min-height:36px;border:0;border-radius:999px;background:none;
     color:var(--dim);display:grid;place-items:center;padding:0;
   }
-  .theme-switch button svg{width:19px;height:19px}
-  .mute-switch{flex:none;display:flex;gap:2px;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:4px}
-  .mute-switch button{height:44px;min-height:44px;border:0;border-radius:999px;background:none;color:var(--dim);display:flex;align-items:center;gap:6px;padding:0 14px;font-size:13.5px;font-weight:700;cursor:pointer}
-  .mute-switch button svg{width:19px;height:19px;flex:none}
+  .theme-switch button svg{width:17px;height:17px}
+  .map-full-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:7px 13px;font-size:.82rem;font-weight:700;cursor:pointer;flex:none}
+  .map-full-btn svg{width:16px;height:16px}
+  #map-full{position:fixed;inset:0;z-index:130;background:var(--bg);display:flex;flex-direction:column}
+  #map-full[hidden]{display:none}
+  .map-full-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid var(--border);flex:none}
+  .map-full-head b{font-size:1rem}
+  .map-full-close{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:7px 13px;font-size:.85rem;font-weight:700;cursor:pointer;flex:none}
+  .map-full-body{flex:1;overflow-y:auto;padding:8px 10px 16px;display:flex;flex-direction:column;gap:8px}
+  #map-full .clinic-search{margin:0}
+  #map-full .building-select{height:38px;font-size:.9rem;margin:0}
+  #map-full .clinic-legend{display:flex;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:14px;padding:4px 2px;margin:0;font-size:.72rem;white-space:nowrap}
+  #map-full .clinic-legend li{display:flex;align-items:center;gap:5px;flex:none}
+  #map-full .clinic-count{margin:0;font-size:.8rem}
+  #map-full .clinic-map-wrap{flex:none}
+  .poster-gen{margin-top:16px;border-top:1px solid rgba(127,140,160,.35);padding-top:12px}
+  .poster-gen-head{font-weight:700;margin:0 0 2px}
+  .poster-motive{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+  .poster-motiv-btn{display:flex;flex-direction:column;align-items:center;gap:4px;width:78px;padding:9px 4px 7px;border:1px solid rgba(127,140,160,.45);border-radius:12px;background:transparent;color:inherit;cursor:pointer;font-size:.68rem;line-height:1.15}
+  .poster-motiv-btn svg{width:26px;height:26px}
+  .poster-motiv-btn.sel{border-color:#e8730d;background:rgba(240,125,26,.15)}
+  #poster-canvas{width:100%;height:auto;border-radius:12px;margin-top:10px;display:block}
+  .mute-switch{flex:none;display:flex;gap:2px;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:3px}
+  .mute-switch button{height:30px;min-height:30px;min-width:66px;justify-content:center;border:0;border-radius:999px;background:none;color:var(--dim);display:flex;align-items:center;gap:5px;padding:0 10px;font-size:11.5px;font-weight:700;cursor:pointer}
+  .mute-switch button svg{width:15px;height:15px;flex:none}
   .mute-switch button[aria-pressed="true"]{background:radial-gradient(ellipse 120% 95% at 50% 45%,rgba(0,0,0,0) 52%,rgba(110,45,0,.55) 100%),linear-gradient(180deg,#ffb35e 0%,#f98d2b 30%,#e8730d 55%,#f98d2b 80%,#d96a08 100%);box-shadow:0 3px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(146,64,0,.5);color:var(--on-accent)}
   .theme-switch button[aria-pressed="true"]{background:radial-gradient(ellipse 120% 95% at 50% 45%,rgba(0,0,0,0) 52%,rgba(110,45,0,.55) 100%),linear-gradient(180deg,#ffb35e 0%,#f98d2b 30%,#e8730d 55%,#f98d2b 80%,#d96a08 100%);box-shadow:0 3px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(146,64,0,.5);color:var(--on-accent)}
 
@@ -2387,12 +2408,14 @@
         <div class="title-row">
           <h3 class="clinic-section-title">Lageplan</h3>
           <button type="button" class="info-btn" id="klinik-lageplan-info-btn" aria-expanded="false" aria-controls="klinik-lageplan-info-panel" aria-label="Informationen zum Lageplan anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button>
+          <button type="button" class="map-full-btn" id="map-full-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>Vollbild</button>
         </div>
         <div class="info-panel" id="klinik-lageplan-info-panel" hidden>
           <p>Fachklinik Ringgenhof – wähle ein Gebäude aus der Liste oder tippe es auf der Karte an.</p>
           <button type="button" class="close-info" id="klinik-lageplan-info-close">× Schließen</button>
         </div>
 
+        <span id="lageplan-anchor" hidden></span>
         <div class="clinic-search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input type="search" id="building-search" placeholder="Gebäude suchen" aria-label="Gebäude nach Name oder Nummer suchen" autocomplete="off" />
@@ -3237,8 +3260,6 @@
             <span id="konsole-vorlagen-chips"></span>
             <button type="button" class="btn ghost small-btn" id="konsole-vorlage-speichern">Eigene Vorlage speichern</button>
           </div>
-          <label for="konsole-thema">Worum geht es? (kurz beschreiben)</label>
-          <textarea id="konsole-thema" rows="3" placeholder="z. B. Morgen fällt die Ried-Wanderung wegen Regen aus, Ersatztermin nächsten Sonntag"></textarea>
           <label for="konsole-kategorie">Art</label>
           <select id="konsole-kategorie">
             <option value="info">Info</option>
@@ -3267,35 +3288,30 @@
           <p class="konsole-info" id="konsole-dauer-info" hidden></p>
           <label for="konsole-titel">Titel</label>
           <input type="text" id="konsole-titel" placeholder="Titel des Beitrags">
-          <label for="konsole-editor">Text</label>
-          <div class="pf-toolbar" role="group" aria-label="Formatierung">
-            <button type="button" class="pf-tool" data-k-cmd="bold" aria-label="Fett"><b>F</b></button>
-            <button type="button" class="pf-tool" data-k-cmd="italic" aria-label="Kursiv"><i>K</i></button>
-            <button type="button" class="pf-tool" data-k-cmd="underline" aria-label="Unterstrichen"><u>U</u></button>
-            <span class="pf-tool-sep" aria-hidden="true"></span>
-            <button type="button" class="pf-color" data-k-cmd="foreColor" data-k-color="#20242a" style="background:#20242a" aria-label="Farbe Schwarz"></button>
-            <button type="button" class="pf-color" data-k-cmd="foreColor" data-k-color="#1F4E9C" style="background:#1F4E9C" aria-label="Farbe Blau"></button>
-            <button type="button" class="pf-color" data-k-cmd="foreColor" data-k-color="#dd6f00" style="background:#dd6f00" aria-label="Farbe Orange"></button>
-            <button type="button" class="pf-color" data-k-cmd="foreColor" data-k-color="#1e9e57" style="background:#1e9e57" aria-label="Farbe Grün"></button>
-            <button type="button" class="pf-color" data-k-cmd="foreColor" data-k-color="#cf352b" style="background:#cf352b" aria-label="Farbe Rot"></button>
-            <span class="pf-tool-sep" aria-hidden="true"></span>
-            <button type="button" class="pf-tool" data-k-size="gross" aria-label="Schrift größer" style="font-weight:700">A+</button>
-            <button type="button" class="pf-tool" data-k-size="klein" aria-label="Schrift kleiner" style="font-weight:700">A-</button>
-            <select id="konsole-font" class="konsole-font-sel" aria-label="Schriftart">
-              <option value="">Schriftart</option>
-              <option value="Arial">Arial</option>
-              <option value="Georgia">Georgia</option>
-              <option value="Verdana">Verdana</option>
-            </select>
-          </div>
-          <div id="konsole-editor" class="pf-editor konsole-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Beitragstext" data-placeholder="Beitragstext – oder unten mit KI formulieren lassen"></div>
+          <label for="konsole-text">Text</label>
+          <textarea id="konsole-text" rows="6" placeholder="Beitragstext"></textarea>
           <label for="konsole-foto">Foto (optional, erscheint oben im Beitrag)</label>
           <input type="file" id="konsole-foto" accept="image/*">
           <p class="status" id="konsole-foto-info" role="status" aria-live="polite"></p>
           <label id="konsole-foto-loeschen-wrap" hidden><input type="checkbox" id="konsole-foto-loeschen"> Vorhandenes Foto entfernen</label>
+          <div class="poster-gen">
+            <p class="poster-gen-head">Oder: Poster aus einer Vorlage erstellen</p>
+            <p class="konsole-info">Motiv wählen, Zeilen ausfüllen – die App baut ein Poster im gewohnten Stil. Der Titel oben im Formular wird die große Überschrift, das Abzeichen kommt aus dem Kategorie-Feld.</p>
+            <div class="poster-motive" id="poster-motive"></div>
+            <label for="poster-kicker">Zeile über dem Titel (orange, optional)</label>
+            <input type="text" id="poster-kicker" maxlength="60" placeholder="z. B. Mitmachen · Ehrenamt">
+            <label for="poster-zeile">Zeile unter dem Bild (optional)</label>
+            <input type="text" id="poster-zeile" maxlength="80" placeholder="z. B. Mittwoch, 31. Dezember · 14:00 Uhr · Plenumsaal">
+            <canvas id="poster-canvas" width="1600" height="1200" hidden></canvas>
+            <p class="status" id="poster-status" role="status" aria-live="polite"></p>
+            <div class="konsole-actions">
+              <button type="button" class="btn ghost" id="poster-uebernehmen">Poster als Bild übernehmen</button>
+              <button type="button" class="btn ghost" id="poster-drucken">Poster drucken / teilen</button>
+              <button type="button" class="btn ghost" id="poster-weg" hidden>Poster verwerfen</button>
+            </div>
+          </div>
           <label class="konsole-check"><input type="checkbox" id="konsole-push"> Per Push an alle schicken (Benachrichtigung aufs Handy, nur bei neuen Beiträgen)</label>
           <div class="konsole-actions">
-            <button type="button" class="btn" id="konsole-ki">Mit KI formulieren</button>
             <button type="button" class="btn" id="konsole-veroeffentlichen">Beitrag veröffentlichen</button>
             <button type="button" class="btn ghost" id="konsole-entwurf">Als Entwurf speichern</button>
             <button type="button" class="btn ghost" id="konsole-vorschau-btn">Vorschau</button>
@@ -4364,7 +4380,7 @@
       Kontakt: <a href="mailto:info@ringgengo.de">info@ringgengo.de</a>
       <p class="created-by">Created by Wojciech Sugier</p>
       <p class="created-by">© 2026 Voitech Online. Alle Rechte vorbehalten.</p>
-      <p class="created-by">Version 1.0</p>
+      <p class="created-by">Version 1.0.1</p>
     </footer>
   </main>
   <div id="sign-print" hidden role="dialog" aria-label="Türzettel drucken">
@@ -4375,6 +4391,14 @@
     </div>
     <div id="sign-print-body"></div>
   </div>
+  <div id="map-full" hidden role="dialog" aria-modal="true" aria-label="Lageplan im Vollbild">
+    <div class="map-full-head">
+      <b>Lageplan</b>
+      <button type="button" class="map-full-close" id="map-full-close">× Schließen</button>
+    </div>
+    <div class="map-full-body" id="map-full-body"></div>
+  </div>
+
   <div id="doc-print" hidden role="dialog" aria-label="Druckvorschau">
     <div class="doc-print-bar">
       <button type="button" class="btn" id="doc-print-pdf">Als PDF speichern / teilen</button>
@@ -4440,7 +4464,7 @@
   "use strict";
 
   var SUPABASE_URL = "https://btygsgqsfcpdjjskhnas.supabase.co";
-  var APP_VERSION = "1.0"; /* Bei jedem Sammel-Upload mit Fusszeile + SW-Cache anheben */
+  var APP_VERSION = "1.0.1"; /* Bei jedem Sammel-Upload mit Fusszeile + SW-Cache anheben */
   var VAPID_PUBLIC_KEY = "BLRiYuQ7eXJuTjOT0pZ24EtQThmaOeyrMqQB4KCOSEgWmqc6d85AEp5kiiyPNUo9nEKaUz3GfhJoeY0wCtoclWs";
   var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ0eWdzZ3FzZmNwZGpqc2tobmFzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNTk1OTUsImV4cCI6MjExMjgzNTU5NX0.AW3WgLUh8H3Jw8PRu_3-7NriOoxCD5oPKUr-hoQ9PNQ";
   var WEEKDAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
@@ -5813,6 +5837,44 @@
     }
     var bsel = document.getElementById("building-select");
     if (bsel) bsel.addEventListener("change", function () { selectBuilding(bsel.value); });
+  /* Lageplan-Vollbild: Elemente wandern in die Ebene und zurueck */
+  (function () {
+    var overlay = document.getElementById("map-full");
+    var body = document.getElementById("map-full-body");
+    var anchor = document.getElementById("lageplan-anchor");
+    var panel = document.getElementById("clinic-panel-lageplan");
+    if (!overlay || !body || !anchor || !panel) return;
+    var SEL = [".clinic-search", "#building-select", ".clinic-map-wrap", ".clinic-legend", "#building-count", "#building-detail"];
+    var parts = SEL.map(function (q) { return panel.querySelector(q); }).filter(Boolean);
+    var open = false;
+    function openMapFull() {
+      if (open) return;
+      open = true;
+      parts.forEach(function (el) { body.appendChild(el); });
+      overlay.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+    function closeMapFull() {
+      if (!open) return;
+      open = false;
+      var ref = anchor;
+      parts.forEach(function (el) { ref.after(el); ref = el; });
+      overlay.hidden = true;
+      document.body.style.overflow = "";
+    }
+    var openBtn = document.getElementById("map-full-open");
+    if (openBtn) openBtn.addEventListener("click", openMapFull);
+    var closeBtn = document.getElementById("map-full-close");
+    if (closeBtn) closeBtn.addEventListener("click", closeMapFull);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && open) closeMapFull(); });
+    var wrap = panel.querySelector(".clinic-map-wrap");
+    if (wrap) wrap.addEventListener("click", function (e) {
+      if (open) return;
+      if (e.target.closest(".clinic-building") || e.target.closest(".clinic-map-controls")) return;
+      openMapFull();
+    });
+  })();
+
     var zoomIn = document.getElementById("map-zoom-in");
     var zoomOut = document.getElementById("map-zoom-out");
     var zoomReset = document.getElementById("map-zoom-reset");
@@ -10770,6 +10832,27 @@
   function pdfLine(font, size, x, y, text, color) {
     return (color ? color + " " : "") + "BT /" + font + " " + size + " Tf 1 0 0 1 " + x + " " + y + " Tm (" + pdfEsc(text) + ") Tj ET\n";
   }
+  function buildPosterPdf(dataUrl) {
+    var bin = atob(dataUrl.split(",")[1]);
+    var W = 842, H = 595, iw = 718, ih = 539, ix = Math.round((W - iw) / 2), iy = 28;
+    var content = "q " + iw + " 0 0 " + ih + " " + ix + " " + iy + " cm /Im1 Do Q\n";
+    var objs = [];
+    objs[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+    objs[2] = "<< /Type /Pages /Kids [3 0 R] /Count 1 >>";
+    objs[3] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + W + " " + H + "] /Resources << /XObject << /Im1 4 0 R >> >> /Contents 5 0 R >>";
+    objs[4] = "<< /Type /XObject /Subtype /Image /Width 1600 /Height 1200 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + bin.length + " >>\nstream\n" + bin + "\nendstream";
+    objs[5] = "<< /Length " + content.length + " >>\nstream\n" + content + "endstream";
+    var pdf = "%PDF-1.4\n";
+    var offsets = [0];
+    for (var i = 1; i < objs.length; i++) { offsets[i] = pdf.length; pdf += i + " 0 obj\n" + objs[i] + "\nendobj\n"; }
+    var xrefPos = pdf.length;
+    pdf += "xref\n0 " + objs.length + "\n0000000000 65535 f \n";
+    for (var j = 1; j < objs.length; j++) { var off = String(offsets[j]); while (off.length < 10) off = "0" + off; pdf += off + " 00000 n \n"; }
+    pdf += "trailer\n<< /Size " + objs.length + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF";
+    var bytes = new Uint8Array(pdf.length);
+    for (var k = 0; k < pdf.length; k++) bytes[k] = pdf.charCodeAt(k) & 0xff;
+    return new Blob([bytes], { type: "application/pdf" });
+  }
   function buildZuordnungPdf() {
     var W = 595, H = 842, perPage = 46;
     var data = zuordnungRows.map(function (r) {
@@ -11137,101 +11220,33 @@
   }
 
   function setupKonsole() {
-    function konsoleEditorEl() { return document.getElementById("konsole-editor"); }
+    function konsoleTextEl() { return document.getElementById("konsole-text"); }
+    function konsoleHtmlToPlain(html) {
+      var tmp = document.createElement("div");
+      tmp.innerHTML = String(html || "");
+      tmp.querySelectorAll("br").forEach(function (b) { b.replaceWith("\n"); });
+      tmp.querySelectorAll("p, div, li").forEach(function (n) { n.appendChild(document.createTextNode("\n")); });
+      return (tmp.textContent || "").replace(/\n{3,}/g, "\n\n").trim();
+    }
     function konsoleSetEditorPlain(text) {
-      var ed = konsoleEditorEl(); if (!ed) return;
-      ed.innerHTML = escapeHtml(String(text || "")).replace(/\n/g, "<br>");
+      var ta = konsoleTextEl(); if (!ta) return;
+      ta.value = String(text || "");
     }
     function konsoleSetEditorPost(post) {
-      var ed = konsoleEditorEl(); if (!ed) return;
-      if (post.body_html) ed.innerHTML = pfSanitize(post.body_html);
+      if (post.body_html) konsoleSetEditorPlain(konsoleHtmlToPlain(pfSanitize(post.body_html)));
       else konsoleSetEditorPlain(post.body || "");
     }
     function konsoleEditorText() {
-      var ed = konsoleEditorEl(); if (!ed) return "";
-      return (ed.innerText || "").trim();
+      var ta = konsoleTextEl(); if (!ta) return "";
+      return (ta.value || "").trim();
     }
     function konsoleEditorHtml() {
-      var ed = konsoleEditorEl(); if (!ed) return null;
-      var tmp = document.createElement("div");
-      tmp.innerHTML = ed.innerHTML;
-      tmp.querySelectorAll("a").forEach(function (a) {
-        var s = document.createElement("span");
-        s.textContent = a.textContent;
-        a.replaceWith(s);
-      });
-      var clean = pfSanitize(tmp.innerHTML);
-      if (!/<(b|strong|i|em|u|font|span)[\s>]/i.test(clean)) return null;
-      return clean;
+      var t = konsoleEditorText();
+      if (!t) return null;
+      return t.split(/\n\s*\n/).map(function (para) {
+        return "<p>" + escapeHtml(para).replace(/\n/g, "<br>") + "</p>";
+      }).join("");
     }
-    function wrapKonsoleSelection(cls) {
-      var ed = konsoleEditorEl(); if (!ed) return;
-      var sel = window.getSelection();
-      if (!sel || sel.isCollapsed || !sel.rangeCount) return;
-      var range = sel.getRangeAt(0);
-      if (!ed.contains(range.commonAncestorContainer)) return;
-      var span = document.createElement("span");
-      span.className = "txt-" + cls;
-      try {
-        span.appendChild(range.extractContents());
-        range.insertNode(span);
-      } catch (e) { return; }
-      sel.removeAllRanges();
-    }
-    document.querySelectorAll("[data-k-cmd]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var ed = konsoleEditorEl(); if (!ed) return;
-        ed.focus();
-        try { document.execCommand("styleWithCSS", false, true); } catch (e) {}
-        var cmd = btn.getAttribute("data-k-cmd");
-        if (cmd === "foreColor") document.execCommand("foreColor", false, btn.getAttribute("data-k-color"));
-        else document.execCommand(cmd, false, null);
-      });
-    });
-    document.querySelectorAll("[data-k-size]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var ed = konsoleEditorEl(); if (!ed) return;
-        ed.focus();
-        wrapKonsoleSelection(btn.getAttribute("data-k-size"));
-      });
-    });
-    var konsoleFontSel = document.getElementById("konsole-font");
-    if (konsoleFontSel) konsoleFontSel.addEventListener("change", function () {
-      var ed = konsoleEditorEl(); if (!ed) return;
-      var f = konsoleFontSel.value;
-      konsoleFontSel.value = "";
-      if (!f) return;
-      ed.focus();
-      try { document.execCommand("styleWithCSS", false, false); } catch (e) {}
-      document.execCommand("fontName", false, f);
-      try { document.execCommand("styleWithCSS", false, true); } catch (e) {}
-    });
-
-    var kiBtn = document.getElementById("konsole-ki");
-    if (kiBtn) kiBtn.addEventListener("click", function () {
-      var thema = document.getElementById("konsole-thema").value.trim();
-      var status = document.getElementById("konsole-beitrag-status");
-      if (!thema) { status.textContent = "Bitte zuerst kurz beschreiben, worum es geht."; return; }
-      var kategorie = document.getElementById("konsole-kategorie").value;
-      var termin = document.getElementById("konsole-termin").value;
-      status.textContent = "KI formuliert …";
-      kiBtn.disabled = true;
-      var prompt = "Du schreibst Beiträge für RinggenGO!, die Patienten-App der Fachklinik Ringgenhof. Formuliere aus dieser Beschreibung einen kurzen, freundlichen Beitrag auf Deutsch in der Du-Form. Antworte NUR so: erste Zeile = Titel (kurz, ohne Anführungszeichen), dann eine Leerzeile, dann der Text (2 bis 4 Sätze). Keine Aufzählungen, keine Emojis. Beschreibung: " + thema + (kategorie === "event" ? " Es ist eine Veranstaltung." : " Es ist eine Information.") + (termin ? " Termin: " + termin.replace("T", " um ") + " Uhr." : "");
-      kiFormulieren(prompt).then(function (text) {
-        var parts = text.split(/\n\s*\n/);
-        var titel = (parts[0] || "").replace(/^#+\s*/, "").trim();
-        var body = parts.slice(1).join("\n\n").trim() || titel;
-        if (parts.length < 2) { body = titel; titel = thema.slice(0, 60); }
-        document.getElementById("konsole-titel").value = titel;
-        konsoleSetEditorPlain(body);
-        status.textContent = "Fertig formuliert – bitte kurz prüfen und dann veröffentlichen.";
-      }).catch(function () {
-        var lokal = lokalFormulieren(thema, kategorie, termin);
-        document.getElementById("konsole-titel").value = lokal.titel;
-        konsoleSetEditorPlain(lokal.body);
-        status.textContent = "Formuliert – bitte kurz prüfen und dann veröffentlichen.";
-      }).finally(function () { kiBtn.disabled = false; });
-    });
 
     var konsoleEditId = null;
     var konsoleEditImage = null;
@@ -11239,7 +11254,6 @@
     function resetPostForm() {
       konsoleEditId = null;
       konsoleEditImage = null;
-      document.getElementById("konsole-thema").value = "";
       document.getElementById("konsole-titel").value = "";
       konsoleSetEditorPlain("");
       document.getElementById("konsole-termin").value = "";
@@ -11260,6 +11274,7 @@
       if (vorschauWrap) vorschauWrap.hidden = true;
       document.getElementById("konsole-foto").value = "";
       document.getElementById("konsole-foto-info").textContent = "";
+      resetPosterGen();
       document.getElementById("konsole-foto-loeschen-wrap").hidden = true;
       document.getElementById("konsole-foto-loeschen").checked = false;
       document.getElementById("konsole-push").checked = false;
@@ -11308,6 +11323,7 @@
       document.getElementById("konsole-foto-loeschen-wrap").hidden = !post.image_url;
       document.getElementById("konsole-foto-loeschen").checked = false;
       document.getElementById("konsole-veroeffentlichen").textContent = "Änderungen speichern";
+      resetPosterGen();
       document.getElementById("konsole-abbrechen").hidden = false;
       document.getElementById("konsole-beitrag-status").textContent = "Du bearbeitest jetzt: „" + (post.title || "") + "“";
       document.getElementById("konsole-titel").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -11317,15 +11333,238 @@
       resetPostForm();
       document.getElementById("konsole-beitrag-status").textContent = "Bearbeiten abgebrochen.";
     });
-    function uploadPostPhoto(file) {
-      var ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
-      var path = "post-" + Date.now() + "." + ext;
-      return client.storage.from("post-images").upload(path, file, { upsert: true, contentType: file.type || "image/jpeg" })
-        .then(function (r) {
-          if (r.error) throw r.error;
-          return client.storage.from("post-images").getPublicUrl(path).data.publicUrl;
-        });
+    function shrinkImageFile(file) {
+      return new Promise(function (resolve) {
+        if (!file || !/^image\//.test(file.type || "")) { resolve(file); return; }
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var maxSide = 1600;
+            var scale = Math.min(1, maxSide / Math.max(img.width || 1, img.height || 1));
+            if (scale >= 1 && file.size <= 700000) { URL.revokeObjectURL(url); resolve(file); return; }
+            var w = Math.max(1, Math.round((img.width || 1) * scale));
+            var h = Math.max(1, Math.round((img.height || 1) * scale));
+            var canvas = document.createElement("canvas");
+            canvas.width = w; canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            URL.revokeObjectURL(url);
+            if (canvas.toBlob) canvas.toBlob(function (b) { resolve(b || file); }, "image/jpeg", 0.85);
+            else resolve(file);
+          } catch (e) { resolve(file); }
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+        img.src = url;
+      });
     }
+    function uploadPostPhoto(file) {
+      return shrinkImageFile(file).then(function (blob) {
+        var shrunk = blob !== file;
+        var ext = shrunk ? "jpg" : (((file.name || "bild.jpg").split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg");
+        var path = "post-" + Date.now() + "." + ext;
+        return client.storage.from("post-images").upload(path, blob, { upsert: true, contentType: shrunk ? "image/jpeg" : (file.type || "image/jpeg") })
+          .then(function (r) {
+            if (r.error) throw r.error;
+            return client.storage.from("post-images").getPublicUrl(path).data.publicUrl;
+          });
+      });
+    }
+
+    /* ---------- Poster-Generator (Vorlagen, ohne externen Dienst) ---------- */
+    var posterBlob = null;
+    var posterMotiv = null;
+    var posterImgCache = {};
+    var POSTER_MOTIVE = {
+      kaffee: { label: "Kaffee", paths: '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>' },
+      gruppe: { label: "Gruppe", paths: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>' },
+      pokal: { label: "Sport / Pokal", paths: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>' },
+      kalender: { label: "Termin", paths: '<path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/>' },
+      weihnachtsbaum: { label: "Weihnachten", paths: '<path d="M12 3 16.5 9.5h-2.6L18.5 15H5.5L10.1 9.5H7.5Z"/><path d="M12 15v3.5"/><path d="M9 21.5h6"/><path d="M12 15v-1.5"/>' },
+      feuerwerk: { label: "Silvester", paths: '<circle cx="12" cy="12" r="1.6"/><path d="M12 3v3"/><path d="M18.4 5.6l-2.1 2.1"/><path d="M21 12h-3"/><path d="M18.4 18.4l-2.1-2.1"/><path d="M12 21v-3"/><path d="M5.6 18.4l2.1-2.1"/><path d="M3 12h3"/><path d="M5.6 5.6l2.1 2.1"/>' },
+      herz: { label: "Herz", paths: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>' },
+      sonne: { label: "Sommer / Sonne", paths: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>' },
+      musik: { label: "Musik", paths: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>' },
+      buch: { label: "Lesen / Lernen", paths: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>' },
+      kuchen: { label: "Kuchen / Essen", paths: '<path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16c.85-.63 1.9-1 3-1s2.15.37 3 1c.85-.63 1.9-1 3-1s2.15.37 3 1c.85-.63 1.9-1 3-1s2.15.37 3 1"/><path d="M2 21h20"/><path d="M12 7V3"/>' },
+      berg: { label: "Wandern", paths: '<path d="m8 3 4 8 5-5 5 15H2L8 3z"/>' },
+      baum: { label: "Natur", paths: '<path d="M12 2 7.5 8h2.7L6 14.5h12L13.8 8h2.7Z"/><path d="M12 14.5V22"/><path d="M9 22h6"/>' },
+      schnee: { label: "Winter", paths: '<path d="M12 2v20"/><path d="m4.2 7 15.6 10"/><path d="M19.8 7 4.2 17"/><path d="m12 2-2 2.5M12 2l2 2.5M12 22l-2-2.5M12 22l2-2.5"/>' },
+      stern: { label: "Stern", paths: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>' },
+      megafon: { label: "Ankündigung", paths: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>' },
+      blume: { label: "Blume / Frühling", paths: '<circle cx="12" cy="10" r="2.2"/><circle cx="12" cy="4.6" r="2.4"/><circle cx="17" cy="8.2" r="2.4"/><circle cx="15.4" cy="13.6" r="2.4"/><circle cx="8.6" cy="13.6" r="2.4"/><circle cx="7" cy="8.2" r="2.4"/><path d="M12 15.5V22"/>' },
+      osterei: { label: "Ostern", paths: '<path d="M12 3c3.5 0 6 5.2 6 9.5S15.9 21 12 21s-6-4.3-6-8.5S8.5 3 12 3Z"/><path d="M6.6 11.5h10.8"/><path d="m7.5 15 2-1.6 2 1.6 2-1.6 2 1.6 1.5-1.2"/>' }
+    };
+    var POSTER_BADGES = {
+      info: ["Info", "#1F4E9C"], event: ["Event", "#F07D1A"], veranstaltung: ["Veranstaltung", "#F07D1A"],
+      wichtig: ["Wichtig", "#C0392B"], therapievorschlag: ["Therapievorschlag", "#2E7D4F"]
+    };
+    function posterRR(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+    function posterWrap(ctx, text, maxW) {
+      var words = String(text || "").split(/\s+/).filter(Boolean);
+      var lines = [], cur = "";
+      words.forEach(function (wd) {
+        var t = cur ? cur + " " + wd : wd;
+        if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = wd; }
+        else cur = t;
+      });
+      if (cur) lines.push(cur);
+      return lines.length ? lines : [""];
+    }
+    function posterMotivImg(key, cb) {
+      if (posterImgCache[key]) { cb(posterImgCache[key]); return; }
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1F4E9C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + POSTER_MOTIVE[key].paths + "</svg>";
+      var im = new Image();
+      im.onload = function () { posterImgCache[key] = im; cb(im); };
+      im.onerror = function () { cb(null); };
+      im.src = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+    }
+    function drawPoster() {
+      var cv = document.getElementById("poster-canvas");
+      if (!cv) return;
+      if (!posterMotiv) { cv.hidden = true; return; }
+      cv.hidden = false;
+      var ctx = cv.getContext("2d");
+      var W = 1600, H = 1200;
+      ctx.fillStyle = "#FBF5EA"; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "rgba(23,63,123,.20)"; ctx.lineWidth = 3;
+      posterRR(ctx, 26, 26, W - 52, H - 52, 30); ctx.stroke();
+      var kat = document.getElementById("konsole-kategorie").value;
+      var badge = POSTER_BADGES[kat] || POSTER_BADGES.info;
+      ctx.font = "700 33px system-ui, sans-serif";
+      var bw = ctx.measureText(badge[0].toUpperCase()).width + 58;
+      ctx.fillStyle = badge[1];
+      posterRR(ctx, 88, 62, bw, 68, 34); ctx.fill();
+      ctx.fillStyle = "#FFFFFF"; ctx.textBaseline = "middle";
+      ctx.fillText(badge[0].toUpperCase(), 117, 98);
+      var kicker = document.getElementById("poster-kicker").value.trim();
+      var titleY = 268;
+      if (kicker) {
+        ctx.font = "700 39px system-ui, sans-serif";
+        try { ctx.letterSpacing = "5px"; } catch (e) {}
+        ctx.fillStyle = "#E8730D";
+        ctx.fillText(kicker.toUpperCase(), 90, 218);
+        try { ctx.letterSpacing = "0px"; } catch (e) {}
+        titleY = 300;
+      }
+      var titel = document.getElementById("konsole-titel").value.trim();
+      ctx.font = "700 80px Georgia, 'Iowan Old Style', Palatino, serif";
+      var lines = posterWrap(ctx, titel || "Dein Titel", 1420).slice(0, 3);
+      ctx.fillStyle = titel ? "#173F7B" : "rgba(23,63,123,.35)";
+      lines.forEach(function (ln, i) { ctx.fillText(ln, 90, titleY + 40 + i * 98); });
+      var cardY = titleY + 40 + lines.length * 98 + 26;
+      var zeile = document.getElementById("poster-zeile").value.trim();
+      var cardBottom = zeile ? 972 : 1032;
+      ctx.save();
+      ctx.shadowColor = "rgba(60,40,0,.20)"; ctx.shadowBlur = 26; ctx.shadowOffsetY = 10;
+      ctx.fillStyle = "#FFFFFF";
+      posterRR(ctx, 190, cardY, 1220, cardBottom - cardY, 36); ctx.fill();
+      ctx.restore();
+      ctx.strokeStyle = "rgba(0,0,0,.06)"; ctx.lineWidth = 2;
+      posterRR(ctx, 190, cardY, 1220, cardBottom - cardY, 36); ctx.stroke();
+      var key = posterMotiv;
+      posterMotivImg(key, function (im) {
+        if (!im || posterMotiv !== key) return;
+        var size = Math.min(330, cardBottom - cardY - 70);
+        ctx.drawImage(im, 800 - size / 2, cardY + (cardBottom - cardY - size) / 2, size, size);
+      });
+      if (zeile) {
+        ctx.font = "500 44px system-ui, sans-serif";
+        ctx.fillStyle = "#33507E"; ctx.textAlign = "center";
+        ctx.fillText(zeile, 800, 1082);
+        ctx.textAlign = "left";
+      }
+      ctx.textBaseline = "alphabetic";
+    }
+    function resetPosterGen() {
+      posterBlob = null; posterMotiv = null;
+      var k = document.getElementById("poster-kicker"); if (k) k.value = "";
+      var z = document.getElementById("poster-zeile"); if (z) z.value = "";
+      var st = document.getElementById("poster-status"); if (st) st.textContent = "";
+      var weg = document.getElementById("poster-weg"); if (weg) weg.hidden = true;
+      document.querySelectorAll(".poster-motiv-btn").forEach(function (b) { b.classList.remove("sel"); });
+      drawPoster();
+    }
+    (function initPosterGen() {
+      var wrap = document.getElementById("poster-motive");
+      if (!wrap) return;
+      Object.keys(POSTER_MOTIVE).forEach(function (key) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "poster-motiv-btn";
+        b.setAttribute("data-motiv", key);
+        b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + POSTER_MOTIVE[key].paths + "</svg><span></span>";
+        b.querySelector("span").textContent = POSTER_MOTIVE[key].label;
+        b.addEventListener("click", function () {
+          posterMotiv = (posterMotiv === key) ? null : key;
+          document.querySelectorAll(".poster-motiv-btn").forEach(function (x) { x.classList.toggle("sel", x.getAttribute("data-motiv") === posterMotiv); });
+          drawPoster();
+        });
+        wrap.appendChild(b);
+      });
+      ["poster-kicker", "poster-zeile"].forEach(function (id) {
+        var inp = document.getElementById(id);
+        if (inp) inp.addEventListener("input", drawPoster);
+      });
+      var titelInp = document.getElementById("konsole-titel");
+      if (titelInp) titelInp.addEventListener("input", drawPoster);
+      var katSel = document.getElementById("konsole-kategorie");
+      if (katSel) katSel.addEventListener("change", drawPoster);
+      var fotoInp = document.getElementById("konsole-foto");
+      if (fotoInp) fotoInp.addEventListener("change", function () {
+        if (fotoInp.files && fotoInp.files[0]) {
+          posterBlob = null;
+          var weg = document.getElementById("poster-weg"); if (weg) weg.hidden = true;
+          var fi = document.getElementById("konsole-foto-info"); if (fi) fi.textContent = "";
+        }
+      });
+      var ueb = document.getElementById("poster-uebernehmen");
+      if (ueb) ueb.addEventListener("click", function () {
+        var st = document.getElementById("poster-status");
+        if (!posterMotiv) { st.textContent = "Bitte zuerst ein Motiv wählen."; return; }
+        if (!document.getElementById("konsole-titel").value.trim()) { st.textContent = "Bitte oben einen Titel eintragen – er wird die große Überschrift."; return; }
+        drawPoster();
+        var cv = document.getElementById("poster-canvas");
+        setTimeout(function () {
+          if (cv.toBlob) cv.toBlob(function (blob) {
+            if (!blob) { st.textContent = "Das Poster konnte nicht erstellt werden."; return; }
+            posterBlob = blob;
+            document.getElementById("konsole-foto").value = "";
+            document.getElementById("konsole-foto-info").textContent = "Poster erstellt – es wird beim Veröffentlichen als Bild hochgeladen.";
+            document.getElementById("poster-weg").hidden = false;
+            st.textContent = "Poster übernommen. Du kannst es unten in der Vorschau prüfen und dann veröffentlichen.";
+          }, "image/jpeg", 0.88);
+          else st.textContent = "Dein Browser kann das Poster nicht erstellen.";
+        }, 60);
+      });
+      var drBtn = document.getElementById("poster-drucken");
+      if (drBtn) drBtn.addEventListener("click", function () {
+        var st = document.getElementById("poster-status");
+        if (!posterMotiv) { st.textContent = "Bitte zuerst ein Motiv wählen."; return; }
+        if (!document.getElementById("konsole-titel").value.trim()) { st.textContent = "Bitte oben einen Titel eintragen – er wird die große Überschrift."; return; }
+        drawPoster();
+        setTimeout(function () {
+          var cv = document.getElementById("poster-canvas");
+          var dataUrl = cv.toDataURL("image/jpeg", 0.88);
+          openDocPrint('<img alt="Poster-Vorschau" src="' + dataUrl + '" style="width:100%;height:auto;border-radius:8px;display:block">',
+            function () { return buildPosterPdf(dataUrl); }, "Poster.pdf");
+        }, 80);
+      });
+      var wegBtn = document.getElementById("poster-weg");
+      if (wegBtn) wegBtn.addEventListener("click", function () {
+        posterBlob = null;
+        wegBtn.hidden = true;
+        document.getElementById("konsole-foto-info").textContent = "";
+        document.getElementById("poster-status").textContent = "Poster verworfen.";
+      });
+    })();
     var pubBtn = document.getElementById("konsole-veroeffentlichen");
     function savePost(asDraft) {
       var status = document.getElementById("konsole-beitrag-status");
@@ -11341,6 +11580,7 @@
       }
       var termin = document.getElementById("konsole-termin").value;
       var fotoFile = document.getElementById("konsole-foto").files[0] || null;
+      if (!fotoFile && posterBlob) fotoFile = posterBlob;
       if (fotoFile && fotoFile.size > 8 * 1024 * 1024) { status.textContent = "Das Foto ist zu groß (max. 8 MB)."; return; }
       pubBtn.disabled = true;
       var entwurfBtn = document.getElementById("konsole-entwurf");
