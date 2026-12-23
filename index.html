@@ -1149,14 +1149,34 @@
   .sign-slip{background:#fff;border:1px solid #ccc;box-shadow:0 2px 10px rgba(0,0,0,.15);max-width:920px;margin:0 auto 16px;aspect-ratio:297/210;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;font-family:Arial,Helvetica,sans-serif}
   .sign-slip .s-name{font-size:46px;font-weight:800;line-height:1.25}
   .sign-slip .s-line{font-size:38px;font-weight:700;line-height:1.3}
-  @page{size:A4 landscape;margin:0}
+  #doc-print{position:fixed;inset:0;z-index:300;background:#f2f2f2;color:#1c1c1c;overflow:auto;padding:14px}
+  #doc-print[hidden]{display:none}
+  .doc-print-bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:4px auto 14px;max-width:920px}
+  .doc-sheet{background:#fff;max-width:840px;margin:0 auto;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+  .doc-h{font-family:Arial,Helvetica,sans-serif;font-size:20px;margin:0 0 12px}
+  .doc-table{border-collapse:collapse;width:100%;font-family:Arial,Helvetica,sans-serif}
+  .doc-table td,.doc-table th{border:1px solid #999;padding:5px 8px;font-size:13px;text-align:left}
+  .doc-card{width:86mm;max-width:100%;margin:0 auto;border:2px solid #1F4E9C;border-radius:10px;padding:14px 16px;color:#12233f;font-family:Arial,Helvetica,sans-serif;background:#fff}
+  .doc-card .brand{font-size:24px;font-weight:800;color:#1F4E9C}
+  .doc-card .brand span{color:#F07D1A}
+  .doc-card .slogan{font-style:italic;color:#5a6478;margin:2px 0 10px}
+  .doc-card .code{font-size:26px;font-weight:800;letter-spacing:2px;border:2px dashed #F07D1A;border-radius:8px;padding:8px;text-align:center;margin:8px 0}
+  .doc-card .name{font-weight:700}
+  .doc-card ol{margin:8px 0 0 18px;padding:0;font-size:13px;line-height:1.5}
+  .doc-card .foot{font-size:11px;color:#5a6478;margin-top:10px}
+  #sign-print{page:signPage}
+  #doc-print{page:docPage}
+  @page signPage{size:A4 landscape;margin:0}
+  @page docPage{size:A4 portrait;margin:12mm}
   @media print{
     body>*{display:none !important}
-    body>#sign-print{display:block !important;position:static !important;overflow:visible !important;padding:0 !important;background:#fff !important}
-    .sign-print-bar{display:none !important}
+    body>#sign-print:not([hidden]){display:block !important;position:static !important;overflow:visible !important;padding:0 !important;background:#fff !important}
+    body>#doc-print:not([hidden]){display:block !important;position:static !important;overflow:visible !important;padding:0 !important;background:#fff !important}
+    .sign-print-bar,.doc-print-bar{display:none !important}
     .sign-slip{box-shadow:none;border:0;max-width:none;width:100%;height:100vh;aspect-ratio:auto;margin:0;page-break-after:always}
     .sign-slip .s-name{font-size:60pt}
     .sign-slip .s-line{font-size:52pt}
+    .doc-sheet{box-shadow:none;max-width:none;padding:0}
   }
   .msg-name{font-size:11px;font-weight:700;color:#54656f;max-width:96px;overflow-wrap:break-word;line-height:1.3;padding-top:5px;text-align:right}
   .msg.own .msg-name{text-align:left;color:#8a6d3b}
@@ -4320,6 +4340,14 @@
       <button type="button" class="btn ghost" id="sign-print-close">Schließen</button>
     </div>
     <div id="sign-print-body"></div>
+  </div>
+  <div id="doc-print" hidden role="dialog" aria-label="Druckvorschau">
+    <div class="doc-print-bar">
+      <button type="button" class="btn" id="doc-print-pdf">Als PDF speichern / teilen</button>
+      <button type="button" class="btn ghost" id="doc-print-do">Drucken</button>
+      <button type="button" class="btn ghost" id="doc-print-close">Schließen</button>
+    </div>
+    <div id="doc-print-body"></div>
   </div>
 
   <!-- Untere Navigationsleiste (erst nach Anmeldung sichtbar) -->
@@ -10330,14 +10358,9 @@
   if (zuDruck) zuDruck.addEventListener("click", function () {
     var rows = zuordnungRows.map(function (r) {
       var status = r.entlassen_am ? "Entlassen " + fmtDate(r.entlassen_am) : (r.registriert_am ? "Vergeben seit " + fmtDate(r.registriert_am) : "Frei");
-      return "<tr><td>" + r.code + "</td><td>" + (r.patient_name || "") + "</td><td>" + (r.briefkasten || "") + "</td><td>" + status + "</td></tr>";
+      return "<tr><td>" + abwEsc(r.code) + "</td><td>" + abwEsc(r.patient_name || "") + "</td><td>" + abwEsc(r.briefkasten || "") + "</td><td>" + abwEsc(status) + "</td></tr>";
     }).join("");
-    var w = window.open("", "_blank");
-    if (!w) return;
-    w.document.write("<!DOCTYPE html><html lang='de'><head><meta charset='utf-8'><title>RinggenGO! – Code-Zuordnung</title><style>body{font-family:Arial,sans-serif}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:5px 8px;font-size:13px;text-align:left}</style></head><body><h2>RinggenGO! – Code-Zuordnung</h2><table><tr><th>Code</th><th>Patient</th><th>Briefkasten</th><th>Status</th></tr>" + rows + "</table></body></html>");
-    w.document.close();
-    w.focus();
-    w.print();
+    openDocPrint("<div class='doc-sheet'><h2 class='doc-h'>RinggenGO! – Code-Zuordnung</h2><table class='doc-table'><tr><th>Code</th><th>Patient</th><th>Briefkasten</th><th>Status</th></tr>" + rows + "</table></div>", buildZuordnungPdf, "Code-Zuordnung.pdf");
   });
 
 
@@ -10411,29 +10434,16 @@
   }
   function printInviteCard(code, surname, firstname) {
     var name = ((firstname || "") + " " + (surname || "")).trim();
-    var w = window.open("", "_blank");
-    if (!w) { window.alert("Drucken wurde vom Browser blockiert. Bitte Pop-ups für diese Seite erlauben."); return; }
-    w.document.write("<!DOCTYPE html><html lang='de'><head><meta charset='utf-8'><title>RinggenGO! – Einmalcode</title><style>"
-      + "body{font-family:Arial,sans-serif;margin:24px}"
-      + ".card{width:86mm;border:2px solid #1F4E9C;border-radius:10px;padding:14px 16px;color:#12233f}"
-      + ".brand{font-size:24px;font-weight:800;color:#1F4E9C}.brand span{color:#F07D1A}"
-      + ".slogan{font-style:italic;color:#5a6478;margin:2px 0 10px}"
-      + ".code{font-size:26px;font-weight:800;letter-spacing:2px;border:2px dashed #F07D1A;border-radius:8px;padding:8px;text-align:center;margin:8px 0}"
-      + ".name{font-weight:700}"
-      + "ol{margin:8px 0 0 18px;padding:0;font-size:13px;line-height:1.5}"
-      + ".foot{font-size:11px;color:#5a6478;margin-top:10px}"
-      + "</style></head><body><div class='card'>"
+    var html = "<div class='doc-sheet'><div class='doc-card'>"
       + "<div class='brand'>Ringgen<span>GO!</span></div>"
       + "<div class='slogan'>Gemeinsam durch den Klinikalltag</div>"
       + "<div>Dein persönlicher Einmalcode:</div>"
-      + "<div class='code'>" + code + "</div>"
-      + (name ? "<div>Ausgestellt für: <span class='name'>" + name + "</span></div>" : "")
+      + "<div class='code'>" + abwEsc(code) + "</div>"
+      + (name ? "<div>Ausgestellt für: <span class='name'>" + abwEsc(name) + "</span></div>" : "")
       + "<ol><li>www.ringgengo.de auf dem Handy öffnen</li><li>„Registrieren“ wählen</li><li>Code, deinen Namen, deine Briefkastennummer, E-Mail und ein Passwort eingeben</li></ol>"
       + "<div class='foot'>Der Code ist nur für dich bestimmt und kann nur einmal verwendet werden. Bitte nicht weitergeben.</div>"
-      + "</div></body></html>");
-    w.document.close();
-    w.focus();
-    w.print();
+      + "</div></div>";
+    openDocPrint(html, function () { return buildInvitePdf(code, surname, firstname); }, "Einmalcode-Karte.pdf");
   }
   (function ausInit() {
     var create = document.getElementById("aus-create");
@@ -10567,11 +10577,14 @@
     overlay.scrollTop = 0;
   }
   function pdfEsc(t) {
+    var map = { 8211: "\\226", 8212: "\\227", 8222: "\\204", 8220: "\\223", 8221: "\\224", 8218: "\\202", 8217: "\\222", 8216: "\\221", 8230: "\\205", 8364: "\\200" };
     var out = "";
     for (var i = 0; i < t.length; i++) {
       var c = t.charCodeAt(i);
       if (c === 40 || c === 41 || c === 92) out += "\\" + t.charAt(i);
-      else if (c < 32 || c > 126) { var o = c.toString(8); while (o.length < 3) o = "0" + o; out += "\\" + o; }
+      else if (map[c]) out += map[c];
+      else if (c < 32 || (c > 126 && c <= 255)) { var o = c.toString(8); while (o.length < 3) o = "0" + o; out += "\\" + o; }
+      else if (c > 255) out += "?";
       else out += t.charAt(i);
     }
     return out;
@@ -10624,6 +10637,114 @@
     for (var k = 0; k < pdf.length; k++) bytes[k] = pdf.charCodeAt(k) & 0xff;
     return new Blob([bytes], { type: "application/pdf" });
   }
+  function pdfAssemble(streams, W, H) {
+    var pageNums = [], contNums = [], next = 5;
+    streams.forEach(function () { pageNums.push(next); contNums.push(next + 1); next += 2; });
+    var objs = [];
+    objs[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+    objs[2] = "<< /Type /Pages /Kids [" + pageNums.map(function (n) { return n + " 0 R"; }).join(" ") + "] /Count " + pageNums.length + " >>";
+    objs[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+    objs[4] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+    streams.forEach(function (stream, i) {
+      objs[pageNums[i]] = "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + W + " " + H + "] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents " + contNums[i] + " 0 R >>";
+      objs[contNums[i]] = "<< /Length " + stream.length + " >>\nstream\n" + stream + "endstream";
+    });
+    var pdf = "%PDF-1.4\n";
+    var offsets = [0];
+    for (var i = 1; i < objs.length; i++) { offsets[i] = pdf.length; pdf += i + " 0 obj\n" + objs[i] + "\nendobj\n"; }
+    var xrefPos = pdf.length;
+    pdf += "xref\n0 " + objs.length + "\n0000000000 65535 f \n";
+    for (var j = 1; j < objs.length; j++) { var off = String(offsets[j]); while (off.length < 10) off = "0" + off; pdf += off + " 00000 n \n"; }
+    pdf += "trailer\n<< /Size " + objs.length + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF";
+    var bytes = new Uint8Array(pdf.length);
+    for (var k = 0; k < pdf.length; k++) bytes[k] = pdf.charCodeAt(k) & 0xff;
+    return new Blob([bytes], { type: "application/pdf" });
+  }
+  function pdfLine(font, size, x, y, text, color) {
+    return (color ? color + " " : "") + "BT /" + font + " " + size + " Tf 1 0 0 1 " + x + " " + y + " Tm (" + pdfEsc(text) + ") Tj ET\n";
+  }
+  function buildZuordnungPdf() {
+    var W = 595, H = 842, perPage = 46;
+    var data = zuordnungRows.map(function (r) {
+      var status = r.entlassen_am ? "Entlassen " + fmtDate(r.entlassen_am) : (r.registriert_am ? "Vergeben seit " + fmtDate(r.registriert_am) : "Frei");
+      var name = String(r.patient_name || "");
+      if (name.length > 32) name = name.slice(0, 32) + "…";
+      return [String(r.code || ""), name, String(r.briefkasten || ""), status];
+    });
+    var streams = [];
+    var total = Math.max(data.length, 1);
+    for (var start = 0; start < total; start += perPage) {
+      var chunk = data.slice(start, start + perPage);
+      var st = "";
+      if (start === 0) st += pdfLine("F1", 16, 40, 800, "RinggenGO! – Code-Zuordnung", "0.07 0.15 0.28 rg");
+      var y = start === 0 ? 768 : 800;
+      st += pdfLine("F1", 10, 40, y, "Code") + pdfLine("F1", 10, 150, y, "Patient") + pdfLine("F1", 10, 370, y, "Briefkasten") + pdfLine("F1", 10, 440, y, "Status");
+      y -= 8;
+      st += "0.6 G 0.7 w 40 " + y + " m 555 " + y + " l S\n";
+      y -= 15;
+      chunk.forEach(function (row) {
+        st += pdfLine("F2", 10, 40, y, row[0]) + pdfLine("F2", 10, 150, y, row[1]) + pdfLine("F2", 10, 370, y, row[2]) + pdfLine("F2", 10, 440, y, row[3]);
+        y -= 15;
+      });
+      streams.push(st);
+    }
+    return pdfAssemble(streams, W, H);
+  }
+  function buildInvitePdf(code, surname, firstname) {
+    var name = ((firstname || "") + " " + (surname || "")).trim();
+    var W = 595, H = 842;
+    var x0 = 175, wCard = 245, top = 770;
+    var st = "0.12 0.31 0.61 RG 2 w " + x0 + " 440 " + wCard + " 340 re S\n";
+    var x = x0 + 16;
+    st += pdfLine("F1", 24, x, top - 35, "RinggenGO!", "0.12 0.31 0.61 rg");
+    st += pdfLine("F2", 11, x, top - 55, "Gemeinsam durch den Klinikalltag", "0.35 0.39 0.47 rg");
+    st += pdfLine("F2", 12, x, top - 85, "Dein persönlicher Einmalcode:", "0.07 0.13 0.25 rg");
+    st += "0.95 0.49 0.10 RG 1.5 w [6 4] 0 d " + (x0 + 14) + " " + (top - 135) + " " + (wCard - 28) + " 34 re S\n";
+    st += pdfLine("F1", 24, Math.round(x0 + (wCard - pdfTextWidth(code, 24)) / 2), top - 126, code, "0.07 0.13 0.25 rg");
+    var y = top - 165;
+    if (name) { st += pdfLine("F2", 12, x, y, "Ausgestellt für: " + name, "0.07 0.13 0.25 rg"); y -= 24; }
+    ["1. www.ringgengo.de auf dem Handy öffnen", "2. „Registrieren“ wählen", "3. Code, deinen Namen,", "    deine Briefkastennummer, E-Mail", "    und ein Passwort eingeben"].forEach(function (t2) {
+      st += pdfLine("F2", 11, x, y, t2, "0.07 0.13 0.25 rg"); y -= 16;
+    });
+    y -= 6;
+    st += pdfLine("F2", 9, x, y, "Der Code ist nur für dich bestimmt und kann nur einmal", "0.35 0.39 0.47 rg");
+    st += pdfLine("F2", 9, x, y - 12, "verwendet werden. Bitte nicht weitergeben.", "0.35 0.39 0.47 rg");
+    return pdfAssemble([st], W, H);
+  }
+  var docPrintPdfFn = null;
+  var docPrintName = "Dokument.pdf";
+  function openDocPrint(html, pdfFn, filename) {
+    var overlay = document.getElementById("doc-print");
+    var body = document.getElementById("doc-print-body");
+    if (!overlay || !body) return;
+    body.innerHTML = html;
+    docPrintPdfFn = pdfFn || null;
+    docPrintName = filename || "Dokument.pdf";
+    document.getElementById("doc-print-pdf").style.display = pdfFn ? "" : "none";
+    overlay.hidden = false;
+    overlay.scrollTop = 0;
+  }
+  (function docPrintInit() {
+    var overlay = document.getElementById("doc-print");
+    if (!overlay) return;
+    document.getElementById("doc-print-do").addEventListener("click", function () { window.print(); });
+    document.getElementById("doc-print-close").addEventListener("click", function () { overlay.hidden = true; });
+    document.getElementById("doc-print-pdf").addEventListener("click", function () {
+      if (!docPrintPdfFn) return;
+      var blob = docPrintPdfFn();
+      var file = null;
+      try { file = new File([blob], docPrintName, { type: "application/pdf" }); } catch (e) { file = null; }
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: docPrintName }).catch(function () {});
+      } else {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = docPrintName;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      }
+    });
+  })();
   (function signPrintInit() {
     var overlay = document.getElementById("sign-print");
     if (!overlay) return;
