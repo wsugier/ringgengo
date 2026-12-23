@@ -121,6 +121,10 @@
     color:var(--dim);display:grid;place-items:center;padding:0;
   }
   .theme-switch button svg{width:19px;height:19px}
+  .mute-switch{flex:none;display:flex;gap:2px;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:4px}
+  .mute-switch button{height:44px;min-height:44px;border:0;border-radius:999px;background:none;color:var(--dim);display:flex;align-items:center;gap:6px;padding:0 14px;font-size:13.5px;font-weight:700;cursor:pointer}
+  .mute-switch button svg{width:19px;height:19px;flex:none}
+  .mute-switch button[aria-pressed="true"]{background:radial-gradient(ellipse 120% 95% at 50% 45%,rgba(0,0,0,0) 52%,rgba(110,45,0,.55) 100%),linear-gradient(180deg,#ffb35e 0%,#f98d2b 30%,#e8730d 55%,#f98d2b 80%,#d96a08 100%);box-shadow:0 3px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(146,64,0,.5);color:var(--on-accent)}
   .theme-switch button[aria-pressed="true"]{background:radial-gradient(ellipse 120% 95% at 50% 45%,rgba(0,0,0,0) 52%,rgba(110,45,0,.55) 100%),linear-gradient(180deg,#ffb35e 0%,#f98d2b 30%,#e8730d 55%,#f98d2b 80%,#d96a08 100%);box-shadow:0 3px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(146,64,0,.5);color:var(--on-accent)}
 
   /* ---------- Allgemeine Bausteine ---------- */
@@ -1294,6 +1298,9 @@
   .lock-card p{color:var(--dim);font-size:14.5px;line-height:1.45}
   .lock-status{min-height:20px;color:var(--accent);font-weight:700}
   .chat-rules-hint{display:block;width:100%;margin:10px 0 0;background:none;border:0;color:var(--accent);font-size:15.5px;font-weight:800;text-align:center;cursor:pointer;padding:6px}
+  #chat-rules-panel:not([hidden]),#chat-info-panel:not([hidden]){position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(680px,94vw);max-height:86vh;overflow-y:auto;z-index:1200;margin:0;padding:20px 20px 14px;box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 100vmax rgba(0,0,0,.55)}
+  .rules-x{position:absolute;top:6px;right:8px;width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--dim);font-size:26px;line-height:1;cursor:pointer}
+  .rules-x:hover{color:var(--text)}
   .chat-rules button{border:0;background:none;color:var(--accent);font-weight:600;font-size:12.5px;text-decoration:underline;padding:4px 2px;min-height:32px}
   .chat-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
   .chat-head h3{margin:0}
@@ -1818,6 +1825,7 @@
   .konsole-head .tile-icon svg{width:25px;height:25px}
   html[data-theme="light"] .btn,
   html[data-theme="light"] .theme-switch button[aria-pressed="true"],
+  html[data-theme="light"] .mute-switch button[aria-pressed="true"],
   html[data-theme="light"] .auth-tab[aria-pressed="true"],
   html[data-theme="light"] .install-banner-btn,
   html[data-theme="light"] .adaption-more,
@@ -2108,13 +2116,11 @@
         <button type="button" class="install-banner-close" id="push-prompt-no" aria-label="Später">×</button>
       </div>
       <div class="title-row aktuelles-mute-row">
-        <button type="button" class="info-btn" id="akt-mute-btn" aria-pressed="true" aria-label="Benachrichtigungen für Aktuelles einschalten" title="Aktuelles ist stumm – antippen, um Push-Meldungen für Aktuelles einzuschalten">
-          <svg id="akt-mute-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-          <svg id="akt-mute-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><line x1="3" y1="3" x2="21" y2="21"/></svg>
-        </button>
-        <span class="chat-mute-state" id="akt-mute-state">Benachrichtigungen Aus</span>
+        <div class="mute-switch" role="group" aria-label="Benachrichtigungen für Aktuelles">
+          <button type="button" id="akt-mute-on" aria-pressed="false" aria-label="Benachrichtigungen für Aktuelles einschalten" title="Benachrichtigungen ein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Ein</span></button>
+          <button type="button" id="akt-mute-off" aria-pressed="true" aria-label="Benachrichtigungen für Aktuelles ausschalten" title="Benachrichtigungen aus (stumm)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><line x1="3" y1="3" x2="21" y2="21"/></svg><span>Aus</span></button>
+        </div>
       </div>
-      <p class="view-sub" id="aktuelles-stand"></p>
 
       <p class="ticker" id="absence-ticker" role="status" hidden>
         <span class="ticker-track" id="absence-ticker-track"></span>
@@ -2583,11 +2589,10 @@
     <!-- ===== Chat ===== -->
     <section id="view-chat" data-view="chat" aria-label="Chat" hidden>
       <div class="title-row chat-motto-row">
-        <button type="button" class="info-btn" id="chat-mute-btn" aria-pressed="false" aria-label="Chat-Benachrichtigungen stummschalten" title="Chat stummschalten: keine Push-Meldungen für den Chat">
-          <svg id="chat-mute-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-          <svg id="chat-mute-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><line x1="3" y1="3" x2="21" y2="21"/></svg>
-        </button>
-        <span class="chat-mute-state" id="chat-mute-state">Stummmodus Aus</span>
+        <div class="mute-switch" role="group" aria-label="Chat-Benachrichtigungen">
+          <button type="button" id="chat-mute-on" aria-pressed="true" aria-label="Chat-Benachrichtigungen einschalten" title="Benachrichtigungen ein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Ein</span></button>
+          <button type="button" id="chat-mute-off" aria-pressed="false" aria-label="Chat-Benachrichtigungen ausschalten (stumm)" title="Benachrichtigungen aus (stumm)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><line x1="3" y1="3" x2="21" y2="21"/></svg><span>Aus</span></button>
+        </div>
         <button type="button" class="info-btn chat-head-btn" id="chat-rules-btn" aria-expanded="false" aria-controls="chat-rules-panel" aria-label="Regeln für den Chat anzeigen" title="Regeln für den Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="chat-head-label">Chatregeln</span></button>
         <button type="button" class="info-btn chat-head-btn" id="chat-info-btn" aria-expanded="false" aria-controls="chat-info-panel" aria-label="Informationen zum Chat anzeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span class="chat-head-label">Info</span></button>
         <button type="button" class="info-btn chat-head-btn" id="chat-lock-btn" aria-label="Chatraum sperren oder öffnen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="chat-head-label" id="chat-lock-label">Raum sperren</span></button>
@@ -2599,12 +2604,14 @@
           <button type="button" class="chat-room room-wichtig" data-channel="wichtig" role="tab" aria-selected="false">Wichtig<span class="room-badge" hidden></span></button>
         </div>
       <div class="info-panel title-info-panel" id="chat-info-panel" hidden>
+        <button type="button" class="rules-x" id="chat-info-x" aria-label="Chat-Info schließen">×</button>
         <p>Du schreibst mit deinem Namen aus der Registrierung. Dunkelblaue Nachrichten sind vom Team Ringgenhof, deine eigenen stehen rechts in Orange. Bitte respektvoll bleiben, die Hausregeln gelten auch hier. Dies ist hauptsächlich ein Patientenchat – hier schreiben vor allem Patienten miteinander, das Team ist nur ab und zu dabei. Oben kannst du zwischen den Chaträumen wechseln: Allgemein, Sport, Freizeit und Wichtig.</p>
         <p>Nachricht melden oder löschen: Tippe eine Nachricht an und halte den Finger kurz darauf – dann erscheinen „Melden" und „Löschen". Löschen kannst du nur deine eigenen Nachrichten; Admins können auch andere löschen.</p>
         <p>Mit der Glocke oben kannst du den Chat stummschalten: Dann kommen keine Push-Meldungen mehr, wenn jemand schreibt.</p>
         <button type="button" class="close-info" id="chat-info-close">× Schließen</button>
       </div>
       <div class="info-panel title-info-panel" id="chat-rules-panel" hidden>
+        <button type="button" class="rules-x" id="chat-rules-x" aria-label="Chatregeln schließen">×</button>
         <p><b>Regeln für den Chat</b> – sie gelten in ganz RinggenGO!, besonders im Chat:</p>
         <ul class="rule-list">
           <li><b>Respektvoll miteinander</b>Behandle Mitpatienten so, wie du selbst behandelt werden möchtest. Keine Beleidigungen, keine Drohungen, kein Ausgrenzen.</li>
@@ -3147,6 +3154,18 @@
           </div>
           <div class="tile">
             <div class="tile-row">
+              <button type="button" class="tile-open" data-konsole-open="mitglieder" aria-label="Mitglieder und Versionen öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Mitglieder &amp; Versionen</b>
+                  <span class="tile-badge">Wer ist angemeldet, mit welcher App-Version und wann zuletzt aktiv.</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="tile-row">
               <button type="button" class="tile-open" data-konsole-open="codes" aria-label="Code-Zuordnung öffnen">
                 <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="16" r="4.5"/><path d="m11.2 12.8 9.3-9.3"/><path d="m16 6 3 3"/></svg></span>
                 <span class="tile-open-text">
@@ -3459,6 +3478,19 @@
           <div class="konsole-actions">
             <button type="button" class="btn ghost" id="zuordnung-drucken">Liste drucken</button>
             <button type="button" class="btn ghost" id="zuordnung-neu">Aktualisieren</button>
+          </div>
+        </section>
+      </div>
+
+      <div id="konsole-mitglieder" class="konsole-sub" hidden>
+        <button type="button" class="back-btn" data-konsole-back aria-label="Zurück zur Admin-Konsole">← Admin-Konsole</button>
+        <section class="card konsole-box" aria-label="Mitglieder und Versionen">
+          <h3 class="konsole-head"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>Mitglieder &amp; Versionen</h3>
+          <p class="konsole-info">Alle angemeldeten Mitglieder mit ihren Geräten: welche App-Version läuft und wann sie zuletzt aktiv waren. Aktualisieren muss niemand von Hand – die App erneuert sich beim Öffnen von selbst.</p>
+          <p class="status" id="mitglieder-status" role="status" aria-live="polite"></p>
+          <ul class="konsole-list" id="mitglieder-liste"></ul>
+          <div class="konsole-actions">
+            <button type="button" class="btn ghost" id="mitglieder-neu">Aktualisieren</button>
           </div>
         </section>
       </div>
@@ -4332,7 +4364,7 @@
       Kontakt: <a href="mailto:info@ringgengo.de">info@ringgengo.de</a>
       <p class="created-by">Created by Wojciech Sugier</p>
       <p class="created-by">© 2026 Voitech Online. Alle Rechte vorbehalten.</p>
-      <p class="created-by">v2.0</p>
+      <p class="created-by">Version 1.0</p>
     </footer>
   </main>
   <div id="sign-print" hidden role="dialog" aria-label="Türzettel drucken">
@@ -4408,6 +4440,7 @@
   "use strict";
 
   var SUPABASE_URL = "https://btygsgqsfcpdjjskhnas.supabase.co";
+  var APP_VERSION = "1.0"; /* Bei jedem Sammel-Upload mit Fusszeile + SW-Cache anheben */
   var VAPID_PUBLIC_KEY = "BLRiYuQ7eXJuTjOT0pZ24EtQThmaOeyrMqQB4KCOSEgWmqc6d85AEp5kiiyPNUo9nEKaUz3GfhJoeY0wCtoclWs";
   var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ0eWdzZ3FzZmNwZGpqc2tobmFzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNTk1OTUsImV4cCI6MjExMjgzNTU5NX0.AW3WgLUh8H3Jw8PRu_3-7NriOoxCD5oPKUr-hoQ9PNQ";
   var WEEKDAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
@@ -7528,8 +7561,6 @@
   }
   function renderAbsenceBanner() {
     var today = berlinToday();
-    var stand = document.getElementById("aktuelles-stand");
-    if (stand) stand.textContent = "Stand: " + today.label;
     var ticker = document.getElementById("absence-ticker");
     var track = document.getElementById("absence-ticker-track");
     if (!ticker || !track) return;
@@ -7537,7 +7568,8 @@
       ? absencesCache[today.key]
       : ((absencesFallback && absencesFallback.length) ? absencesFallback : ABSENCES_BY_DATE[today.key]);
     if (names && names.length) {
-      var text = "Heute nicht im Haus: " + names.join(", ");
+      var dp = today.key.split("-");
+      var text = "Heute (" + dp[2] + "." + dp[1] + "." + dp[0].slice(2) + ") nicht im Haus: " + names.join(", ");
       track.innerHTML = "";
       var copy1 = el("span", "ticker-copy", text);
       var copy2 = el("span", "ticker-copy", text);
@@ -7611,8 +7643,9 @@
      wann). Nachrichten löscht der Server nach 90 Tagen automatisch
      (pg_cron „postfach-auto-loeschen“). */
   function roleOf(user) {
+    var appMeta = (user && user.app_metadata) || {};
     var meta = (user && user.user_metadata) || {};
-    return meta.role === "admin" ? "admin" : "patient";
+    return (appMeta.role === "admin" || meta.role === "admin") ? "admin" : "patient";
   }
   function isAdmin() { return currentRole === "admin"; }
   function newMessagesText(count) {
@@ -8872,7 +8905,11 @@
   /* Beim Bereichswechsel alles Zuklappbare wieder schließen (Wojtek 20.12.) */
   function resetOpenStates() {
     document.querySelectorAll("details[open]").forEach(function (d) { d.removeAttribute("open"); });
-    document.querySelectorAll(".adaption-card.open, .dept-item.open, .sport-day.open").forEach(function (c) { c.classList.remove("open"); });
+    document.querySelectorAll(".adaption-card.open, .dept-item.open, .sport-day.open").forEach(function (c) {
+      c.classList.remove("open");
+      c.querySelectorAll(".adaption-more-label, .sport-more-label").forEach(function (l) { l.textContent = "Mehr"; });
+      c.querySelectorAll(".adaption-head, .dept-head, .sport-day-head").forEach(function (h) { h.setAttribute("aria-expanded", "false"); });
+    });
     document.querySelectorAll(".dept-item .dept-head").forEach(function (h) { h.setAttribute("aria-expanded", "false"); });
     try { clinicState.openDepartment = null; } catch (e) {}
     document.querySelectorAll(".konsole-box.open").forEach(function (box) {
@@ -9520,11 +9557,45 @@
     if (sub === "chatmoderation") loadChatFilterAdmin();
     if (sub === "ausstellen") loadIssuedInvites();
     if (sub === "abwesenheiten") renderAbwZettel();
+    if (sub === "mitglieder") loadMemberVersions();
     syncTabs();
   }
   document.querySelectorAll("[data-konsole-open]").forEach(function (btn) {
     btn.addEventListener("click", function () { openKonsole(btn.getAttribute("data-konsole-open")); });
   });
+  function loadMemberVersions() {
+    var list = document.getElementById("mitglieder-liste");
+    var st = document.getElementById("mitglieder-status");
+    if (!list || !client || !currentUser || !isAdmin()) return;
+    setStatusBox(st, "Wird geladen …", "");
+    client.rpc("admin_member_versions").then(function (res) {
+      list.innerHTML = "";
+      if (res.error) {
+        setStatusBox(st, "Dafür muss einmalig die SQL-Datei „mitglieder-versionen“ im Supabase-Dashboard laufen. (Fehler: " + res.error.message + ")", "error");
+        return;
+      }
+      var rows = res.data || [];
+      if (!rows.length) { setStatusBox(st, "Noch keine Geräte gemeldet.", ""); return; }
+      setStatusBox(st, rows.length + " Gerät(e), zuletzt aktive zuerst.", "success");
+      rows.forEach(function (r) {
+        var name = r.display_name || r.email || "Mitglied";
+        var wann = "";
+        if (r.last_seen) {
+          var d = new Date(r.last_seen);
+          if (!isNaN(d.getTime())) wann = d.toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+        }
+        var txt = name + (r.briefkasten ? " · BK " + r.briefkasten : "") +
+          " · Version " + (r.app_version || "älter als 1.0") +
+          (wann ? " · zuletzt aktiv: " + wann : "");
+        if (r.app_version && r.app_version !== APP_VERSION) txt += " – erneuert sich beim nächsten Öffnen von selbst";
+        list.appendChild(el("li", null, txt));
+      });
+    }).catch(function (e) {
+      setStatusBox(st, "Die Liste konnte nicht geladen werden: " + (e && e.message ? e.message : e), "error");
+    });
+  }
+  var mbBtn = document.getElementById("mitglieder-neu");
+  if (mbBtn) mbBtn.addEventListener("click", loadMemberVersions);
   document.querySelectorAll("[data-konsole-back]").forEach(function (btn) {
     btn.addEventListener("click", function () { openMein("konsole"); });
   });
@@ -9999,7 +10070,7 @@
       var ul = el("ul");
       var signupNames = knownPatientNames([]);
       list.forEach(function (s) {
-        var label = chatDisplayName(s.display_name || "Patient", signupNames);
+        var label = isAdmin() ? (s.display_name || "Patient") : chatDisplayName(s.display_name || "Patient", signupNames);
         if (s.detail) label += " · " + s.detail;
         if (currentUser && s.user_id === currentUser.id) label += " (du)";
         ul.appendChild(el("li", null, label));
@@ -10151,7 +10222,7 @@
     var label = (title || "Beitrag").trim();
     var text = "";
     while (text.length < 48) text += label + " · ";
-    track.style.animationDuration = Math.max(4.2, text.length * 0.112) + "s";
+    track.style.animationDuration = Math.max(5.5, text.length * 0.15) + "s";
     track.appendChild(el("span", "cover-marquee-copy", text));
     var copy2 = el("span", "cover-marquee-copy", text);
     copy2.setAttribute("aria-hidden", "true");
@@ -10162,9 +10233,37 @@
     return wrap;
   }
 
+  function setupStripDrag(strip) {
+    if (!strip || strip.dataset.dragReady) return;
+    strip.dataset.dragReady = "1";
+    var down = false, startX = 0, startL = 0, moved = false;
+    strip.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse") return;
+      down = true; moved = false; startX = e.clientX; startL = strip.scrollLeft;
+    });
+    strip.addEventListener("pointermove", function (e) {
+      if (!down) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 4) moved = true;
+      if (moved) { strip.scrollLeft = startL - dx; e.preventDefault(); }
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
+      strip.addEventListener(ev, function () { down = false; });
+    });
+    strip.addEventListener("click", function (e) {
+      if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+    }, true);
+    strip.addEventListener("wheel", function (e) {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && strip.scrollWidth > strip.clientWidth) {
+        strip.scrollLeft += e.deltaY;
+        e.preventDefault();
+      }
+    }, { passive: false });
+  }
   function buildPosterStrip() {
     var strip = document.getElementById("poster-strip");
     if (!strip) return;
+    setupStripDrag(strip);
     strip.innerHTML = "";
     var track = el("div", "poster-track");
     strip.appendChild(track);
@@ -11995,8 +12094,26 @@
       var panel = document.getElementById("chat-rules-panel");
       var btn = document.getElementById("chat-rules-btn");
       if (panel && panel.hidden && btn) btn.click();
-      var row = document.querySelector("#view-chat .chat-motto-row");
-      if (row) row.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    var x = document.getElementById("chat-rules-x");
+    if (x) x.addEventListener("click", function () {
+      var c = document.getElementById("chat-rules-close");
+      if (c) c.click();
+    });
+    var xi = document.getElementById("chat-info-x");
+    if (xi) xi.addEventListener("click", function () {
+      var ci = document.getElementById("chat-info-close");
+      if (ci) ci.click();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      [["chat-rules-panel", "chat-rules-close"], ["chat-info-panel", "chat-info-close"]].forEach(function (pair) {
+        var pp = document.getElementById(pair[0]);
+        if (pp && !pp.hidden) {
+          var cc = document.getElementById(pair[1]);
+          if (cc) cc.click();
+        }
+      });
     });
   })();
   function renderRoomBadges() {
@@ -12454,16 +12571,10 @@
   var postfachMuted = false;
   var chatMuteLoaded = false;
   function refreshChatMuteBtn() {
-    var btn = document.getElementById("chat-mute-btn");
-    var on = document.getElementById("chat-mute-icon-on");
-    var off = document.getElementById("chat-mute-icon-off");
-    if (!btn) return;
-    btn.setAttribute("aria-pressed", chatMuted ? "true" : "false");
-    btn.title = chatMuted ? "Chat ist stumm – antippen für Push-Meldungen" : "Chat stummschalten: keine Push-Meldungen für den Chat";
-    if (on) on.hidden = chatMuted;
-    if (off) off.hidden = !chatMuted;
-    var st = document.getElementById("chat-mute-state");
-    if (st) st.textContent = chatMuted ? "Stummmodus Ein" : "Stummmodus Aus";
+    var onB = document.getElementById("chat-mute-on");
+    var offB = document.getElementById("chat-mute-off");
+    if (onB) onB.setAttribute("aria-pressed", chatMuted ? "false" : "true");
+    if (offB) offB.setAttribute("aria-pressed", chatMuted ? "true" : "false");
     var kb = document.getElementById("konto-chat-mute");
     if (kb) kb.textContent = chatMuted ? "Stumm: Ein" : "Stumm: Aus";
   }
@@ -12505,8 +12616,10 @@
       .catch(function () { chatStatus("Die Stumm-Einstellung konnte nicht gespeichert werden.", "error"); });
   }
   (function setupChatMute() {
-    var btn = document.getElementById("chat-mute-btn");
-    if (btn) btn.addEventListener("click", function () { setChatMuted(!chatMuted); });
+    var cOn = document.getElementById("chat-mute-on");
+    if (cOn) cOn.addEventListener("click", function () { setChatMuted(false); });
+    var cOff = document.getElementById("chat-mute-off");
+    if (cOff) cOff.addEventListener("click", function () { setChatMuted(true); });
     var kb = document.getElementById("konto-chat-mute");
     if (kb) kb.addEventListener("click", function () { setChatMuted(!chatMuted); });
     var pb = document.getElementById("konto-postfach-mute");
@@ -12517,16 +12630,10 @@
   var aktuellesMuted = true; /* Standard: stumm - Aktuelles-Pushs erst nach eigenem Einschalten */
   var aktuellesMuteLoaded = false;
   function refreshAktMuteBtn() {
-    var btn = document.getElementById("akt-mute-btn");
-    var on = document.getElementById("akt-mute-icon-on");
-    var off = document.getElementById("akt-mute-icon-off");
-    if (!btn) return;
-    btn.setAttribute("aria-pressed", aktuellesMuted ? "true" : "false");
-    btn.title = aktuellesMuted ? "Aktuelles ist stumm – antippen, um Push-Meldungen einzuschalten" : "Aktuelles stummschalten: keine Push-Meldungen für Beiträge und Abwesenheiten";
-    if (on) on.hidden = aktuellesMuted;
-    if (off) off.hidden = !aktuellesMuted;
-    var st = document.getElementById("akt-mute-state");
-    if (st) st.textContent = aktuellesMuted ? "Benachrichtigungen Aus" : "Benachrichtigungen Ein";
+    var onB = document.getElementById("akt-mute-on");
+    var offB = document.getElementById("akt-mute-off");
+    if (onB) onB.setAttribute("aria-pressed", aktuellesMuted ? "false" : "true");
+    if (offB) offB.setAttribute("aria-pressed", aktuellesMuted ? "true" : "false");
   }
   function loadAktuellesMute() {
     if (aktuellesMuteLoaded || !client || !currentUser) return;
@@ -12550,8 +12657,10 @@
       .catch(function () {});
   }
   (function setupAktMute() {
-    var btn = document.getElementById("akt-mute-btn");
-    if (btn) btn.addEventListener("click", function () { setAktuellesMuted(!aktuellesMuted); });
+    var aOn = document.getElementById("akt-mute-on");
+    if (aOn) aOn.addEventListener("click", function () { setAktuellesMuted(false); });
+    var aOff = document.getElementById("akt-mute-off");
+    if (aOff) aOff.addEventListener("click", function () { setAktuellesMuted(true); });
     refreshAktMuteBtn();
   })();
   /* Geraete-Limit: max. 2 angemeldete Geraete pro Konto (Schutz gegen
@@ -12589,6 +12698,8 @@
       client.from("user_devices")
         .upsert({ user_id: uid, device_id: did, label: label, active: true, last_seen: new Date().toISOString() }, { onConflict: "user_id,device_id" })
         .then(function () {
+          client.from("user_devices").update({ app_version: APP_VERSION }).eq("user_id", uid).eq("device_id", did)
+            .then(function () {}).catch(function () {});
           return client.from("user_devices").select("device_id, active, last_seen").eq("user_id", uid).eq("active", true).order("last_seen", { ascending: false });
         })
         .then(function (r) {
