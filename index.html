@@ -3233,7 +3233,19 @@
               </button>
             </div>
           </div>
-          <div class="tile">
+                    <div class="tile">
+            <div class="tile-row">
+              <button type="button" class="tile-open" data-konsole-open="ausstellen" aria-label="Codes ausstellen öffnen">
+                <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16c.6-1.2 1.4-1.8 2.5-1.8s1.9.6 2.5 1.8"/><path d="M14 9h5M14 13h5"/></svg></span>
+                <span class="tile-open-text">
+                  <b>Codes ausstellen</b>
+                  <span class="tile-badge">Persönlichen Einmalcode für einen Patienten oder Mitarbeiter erstellen – an den Nachnamen gebunden.</span>
+                </span>
+                <span class="chev" aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+<div class="tile">
             <div class="tile-row">
               <button type="button" class="tile-open" data-konsole-open="alle" aria-label="Alle Beiträge &amp; Hinweise öffnen">
                 <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg></span>
@@ -3450,6 +3462,44 @@
           <p class="status" id="entlassung-status" role="status" aria-live="polite"></p>
           <h4 style="margin:14px 0 6px">Zuletzt gemeldete Entlassungen</h4>
           <ul class="konsole-list" id="entlassung-liste"></ul>
+        </section>
+      </div>
+
+      <div id="konsole-ausstellen" class="konsole-sub" hidden>
+        <button type="button" class="back-btn" data-konsole-back aria-label="Zurück zur Admin-Konsole">← Admin-Konsole</button>
+        <section class="card konsole-box" aria-label="Codes ausstellen">
+          <h3 class="konsole-head"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16c.6-1.2 1.4-1.8 2.5-1.8s1.9.6 2.5 1.8"/><path d="M14 9h5M14 13h5"/></svg></span>Codes ausstellen</h3>
+          <p class="view-sub">Erstelle einen persönlichen Einmalcode für genau eine Person. Der Code ist an den Nachnamen gebunden: Registrieren kann sich damit nur, wer genau diesen Nachnamen angibt (Schreibvarianten wie Müller/Mueller sind okay). So bleibt jedes Konto einer echten Person zugeordnet.</p>
+          <label for="aus-surname">Nachname (wie in den Aufnahmeunterlagen)</label>
+          <input type="text" id="aus-surname" placeholder="z. B. Sugier" autocomplete="off">
+          <label for="aus-firstname">Vorname (optional, steht mit auf der Karte)</label>
+          <input type="text" id="aus-firstname" placeholder="z. B. Wojciech" autocomplete="off">
+          <label for="aus-kind">Art des Codes</label>
+          <select id="aus-kind">
+            <option value="patient">Patienten-Code (RG-…)</option>
+            <option value="admin">Mitarbeiter-Code (ADM-…)</option>
+          </select>
+          <div class="konsole-actions">
+            <button type="button" class="btn" id="aus-create">Code erstellen</button>
+          </div>
+          <p class="status" id="aus-status" role="status" aria-live="polite"></p>
+          <div id="aus-result" hidden>
+            <p class="view-sub" style="margin-top:10px">Der Code wurde erstellt und ist ab sofort gültig:</p>
+            <p style="font-size:1.7rem;font-weight:800;letter-spacing:2px;margin:6px 0" id="aus-result-code"></p>
+            <p id="aus-result-name" style="margin:0 0 8px"></p>
+            <div class="konsole-actions">
+              <button type="button" class="btn" id="aus-print">Karte drucken</button>
+              <button type="button" class="btn ghost" id="aus-next">Weiteren Code erstellen</button>
+            </div>
+          </div>
+        </section>
+        <section class="card konsole-box" aria-label="Ausgestellte Codes">
+          <h3 class="konsole-head">Ausgestellte Codes</h3>
+          <p class="status" id="aus-liste-status" role="status" aria-live="polite"></p>
+          <ul class="konsole-list" id="aus-liste"></ul>
+          <div class="konsole-actions">
+            <button type="button" class="btn ghost" id="aus-refresh">Aktualisieren</button>
+          </div>
         </section>
       </div>
 
@@ -9490,6 +9540,7 @@
     loadDynamicContent();
     if (sub === "aktivitaeten") loadAdminLog();
     if (sub === "chatmoderation") loadChatFilterAdmin();
+    if (sub === "ausstellen") loadIssuedInvites();
     syncTabs();
   }
   document.querySelectorAll("[data-konsole-open]").forEach(function (btn) {
@@ -10337,6 +10388,138 @@
     w.focus();
     w.print();
   });
+
+
+  /* Codes ausstellen (namensgebundene Einmalcodes) */
+  var issuedRows = [];
+  var ausLast = null;
+  function renderIssued() {
+    var list = document.getElementById("aus-liste");
+    if (!list) return;
+    list.innerHTML = "";
+    if (!issuedRows.length) {
+      var li0 = el("li", "", "Noch keine namensgebundenen Codes ausgestellt.");
+      list.appendChild(li0);
+      return;
+    }
+    issuedRows.forEach(function (r) {
+      var li = el("li");
+      var head = el("div", "kl-head");
+      head.appendChild(el("b", "", r.code));
+      var name = ((r.assigned_firstname || "") + " " + (r.assigned_surname || "")).trim();
+      var txt = name + (r.issued_at ? " · ausgestellt am " + fmtDate(r.issued_at) : "") + (r.active ? "" : " · zurückgenommen");
+      head.appendChild(el("span", "zuordnung-meta", txt));
+      li.appendChild(head);
+      var acts = el("div", "konsole-actions");
+      var bPrint = el("button", "btn ghost", "Karte drucken");
+      bPrint.type = "button";
+      bPrint.addEventListener("click", function () { printInviteCard(r.code, r.assigned_surname, r.assigned_firstname); });
+      acts.appendChild(bPrint);
+      var bFix = el("button", "btn ghost", "Name korrigieren");
+      bFix.type = "button";
+      bFix.addEventListener("click", function () {
+        var sn = window.prompt("Nachname für " + r.code + ":", r.assigned_surname || "");
+        if (sn === null) return;
+        var fn = window.prompt("Vorname (optional):", r.assigned_firstname || "");
+        if (fn === null) return;
+        client.rpc("admin_fix_invite", { p_code: r.code, p_surname: sn, p_firstname: fn }).then(function (res) {
+          if (res.error) { window.alert("Korrigieren hat nicht geklappt: " + res.error.message); return; }
+          loadIssuedInvites();
+        }).catch(function () {});
+      });
+      acts.appendChild(bFix);
+      if (r.active) {
+        var bRev = el("button", "btn ghost", "Zurücknehmen");
+        bRev.type = "button";
+        bRev.addEventListener("click", function () {
+          if (!window.confirm("Code " + r.code + " wirklich zurücknehmen? Damit kann sich niemand mehr registrieren.")) return;
+          client.rpc("admin_revoke_invite", { p_code: r.code }).then(function (res) {
+            if (res.error) { window.alert("Zurücknehmen hat nicht geklappt: " + res.error.message); return; }
+            loadIssuedInvites();
+          }).catch(function () {});
+        });
+        acts.appendChild(bRev);
+      }
+      li.appendChild(acts);
+      list.appendChild(li);
+    });
+    var st = document.getElementById("aus-liste-status");
+    if (st) st.textContent = issuedRows.length + " ausgestellte Codes.";
+  }
+  function loadIssuedInvites() {
+    if (!client || !currentUser || !isAdmin()) return;
+    client.rpc("admin_issued_invites").then(function (res) {
+      var st = document.getElementById("aus-liste-status");
+      if (res.error) {
+        if (st) st.textContent = "Liste konnte nicht geladen werden – läuft der SQL-Schritt (codes-namensbindung) schon?";
+        return;
+      }
+      issuedRows = res.data || [];
+      renderIssued();
+    }).catch(function () {});
+  }
+  function printInviteCard(code, surname, firstname) {
+    var name = ((firstname || "") + " " + (surname || "")).trim();
+    var w = window.open("", "_blank");
+    if (!w) { window.alert("Drucken wurde vom Browser blockiert. Bitte Pop-ups für diese Seite erlauben."); return; }
+    w.document.write("<!DOCTYPE html><html lang='de'><head><meta charset='utf-8'><title>RinggenGO! – Einmalcode</title><style>"
+      + "body{font-family:Arial,sans-serif;margin:24px}"
+      + ".card{width:86mm;border:2px solid #1F4E9C;border-radius:10px;padding:14px 16px;color:#12233f}"
+      + ".brand{font-size:24px;font-weight:800;color:#1F4E9C}.brand span{color:#F07D1A}"
+      + ".slogan{font-style:italic;color:#5a6478;margin:2px 0 10px}"
+      + ".code{font-size:26px;font-weight:800;letter-spacing:2px;border:2px dashed #F07D1A;border-radius:8px;padding:8px;text-align:center;margin:8px 0}"
+      + ".name{font-weight:700}"
+      + "ol{margin:8px 0 0 18px;padding:0;font-size:13px;line-height:1.5}"
+      + ".foot{font-size:11px;color:#5a6478;margin-top:10px}"
+      + "</style></head><body><div class='card'>"
+      + "<div class='brand'>Ringgen<span>GO!</span></div>"
+      + "<div class='slogan'>Gemeinsam durch den Klinikalltag</div>"
+      + "<div>Dein persönlicher Einmalcode:</div>"
+      + "<div class='code'>" + code + "</div>"
+      + (name ? "<div>Ausgestellt für: <span class='name'>" + name + "</span></div>" : "")
+      + "<ol><li>www.ringgengo.de auf dem Handy öffnen</li><li>„Registrieren“ wählen</li><li>Code, deinen Namen, deine Briefkastennummer, E-Mail und ein Passwort eingeben</li></ol>"
+      + "<div class='foot'>Der Code ist nur für dich bestimmt und kann nur einmal verwendet werden. Bitte nicht weitergeben.</div>"
+      + "</div></body></html>");
+    w.document.close();
+    w.focus();
+    w.print();
+  }
+  (function ausInit() {
+    var create = document.getElementById("aus-create");
+    if (!create) return;
+    create.addEventListener("click", function () {
+      var st = document.getElementById("aus-status");
+      var surname = document.getElementById("aus-surname").value.trim();
+      var firstname = document.getElementById("aus-firstname").value.trim();
+      var kind = document.getElementById("aus-kind").value;
+      if (!surname) { setStatusBox(st, "Bitte den Nachnamen eintragen.", "error"); return; }
+      setBusy(create, true, "Code wird erstellt …", "Code erstellen");
+      client.rpc("admin_issue_invite", { p_surname: surname, p_firstname: firstname, p_kind: kind }).then(function (res) {
+        setBusy(create, false, "", "Code erstellen");
+        if (res.error) { setStatusBox(st, "Das hat nicht geklappt: " + res.error.message, "error"); return; }
+        ausLast = { code: res.data, surname: surname, firstname: firstname };
+        document.getElementById("aus-result-code").textContent = res.data;
+        document.getElementById("aus-result-name").textContent = "Ausgestellt für: " + ((firstname + " " + surname).trim());
+        document.getElementById("aus-result").hidden = false;
+        setStatusBox(st, "Code erstellt.", "ok");
+        loadIssuedInvites();
+      }).catch(function () {
+        setBusy(create, false, "", "Code erstellen");
+        setStatusBox(st, "Das hat nicht geklappt – läuft der SQL-Schritt (codes-namensbindung) schon?", "error");
+      });
+    });
+    var printBtn = document.getElementById("aus-print");
+    if (printBtn) printBtn.addEventListener("click", function () { if (ausLast) printInviteCard(ausLast.code, ausLast.surname, ausLast.firstname); });
+    var nextBtn = document.getElementById("aus-next");
+    if (nextBtn) nextBtn.addEventListener("click", function () {
+      document.getElementById("aus-result").hidden = true;
+      document.getElementById("aus-surname").value = "";
+      document.getElementById("aus-firstname").value = "";
+      document.getElementById("aus-surname").focus();
+    });
+    var refresh = document.getElementById("aus-refresh");
+    if (refresh) refresh.addEventListener("click", loadIssuedInvites);
+  })();
 
   var dynInFlight = null;
   function loadDynamicContent() {
@@ -12828,32 +13011,45 @@
        Briefkastennummer; die Rolle setzt der Server aus dem Code. */
     var registerData = { display_name: name, invite_code: inviteCode, consent_at: new Date().toISOString(), consent_version: "2026-12" };
     if (!isAdminCode) registerData.briefkastennummer = briefkastennummer;
-    client.auth.signUp({
-      email: email,
-      password: password,
-      options: { data: registerData }
-    }).then(function (result) {
-      setBusy(button, false, "", "Registrieren und anmelden");
-      if (result.error) { authStatus(germanRegisterError(result.error), "error"); return; }
-      var user = result.data && result.data.user;
-      if (user && user.identities && user.identities.length === 0) {
-        authStatus("Diese E-Mail ist schon registriert. Bitte melde dich mit deinem Passwort an.", "error");
-        document.getElementById("login-email").value = email;
-        showAuthTab("login");
+    function doSignUp() {
+      client.auth.signUp({
+        email: email,
+        password: password,
+        options: { data: registerData }
+      }).then(function (result) {
+        setBusy(button, false, "", "Registrieren und anmelden");
+        if (result.error) { authStatus(germanRegisterError(result.error), "error"); return; }
+        var user = result.data && result.data.user;
+        if (user && user.identities && user.identities.length === 0) {
+          authStatus("Diese E-Mail ist schon registriert. Bitte melde dich mit deinem Passwort an.", "error");
+          document.getElementById("login-email").value = email;
+          showAuthTab("login");
+          return;
+        }
+        if (result.data && result.data.session) e2eeOnLogin(password);
+        document.getElementById("register-password").value = "";
+        document.getElementById("register-password-repeat").value = "";
+        if (!(result.data && result.data.session)) {
+          document.getElementById("login-email").value = email;
+          showAuthTab("login");
+          authStatus("Registrierung erhalten. Bitte melde dich jetzt mit E-Mail und Passwort an.", "info");
+        }
+      }).catch(function (error) {
+        setBusy(button, false, "", "Registrieren und anmelden");
+        authStatus(germanRegisterError(error), "error");
+      });
+    }
+    /* Namensbindung: Ist der Code auf einen Nachnamen ausgestellt, muss
+       der eingegebene Name dazu passen (Vorab-Pruefung; schlaegt sie fehl
+       oder ist sie nicht erreichbar, laeuft die Registrierung wie bisher). */
+    client.rpc("check_invite_binding", { p_code: inviteCode, p_fullname: name }).then(function (res) {
+      if (res && !res.error && res.data === "mismatch") {
+        setBusy(button, false, "", "Registrieren und anmelden");
+        authStatus("Dieser Einladungscode ist auf einen anderen Nachnamen ausgestellt. Bitte prüfe, ob du deinen Namen richtig geschrieben hast – oder wende dich an die Klinik, falls der Code falsch ausgestellt wurde.", "error");
         return;
       }
-      if (result.data && result.data.session) e2eeOnLogin(password);
-      document.getElementById("register-password").value = "";
-      document.getElementById("register-password-repeat").value = "";
-      if (!(result.data && result.data.session)) {
-        document.getElementById("login-email").value = email;
-        showAuthTab("login");
-        authStatus("Registrierung erhalten. Bitte melde dich jetzt mit E-Mail und Passwort an.", "info");
-      }
-    }).catch(function (error) {
-      setBusy(button, false, "", "Registrieren und anmelden");
-      authStatus(germanRegisterError(error), "error");
-    });
+      doSignUp();
+    }).catch(function () { doSignUp(); });
   });
 
   forgotForm.addEventListener("submit", function (event) {
