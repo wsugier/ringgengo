@@ -1864,8 +1864,12 @@
     .tr-photo{height:40vh;height:40dvh;max-height:340px}
   }
   .flyer-backdrop{position:fixed;inset:0;background:#111;z-index:4100}
-  #flyer-frame{position:fixed;left:0;right:0;top:68px;bottom:0;width:100%;height:calc(100% - 68px);border:0;background:#fff;z-index:4101}
-  #flyer-close{position:fixed;top:10px;right:12px;z-index:4102;min-width:52px;min-height:52px;border-radius:99px;font-size:22px;line-height:1;padding:10px 14px}
+  #flyer-frame{position:fixed;left:0;right:0;top:56px;bottom:0;width:100%;height:calc(100% - 56px);border:0;background:#fff;z-index:4101}
+  #flyer-bar{position:fixed;top:0;left:0;right:0;height:56px;z-index:4200;background:#12283f;color:#fff;display:flex;align-items:center;gap:10px;padding:0 12px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+  #flyer-bar[hidden]{display:none}
+  #flyer-bar .flyer-title{font-weight:700;font-size:16px;margin-right:auto}
+  #flyer-bar .btn{min-height:42px}
+  #flyer-close{background:#fff;color:#12283f}
   .tr-gate{position:absolute;inset:0;background:var(--surface);z-index:5;display:flex;flex-direction:column;justify-content:center;padding:22px 18px;text-align:center;border-radius:14px}
   .tr-gate h4{font-size:25px;margin:0 0 12px}
   .tr-gate p{font-size:18px;line-height:1.5;margin:0 auto 20px;max-width:44ch}
@@ -4362,7 +4366,11 @@
   </div>
 <div class="flyer-backdrop" id="flyer-backdrop" hidden></div>
 <iframe id="flyer-frame" hidden title="Flyer ansehen"></iframe>
-<button type="button" class="btn" id="flyer-close" hidden aria-label="Flyer schließen">✕</button>
+<div id="flyer-bar" hidden>
+  <span class="flyer-title">Flyer</span>
+  <button type="button" class="btn" id="flyer-save">Speichern</button>
+  <button type="button" class="btn" id="flyer-close" aria-label="Flyer schließen">✕ Schließen</button>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script>
 (function () {
@@ -9431,19 +9439,27 @@
     el("tr-close").addEventListener("click", closeOv);
     el("tr-backdrop").addEventListener("click", closeOv);
     /* Flyer-Viewer (Nachsorge): PDF schlicht und gross in der App zeigen, mit ✕ schliessen */
+    var flyerUrl = "";
     function openFlyer(url) {
+      flyerUrl = new URL(url, window.location.href).href;
       el("flyer-frame").src = url;
       el("flyer-backdrop").hidden = false;
       el("flyer-frame").hidden = false;
-      el("flyer-close").hidden = false;
+      el("flyer-bar").hidden = false;
     }
     function closeFlyer() {
       el("flyer-backdrop").hidden = true;
       el("flyer-frame").hidden = true;
-      el("flyer-close").hidden = true;
+      el("flyer-bar").hidden = true;
       el("flyer-frame").src = "about:blank";
+      flyerUrl = "";
     }
     el("flyer-close").addEventListener("click", closeFlyer);
+    el("flyer-save").addEventListener("click", function () {
+      if (!flyerUrl) return;
+      if (navigator.share) { navigator.share({ title: "Flyer", url: flyerUrl }).catch(function () {}); }
+      else { window.open(flyerUrl, "_blank"); }
+    });
     el("flyer-backdrop").addEventListener("click", closeFlyer);
     Array.prototype.forEach.call(document.querySelectorAll("#mein-nachsorge a[href^='flyer/']"), function (a) {
       a.addEventListener("click", function (ev) { ev.preventDefault(); openFlyer(a.getAttribute("href")); });
