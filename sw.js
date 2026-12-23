@@ -1,6 +1,6 @@
 /* RinggenGO! Service Worker: macht die App installierbar und zeigt Push-Meldungen.
    Strategie: Seite immer frisch vom Netz (network-first), Bilder/Symbole aus dem Cache. */
-var CACHE = "ringgengo-v161";
+var CACHE = "ringgengo-v162";
 var CORE = ["/", "/manifest.webmanifest", "/assets/icon-192.png", "/assets/icon-512.png", "/assets/apple-touch-icon.png", "/assets/training/bad-01.jpg", "/assets/training/bad-02.jpg", "/assets/training/bad-03.jpg", "/assets/training/bad-04.jpg", "/assets/training/bad-05.jpg", "/assets/training/bad-06.jpg", "/assets/training/bad-07.jpg", "/assets/training/bad-08.jpg", "/assets/training/bad-09.jpg", "/assets/training/bad-10.jpg", "/assets/training/bad-11.jpg", "/assets/training/bad-12.jpg", "/assets/training/bad-13.jpg", "/assets/training/bad-14.jpg", "/assets/training/bad-15.jpg", "/assets/training/good-01.jpg", "/assets/training/good-02.jpg", "/assets/training/good-03.jpg", "/assets/training/good-04.jpg", "/assets/training/good-05.jpg", "/assets/training/good-06.jpg", "/assets/training/good-07.jpg", "/assets/training/good-08.jpg", "/assets/training/good-09.jpg", "/assets/training/good-10.jpg", "/assets/training/good-11.jpg", "/assets/training/good-12.jpg", "/assets/training/good-13.jpg", "/assets/training/good-14.jpg", "/assets/training/good-15.jpg"];
 
 self.addEventListener("install", function (event) {
