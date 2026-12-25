@@ -1765,6 +1765,7 @@
   .poster-foto-btn{padding:0;border:3px solid transparent;border-radius:12px;overflow:hidden;background:var(--surface-alt);cursor:pointer}
   .poster-foto-btn img{width:100%;height:58px;object-fit:cover;display:block}
   .poster-foto-btn.sel{border-color:var(--accent)}
+  #lang-select,#lang-select-2{padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-size:14px;font-weight:700}
   .info-acc-chev{margin-left:auto;color:var(--dim);transition:transform .2s}
   .info-acc[open ] .info-acc-chev{transform:rotate(180deg)}
   .info-acc-body{padding:0 16px 14px}
@@ -2044,6 +2045,7 @@
       <button type="button" class="konto-shortcut" id="konto-shortcut" aria-label="Mein Konto öffnen" title="Mein Konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></button>
       <button type="button" class="konto-shortcut" id="logout-top" aria-label="Abmelden" title="Abmelden" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
       <button type="button" class="konto-shortcut" id="suche-top" aria-label="Suche öffnen" title="Suche" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></button>
+      <select id="lang-select" aria-label="Sprache / Language" title="Sprache / Language"><option value="de">DE</option><option value="en">EN</option><option value="pl">PL</option><option value="ru">RU</option><option value="tr">TR</option></select>
       <div class="theme-switch" role="group" aria-label="Darstellung: Hell oder Dunkel">
       <button type="button" id="theme-light" aria-pressed="false" aria-label="Heller Modus" title="Hell">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -3094,6 +3096,10 @@
         </section>
         <section class="card" id="settings-card" aria-label="Einstellungen">
           <h3>Einstellungen</h3>
+          <div class="setting-row">
+            <div class="setting-text"><b>Sprache / Language</b><small>Die Oberfläche der App in fünf Sprachen. Inhalte wie Beiträge und Nachrichten bleiben im Original.</small></div>
+            <div class="setting-side"><select id="lang-select-2" aria-label="Sprache / Language"><option value="de">Deutsch</option><option value="en">English</option><option value="pl">Polski</option><option value="ru">Русский</option><option value="tr">Türkçe</option></select></div>
+          </div>
           <div class="setting-row">
             <div class="setting-text"><b>Chat stummschalten</b><small>Keine Push-Meldungen für neue Chat-Nachrichten.</small></div>
             <button type="button" class="btn setting-btn" id="konto-chat-mute">Stumm: Aus</button>
@@ -4498,7 +4504,7 @@
       Kontakt: <a href="mailto:info@ringgengo.de">info@ringgengo.de</a>
       <p class="created-by">Created by Wojciech Sugier</p>
       <p class="created-by">© 2026 Voitech Online. Alle Rechte vorbehalten.</p>
-      <p class="created-by">Version 1.3.0</p>
+      <p class="created-by">Version 1.3.1</p>
     </footer>
   </main>
   <div id="sign-print" hidden role="dialog" aria-label="Türzettel drucken">
@@ -4582,7 +4588,7 @@
   "use strict";
 
   var SUPABASE_URL = "https://btygsgqsfcpdjjskhnas.supabase.co";
-  var APP_VERSION = "1.3.0"; /* Bei jedem Sammel-Upload mit Fusszeile + SW-Cache anheben */
+  var APP_VERSION = "1.3.1"; /* Bei jedem Sammel-Upload mit Fusszeile + SW-Cache anheben */
   var VAPID_PUBLIC_KEY = "BLRiYuQ7eXJuTjOT0pZ24EtQThmaOeyrMqQB4KCOSEgWmqc6d85AEp5kiiyPNUo9nEKaUz3GfhJoeY0wCtoclWs";
   var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ0eWdzZ3FzZmNwZGpqc2tobmFzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNTk1OTUsImV4cCI6MjExMjgzNTU5NX0.AW3WgLUh8H3Jw8PRu_3-7NriOoxCD5oPKUr-hoQ9PNQ";
   var WEEKDAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
@@ -9272,6 +9278,72 @@
   });
   var sucheInputEl = document.getElementById("suche-input");
   if (sucheInputEl) sucheInputEl.addEventListener("input", sucheRendern);
+
+  /* ---------- SPRACHEN: Oberflaeche in DE/EN/PL/RU/TR ---------- */
+  var I18N = {
+    en: { "Aktuelles": "News", "Klinik": "Clinic", "Chat": "Chat", "Medien": "Media", "Info": "Info", "Mein RinggenGO!": "My RinggenGO!", "Postfach": "Mailbox", "Suche": "Search", "Suchen": "Search", "Wonach suchst du?": "What are you looking for?", "Lageplan": "Site map", "Abteilungen & Ansprechpartner": "Departments & contacts", "Öffnungszeiten": "Opening hours", "Wichtige Kontakte": "Important contacts", "Nachricht": "Message", "Nachricht schreiben": "Write a message", "Senden": "Send", "Allgemein": "General", "Sport": "Sports", "Freizeit": "Leisure", "Wichtig": "Important", "Regeln für den Chat": "Chat rules", "Mein Speiseplan": "My menu", "Mein Sport & Freizeit": "My sports & leisure", "Meine Nachsorge": "My aftercare", "Mein Training": "My training", "Mein Beruf": "My career", "Mein Abstinenzkompass": "My abstinence compass", "Mein Notfallkoffer": "My emergency kit", "Mein Konto": "My account", "Admin-Konsole": "Admin console", "Zurück": "Back", "Schließen": "Close", "Speichern": "Save", "Abbrechen": "Cancel", "Mehr": "More", "Abmelden": "Log out", "Anmelden": "Log in", "Registrieren": "Register", "Passwort": "Password", "E-Mail": "Email", "Vorname": "First name", "Nachname": "Last name", "Einladungscode": "Invitation code", "Einstellungen": "Settings", "Meine Daten": "My details", "Spitzname im Chat": "Nickname in chat", "Push-Benachrichtigungen": "Push notifications", "Chat stummschalten": "Mute chat", "Postfach stummschalten": "Mute mailbox", "Kommentare": "Comments", "Kommentar schreiben …": "Write a comment …", "Ich mache mit!": "I'm in!", "Ich helfe gern!": "Happy to help!", "Teilnehmerliste": "Participant list", "Noch niemand angemeldet": "Nobody signed up yet", "Tages-Quiz": "Daily quiz", "Adaption": "Adaptation", "Suchtberatung": "Addiction counselling", "Betreutes Wohnen": "Assisted living", "Selbsthilfegruppen": "Self-help groups", "Datenschutz": "Privacy", "Impressum": "Legal notice", "Hilfe": "Help", "Regeln": "Rules", "Heute": "Today", "Morgen": "Tomorrow", "Bearbeiten": "Edit", "Löschen": "Delete", "Veröffentlichen": "Publish", "Titel": "Title", "Text": "Text", "Foto": "Photo", "Kategorie": "Category", "Termin": "Date & time", "Sprache / Language": "Language", "Krisennummern": "Crisis numbers", "Abwesenheiten": "Absences", "Wer ist heute nicht da?": "Who is away today?", "Ich bin da": "I'm here", "Ich gehe": "I'm leaving", "Nichts gefunden – versuch es mit einem anderen Stichwort.": "Nothing found – try a different keyword.", "Speiseplan": "Menu", "Entwurf": "Draft", "Hinweis": "Notice", "Tages-Hinweis": "Daily notice", "Mitglieder": "Members", "Codes": "Codes", "Aktivitäten": "Activities" },
+    pl: { "Aktuelles": "Aktualności", "Klinik": "Klinika", "Chat": "Czat", "Medien": "Media", "Info": "Informacje", "Mein RinggenGO!": "Moje RinggenGO!", "Postfach": "Skrzynka", "Suche": "Szukaj", "Suchen": "Szukaj", "Wonach suchst du?": "Czego szukasz?", "Lageplan": "Plan terenu", "Abteilungen & Ansprechpartner": "Działy i osoby kontaktowe", "Öffnungszeiten": "Godziny otwarcia", "Wichtige Kontakte": "Ważne kontakty", "Nachricht": "Wiadomość", "Nachricht schreiben": "Napisz wiadomość", "Senden": "Wyślij", "Allgemein": "Ogólny", "Sport": "Sport", "Freizeit": "Czas wolny", "Wichtig": "Ważne", "Regeln für den Chat": "Zasady czatu", "Mein Speiseplan": "Mój jadłospis", "Mein Sport & Freizeit": "Mój sport i czas wolny", "Meine Nachsorge": "Moja opieka po terapii", "Mein Training": "Mój trening", "Mein Beruf": "Mój zawód", "Mein Abstinenzkompass": "Mój kompas abstynencji", "Mein Notfallkoffer": "Moja walizka awaryjna", "Mein Konto": "Moje konto", "Admin-Konsole": "Panel administratora", "Zurück": "Wstecz", "Schließen": "Zamknij", "Speichern": "Zapisz", "Abbrechen": "Anuluj", "Mehr": "Więcej", "Abmelden": "Wyloguj się", "Anmelden": "Zaloguj się", "Registrieren": "Zarejestruj się", "Passwort": "Hasło", "E-Mail": "E-mail", "Vorname": "Imię", "Nachname": "Nazwisko", "Einladungscode": "Kod zaproszenia", "Einstellungen": "Ustawienia", "Meine Daten": "Moje dane", "Spitzname im Chat": "Pseudonim na czacie", "Push-Benachrichtigungen": "Powiadomienia push", "Chat stummschalten": "Wycisz czat", "Postfach stummschalten": "Wycisz skrzynkę", "Kommentare": "Komentarze", "Kommentar schreiben …": "Napisz komentarz …", "Ich mache mit!": "Biorę udział!", "Ich helfe gern!": "Chętnie pomogę!", "Teilnehmerliste": "Lista uczestników", "Noch niemand angemeldet": "Nikt się jeszcze nie zapisał", "Tages-Quiz": "Codzienny quiz", "Adaption": "Adaptacja", "Suchtberatung": "Poradnia uzależnień", "Betreutes Wohnen": "Mieszkanie wspomagane", "Selbsthilfegruppen": "Grupy samopomocy", "Datenschutz": "Ochrona danych", "Impressum": "Nota prawna", "Hilfe": "Pomoc", "Regeln": "Zasady", "Heute": "Dziś", "Morgen": "Jutro", "Bearbeiten": "Edytuj", "Löschen": "Usuń", "Veröffentlichen": "Opublikuj", "Titel": "Tytuł", "Text": "Tekst", "Foto": "Zdjęcie", "Kategorie": "Kategoria", "Termin": "Termin", "Sprache / Language": "Język", "Krisennummern": "Numery alarmowe", "Abwesenheiten": "Nieobecności", "Wer ist heute nicht da?": "Kogo dziś nie ma?", "Ich bin da": "Jestem tutaj", "Ich gehe": "Wychodzę", "Nichts gefunden – versuch es mit einem anderen Stichwort.": "Nic nie znaleziono – spróbuj innego hasła.", "Speiseplan": "Jadłospis", "Entwurf": "Szkic", "Hinweis": "Wskazówka", "Tages-Hinweis": "Codzienna wskazówka", "Mitglieder": "Członkowie", "Codes": "Kody", "Aktivitäten": "Aktywności" },
+    ru: { "Aktuelles": "Новости", "Klinik": "Клиника", "Chat": "Чат", "Medien": "Медиа", "Info": "Информация", "Mein RinggenGO!": "Мой RinggenGO!", "Postfach": "Почта", "Suche": "Поиск", "Suchen": "Поиск", "Wonach suchst du?": "Что вы ищете?", "Lageplan": "План территории", "Abteilungen & Ansprechpartner": "Отделения и контакты", "Öffnungszeiten": "Часы работы", "Wichtige Kontakte": "Важные контакты", "Nachricht": "Сообщение", "Nachricht schreiben": "Написать сообщение", "Senden": "Отправить", "Allgemein": "Общий", "Sport": "Спорт", "Freizeit": "Досуг", "Wichtig": "Важное", "Regeln für den Chat": "Правила чата", "Mein Speiseplan": "Моё меню", "Mein Sport & Freizeit": "Мой спорт и досуг", "Meine Nachsorge": "Моя реабилитация", "Mein Training": "Моя тренировка", "Mein Beruf": "Моя профессия", "Mein Abstinenzkompass": "Мой компас трезвости", "Mein Notfallkoffer": "Мой тревожный чемоданчик", "Mein Konto": "Мой аккаунт", "Admin-Konsole": "Панель администратора", "Zurück": "Назад", "Schließen": "Закрыть", "Speichern": "Сохранить", "Abbrechen": "Отмена", "Mehr": "Ещё", "Abmelden": "Выйти", "Anmelden": "Войти", "Registrieren": "Регистрация", "Passwort": "Пароль", "E-Mail": "Эл. почта", "Vorname": "Имя", "Nachname": "Фамилия", "Einladungscode": "Код приглашения", "Einstellungen": "Настройки", "Meine Daten": "Мои данные", "Spitzname im Chat": "Ник в чате", "Push-Benachrichtigungen": "Push-уведомления", "Chat stummschalten": "Отключить звук чата", "Postfach stummschalten": "Отключить звук почты", "Kommentare": "Комментарии", "Kommentar schreiben …": "Написать комментарий …", "Ich mache mit!": "Я участвую!", "Ich helfe gern!": "Рад помочь!", "Teilnehmerliste": "Список участников", "Noch niemand angemeldet": "Пока никто не записался", "Tages-Quiz": "Ежедневная викторина", "Adaption": "Адаптация", "Suchtberatung": "Консультации по зависимости", "Betreutes Wohnen": "Сопровождаемое проживание", "Selbsthilfegruppen": "Группы самопомощи", "Datenschutz": "Конфиденциальность", "Impressum": "Правовая информация", "Hilfe": "Помощь", "Regeln": "Правила", "Heute": "Сегодня", "Morgen": "Завтра", "Bearbeiten": "Изменить", "Löschen": "Удалить", "Veröffentlichen": "Опубликовать", "Titel": "Заголовок", "Text": "Текст", "Foto": "Фото", "Kategorie": "Категория", "Termin": "Дата и время", "Sprache / Language": "Язык", "Krisennummern": "Телефоны помощи", "Abwesenheiten": "Отсутствия", "Wer ist heute nicht da?": "Кого сегодня нет?", "Ich bin da": "Я здесь", "Ich gehe": "Я ухожу", "Nichts gefunden – versuch es mit einem anderen Stichwort.": "Ничего не найдено – попробуйте другое слово.", "Speiseplan": "Меню", "Entwurf": "Черновик", "Hinweis": "Уведомление", "Tages-Hinweis": "Ежедневное уведомление", "Mitglieder": "Участники", "Codes": "Коды", "Aktivitäten": "Активность" },
+    tr: { "Aktuelles": "Güncel", "Klinik": "Klinik", "Chat": "Sohbet", "Medien": "Medya", "Info": "Bilgi", "Mein RinggenGO!": "Benim RinggenGO!", "Postfach": "Posta Kutusu", "Suche": "Ara", "Suchen": "Ara", "Wonach suchst du?": "Ne arıyorsun?", "Lageplan": "Yerleşim Planı", "Abteilungen & Ansprechpartner": "Bölümler ve İletişim Kişileri", "Öffnungszeiten": "Çalışma Saatleri", "Wichtige Kontakte": "Önemli Kişiler", "Nachricht": "Mesaj", "Nachricht schreiben": "Mesaj yaz", "Senden": "Gönder", "Allgemein": "Genel", "Sport": "Spor", "Freizeit": "Boş Zaman", "Wichtig": "Önemli", "Regeln für den Chat": "Sohbet Kuralları", "Mein Speiseplan": "Yemek Listem", "Mein Sport & Freizeit": "Spor ve Boş Zamanım", "Meine Nachsorge": "Tedavi Sonrası Bakımım", "Mein Training": "Antrenmanım", "Mein Beruf": "Mesleğim", "Mein Abstinenzkompass": "Ayıklık Pusulam", "Mein Notfallkoffer": "Acil Durum Çantam", "Mein Konto": "Hesabım", "Admin-Konsole": "Yönetici Paneli", "Zurück": "Geri", "Schließen": "Kapat", "Speichern": "Kaydet", "Abbrechen": "İptal", "Mehr": "Daha Fazla", "Abmelden": "Çıkış Yap", "Anmelden": "Giriş Yap", "Registrieren": "Kayıt Ol", "Passwort": "Şifre", "E-Mail": "E-posta", "Vorname": "Ad", "Nachname": "Soyad", "Einladungscode": "Davet Kodu", "Einstellungen": "Ayarlar", "Meine Daten": "Bilgilerim", "Spitzname im Chat": "Sohbette Takma Ad", "Push-Benachrichtigungen": "Anlık Bildirimler", "Chat stummschalten": "Sohbeti Sessize Al", "Postfach stummschalten": "Posta Kutusunu Sessize Al", "Kommentare": "Yorumlar", "Kommentar schreiben …": "Yorum yaz …", "Ich mache mit!": "Ben de varım!", "Ich helfe gern!": "Seve seve yardım ederim!", "Teilnehmerliste": "Katılımcı Listesi", "Noch niemand angemeldet": "Henüz kimse kaydolmadı", "Tages-Quiz": "Günlük Quiz", "Adaption": "Adaptasyon", "Suchtberatung": "Bağımlılık Danışmanlığı", "Betreutes Wohnen": "Destekli Yaşam", "Selbsthilfegruppen": "Kendine Yardım Grupları", "Datenschutz": "Gizlilik", "Impressum": "Künye", "Hilfe": "Yardım", "Regeln": "Kurallar", "Heute": "Bugün", "Morgen": "Yarın", "Bearbeiten": "Düzenle", "Löschen": "Sil", "Veröffentlichen": "Yayınla", "Titel": "Başlık", "Text": "Metin", "Foto": "Fotoğraf", "Kategorie": "Kategori", "Termin": "Tarih ve Saat", "Sprache / Language": "Dil", "Krisennummern": "Kriz Numaraları", "Abwesenheiten": "İzinliler", "Wer ist heute nicht da?": "Bugün kim yok?", "Ich bin da": "Buradayım", "Ich gehe": "Ayrılıyorum", "Nichts gefunden – versuch es mit einem anderen Stichwort.": "Bulunamadı – başka bir kelime dene.", "Speiseplan": "Yemek Listesi", "Entwurf": "Taslak", "Hinweis": "Not", "Tages-Hinweis": "Günlük Not", "Mitglieder": "Üyeler", "Codes": "Kodlar", "Aktivitäten": "Etkinlikler" }
+  };
+  var i18nLang = "de";
+  try { i18nLang = localStorage.getItem("rg-lang") || "de"; } catch (e) {}
+  if (!I18N[i18nLang]) i18nLang = "de";
+  var i18nOriginale = new WeakMap();
+  var i18nApplying = false;
+  function i18nSkip(node) {
+    var el = node.parentElement;
+    while (el) {
+      if (el.id === "chat-messages" || el.id === "dynamic-posts" || el.id === "quiz-card" || el.tagName === "SCRIPT" || el.tagName === "STYLE" || el.tagName === "TEXTAREA" || el.tagName === "INPUT" || el.tagName === "SELECT") return true;
+      el = el.parentElement;
+    }
+    return false;
+  }
+  function applyLang() {
+    if (i18nApplying || !document.body) return;
+    i18nApplying = true;
+    try {
+      document.documentElement.lang = i18nLang;
+      var dict = I18N[i18nLang] || {};
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (n) {
+        if (i18nSkip(n)) return;
+        if (!i18nOriginale.has(n)) i18nOriginale.set(n, n.nodeValue);
+        var orig = i18nOriginale.get(n);
+        var zielBeiDict = (i18nLang !== "de" && dict[orig.trim()]) ? orig.replace(orig.trim(), dict[orig.trim()]) : orig;
+        if (n.nodeValue !== orig && n.nodeValue !== zielBeiDict) { i18nOriginale.set(n, n.nodeValue); orig = n.nodeValue; }
+        var ziel = orig;
+        if (i18nLang !== "de" && dict[orig.trim()]) ziel = orig.replace(orig.trim(), dict[orig.trim()]);
+        if (n.nodeValue !== ziel) n.nodeValue = ziel;
+      });
+      document.querySelectorAll("[placeholder]").forEach(function (inp) {
+        if (!inp.dataset.i18nPh) inp.dataset.i18nPh = inp.getAttribute("placeholder") || "";
+        var o = inp.dataset.i18nPh;
+        var z = i18nLang === "de" ? o : (dict[o] || o);
+        if (inp.getAttribute("placeholder") !== z) inp.setAttribute("placeholder", z);
+      });
+      ["lang-select", "lang-select-2"].forEach(function (id) { var s = document.getElementById(id); if (s && s.value !== i18nLang) s.value = i18nLang; });
+    } catch (e) {}
+    i18nApplying = false;
+  }
+  function setLang(l) {
+    i18nLang = I18N[l] || l === "de" ? l : "de";
+    try { localStorage.setItem("rg-lang", i18nLang); } catch (e) {}
+    applyLang();
+  }
+  ["lang-select", "lang-select-2"].forEach(function (id) {
+    var s = document.getElementById(id);
+    if (s) s.addEventListener("change", function () { setLang(s.value); });
+  });
+  var i18nTimer = null;
+  new MutationObserver(function () {
+    if (i18nApplying || i18nLang === "de") return;
+    clearTimeout(i18nTimer);
+    i18nTimer = setTimeout(applyLang, 250);
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  if (i18nLang !== "de") applyLang();
   /* Rote Zahl am Chat-Icon: ungelesene Chat-Nachrichten (Echtzeit) */
   var chatUnread = 0;
   function chatSeenKey() { return "ringgengo-chat-seen-" + (currentUser ? currentUser.id : ""); }
