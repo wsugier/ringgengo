@@ -106,9 +106,13 @@
   .brand-text b{font-size:22px;font-style:italic;white-space:nowrap}
   .brand-text b .go{color:var(--accent)}
   .brand-text small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
-  #brand-sub{font-size:11px;line-height:1.35;white-space:nowrap}
   @media (max-width:480px){.logo-tile{width:48px;height:48px}.logo-tile svg{width:48px;height:48px}}
   #brand-home{cursor:pointer}
+  @media (min-width:768px){
+    header.top{display:grid;grid-template-columns:1fr auto 1fr}
+    .brand{grid-column:2;justify-self:center}
+    .top-actions{grid-column:3;justify-self:end}
+  }
   
   /* Hell/Dunkel-Schalter: Pille mit Sonne und Mond wie in der App */
   .top-actions{display:flex;align-items:center;gap:8px;flex:none}
@@ -363,6 +367,7 @@
   /* Wetter-Karte Wilhelmsdorf (kompakt, alle Angaben bleiben) */
   #boot-splash{position:fixed;inset:0;z-index:3000;background:#0a1a2c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .35s ease}
   #boot-splash.done{opacity:0;pointer-events:none}
+  .boot-slogan{font-size:13px;letter-spacing:.04em;color:rgba(255,255,255,.72);margin-top:-6px}
   .boot-mark{width:84px;height:84px}
   .boot-logo{font-size:1.9rem;font-weight:800}
   .boot-logo span{color:#F07D1A}
@@ -2031,6 +2036,7 @@
 <div id="boot-splash" role="status" aria-label="RinggenGO! lädt">
   <svg class="boot-mark" aria-hidden="true"><use href="#ringgengo-logo"/></svg>
   <div class="boot-logo">Ringgen<span>GO!</span></div>
+  <div class="boot-slogan">Gemeinsam durch den Klinikalltag</div>
   <div class="boot-spinner" aria-hidden="true"></div>
 </div>
 
@@ -2040,7 +2046,6 @@
       <span class="logo-tile" aria-hidden="true"><svg><use href="#ringgengo-logo"/></svg></span>
       <span class="brand-text">
         <b>Ringgen<span class="go">GO!</span></b>
-        <small id="brand-sub">Gemeinsam durch den<br>Klinikalltag</small>
       </span>
     </div>
     <div class="top-actions">
@@ -4513,7 +4518,7 @@
       Kontakt: <a href="mailto:info@ringgengo.de">info@ringgengo.de</a>
       <p class="created-by">Created by Wojciech Sugier</p>
       <p class="created-by">© 2026 Voitech Online. Alle Rechte vorbehalten.</p>
-      <p class="created-by">Version 1.3.4</p>
+      <p class="created-by">Version 1.3.5</p>
     </footer>
   </main>
   <div id="sign-print" hidden role="dialog" aria-label="Türzettel drucken">
